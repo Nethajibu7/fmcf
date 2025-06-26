@@ -28,7 +28,7 @@ const Index: React.FC = () => {
               />
               <div className="z-10 flex mr-[-104px] flex-col items-stretch max-md:max-w-full">
                 <h1 className="w-full text-[109px] text-white font-semibold text-center tracking-[-5px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
-                  The future of your <br>business starts here</br>
+                  The future of your business starts here
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
                   <button className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all">
