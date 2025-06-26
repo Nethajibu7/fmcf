@@ -1,12 +1,65 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React from 'react';
+import { Header } from '@/components/Header';
+import { HeroSection } from '@/components/HeroSection';
+import { DescriptionSection } from '@/components/DescriptionSection';
+import { FeaturesSection } from '@/components/FeaturesSection';
+import { HowItWorksSection } from '@/components/HowItWorksSection';
+import { WhyChooseSection } from '@/components/WhyChooseSection';
+import { CTASection } from '@/components/CTASection';
+import { Footer } from '@/components/Footer';
 
-const Index = () => {
+const Index: React.FC = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="bg-white overflow-hidden">
+      <div className="bg-white w-full pb-[104px] max-md:max-w-full max-md:pb-[100px]">
+        <div className="flex flex-col relative min-h-[855px] mb-[-21px] w-full items-center justify-center px-20 py-[51px] max-md:max-w-full max-md:mb-2.5 max-md:px-5">
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/c1db37adce00c7af13a1695e19f9c83404b4a4bd?placeholderIfAbsent=true"
+            className="absolute h-full w-full object-cover inset-0"
+            alt="Hero background"
+          />
+          <Header />
+          <main>
+            <div className="flex items-start ml-[17px] mr-7 mt-[183px] max-md:mr-2.5 max-md:mt-10">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27?placeholderIfAbsent=true"
+                className="aspect-[0.67] object-contain w-[230px] shrink-0 max-w-full mt-[186px] rounded-[32px] max-md:mt-10"
+                alt="Profile preview"
+              />
+              <div className="z-10 flex mr-[-104px] flex-col items-stretch max-md:max-w-full">
+                <h1 className="w-full text-[109px] text-white font-semibold text-center tracking-[-5px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
+                  The future of your business starts here
+                </h1>
+                <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
+                  <button className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all">
+                    Sign up for free
+                  </button>
+                  <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">
+                    <span className="font-normal">New to FMCF?</span>
+                    <a href="#join" className="font-semibold underline hover:opacity-80 transition-opacity">
+                      Join now
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/fcf8f34bf618bf00fc45337d6d034758c8505859?placeholderIfAbsent=true"
+                className="aspect-[0.67] object-contain w-[177px] shrink-0 max-w-full my-auto rounded-[32px]"
+                alt="Profile preview"
+              />
+            </div>
+          </main>
+        </div>
       </div>
+      
+      <DescriptionSection />
+      <div className="bg-white flex w-full flex-col items-center justify-center p-32 max-md:max-w-full max-md:px-5 max-md:py-[100px]">
+        <FeaturesSection />
+      </div>
+      <HowItWorksSection />
+      <WhyChooseSection />
+      <CTASection />
+      <Footer />
     </div>
   );
 };
