@@ -27,8 +27,8 @@ const Index: React.FC = () => {
                 alt="Profile preview"
               />
               <div className="z-10 flex mr-[-104px] flex-col items-stretch max-md:max-w-full">
-                <h1 className="w-full text-[109px] text-white font-semibold text-center tracking-[-5px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
-                  The future of your <br />business starts here
+                <h1 className="w-full text-[109px] text-white font-semibold text-center tracking-[-3px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
+                  The future of your business starts here
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
                   <button className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all">
@@ -44,7 +44,7 @@ const Index: React.FC = () => {
               </div>
               <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/fcf8f34bf618bf00fc45337d6d034758c8505859?placeholderIfAbsent=true"
-                className="aspect-[0.67] object-contain w-[177px] shrink-0 max-w-full my-auto z-[1] rounded-[32px]"
+                className="aspect-[0.67] object-contain w-[200px] shrink-0 max-w-full my-auto z-[1] rounded-[32px]"
                 alt="Profile preview"
               />
             </div>
