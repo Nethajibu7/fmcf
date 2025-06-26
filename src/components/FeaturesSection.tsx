@@ -1,7 +1,8 @@
+
 import React from 'react';
 
 interface FeatureCardProps {
-  icon: string;
+  icon?: string;
   icons?: string[];
   title: string;
   description: string;
