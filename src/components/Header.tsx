@@ -1,6 +1,11 @@
+
 import React from 'react';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onSignupClick?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
   return (
     <header className="relative z-10 w-full max-w-[1184px] mx-auto">
       <nav className="flex items-center gap-[40px_145px] text-sm leading-6 flex-wrap max-md:max-w-full">
@@ -30,7 +35,10 @@ export const Header: React.FC = () => {
           <button className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-[#F7F5F6] my-auto px-4 py-2 hover:bg-opacity-90 transition-all">
             Join now
           </button>
-          <button className="self-stretch rounded bg-[#F7F5F6] gap-2.5 text-[#1C1C1C] my-auto px-4 py-2 hover:bg-opacity-90 transition-all">
+          <button 
+            onClick={onSignupClick}
+            className="self-stretch rounded bg-[#F7F5F6] gap-2.5 text-[#1C1C1C] my-auto px-4 py-2 hover:bg-opacity-90 transition-all"
+          >
             Sign up for free
           </button>
         </div>

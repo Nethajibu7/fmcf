@@ -1,6 +1,11 @@
+
 import React from 'react';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onSignupClick?: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onSignupClick }) => {
   return (
     <section className="bg-white w-full pb-[104px] max-md:max-w-full max-md:pb-[100px]">
       <div className="flex flex-col relative min-h-[855px] mb-[-21px] w-full items-center justify-center px-20 py-[51px] max-md:max-w-full max-md:mb-2.5 max-md:px-5">
@@ -21,7 +26,10 @@ export const HeroSection: React.FC = () => {
                 The future of your business starts here
               </h1>
               <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
-                <button className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all">
+                <button 
+                  onClick={onSignupClick}
+                  className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all"
+                >
                   Sign up for free
                 </button>
                 <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">

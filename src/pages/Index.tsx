@@ -9,8 +9,11 @@ import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
+import { useSignupModal } from '@/hooks/useSignupModal';
 
 const Index: React.FC = () => {
+  const { isOpen, openModal, closeModal } = useSignupModal();
+
   return (
     <div className="bg-white overflow-hidden">
       <div className="bg-white w-full pb-[104px] max-md:max-w-full max-md:pb-[100px]">
@@ -20,7 +23,7 @@ const Index: React.FC = () => {
             className="absolute h-full w-full object-cover inset-0"
             alt="Hero background"
           />
-          <Header />
+          <Header onSignupClick={openModal} />
           <main>
             <div className="flex items-start ml-[17px] mr-7 mt-[183px] max-md:mr-2.5 max-md:mt-10">
               <img
@@ -33,7 +36,10 @@ const Index: React.FC = () => {
                   The future of your business starts here
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
-                  <button className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all">
+                  <button 
+                    onClick={openModal}
+                    className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all"
+                  >
                     Sign up for free
                   </button>
                   <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">
@@ -63,6 +69,13 @@ const Index: React.FC = () => {
       <SignupSection />
       <CTASection />
       <Footer />
+      
+      {/* Global signup modal that can be triggered from header and hero */}
+      <SignupSection 
+        isModalOpen={isOpen} 
+        onModalOpenChange={closeModal} 
+        showTriggerButton={false} 
+      />
     </div>
   );
 };
