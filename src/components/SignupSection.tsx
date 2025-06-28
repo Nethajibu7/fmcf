@@ -53,13 +53,17 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
   };
 
   const handleGoogleSignup = () => {
-    console.log('Google signup clicked');
-    // Handle Google OAuth here
+    console.log('Google OAuth initiated');
+    // This is where you would integrate with Google OAuth
+    // Example: window.location.href = '/auth/google';
+    // or use a library like @supabase/auth-ui-react
   };
 
   const handleLinkedInSignup = () => {
-    console.log('LinkedIn signup clicked');
-    // Handle LinkedIn OAuth here
+    console.log('LinkedIn OAuth initiated');
+    // This is where you would integrate with LinkedIn OAuth
+    // Example: window.location.href = '/auth/linkedin';
+    // or use a library like @supabase/auth-ui-react
   };
 
   const modalContent = (
@@ -75,12 +79,13 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
           <DialogTitle className="text-3xl font-bold text-gray-900 mb-2">
             Sign up
           </DialogTitle>
+          <p className="text-gray-600">Join thousands of professionals</p>
         </DialogHeader>
 
         <div className="space-y-4 mb-6">
           <button
             onClick={handleGoogleSignup}
-            className="w-full flex items-center justify-center gap-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors font-medium text-gray-700"
+            className="w-full flex items-center justify-center gap-4 p-4 border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 font-medium text-gray-700 shadow-sm hover:shadow-md"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -88,17 +93,17 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
             </svg>
-            Continue with Google
+            Sign in with Google
           </button>
 
           <button
             onClick={handleLinkedInSignup}
-            className="w-full flex items-center justify-center gap-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors font-medium text-gray-700"
+            className="w-full flex items-center justify-center gap-4 p-4 border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 font-medium text-gray-700 shadow-sm hover:shadow-md"
           >
-            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
-            Continue with LinkedIn
+            Connect with LinkedIn
           </button>
         </div>
 
@@ -107,11 +112,11 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
             <div className="w-full border-t border-gray-200"></div>
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-gray-500">or</span>
+            <span className="px-4 bg-white text-gray-500 font-medium">or sign up with email</span>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <Input
               id="name"
@@ -120,7 +125,7 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
               value={formData.name}
               onChange={handleInputChange}
               placeholder="Full Name"
-              className="w-full p-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-gray-400"
+              className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
           </div>
@@ -133,7 +138,7 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
               value={formData.email}
               onChange={handleInputChange}
               placeholder="Email Address"
-              className="w-full p-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-gray-400"
+              className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
           </div>
@@ -146,7 +151,7 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
               value={formData.password}
               onChange={handleInputChange}
               placeholder="Password"
-              className="w-full p-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-gray-400"
+              className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
           </div>
@@ -159,16 +164,16 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
               value={formData.confirmPassword}
               onChange={handleInputChange}
               placeholder="Confirm Password"
-              className="w-full p-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-gray-400"
+              className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
           </div>
 
           <Button
             type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg font-medium text-lg transition-colors"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02]"
           >
-            Get Started
+            Create Account
           </Button>
         </form>
 
@@ -193,8 +198,8 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
 
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-600">
-            Already registered?{' '}
-            <button className="text-blue-600 hover:text-blue-700 font-medium">
+            Already have an account?{' '}
+            <button className="text-blue-600 hover:text-blue-700 font-semibold">
               Sign in
             </button>
           </p>
