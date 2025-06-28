@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
@@ -5,6 +6,7 @@ import { DescriptionSection } from '@/components/DescriptionSection';
 import { FeaturesSection } from '@/components/FeaturesSection';
 import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { WhyChooseSection } from '@/components/WhyChooseSection';
+import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 
@@ -23,11 +25,11 @@ const Index: React.FC = () => {
             <div className="flex items-start ml-[17px] mr-7 mt-[183px] max-md:mr-2.5 max-md:mt-10">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27?placeholderIfAbsent=true"
-                className="aspect-[0.67] object-contain w-[230px] shrink-0 max-w-full mt-[186px] rounded-[32px] z-[1] max-md:mt-10"
+                className="aspect-[0.67] object-contain w-[230px] shrink-0 max-w-full mt-[186px] rounded-[32px] max-md:mt-10"
                 alt="Profile preview"
               />
               <div className="z-10 flex mr-[-104px] flex-col items-stretch max-md:max-w-full">
-                <h1 className="w-full text-[109px] text-white font-semibold text-center tracking-[-3px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
+                <h1 className="w-full text-[109px] text-white font-semibold text-center tracking-[-5px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
                   The future of your business starts here
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
@@ -44,7 +46,7 @@ const Index: React.FC = () => {
               </div>
               <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/fcf8f34bf618bf00fc45337d6d034758c8505859?placeholderIfAbsent=true"
-                className="aspect-[0.67] object-contain w-[200px] shrink-0 max-w-full my-auto z-[1] rounded-[32px]"
+                className="aspect-[0.67] object-contain w-[177px] shrink-0 max-w-full my-auto rounded-[32px]"
                 alt="Profile preview"
               />
             </div>
@@ -58,6 +60,7 @@ const Index: React.FC = () => {
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
+      <SignupSection />
       <CTASection />
       <Footer />
     </div>
