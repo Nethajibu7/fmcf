@@ -1,19 +1,34 @@
 
 import React from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 
 export const SocialAuthButtons: React.FC = () => {
-  const handleGoogleSignup = () => {
+  const { signInWithGoogle, signInWithLinkedIn } = useAuth();
+  const { toast } = useToast();
+
+  const handleGoogleSignup = async () => {
     console.log('Google OAuth initiated');
-    // This is where you would integrate with Google OAuth
-    // Example: window.location.href = '/auth/google';
-    // or use a library like @supabase/auth-ui-react
+    const { error } = await signInWithGoogle();
+    if (error) {
+      toast({
+        title: "Google Sign-in Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   };
 
-  const handleLinkedInSignup = () => {
+  const handleLinkedInSignup = async () => {
     console.log('LinkedIn OAuth initiated');
-    // This is where you would integrate with LinkedIn OAuth
-    // Example: window.location.href = '/auth/linkedin';
-    // or use a library like @supabase/auth-ui-react
+    const { error } = await signInWithLinkedIn();
+    if (error) {
+      toast({
+        title: "LinkedIn Sign-in Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   };
 
   return (

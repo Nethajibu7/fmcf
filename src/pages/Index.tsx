@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
 import { DescriptionSection } from '@/components/DescriptionSection';
@@ -10,9 +11,24 @@ import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 import { useSignupModal } from '@/hooks/useSignupModal';
+import { useAuth } from '@/contexts/AuthContext';
 
 const Index: React.FC = () => {
   const { isOpen, openModal, closeModal } = useSignupModal();
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+
+  // Show loading while checking auth state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white overflow-hidden">
@@ -37,10 +53,10 @@ const Index: React.FC = () => {
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
                   <button 
-                    onClick={openModal}
+                    onClick={user ? undefined : openModal}
                     className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all"
                   >
-                    Sign up for free
+                    {user ? 'Welcome Back!' : 'Sign up for free'}
                   </button>
                   <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">
                     <span className="font-normal">New to FMCF?</span>
@@ -71,11 +87,13 @@ const Index: React.FC = () => {
       <Footer />
       
       {/* Global signup modal that can be triggered from header and hero */}
-      <SignupSection 
-        isModalOpen={isOpen} 
-        onModalOpenChange={closeModal} 
-        showTriggerButton={false} 
-      />
+      {!user && (
+        <SignupSection 
+          isModalOpen={isOpen} 
+          onModalOpenChange={closeModal} 
+          showTriggerButton={false} 
+        />
+      )}
     </div>
   );
 };

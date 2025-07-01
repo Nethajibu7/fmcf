@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 
 interface SignupFormProps {
   onSubmitSuccess: () => void;
@@ -17,6 +19,10 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
     confirmPassword: '',
     rememberMe: false,
   });
+  const [loading, setLoading] = useState(false);
+
+  const { signUp } = useAuth();
+  const { toast } = useToast();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -26,12 +32,46 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission here
-    onSubmitSuccess();
-    setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
+    
+    if (formData.password !== formData.confirmPassword) {
+      toast({
+        title: "Password Error",
+        description: "Passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { error } = await signUp(formData.email, formData.password, formData.name);
+      
+      if (error) {
+        toast({
+          title: "Signup Error",
+          description: error.message,
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Success!",
+          description: "Please check your email to confirm your account.",
+        });
+        onSubmitSuccess();
+        setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -100,9 +140,10 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
 
         <Button
           type="submit"
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02]"
+          disabled={loading}
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Create Account
+          {loading ? 'Creating Account...' : 'Create Account'}
         </Button>
       </form>
 
