@@ -161,7 +161,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
             Remember me
           </Label>
         </div>
-        <button className="text-sm text-[#000] font-medium px-4 py-2 rounded">
+        <button className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded">
         Forgot password?
       </button>
       </div>
@@ -169,7 +169,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
       <div className="mt-6 text-left">
         <p className="text-sm text-gray-600">
           Already have an account?{' '}
-          <button className="text-blue-600 hover:text-[#000] font-semibold">
+          <button className="text-[#000] hover:text-blue-700 font-semibold">
             Sign in
           </button>
         </p>
