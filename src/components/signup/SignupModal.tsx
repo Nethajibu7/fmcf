@@ -21,9 +21,9 @@ export const SignupModal: React.FC<SignupModalProps> = ({ onClose }) => {
           {/* <button
             onClick={onClose}
             className="absolute right-6 top-6 p-2 hover:bg-gray-100 rounded-full transition-colors"
-          > */}
+          >
             <X className="h-5 w-5 text-gray-400" />
-          </button>
+          </button> */}
           <DialogTitle className="text-3xl font-bold text-gray-900 mb-2">
             Sign up
           </DialogTitle>
