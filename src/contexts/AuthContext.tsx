@@ -42,6 +42,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Check for existing session
     supabase.auth.getSession().then(({ data: { session } }) => {
+      console.log('Initial session check:', session?.user?.email || 'No session');
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
@@ -52,6 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signUp = async (email: string, password: string, fullName?: string) => {
     const redirectUrl = `${window.location.origin}/`;
+    console.log('SignUp redirect URL:', redirectUrl);
     
     const { error } = await supabase.auth.signUp({
       email,
@@ -73,24 +75,38 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signInWithGoogle = async () => {
-    const redirectUrl = `${window.location.origin}/`;
+    console.log('Initiating Google OAuth...');
+    console.log('Current origin:', window.location.origin);
+    
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: redirectUrl
+        redirectTo: `${window.location.origin}/`
       }
     });
+    
+    if (error) {
+      console.error('Google OAuth error:', error);
+    }
+    
     return { error };
   };
 
   const signInWithLinkedIn = async () => {
-    const redirectUrl = `${window.location.origin}/`;
+    console.log('Initiating LinkedIn OAuth...');
+    console.log('Current origin:', window.location.origin);
+    
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'linkedin_oidc',
       options: {
-        redirectTo: redirectUrl
+        redirectTo: `${window.location.origin}/`
       }
     });
+    
+    if (error) {
+      console.error('LinkedIn OAuth error:', error);
+    }
+    
     return { error };
   };
 
