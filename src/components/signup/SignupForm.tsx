@@ -143,7 +143,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
           disabled={loading}
           className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {loading ? 'Creating Account...' : 'Create Account1'}
+          {loading ? 'Creating Account...' : 'Get Started'}
         </Button>
       </form>
 
@@ -161,12 +161,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
             Remember me
           </Label>
         </div>
-        <button className="text-sm text-blue-600 hover:text-blue-700 font-medium">
+        <button className="text-sm text-blue-600 hover:text-black-700 font-medium">
           Forgot password?
         </button>
       </div>
 
-      <div className="mt-6 text-center">
+      <div className="mt-6 text-left">
         <p className="text-sm text-gray-600">
           Already have an account?{' '}
           <button className="text-blue-600 hover:text-blue-700 font-semibold">
