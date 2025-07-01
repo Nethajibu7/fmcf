@@ -41,14 +41,14 @@ const Index: React.FC = () => {
           />
           <Header onSignupClick={openModal} />
           <main>
-            <div className="flex items-start ml-[17px] mr-7 mt-[183px] max-md:mr-2.5 max-md:mt-10">
+            <div className="flex items-start ml-[17px] mr-7 mt-[150px] max-md:mr-2.5 max-md:mt-10">
             <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27?placeholderIfAbsent=true"
                 className="aspect-[0.67] object-contain w-[230px] shrink-0 max-w-full mt-[186px] rounded-[32px] max-md:mt-10 z-[1] relative"
                 alt="Profile preview"
               />
               <div className="z-10 flex mr-[-104px] flex-col items-stretch max-md:max-w-full">
-                <h1 className="w-full text-[90px] text-white font-semibold text-center tracking-[-5px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
+                <h1 className="w-full text-[90px] text-white font-semibold text-center tracking-[-3px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
                   The future of your <br/> business starts here
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
