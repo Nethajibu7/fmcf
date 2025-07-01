@@ -161,7 +161,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
             Remember me
           </Label>
         </div>
-        <button className="text-sm text-white bg-[#000] hover:bg-gray-900 font-medium px-4 py-2 rounded">
+        <button className="text-sm text-[#000] hover:bg-gray-900 font-medium px-4 py-2 rounded">
         Forgot password?
       </button>
       </div>
