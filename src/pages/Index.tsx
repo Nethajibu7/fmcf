@@ -48,7 +48,7 @@ const Index: React.FC = () => {
                 alt="Profile preview"
               />
               <div className="z-10 flex mr-[-104px] flex-col items-stretch max-md:max-w-full">
-                <h1 className="w-full text-[90px] text-white font-semibold text-center tracking-[-3px] leading-[113px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
+                <h1 className="w-full text-[90px] text-white font-semibold text-center tracking-[-3px] leading-[100px] max-md:max-w-full max-md:text-[40px] max-md:leading-[46px]">
                   The future of your <br/> business starts here
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
