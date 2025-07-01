@@ -32,7 +32,7 @@ const Index: React.FC = () => {
 
   return (
     <div className="bg-white overflow-hidden">
-      <div className="bg-white w-full pb-[104px] max-md:max-w-full max-md:pb-[100px]">
+      <div className="bg-white w-full pb-[0px] max-md:max-w-full max-md:pb-[100px]">
         <div className="flex flex-col relative min-h-[0px] mb-[-21px] w-full items-center justify-center px-20 py-[51px] max-md:max-w-full max-md:mb-2.5 max-md:px-5">
           <img
             src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/c1db37adce00c7af13a1695e19f9c83404b4a4bd?placeholderIfAbsent=true"
