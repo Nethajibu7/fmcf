@@ -41,7 +41,8 @@ const Index: React.FC = () => {
           />
           <Header onSignupClick={openModal} />
           <main>
-            <div className="flex items-start ml-[0px] mr-1 mt-[90px] max-md:mr-0 max-md:mt-10">
+            {/* <div className="flex items-start ml-[0px] mr-1 mt-[90px] max-md:mr-0 max-md:mt-10"> */}
+            <div className="flex items-start ml-7 mr-7 mt-[90px] max-md:mr-0 max-md:mt-10">
             <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27?placeholderIfAbsent=true"
                 className="aspect-[0.67] object-contain w-[230px] shrink-0 max-w-full mt-[186px] rounded-[32px] max-md:mt-10 z-[1] relative"
