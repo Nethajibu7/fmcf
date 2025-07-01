@@ -68,7 +68,7 @@ const Index: React.FC = () => {
               </div>
               <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/fcf8f34bf618bf00fc45337d6d034758c8505859?placeholderIfAbsent=true"
-                className="aspect-[0.67] object-contain w-[177px] shrink-0 max-w-full my-auto rounded-[32px]"
+                className="aspect-[0.67] object-contain w-[177px] shrink-0 max-w-full my-auto rounded-[32px] z-[1]"
                 alt="Profile preview"
               />
             </div>
