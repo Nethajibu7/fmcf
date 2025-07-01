@@ -81,12 +81,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
           <div className="w-full border-t border-gray-200"></div>
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="px-4 bg-white text-gray-500 font-medium">or sign up with email</span>
+          <span className="px-4 bg-white text-gray-500 font-medium">or</span>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
+        {/* <div>
           <Input
             id="name"
             name="name"
@@ -97,7 +97,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
             className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
             required
           />
-        </div>
+        </div> */}
 
         <div>
           <Input
@@ -143,7 +143,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
           disabled={loading}
           className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {loading ? 'Creating Account...' : 'Create Account'}
+          {loading ? 'Creating Account...' : 'Create Account1'}
         </Button>
       </form>
 
