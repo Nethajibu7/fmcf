@@ -72,12 +72,13 @@ const Onboarding: React.FC = () => {
         return;
       }
 
-      // Move to next step on successful save
-      setCurrentStep(3);
       toast({
         title: "Details Saved Successfully!",
-        description: "Your information has been saved. Moving to role selection...",
+        description: "Moving to role selection...",
       });
+
+      // Redirect to role selection page
+      navigate('/role-selection');
 
     } catch (error) {
       console.error('Unexpected error:', error);
