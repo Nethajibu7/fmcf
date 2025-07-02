@@ -30,6 +30,10 @@ const Index: React.FC = () => {
     );
   }
 
+  const handleGetStarted = () => {
+    navigate('/onboarding');
+  };
+
   return (
     <div className="bg-white overflow-hidden">
       <div className="bg-white w-full pb-[0px] max-md:max-w-full max-md:pb-[100px]">
@@ -41,7 +45,6 @@ const Index: React.FC = () => {
           />
           <Header onSignupClick={openModal} />
           <main>
-            {/* <div className="flex items-start ml-[0px] mr-1 mt-[90px] max-md:mr-0 max-md:mt-10"> */}
             <div className="flex items-start ml-7 mr-7 mt-[90px] max-md:mr-0 max-md:mt-10">
             <img
                 src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27?placeholderIfAbsent=true"
@@ -54,10 +57,10 @@ const Index: React.FC = () => {
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
                   <button 
-                    onClick={user ? undefined : openModal}
+                    onClick={user ? handleGetStarted : handleGetStarted}
                     className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all"
                   >
-                    {user ? 'Welcome Back!' : 'Sign up for free'}
+                    {user ? 'Get Started' : 'Get Started'}
                   </button>
                   <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">
                     <span className="font-normal">New to FMCF?</span>
