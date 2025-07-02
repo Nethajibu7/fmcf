@@ -39,7 +39,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentStep }) =>
                   <span className="text-xs font-semibold">{step.number}</span>
                 )}
               </div>
-              <span className={`mt-3 text-sm font-medium ${
+              <span className={`text-sm font-medium ${
                 step.number === currentStep ? 'text-blue-600' : 'text-gray-500'
               }`}>
                 {step.title}
