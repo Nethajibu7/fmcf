@@ -1,18 +1,42 @@
 
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { User, Users, DollarSign } from 'lucide-react';
 
+interface LocationState {
+  onboardingData?: {
+    fullName: string;
+    email: string;
+    phoneNumber: string;
+  };
+}
+
 const RoleSelection: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
+
+  const state = location.state as LocationState;
+  const onboardingData = state?.onboardingData;
+
+  // Redirect back to onboarding if no data is available
+  React.useEffect(() => {
+    if (!onboardingData) {
+      toast({
+        title: "Missing Information",
+        description: "Please complete the onboarding form first.",
+        variant: "destructive",
+      });
+      navigate('/onboarding');
+    }
+  }, [onboardingData, navigate, toast]);
 
   const roles = [
     {
@@ -58,20 +82,35 @@ const RoleSelection: React.FC = () => {
       return;
     }
 
+    if (!onboardingData) {
+      toast({
+        title: "Missing Data",
+        description: "Onboarding data is missing. Please start over.",
+        variant: "destructive",
+      });
+      navigate('/onboarding');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      // Update the onboarding_data table with the selected role
+      // Save all data together in a single record
       const { error } = await supabase
         .from('onboarding_data')
-        .update({ role: selectedRole })
-        .eq('user_id', user.id);
+        .insert({
+          user_id: user.id,
+          full_name: onboardingData.fullName,
+          email: onboardingData.email,
+          phone_number: onboardingData.phoneNumber || null,
+          role: selectedRole,
+        });
 
       if (error) {
-        console.error('Error saving role:', error);
+        console.error('Error saving onboarding data:', error);
         toast({
-          title: "Error Saving Role",
-          description: "There was an error saving your role selection. Please try again.",
+          title: "Error Saving Data",
+          description: "There was an error saving your information. Please try again.",
           variant: "destructive",
         });
         return;
@@ -79,7 +118,7 @@ const RoleSelection: React.FC = () => {
 
       toast({
         title: "Welcome aboard!",
-        description: "Your role has been saved successfully.",
+        description: "Your information has been saved successfully.",
       });
 
       // Navigate to the main app or dashboard
@@ -96,6 +135,11 @@ const RoleSelection: React.FC = () => {
       setIsSubmitting(false);
     }
   };
+
+  // Don't render the component if onboarding data is missing
+  if (!onboardingData) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30 relative overflow-hidden">
@@ -159,6 +203,17 @@ const RoleSelection: React.FC = () => {
           </div>
         </div>
 
+        {/* Summary of collected data */}
+        <div className="mb-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <p className="text-sm text-blue-800">
+            <strong>Name:</strong> {onboardingData.fullName} | 
+            <strong> Email:</strong> {onboardingData.email}
+            {onboardingData.phoneNumber && (
+              <span> | <strong>Phone:</strong> {onboardingData.phoneNumber}</span>
+            )}
+          </p>
+        </div>
+
         {/* Role Selection Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mb-8">
           {roles.map((role) => {
@@ -206,7 +261,7 @@ const RoleSelection: React.FC = () => {
               Saving...
             </div>
           ) : (
-            'Continue'
+            'Complete Registration'
           )}
         </Button>
       </div>

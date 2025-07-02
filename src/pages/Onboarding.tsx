@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
 import OnboardingLogo from '@/components/onboarding/OnboardingLogo';
 import ProgressIndicator from '@/components/onboarding/ProgressIndicator';
 import OnboardingForm from '@/components/onboarding/OnboardingForm';
@@ -16,9 +15,8 @@ const Onboarding: React.FC = () => {
     email: '',
     phoneNumber: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   
-  const { signInWithGoogle, signInWithLinkedIn, user } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -30,7 +28,7 @@ const Onboarding: React.FC = () => {
     }));
   };
 
-  const handleConfirmDetails = async () => {
+  const handleConfirmDetails = () => {
     if (!formData.fullName || !formData.email) {
       toast({
         title: "Missing Information",
@@ -43,53 +41,18 @@ const Onboarding: React.FC = () => {
     if (!user) {
       toast({
         title: "Authentication Error",
-        description: "You must be logged in to save your details.",
+        description: "You must be logged in to continue.",
         variant: "destructive",
       });
       return;
     }
 
-    setIsSubmitting(true);
-
-    try {
-      // Insert the onboarding data into Supabase
-      const { error } = await supabase
-        .from('onboarding_data')
-        .insert({
-          user_id: user.id,
-          full_name: formData.fullName,
-          email: formData.email,
-          phone_number: formData.phoneNumber || null,
-        });
-
-      if (error) {
-        console.error('Error saving onboarding data:', error);
-        toast({
-          title: "Error Saving Data",
-          description: "There was an error saving your information. Please try again.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      toast({
-        title: "Details Saved Successfully!",
-        description: "Moving to role selection...",
-      });
-
-      // Redirect to role selection page
-      navigate('/role-selection');
-
-    } catch (error) {
-      console.error('Unexpected error:', error);
-      toast({
-        title: "Unexpected Error",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Pass the form data to role selection page via URL state
+    navigate('/role-selection', { 
+      state: { 
+        onboardingData: formData 
+      } 
+    });
   };
 
   const handleRestart = () => {
@@ -144,7 +107,7 @@ const Onboarding: React.FC = () => {
           formData={formData}
           onInputChange={handleInputChange}
           onConfirmDetails={handleConfirmDetails}
-          isSubmitting={isSubmitting}
+          isSubmitting={false}
         />
 
         <OnboardingNavigation
