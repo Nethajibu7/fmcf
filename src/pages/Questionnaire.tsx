@@ -219,11 +219,18 @@ const Questionnaire: React.FC = () => {
       return;
     }
 
+    console.log('Starting submission with data:', {
+      user_id: user.id,
+      onboardingData,
+      selectedRole,
+      answers
+    });
+
     setIsSubmitting(true);
 
     try {
       // Save all data to Supabase
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('onboarding_data')
         .insert({
           user_id: user.id,
@@ -232,17 +239,20 @@ const Questionnaire: React.FC = () => {
           phone_number: onboardingData.phoneNumber || null,
           role: selectedRole,
           questionnaire_answers: answers
-        });
+        })
+        .select();
 
       if (error) {
-        console.error('Error saving data:', error);
+        console.error('Supabase error:', error);
         toast({
           title: "Error Saving Data",
-          description: "There was an error saving your information. Please try again.",
+          description: `There was an error saving your information: ${error.message}`,
           variant: "destructive",
         });
         return;
       }
+
+      console.log('Data saved successfully:', data);
 
       toast({
         title: "Welcome aboard!",
