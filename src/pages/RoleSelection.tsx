@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
 import { User, Users, DollarSign } from 'lucide-react';
 
 interface LocationState {
@@ -95,34 +94,13 @@ const RoleSelection: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Save all data together in a single record
-      const { error } = await supabase
-        .from('onboarding_data')
-        .insert({
-          user_id: user.id,
-          full_name: onboardingData.fullName,
-          email: onboardingData.email,
-          phone_number: onboardingData.phoneNumber || null,
-          role: selectedRole,
-        });
-
-      if (error) {
-        console.error('Error saving onboarding data:', error);
-        toast({
-          title: "Error Saving Data",
-          description: "There was an error saving your information. Please try again.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      toast({
-        title: "Welcome aboard!",
-        description: "Your information has been saved successfully.",
+      // Navigate to questionnaire with all collected data
+      navigate('/questionnaire', { 
+        state: { 
+          onboardingData,
+          selectedRole 
+        } 
       });
-
-      // Navigate to the main app or dashboard
-      navigate('/');
 
     } catch (error) {
       console.error('Unexpected error:', error);
@@ -258,10 +236,10 @@ const RoleSelection: React.FC = () => {
           {isSubmitting ? (
             <div className="flex items-center justify-center">
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-              Saving...
+              Processing...
             </div>
           ) : (
-            'Complete Registration'
+            'Continue to Questions'
           )}
         </Button>
       </div>

@@ -37,7 +37,7 @@ const Index: React.FC = () => {
     );
   }
 
-  const handleGetStarted = () => {
+  const handleSignIn = () => {
     navigate('/auth');
   };
 
@@ -64,10 +64,10 @@ const Index: React.FC = () => {
                 </h1>
                 <div className="self-center flex flex-col items-center mt-[90px] max-md:mt-10">
                   <button 
-                    onClick={user ? handleGetStarted : handleGetStarted}
+                    onClick={handleSignIn}
                     className="self-stretch rounded bg-[#1C1C1C] gap-2.5 text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-8 py-4 max-md:px-5 hover:bg-opacity-90 transition-all"
                   >
-                    {user ? 'Get Started' : 'Get Started'}
+                    Sign In
                   </button>
                   <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">
                     <span className="font-normal">New to FMCF?</span>

@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Onboarding from "./pages/Onboarding";
 import RoleSelection from "./pages/RoleSelection";
+import Questionnaire from "./pages/Questionnaire";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,6 +38,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <RoleSelection />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/questionnaire" 
+              element={
+                <ProtectedRoute>
+                  <Questionnaire />
                 </ProtectedRoute>
               } 
             />
