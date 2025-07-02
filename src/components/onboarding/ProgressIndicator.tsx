@@ -23,7 +23,8 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentStep }) =>
       <div className="flex items-center space-x-8">
         {steps.map((step, index) => (
           <div key={step.number} className="flex items-center">
-            <div className="flex flex-row items-center">
+            {/* <div className="flex flex-row items-center"> */}
+              <div className="flex flex-row items-center gap-[15px]">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
                 step.completed 
                   ? 'bg-green-500 border-green-500 text-white' 
