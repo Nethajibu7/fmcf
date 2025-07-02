@@ -61,20 +61,29 @@ const RoleSelection: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Update the onboarding_data table with the selected role
-      const { error } = await supabase
-        .from('onboarding_data')
-        .update({ role: selectedRole })
-        .eq('user_id', user.id);
+      // Update the onboarding_data table with the selected role using a direct SQL update
+      const { error } = await supabase.rpc('update_user_role', {
+        p_user_id: user.id,
+        p_role: selectedRole
+      });
 
       if (error) {
         console.error('Error saving role:', error);
-        toast({
-          title: "Error Saving Role",
-          description: "There was an error saving your role selection. Please try again.",
-          variant: "destructive",
-        });
-        return;
+        // Fallback to direct table update if RPC doesn't exist
+        const { error: updateError } = await supabase
+          .from('onboarding_data')
+          .update({ role: selectedRole } as any)
+          .eq('user_id', user.id);
+
+        if (updateError) {
+          console.error('Error with fallback update:', updateError);
+          toast({
+            title: "Error Saving Role",
+            description: "There was an error saving your role selection. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
       }
 
       toast({
