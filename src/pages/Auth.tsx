@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -14,9 +14,16 @@ export const Auth: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [loading, setLoading] = useState(false);
   
-  const { signUp, signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
+  const { signUp, signIn, signInWithGoogle, signInWithLinkedIn, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  // Redirect authenticated users to onboarding
+  useEffect(() => {
+    if (user) {
+      navigate('/onboarding');
+    }
+  }, [user, navigate]);
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +54,7 @@ export const Auth: React.FC = () => {
             title: "Welcome back!",
             description: "You have been signed in successfully.",
           });
-          navigate('/');
+          navigate('/onboarding');
         }
       }
     } catch (error) {

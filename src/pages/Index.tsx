@@ -18,6 +18,13 @@ const Index: React.FC = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
 
+  // Redirect authenticated users to onboarding
+  useEffect(() => {
+    if (user && !loading) {
+      navigate('/onboarding');
+    }
+  }, [user, loading, navigate]);
+
   // Show loading while checking auth state
   if (loading) {
     return (
@@ -31,7 +38,7 @@ const Index: React.FC = () => {
   }
 
   const handleGetStarted = () => {
-    navigate('/onboarding');
+    navigate('/auth');
   };
 
   return (
