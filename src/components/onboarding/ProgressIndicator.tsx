@@ -47,7 +47,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentStep }) =>
               </span>
             </div>
             {index < steps.length - 1 && (
-              <div className={ w-[10rem] h-[3px] mx-6 ${
+              <div className={ w-30 h-px mx-6 ${
                 step.completed ? 'bg-blue-600' : 'bg-gray-300'
               }`}></div>
             )}
