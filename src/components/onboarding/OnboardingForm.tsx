@@ -13,12 +13,14 @@ interface OnboardingFormProps {
   formData: FormData;
   onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onConfirmDetails: () => void;
+  isSubmitting?: boolean;
 }
 
 const OnboardingForm: React.FC<OnboardingFormProps> = ({ 
   formData, 
   onInputChange, 
-  onConfirmDetails 
+  onConfirmDetails,
+  isSubmitting = false
 }) => {
   return (
     <div className="w-full max-w-lg space-y-6">
@@ -31,6 +33,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
             placeholder="Full name"
             value={formData.fullName}
             onChange={onInputChange}
+            disabled={isSubmitting}
             className="w-full h-14 px-4 border border-blue-200 rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-base placeholder:text-gray-400 bg-white shadow-sm"
           />
         </div>
@@ -42,6 +45,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
             placeholder="Email"
             value={formData.email}
             onChange={onInputChange}
+            disabled={isSubmitting}
             className="w-full h-14 px-4 border border-blue-200 rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-base placeholder:text-gray-400 bg-white shadow-sm"
           />
         </div>
@@ -53,6 +57,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
             placeholder="Phone number"
             value={formData.phoneNumber}
             onChange={onInputChange}
+            disabled={isSubmitting}
             className="w-full h-14 px-4 border border-blue-200 rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-base placeholder:text-gray-400 bg-white shadow-sm"
           />
         </div>
@@ -61,9 +66,17 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
       {/* Confirm Details Button */}
       <Button
         onClick={onConfirmDetails}
-        className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+        disabled={isSubmitting}
+        className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        Confirm Details
+        {isSubmitting ? (
+          <div className="flex items-center justify-center">
+            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+            Saving...
+          </div>
+        ) : (
+          'Confirm Details'
+        )}
       </Button>
     </div>
   );
