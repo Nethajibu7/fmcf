@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { User, Users, DollarSign } from 'lucide-react';
+import { User, Users, DollarSign, Check } from 'lucide-react';
 
 interface LocationState {
   onboardingData?: {
@@ -41,20 +41,26 @@ const RoleSelection: React.FC = () => {
     {
       id: 'founder',
       title: 'Founder',
-      description: 'Build and lead your venture.',
+      description: 'Build and lead your venture from the ground up',
       icon: User,
+      color: 'from-blue-500 to-purple-600',
+      bgColor: 'bg-gradient-to-br from-blue-50 to-purple-50',
     },
     {
       id: 'co-founder',
       title: 'Co-Founder',
-      description: 'Join a venture you believe in',
+      description: 'Join forces with like-minded entrepreneurs',
       icon: Users,
+      color: 'from-green-500 to-blue-600',
+      bgColor: 'bg-gradient-to-br from-green-50 to-blue-50',
     },
     {
       id: 'investor',
       title: 'Investor',
-      description: 'Discover and back ventures',
+      description: 'Discover and back the next big opportunity',
       icon: DollarSign,
+      color: 'from-purple-500 to-pink-600',
+      bgColor: 'bg-gradient-to-br from-purple-50 to-pink-50',
     },
   ];
 
@@ -62,7 +68,7 @@ const RoleSelection: React.FC = () => {
     setSelectedRole(roleId);
   };
 
-  const handleSubmit = async () => {
+  const handleContinue = async () => {
     if (!selectedRole) {
       toast({
         title: "Please select a role",
@@ -145,80 +151,91 @@ const RoleSelection: React.FC = () => {
         </svg>
       </div>
 
-      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
         {/* Logo */}
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold">
+        <div className="mb-16">
+          <h1 className="text-5xl font-bold text-center">
             FindMy<span className="text-blue-600">CoFounder</span>
           </h1>
+          <p className="text-gray-600 text-lg text-center mt-4">Choose your path to success</p>
         </div>
 
-        {/* Progress Indicator */}
-        <div className="flex items-center justify-center mb-12 w-full max-w-2xl">
+        {/* Step Indicator */}
+        <div className="flex items-center justify-center mb-16 w-full max-w-3xl">
           <div className="flex items-center">
-            <div className="flex items-center justify-center w-8 h-8 bg-green-500 text-white rounded-full text-sm font-semibold">
-              ✓
+            <div className="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full text-sm font-semibold shadow-lg">
+              <Check className="w-5 h-5" />
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-600">Let's get started</span>
+            <span className="ml-3 text-sm font-medium text-gray-700">Personal Info</span>
           </div>
           
-          <div className="flex-1 h-px bg-blue-300 mx-4"></div>
+          <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-6"></div>
           
           <div className="flex items-center">
-            <div className="flex items-center justify-center w-8 h-8 bg-green-500 text-white rounded-full text-sm font-semibold">
-              ✓
+            <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
+              2
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-600">Tell us who you are</span>
+            <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Choose Your Role</span>
           </div>
           
-          <div className="flex-1 h-px bg-blue-300 mx-4"></div>
+          <div className="flex-1 h-px bg-gray-300 mx-6"></div>
           
           <div className="flex items-center">
-            <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-semibold">
+            <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
               3
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-900">Select your role</span>
+            <span className="ml-3 text-sm font-medium text-gray-500">Answer Questions</span>
           </div>
-        </div>
-
-        {/* Summary of collected data */}
-        <div className="mb-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <p className="text-sm text-blue-800">
-            <strong>Name:</strong> {onboardingData.fullName} | 
-            <strong> Email:</strong> {onboardingData.email}
-            {onboardingData.phoneNumber && (
-              <span> | <strong>Phone:</strong> {onboardingData.phoneNumber}</span>
-            )}
-          </p>
+          
+          <div className="flex-1 h-px bg-gray-300 mx-6"></div>
+          
+          <div className="flex items-center">
+            <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
+              4
+            </div>
+            <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
+          </div>
         </div>
 
         {/* Role Selection Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl mb-12">
           {roles.map((role) => {
             const IconComponent = role.icon;
+            const isSelected = selectedRole === role.id;
             return (
               <div
                 key={role.id}
                 onClick={() => handleRoleSelect(role.id)}
-                className={`p-8 bg-white rounded-2xl shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl hover:scale-105 ${
-                  selectedRole === role.id
-                    ? 'ring-4 ring-blue-500 bg-blue-50'
+                className={`relative p-8 bg-white rounded-3xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-105 transform ${
+                  isSelected
+                    ? 'ring-4 ring-blue-500 shadow-2xl scale-105'
                     : 'hover:bg-gray-50'
                 }`}
               >
+                {/* Selection indicator */}
+                {isSelected && (
+                  <div className="absolute -top-2 -right-2 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center shadow-lg animate-scale-in">
+                    <Check className="w-5 h-5 text-white" />
+                  </div>
+                )}
+                
                 <div className="flex flex-col items-center text-center">
-                  <div className="mb-6">
+                  <div className={`mb-6 p-4 rounded-2xl ${role.bgColor}`}>
                     <IconComponent 
-                      size={64} 
-                      className={`${
-                        selectedRole === role.id ? 'text-blue-600' : 'text-blue-500'
-                      }`}
+                      size={48} 
+                      className={`bg-gradient-to-br ${role.color} bg-clip-text text-transparent`}
+                      style={{
+                        background: `linear-gradient(135deg, ${role.color.split(' ')[1]}, ${role.color.split(' ')[3]})`,
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text'
+                      }}
                     />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">
                     {role.title}
                   </h3>
-                  <p className="text-gray-600 text-lg">
+                  <p className="text-gray-600 text-lg leading-relaxed">
                     {role.description}
                   </p>
                 </div>
@@ -227,21 +244,39 @@ const RoleSelection: React.FC = () => {
           })}
         </div>
 
-        {/* Continue Button */}
-        <Button
-          onClick={handleSubmit}
-          disabled={!selectedRole || isSubmitting}
-          className="w-full max-w-lg h-14 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isSubmitting ? (
-            <div className="flex items-center justify-center">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-              Processing...
-            </div>
-          ) : (
-            'Continue to Questions'
-          )}
-        </Button>
+        {/* Continue Button - Only show when role is selected */}
+        {selectedRole && (
+          <div className="w-full max-w-lg animate-fade-in">
+            <Button
+              onClick={handleContinue}
+              disabled={isSubmitting}
+              className="w-full h-16 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubmitting ? (
+                <div className="flex items-center justify-center">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
+                  Processing...
+                </div>
+              ) : (
+                <>
+                  Continue to Questions
+                  <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5-5 5M6 12h12" />
+                  </svg>
+                </>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {/* Selected role info */}
+        {selectedRole && (
+          <div className="mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200 animate-fade-in">
+            <p className="text-sm text-blue-800 text-center">
+              <strong>Selected Role:</strong> {roles.find(r => r.id === selectedRole)?.title}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

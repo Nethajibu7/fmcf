@@ -8,6 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { Check, CheckCircle } from 'lucide-react';
 
 interface LocationState {
   onboardingData?: {
@@ -25,6 +26,7 @@ interface QuestionnaireAnswers {
 const Questionnaire: React.FC = () => {
   const [answers, setAnswers] = useState<QuestionnaireAnswers>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -225,34 +227,28 @@ const Questionnaire: React.FC = () => {
 
       if (error) throw error;
 
+      // Show success animation
+      setShowSuccess(true);
+      
       toast({
-        title: "Questionnaire submitted successfully!",
+        title: "Profile completed successfully!",
         description: "Welcome to FindMyCoFounder!",
       });
 
-      // Get user's role to determine which dashboard to redirect to
-      const { data: userData, error: userError } = await supabase
-        .from('onboarding_data')
-        .select('role')
-        .eq('user_id', user.id)
-        .single();
+      // Wait for success animation, then redirect
+      setTimeout(() => {
+        // Route based on user role
+        if (selectedRole === 'founder') {
+          navigate('/founder/dashboard');
+        } else if (selectedRole === 'co-founder') {
+          navigate('/co-founder/dashboard');
+        } else if (selectedRole === 'investor') {
+          navigate('/investor/dashboard');
+        } else {
+          navigate('/dashboard'); // fallback for other roles
+        }
+      }, 2000);
 
-      if (userError) {
-        console.error('Error fetching user role:', userError);
-        navigate('/dashboard'); // fallback
-        return;
-      }
-
-      // Route based on user role
-      if (userData?.role === 'founder') {
-        navigate('/founder/dashboard');
-      } else if (userData?.role === 'co-founder') {
-        navigate('/co-founder/dashboard');
-      } else if (userData?.role === 'investor') {
-        navigate('/investor/dashboard');
-      } else {
-        navigate('/dashboard'); // fallback for other roles
-      }
     } catch (error) {
       console.error('Error submitting questionnaire:', error);
       toast({
@@ -260,13 +256,32 @@ const Questionnaire: React.FC = () => {
         description: "Please try again.",
         variant: "destructive",
       });
-    } finally {
       setIsSubmitting(false);
     }
   };
 
   if (!onboardingData || !selectedRole) {
     return null;
+  }
+
+  // Success screen
+  if (showSuccess) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50/30 flex items-center justify-center px-4">
+        <div className="text-center animate-fade-in">
+          <div className="mb-8">
+            <CheckCircle className="w-24 h-24 text-green-500 mx-auto animate-scale-in" />
+          </div>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Profile Complete!
+          </h1>
+          <p className="text-xl text-gray-600 mb-8">
+            Welcome to FindMyCoFounder. Redirecting to your dashboard...
+          </p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -286,106 +301,122 @@ const Questionnaire: React.FC = () => {
         </div>
 
         {/* Progress Indicator */}
-        <div className="flex items-center justify-center mb-12 w-full max-w-2xl mx-auto">
+        <div className="flex items-center justify-center mb-12 w-full max-w-3xl mx-auto">
           <div className="flex items-center">
-            <div className="flex items-center justify-center w-8 h-8 bg-green-500 text-white rounded-full text-sm font-semibold">
-              ✓
+            <div className="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full text-sm font-semibold shadow-lg">
+              <Check className="w-5 h-5" />
             </div>
             <span className="ml-3 text-sm font-medium text-gray-600">Personal Info</span>
           </div>
           
-          <div className="flex-1 h-px bg-blue-300 mx-4"></div>
+          <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-4"></div>
           
           <div className="flex items-center">
-            <div className="flex items-center justify-center w-8 h-8 bg-green-500 text-white rounded-full text-sm font-semibold">
-              ✓
+            <div className="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full text-sm font-semibold shadow-lg">
+              <Check className="w-5 h-5" />
             </div>
             <span className="ml-3 text-sm font-medium text-gray-600">Role Selection</span>
           </div>
           
-          <div className="flex-1 h-px bg-blue-300 mx-4"></div>
+          <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-4"></div>
           
           <div className="flex items-center">
-            <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-semibold">
+            <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
+              3
+            </div>
+            <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Answer Questions</span>
+          </div>
+          
+          <div className="flex-1 h-px bg-gray-300 mx-4"></div>
+          
+          <div className="flex items-center">
+            <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
               4
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-900">Questionnaire</span>
+            <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
           </div>
         </div>
 
         {/* Questions Form */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 space-y-8">
-          {questions.map((question, index) => (
-            <div key={question.id} className="space-y-3">
-              <Label className="text-lg font-medium text-gray-800">
-                {index + 1}. {question.question}
-              </Label>
+        <div className="bg-white rounded-3xl shadow-xl p-8 space-y-8">
+          <form onSubmit={handleSubmit} className="space-y-8">
+            {questions.map((question, index) => (
+              <div key={question.id} className="space-y-4">
+                <Label className="text-lg font-semibold text-gray-800 block">
+                  {index + 1}. {question.question}
+                </Label>
 
-              {question.type === 'text' && (
-                <Input
-                  placeholder={question.placeholder}
-                  value={answers[question.id] as string || ''}
-                  onChange={(e) => handleInputChange(question.id, e.target.value)}
-                  className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-              )}
+                {question.type === 'text' && (
+                  <Input
+                    placeholder={question.placeholder}
+                    value={answers[question.id] as string || ''}
+                    onChange={(e) => handleInputChange(question.id, e.target.value)}
+                    className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                    required
+                  />
+                )}
 
-              {question.type === 'select' && (
-                <Select onValueChange={(value) => handleInputChange(question.id, value)}>
-                  <SelectTrigger className="w-full p-4 border border-gray-300 rounded-lg">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border border-gray-300 rounded-lg shadow-lg z-50">
+                {question.type === 'select' && (
+                  <Select onValueChange={(value) => handleInputChange(question.id, value)} required>
+                    <SelectTrigger className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500">
+                      <SelectValue placeholder="Select an option" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border border-gray-300 rounded-xl shadow-lg z-50">
+                      {question.options?.map((option) => (
+                        <SelectItem key={option} value={option} className="hover:bg-gray-100 p-3">
+                          {option}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+
+                {question.type === 'checkbox' && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {question.options?.map((option) => (
-                      <SelectItem key={option} value={option} className="hover:bg-gray-100">
-                        {option}
-                      </SelectItem>
+                      <div key={option} className="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-all">
+                        <Checkbox
+                          id={`${question.id}-${option}`}
+                          checked={(answers[question.id] as string[] || []).includes(option)}
+                          onCheckedChange={(checked) => 
+                            handleCheckboxChange(question.id, option, checked as boolean)
+                          }
+                          className="rounded-md"
+                        />
+                        <Label 
+                          htmlFor={`${question.id}-${option}`}
+                          className="text-gray-700 cursor-pointer flex-1"
+                        >
+                          {option}
+                        </Label>
+                      </div>
                     ))}
-                  </SelectContent>
-                </Select>
-              )}
+                  </div>
+                )}
+              </div>
+            ))}
 
-              {question.type === 'checkbox' && (
-                <div className="space-y-3">
-                  {question.options?.map((option) => (
-                    <div key={option} className="flex items-center space-x-3">
-                      <Checkbox
-                        id={`${question.id}-${option}`}
-                        checked={(answers[question.id] as string[] || []).includes(option)}
-                        onCheckedChange={(checked) => 
-                          handleCheckboxChange(question.id, option, checked as boolean)
-                        }
-                      />
-                      <Label 
-                        htmlFor={`${question.id}-${option}`}
-                        className="text-gray-700 cursor-pointer"
-                      >
-                        {option}
-                      </Label>
-                    </div>
-                  ))}
-                </div>
-              )}
+            {/* Submit Button */}
+            <div className="pt-4">
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full h-16 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? (
+                  <div className="flex items-center justify-center">
+                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
+                    Completing Profile...
+                  </div>
+                ) : (
+                  <>
+                    Complete Profile
+                    <Check className="ml-2 w-5 h-5" />
+                  </>
+                )}
+              </Button>
             </div>
-          ))}
-
-          {/* Submit Button */}
-          <div className="pt-8">
-            <Button
-              onClick={handleSubmit}
-              disabled={isSubmitting}
-              className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? (
-                <div className="flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                  Completing Profile...
-                </div>
-              ) : (
-                'Complete Profile'
-              )}
-            </Button>
-          </div>
+          </form>
         </div>
       </div>
     </div>
