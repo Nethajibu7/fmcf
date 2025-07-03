@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -13,6 +12,8 @@ import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { VentureGrid } from '@/components/dashboard/VentureGrid';
+import { EnhancedMessageCard } from '@/components/dashboard/EnhancedMessageCard';
 
 interface UserProfile {
   full_name: string;
@@ -86,7 +87,7 @@ const FounderDashboard: React.FC = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:ml-64 lg:mr-64 flex flex-col min-h-screen">
+      <div className="flex-1 lg:ml-64 lg:mr-80 flex flex-col min-h-screen">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">
           <DashboardHeader userName={firstName} />
@@ -97,7 +98,7 @@ const FounderDashboard: React.FC = () => {
           <main className="p-4 md:p-6 pb-20 lg:pb-6">
             {/* Founder-specific Action Cards Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in rounded-2xl">
                 <CardContent className="p-4 md:p-6">
                   <div className="flex items-center space-x-3 md:space-x-4">
                     <div className="p-2 md:p-3 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors duration-200 group-hover:scale-105">
@@ -111,7 +112,7 @@ const FounderDashboard: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:100ms]">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:100ms] rounded-2xl">
                 <CardContent className="p-4 md:p-6">
                   <div className="flex items-center space-x-3 md:space-x-4">
                     <div className="p-2 md:p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-colors duration-200 group-hover:scale-105">
@@ -125,7 +126,7 @@ const FounderDashboard: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms]">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms] rounded-2xl">
                 <CardContent className="p-4 md:p-6">
                   <div className="flex items-center space-x-3 md:space-x-4">
                     <div className="p-2 md:p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-colors duration-200 group-hover:scale-105">
@@ -141,7 +142,7 @@ const FounderDashboard: React.FC = () => {
             </div>
 
             {/* Profile Completion Card */}
-            <Card className="border-0 shadow-sm mb-6 md:mb-8 animate-fade-in [animation-delay:300ms]">
+            <Card className="border-0 shadow-sm mb-6 md:mb-8 animate-fade-in [animation-delay:300ms] rounded-2xl">
               <CardContent className="p-4 md:p-6">
                 <div className="flex items-center justify-between flex-wrap gap-4">
                   <div className="flex items-center space-x-3 md:space-x-4">
@@ -205,27 +206,19 @@ const FounderDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Content Cards */}
-            <div className="space-y-4 md:space-y-6">
-              <div className="animate-fade-in [animation-delay:400ms]">
-                <NotificationCard />
-              </div>
-              <div className="animate-fade-in [animation-delay:500ms]">
-                <MessageCard />
-              </div>
-              <div className="animate-fade-in [animation-delay:600ms]">
-                <VentureCard />
-              </div>
+            {/* Enhanced Venture Grid */}
+            <div className="animate-fade-in [animation-delay:400ms]">
+              <VentureGrid />
             </div>
           </main>
         </ScrollArea>
       </div>
 
-      {/* Fixed Right Filter Sidebar - Desktop Only */}
+      {/* Fixed Right Message Sidebar - Desktop Only */}
       <div className="hidden lg:block">
-        <div className="fixed top-0 right-0 h-full w-64 bg-gray-50 border-l border-gray-200 shadow-sm z-20">
-          <div className="pt-16">
-            <FilterSidebar />
+        <div className="fixed top-0 right-0 h-full w-80 bg-white border-l border-gray-200 shadow-sm z-20">
+          <div className="pt-16 h-full">
+            <EnhancedMessageCard />
           </div>
         </div>
       </div>
