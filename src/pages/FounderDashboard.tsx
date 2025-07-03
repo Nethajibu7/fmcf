@@ -188,19 +188,53 @@ const FounderDashboard: React.FC = () => {
 </Card>
 
 
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms]">
-                <CardContent className="p-4 md:p-6">
-                  <div className="flex items-center space-x-3 md:space-x-4">
-                    <div className="p-2 md:p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-colors duration-200 group-hover:scale-105">
-                      <Bell className="h-5 w-5 md:h-6 md:w-6 text-purple-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-sm md:text-base">Post venture update</h3>
-                      <p className="text-xs md:text-sm text-gray-600">Share your progress with the community</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+    <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms]">
+  <CardContent className="p-4 md:p-6">
+    <div className="flex items-center space-x-3 md:space-x-4">
+      <div className="p-2 md:p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-colors duration-200 group-hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M13.4 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V12.6" stroke="url(#paint0_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M2 6H6" stroke="url(#paint1_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M2 10H6" stroke="url(#paint2_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M2 14H6" stroke="url(#paint3_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M2 18H6" stroke="url(#paint4_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M21.379 5.62615C21.7773 5.22779 22.0011 4.68751 22.0011 4.12415C22.0011 3.56079 21.7773 3.0205 21.379 2.62215C20.9806 2.22379 20.4403 2 19.877 2C19.3136 2 18.7733 2.22379 18.375 2.62215L13.365 7.63415C13.1272 7.87177 12.9532 8.16548 12.859 8.48815L12.022 11.3581C11.9969 11.4442 11.9954 11.5354 12.0176 11.6222C12.0398 11.7091 12.085 11.7883 12.1484 11.8517C12.2118 11.9151 12.291 11.9603 12.3779 11.9825C12.4647 12.0048 12.5559 12.0032 12.642 11.9781L15.512 11.1411C15.8346 11.0469 16.1283 10.8729 16.366 10.6351L21.379 5.62615Z" stroke="url(#paint5_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <defs>
+            <linearGradient id="paint0_linear" x1="4" y1="12" x2="20" y2="12" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint1_linear" x1="2" y1="6.5" x2="6" y2="6.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint2_linear" x1="2" y1="10.5" x2="6" y2="10.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint3_linear" x1="2" y1="14.5" x2="6" y2="14.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint4_linear" x1="2" y1="18.5" x2="6" y2="18.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint5_linear" x1="12.002" y1="6.99907" x2="22.0011" y2="6.99907" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <h3 className="font-semibold text-gray-900 text-sm md:text-base">Post venture update</h3>
+        <p className="text-xs md:text-sm text-gray-600">Share your progress with the community</p>
+      </div>
+    </div>
+  </CardContent>
+</Card>
+
             </div>
 
             {/* Profile Completion Card */}
