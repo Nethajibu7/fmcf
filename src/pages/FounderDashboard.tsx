@@ -123,7 +123,7 @@ const FounderDashboard: React.FC = () => {
       </div>
       <div>
         <h3 className="font-semibold text-gray-900 text-sm md:text-base">Create a new venture</h3>
-        <p className="text-xs md:text-sm text-gray-600">Launch your innovative startup idea</p>
+        <p className="text-xs md:text-sm text-gray-600">Launch your innovative new venture</p>
       </div>
     </div>
   </CardContent>
