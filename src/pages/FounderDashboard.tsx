@@ -228,8 +228,8 @@ const FounderDashboard: React.FC = () => {
         </svg>
       </div>
       <div>
-        <h3 className="font-semibold text-gray-900 text-sm md:text-base">Post venture update</h3>
-        <p className="text-xs md:text-sm text-gray-600">Share your progress with the community</p>
+        <h3 className="font-semibold text-gray-900 text-sm md:text-base">Share venture confession</h3>
+        <p className="text-xs md:text-sm text-gray-600">Reveal honest venture reflections</p>
       </div>
     </div>
   </CardContent>
