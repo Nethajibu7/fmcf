@@ -12,6 +12,7 @@ import Onboarding from "./pages/Onboarding";
 import RoleSelection from "./pages/RoleSelection";
 import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
+import FounderDashboard from "./pages/FounderDashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -55,6 +56,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Dashboard />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/founder/dashboard" 
+              element={
+                <ProtectedRoute>
+                  <FounderDashboard />
                 </ProtectedRoute>
               } 
             />

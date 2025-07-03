@@ -260,8 +260,13 @@ const Questionnaire: React.FC = () => {
         description: "Your information has been saved successfully.",
       });
 
-      // Redirect to dashboard instead of role selection
-      navigate('/dashboard');
+      // Redirect based on role
+      if (selectedRole === 'founder') {
+        navigate('/founder/dashboard');
+      } else {
+        // For now, redirect other roles to a placeholder or main dashboard
+        navigate('/dashboard');
+      }
     } catch (error) {
       console.error('Unexpected error:', error);
       toast({
