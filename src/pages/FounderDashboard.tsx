@@ -93,8 +93,7 @@ const FounderDashboard: React.FC = () => {
         </div>
 
         {/* Scrollable Content */}
-        {/* <ScrollArea className="flex-1"> */}
-        <ScrollArea className="flex-1 bg-[#f5f5f5] rounded-[20px]">
+        <ScrollArea className="flex-1 bg-[#eff6ff] rounded-[20px]">
           <main className="p-4 md:p-6 pb-20 lg:pb-6">
             {/* Founder-specific Action Cards Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
