@@ -210,70 +210,42 @@ const Questionnaire: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!user) {
-      toast({
-        title: "Authentication Error",
-        description: "Please log in to continue.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    console.log('Starting submission with data:', {
-      user_id: user.id,
-      onboardingData,
-      selectedRole,
-      answers
-    });
-
     setIsSubmitting(true);
 
     try {
-      // Save all data to Supabase
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from('onboarding_data')
-        .insert({
-          user_id: user.id,
-          full_name: onboardingData.fullName,
-          email: onboardingData.email,
-          phone_number: onboardingData.phoneNumber || null,
-          role: selectedRole,
-          questionnaire_answers: answers
-        })
-        .select();
+        .update({ questionnaire_answers: answers })
+        .eq('user_id', user!.id);
 
       if (error) {
-        console.error('Supabase error:', error);
-        toast({
-          title: "Error Saving Data",
-          description: `There was an error saving your information: ${error.message}`,
-          variant: "destructive",
-        });
+        console.error('Error updating questionnaire:', error);
         return;
       }
 
-      console.log('Data saved successfully:', data);
+      // Get user's role to determine which dashboard to redirect to
+      const { data: userData, error: userError } = await supabase
+        .from('onboarding_data')
+        .select('role')
+        .eq('user_id', user!.id)
+        .single();
 
-      toast({
-        title: "Welcome aboard!",
-        description: "Your information has been saved successfully.",
-      });
+      if (userError) {
+        console.error('Error fetching user role:', userError);
+        navigate('/dashboard'); // fallback
+        return;
+      }
 
-      // Redirect based on role
-      if (selectedRole === 'founder') {
+      // Route based on user role
+      if (userData?.role === 'founder') {
         navigate('/founder/dashboard');
+      } else if (userData?.role === 'co-founder') {
+        navigate('/co-founder/dashboard');
       } else {
-        // For now, redirect other roles to a placeholder or main dashboard
-        navigate('/dashboard');
+        navigate('/dashboard'); // fallback for other roles
       }
     } catch (error) {
-      console.error('Unexpected error:', error);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
-        variant: "destructive",
-      });
+      console.error('Error:', error);
     } finally {
       setIsSubmitting(false);
     }
