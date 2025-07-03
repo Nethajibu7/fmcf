@@ -12,6 +12,7 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
+import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
 
 interface UserProfile {
   full_name: string;
@@ -82,124 +83,128 @@ const Dashboard: React.FC = () => {
       <div className="flex-1 flex flex-col">
         <DashboardHeader userName={firstName} />
         
-        <main className="flex-1 p-6 overflow-y-auto">
-          {/* Action Cards Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors">
-                    <Lightbulb className="h-6 w-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Create a new venture</h3>
-                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-colors">
-                    <Bell className="h-6 w-6 text-purple-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Post venture weather update</h3>
-                    <p className="text-sm text-gray-600">Update with latest progress insights</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-colors">
-                    <Users className="h-6 w-6 text-green-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Share venture confession</h3>
-                    <p className="text-sm text-gray-600">Reveal honest venture reflections</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Profile Completion Card */}
-          <Card className="border-0 shadow-sm mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                  <div className="relative">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
-                      <span className="text-white font-semibold text-lg">
-                        {Math.round(profileProgress)}%
-                      </span>
+        <div className="flex flex-1">
+          <main className="flex-1 p-6 overflow-y-auto">
+            {/* Action Cards Row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="p-3 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors">
+                      <Lightbulb className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Create a new venture</h3>
+                      <p className="text-sm text-gray-600">Launch your innovative new venture</p>
                     </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Complete your profile</h3>
-                    <p className="text-sm text-gray-600">Complete your profile to access all the features</p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-colors">
+                      <Bell className="h-6 w-6 text-purple-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Post venture weather update</h3>
+                      <p className="text-sm text-gray-600">Update with latest progress insights</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-colors">
+                      <Users className="h-6 w-6 text-green-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Share venture confession</h3>
+                      <p className="text-sm text-gray-600">Reveal honest venture reflections</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Profile Completion Card */}
+            <Card className="border-0 shadow-sm mb-8">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="relative">
+                      <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                        <span className="text-white font-semibold text-lg">
+                          {Math.round(profileProgress)}%
+                        </span>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Complete your profile</h3>
+                      <p className="text-sm text-gray-600">Complete your profile to access all the features</p>
+                    </div>
+                  </div>
+                  <div className="w-24 h-24 relative">
+                    <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="45"
+                        stroke="#e5e7eb"
+                        strokeWidth="8"
+                        fill="none"
+                      />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="45"
+                        stroke="url(#gradient)"
+                        strokeWidth="8"
+                        fill="none"
+                        strokeDasharray={`${profileProgress * 2.83} 283`}
+                        strokeLinecap="round"
+                        className="transition-all duration-1000 ease-out"
+                      />
+                      <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#3b82f6" />
+                          <stop offset="100%" stopColor="#8b5cf6" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
                   </div>
                 </div>
-                <div className="w-24 h-24 relative">
-                  <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="45"
-                      stroke="#e5e7eb"
-                      strokeWidth="8"
-                      fill="none"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="45"
-                      stroke="url(#gradient)"
-                      strokeWidth="8"
-                      fill="none"
-                      strokeDasharray={`${profileProgress * 2.83} 283`}
-                      strokeLinecap="round"
-                      className="transition-all duration-1000 ease-out"
-                    />
-                    <defs>
-                      <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#3b82f6" />
-                        <stop offset="100%" stopColor="#8b5cf6" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </div>
+              </CardContent>
+            </Card>
+
+            {/* Filter Section */}
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-4">
+                <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                  <Filter className="h-4 w-4" />
+                  <span>FILTER</span>
+                </Button>
+                <select className="text-sm border border-gray-300 rounded-md px-3 py-2 bg-white">
+                  <option>Most Recent</option>
+                  <option>Most Popular</option>
+                  <option>Most Relevant</option>
+                </select>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Filter Section */}
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center space-x-4">
-              <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                <Filter className="h-4 w-4" />
-                <span>FILTER</span>
-              </Button>
-              <select className="text-sm border border-gray-300 rounded-md px-3 py-2 bg-white">
-                <option>Most Recent</option>
-                <option>Most Popular</option>
-                <option>Most Relevant</option>
-              </select>
             </div>
-          </div>
 
-          {/* Content Cards */}
-          <div className="space-y-6">
-            <NotificationCard />
-            <MessageCard />
-            <VentureCard />
-          </div>
-        </main>
+            {/* Content Cards */}
+            <div className="space-y-6">
+              <NotificationCard />
+              <MessageCard />
+              <VentureCard />
+            </div>
+          </main>
+
+          <FilterSidebar />
+        </div>
       </div>
     </div>
   );
