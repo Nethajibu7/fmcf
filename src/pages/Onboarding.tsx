@@ -73,29 +73,16 @@ const Onboarding: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30 relative overflow-hidden">
-      {/* Background curved lines */}
-      <div className="absolute inset-0 overflow-hidden">
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" fill="none">
-          <path 
-            d="M-100,200 Q300,100 600,300 T1300,250" 
-            stroke="rgb(59 130 246 / 0.1)" 
-            strokeWidth="2" 
-            fill="none"
-          />
-          <path 
-            d="M-200,600 Q200,400 800,500 T1400,450" 
-            stroke="rgb(59 130 246 / 0.08)" 
-            strokeWidth="2" 
-            fill="none"
-          />
-          <path 
-            d="M-50,800 Q350,650 700,750 T1250,700" 
-            stroke="rgb(59 130 246 / 0.06)" 
-            strokeWidth="2" 
-            fill="none"
-          />
-        </svg>
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Full-page background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('/lovable-uploads/d2712983-4df4-40bf-bab5-b8b957aff1fb.png')`,
+        }}
+      >
+        {/* Overlay for better content readability */}
+        <div className="absolute inset-0 bg-white/80 backdrop-blur-sm"></div>
       </div>
 
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
