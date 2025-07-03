@@ -111,19 +111,63 @@ const FounderDashboard: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:100ms]">
-                <CardContent className="p-4 md:p-6">
-                  <div className="flex items-center space-x-3 md:space-x-4">
-                    <div className="p-2 md:p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-colors duration-200 group-hover:scale-105">
-                      <Users className="h-5 w-5 md:h-6 md:w-6 text-green-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-sm md:text-base">Find co-founders</h3>
-                      <p className="text-xs md:text-sm text-gray-600">Connect with potential team members</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+<Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:100ms]">
+  <CardContent className="p-4 md:p-6">
+    <div className="flex items-center space-x-3 md:space-x-4">
+      <div className="p-2 md:p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-colors duration-200 group-hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2V4" stroke="url(#paint0_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M4.92969 4.92969L6.33969 6.33969" stroke="url(#paint1_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M20 12H22" stroke="url(#paint2_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M19.0702 4.92969L17.6602 6.33969" stroke="url(#paint3_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M15.9465 12.6496C16.0696 11.9041 15.979 11.139 15.6852 10.4428C15.3914 9.74668 14.9065 9.14799 14.2865 8.71605C13.6665 8.28412 12.9369 8.03662 12.1821 8.0022C11.4273 7.96778 10.6782 8.14786 10.0215 8.52158" stroke="url(#paint4_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M3.00055 20.0001C2.55109 19.4002 2.24225 18.707 2.09688 17.9716C1.95151 17.2363 1.97334 16.4777 2.16073 15.7519C2.34813 15.0261 2.69631 14.3518 3.17951 13.7788C3.66271 13.2057 4.26857 12.7487 4.95226 12.4414C5.63595 12.1341 6.37998 11.9845 7.12931 12.0036C7.87864 12.0227 8.61408 12.21 9.28124 12.5517C9.9484 12.8934 10.5302 13.3807 10.9836 13.9776C11.437 14.5745 11.7504 15.2657 11.9005 16.0001H13.0006C13.609 15.9992 14.2033 16.1833 14.7047 16.5281C15.2061 16.8728 15.5908 17.3619 15.8077 17.9303C16.0247 18.4988 16.0637 19.1198 15.9195 19.7109C15.7754 20.302 15.4549 20.8353 15.0006 21.2401" stroke="url(#paint5_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M11 20V22" stroke="url(#paint6_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M7 19V21" stroke="url(#paint7_linear)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <defs>
+            <linearGradient id="paint0_linear" x1="12" y1="3" x2="13" y2="3" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint1_linear" x1="4.92969" y1="5.63469" x2="6.33969" y2="5.63469" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint2_linear" x1="20" y1="12.5" x2="22" y2="12.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint3_linear" x1="17.6602" y1="5.63469" x2="19.0702" y2="5.63469" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint4_linear" x1="10.0215" y1="10.3238" x2="15.9999" y2="10.3238" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint5_linear" x1="2.00195" y1="16.621" x2="16.005" y2="16.621" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint6_linear" x1="11" y1="21" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint7_linear" x1="7" y1="20" x2="8" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <h3 className="font-semibold text-gray-900 text-sm md:text-base">Post venture weather update</h3>
+        <p className="text-xs md:text-sm text-gray-600">Update with latest progress insights</p>
+      </div>
+    </div>
+  </CardContent>
+</Card>
+
 
               <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms]">
                 <CardContent className="p-4 md:p-6">
