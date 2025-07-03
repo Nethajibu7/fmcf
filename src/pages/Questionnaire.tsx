@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -209,11 +208,13 @@ const Questionnaire: React.FC = () => {
     });
   };
 
-  const handleSubmit = async () => {
-    if (!user || !onboardingData || !selectedRole) {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!user) {
       toast({
-        title: "Missing Information",
-        description: "Please complete all previous steps.",
+        title: "Authentication Error",
+        description: "Please log in to continue.",
         variant: "destructive",
       });
       return;
@@ -256,17 +257,16 @@ const Questionnaire: React.FC = () => {
 
       toast({
         title: "Welcome aboard!",
-        description: "Your profile has been completed successfully.",
+        description: "Your information has been saved successfully.",
       });
 
-      // Navigate to the main app
-      navigate('/');
-
+      // Redirect to dashboard instead of role selection
+      navigate('/dashboard');
     } catch (error) {
       console.error('Unexpected error:', error);
       toast({
-        title: "Unexpected Error",
-        description: "Something went wrong. Please try again.",
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
         variant: "destructive",
       });
     } finally {
