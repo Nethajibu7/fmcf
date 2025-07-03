@@ -213,21 +213,28 @@ const Questionnaire: React.FC = () => {
     setIsSubmitting(true);
 
     try {
+      if (!user) throw new Error('No user found');
+
       const { error } = await supabase
         .from('onboarding_data')
-        .update({ questionnaire_answers: answers })
-        .eq('user_id', user!.id);
+        .update({
+          questionnaire_answers: answers,
+          updated_at: new Date().toISOString()
+        })
+        .eq('user_id', user.id);
 
-      if (error) {
-        console.error('Error updating questionnaire:', error);
-        return;
-      }
+      if (error) throw error;
+
+      toast({
+        title: "Questionnaire submitted successfully!",
+        description: "Welcome to FindMyCoFounder!",
+      });
 
       // Get user's role to determine which dashboard to redirect to
       const { data: userData, error: userError } = await supabase
         .from('onboarding_data')
         .select('role')
-        .eq('user_id', user!.id)
+        .eq('user_id', user.id)
         .single();
 
       if (userError) {
@@ -241,11 +248,18 @@ const Questionnaire: React.FC = () => {
         navigate('/founder/dashboard');
       } else if (userData?.role === 'co-founder') {
         navigate('/co-founder/dashboard');
+      } else if (userData?.role === 'investor') {
+        navigate('/investor/dashboard');
       } else {
         navigate('/dashboard'); // fallback for other roles
       }
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Error submitting questionnaire:', error);
+      toast({
+        title: "Error submitting questionnaire",
+        description: "Please try again.",
+        variant: "destructive",
+      });
     } finally {
       setIsSubmitting(false);
     }
