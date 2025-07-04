@@ -108,7 +108,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
               placeholder="What’s on your mind....."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="min-h-[120px] resize-none"
+              className="min-h-[300px] resize-none"
               maxLength={300}
             />
             <div className="flex justify-between items-center text-right mt-2">
