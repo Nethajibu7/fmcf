@@ -7,9 +7,9 @@ export const SignupHero: React.FC = () => {
       {/* <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
         Join thousands of professionals
       </h1> */}
-      <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto">
+      {/* <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto">
         Connect with co-founders, investors, and entrepreneurs who share your vision for the future.
-      </p>
+      </p> */}
 
       <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
         {/* <div className="text-center p-6 bg-white/60 backdrop-blur-sm rounded-xl">
