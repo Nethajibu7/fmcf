@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
             <img 
         src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
         alt="FindMyCoFounder Logo"
-        className="h-6 md:h-8 w-auto mx-auto object-contain"
+        className="h-6 md:h-8 w-auto object-contain"
       />
             <p className="text-[#1C1C1C] mt-2.5">
               What You Build Depends On Who You Build With.
