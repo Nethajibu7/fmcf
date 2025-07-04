@@ -1,12 +1,12 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
-// import {
-//   Dialog,
-//   DialogTrigger,
-// } from '@/components/ui/dialog';
+import {
+Dialog,
+DialogTrigger,
+ from '@/components/ui/dialog';
 import { SignupModal } from './signup/SignupModal';
-// import { SignupHero } from './signup/SignupHero';
+import { SignupHero } from './signup/SignupHero';
 
 interface SignupSectionProps {
   isModalOpen?: boolean;
@@ -37,7 +37,7 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
 
   return (
     <section className="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
-      {/* <SignupHero /> */}
+      <SignupHero />
       
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger asChild>
