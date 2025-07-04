@@ -224,18 +224,26 @@ const RoleSelection: React.FC = () => {
                 )}
                 
                 <div className="flex flex-col items-center text-center">
-                  <div className={`mb-6 p-4 rounded-2xl ${role.bgColor}`}>
-                    <IconComponent 
-                      size={48} 
-                      className={`bg-gradient-to-br ${role.color} bg-clip-text text-transparent`}
-                      style={{
-                        background: `linear-gradient(135deg, ${role.color.split(' ')[1]}, ${role.color.split(' ')[3]})`,
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text'
-                      }}
+                <div className={`mb-6 p-4 rounded-2xl ${role.bgColor}`}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 80 100"
+                    className="w-12 h-12"
+                    fill="none"
+                  >
+                    <path
+                      d="M47.4455 74.3867C51.3272 73.6766 55.3395 72.3047 59.4822 70.1904C72.155 61.9593 78.581 51.1782 78.581 38.1698V36.7657C78.581 30.6811 76.9175 24.6127 73.574 18.6895C65.3864 6.29438 54.6708 0 41.7044 0H39.7799C33.6473 0 27.4495 1.74306 21.2844 5.24532C9.1009 13.3635 2.91948 23.8702 2.91948 36.4913V38.4603C2.91948 44.4803 4.66461 50.6133 8.13862 56.7624C14.9725 66.7366 23.4373 72.6275 33.3537 74.3706C28.1998 75.1453 23.0459 76.9851 17.892 79.8903C9.29664 85.6198 3.31091 92.3338 0 100H16C21.9205 91.6559 29.7819 87.4919 39.6004 87.4919H40.6605C43.6616 87.4919 46.9562 88.0729 50.3486 89.1704C56.6442 92.011 61.3741 95.6101 64.6035 100H80C79.3639 98.4345 78.581 96.9174 77.7166 95.368C69.6106 83.102 59.4985 76.1459 47.4455 74.4028V74.3867ZM16.5545 37.96V36.9755C16.5545 34.6191 17.0275 31.94 17.9735 28.9703C23.0948 18.6088 30.3853 13.5571 40.2855 13.5571H41.2151C43.6126 13.5571 46.2712 14.009 49.0439 14.8644C59.7431 19.7224 64.946 27.0174 64.946 37.1691V37.6695C64.946 40.7037 64.2936 43.8186 63.0704 46.8367C58.0306 56.4719 50.6911 61.346 41.2151 61.346H40.2855C37.9042 61.346 35.2294 60.9103 32.1142 60.0065C21.6432 54.9387 16.5545 47.7243 16.5545 37.9438V37.96Z"
+                      fill="url(#paint0_linear_148_11068)"
                     />
-                  </div>
+                    <defs>
+                      <linearGradient id="paint0_linear_148_11068" x1="40" y1="0" x2="40" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#205CD3" />
+                        <stop offset="1" stopColor="#6734F3" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">
                     {role.title}
                   </h3>
