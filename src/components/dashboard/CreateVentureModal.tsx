@@ -34,12 +34,9 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md w-full mx-4 rounded-2xl border-0 shadow-2xl">
         <DialogHeader className="text-center pb-2">
-          <DialogTitle className="text-2xl font-semibold text-gray-900">
+          <DialogTitle className="text-2xl text-center font-semibold text-gray-900">
             Create New Venture
           </DialogTitle>
-          <p className="text-gray-600 text-sm mt-2">
-            Choose how you'd like to start your venture journey
-          </p>
         </DialogHeader>
 
         <div className="space-y-4 pt-4 pb-2">
@@ -59,9 +56,6 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
                   <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
                     New Venture Card
                   </h3>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Start from scratch with a comprehensive venture builder
-                  </p>
                 </div>
               </div>
             </CardContent>
@@ -83,9 +77,6 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
                   <h3 className="text-lg font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
                     Pitch Deck Slide
                   </h3>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Create an engaging pitch presentation for investors
-                  </p>
                 </div>
               </div>
             </CardContent>
