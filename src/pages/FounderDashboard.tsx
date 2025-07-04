@@ -13,6 +13,7 @@ import { VentureCard } from '@/components/dashboard/VentureCard';
 import { PitchdeckVentureCard } from '@/components/dashboard/PitchdeckVentureCard';
 import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
+import { ConfessionModal } from '@/components/dashboard/ConfessionModal';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface UserProfile {
@@ -42,6 +43,8 @@ const FounderDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [profileProgress, setProfileProgress] = useState(65);
   const [createVentureModalOpen, setCreateVentureModalOpen] = useState(false);
+  const [confessionModalOpen, setConfessionModalOpen] = useState(false);
+  const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -103,6 +106,10 @@ const FounderDashboard: React.FC = () => {
 
   const handleSlideCreated = () => {
     fetchPitchdeckSlides();
+  };
+
+  const handleConfessionSubmitted = () => {
+    setConfessionRefreshTrigger(prev => prev + 1);
   };
 
   if (loading) {
@@ -231,7 +238,10 @@ const FounderDashboard: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms]">
+              <Card 
+                className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:200ms]"
+                onClick={() => setConfessionModalOpen(true)}
+              >
                 <CardContent className="p-4 md:p-6">
                   <div className="flex items-center space-x-3 md:space-x-4">
                      <div className="rounded-xl group-hover:transition-colors duration-200 group-hover:scale-105">
@@ -375,7 +385,7 @@ const FounderDashboard: React.FC = () => {
                 <NotificationCard />
               </div>
               <div className="animate-fade-in [animation-delay:500ms]">
-                <MessageCard />
+                <MessageCard refreshTrigger={confessionRefreshTrigger} />
               </div>
               <div className="animate-fade-in [animation-delay:600ms]">
                 <VentureCard />
@@ -399,6 +409,13 @@ const FounderDashboard: React.FC = () => {
         open={createVentureModalOpen} 
         onOpenChange={setCreateVentureModalOpen} 
         onSlideCreated={handleSlideCreated}
+      />
+
+      {/* Confession Modal */}
+      <ConfessionModal
+        open={confessionModalOpen}
+        onOpenChange={setConfessionModalOpen}
+        onConfessionSubmitted={handleConfessionSubmitted}
       />
     </div>
   );
