@@ -15,30 +15,30 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
   const isLeft = position === 'left';
   
   return (
-    <div className={`flex items-center gap-8 mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-md:flex-col max-md:text-center`}>
+    <div className={`flex items-center gap-12 mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-md:flex-col max-md:text-center max-md:gap-6`}>
       {/* Content */}
-      <div className={`flex-1 max-w-md ${isLeft ? 'text-right' : 'text-left'} max-md:text-center`}>
-        <h3 className="text-[#F7F5F6] text-[32px] font-semibold leading-none mb-4 max-md:text-2xl">
+      <div className={`flex-1 max-w-md ${isLeft ? 'text-right' : 'text-left'} max-md:text-center transition-all duration-700 ${isActive ? 'opacity-100 translate-x-0' : `opacity-0 ${isLeft ? 'translate-x-8' : '-translate-x-8'}`}`}>
+        <h3 className="text-[#F7F5F6] text-[28px] font-semibold leading-tight mb-3 max-md:text-2xl">
           {title}
         </h3>
-        <p className="text-[#B0B0B0] text-lg font-normal leading-7 max-md:text-base">
+        <p className="text-[#B0B0B0] text-base font-normal leading-6 max-md:text-sm">
           {description}
         </p>
       </div>
       
-      {/* Icon Circle */}
-      <div className="relative z-10">
+      {/* Icon Circle - Always centered */}
+      <div className="relative z-10 flex-shrink-0">
         <div 
           className={`
-            w-16 h-16 rounded-full border-2 flex items-center justify-center transition-all duration-700 ease-out
+            w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all duration-700 ease-out
             ${isActive 
               ? 'bg-[#246BFD] border-[#246BFD] scale-110 shadow-lg shadow-blue-500/30' 
-              : 'bg-transparent border-[#787878]'
+              : 'bg-[#2A2A2A] border-[#4A4A4A]'
             }
           `}
         >
           <Icon 
-            size={24} 
+            size={20} 
             className={`transition-all duration-500 ${
               isActive ? 'text-white' : 'text-[#787878]'
             }`}
@@ -52,7 +52,7 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
 export const HowItWorksSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
-  const [activeStep, setActiveStep] = useState(0);
+  const [activeStep, setActiveStep] = useState(-1);
   const [timelineProgress, setTimelineProgress] = useState(0);
 
   const steps = [
@@ -87,8 +87,8 @@ export const HowItWorksSection: React.FC = () => {
       const windowHeight = window.innerHeight;
 
       // Calculate if section is in view
-      const sectionStart = sectionTop - windowHeight * 0.8;
-      const sectionEnd = sectionTop + sectionHeight - windowHeight * 0.2;
+      const sectionStart = sectionTop - windowHeight * 0.6;
+      const sectionEnd = sectionTop + sectionHeight - windowHeight * 0.4;
 
       if (scrollY >= sectionStart && scrollY <= sectionEnd) {
         // Calculate progress through the section (0 to 1)
@@ -97,9 +97,22 @@ export const HowItWorksSection: React.FC = () => {
         // Update timeline progress
         setTimelineProgress(progress);
         
-        // Update active step based on progress
-        const stepProgress = progress * (steps.length - 1);
-        setActiveStep(Math.min(Math.floor(stepProgress + 0.3), steps.length - 1));
+        // Update active step based on progress - more granular control
+        if (progress < 0.2) {
+          setActiveStep(-1);
+        } else if (progress < 0.5) {
+          setActiveStep(0);
+        } else if (progress < 0.8) {
+          setActiveStep(1);
+        } else {
+          setActiveStep(2);
+        }
+      } else if (scrollY < sectionStart) {
+        setActiveStep(-1);
+        setTimelineProgress(0);
+      } else if (scrollY > sectionEnd) {
+        setActiveStep(2);
+        setTimelineProgress(1);
       }
     };
 
@@ -107,30 +120,30 @@ export const HowItWorksSection: React.FC = () => {
     handleScroll(); // Initial call
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [steps.length]);
+  }, []);
 
   return (
     <section 
       ref={sectionRef}
-      className="relative flex w-full flex-col bg-[#1C1C1C] pt-32 pb-32 px-4 max-md:py-24"
+      className="relative flex w-full flex-col bg-[#0F0F0F] pt-24 pb-24 px-4 max-md:py-16"
     >
-      <h2 className="text-[#F7F5F6] text-[64px] font-semibold text-center tracking-[-3px] leading-tight mb-24 max-md:text-[40px] max-md:mb-16">
+      <h2 className="text-[#F7F5F6] text-[48px] font-semibold text-center tracking-[-2px] leading-tight mb-20 max-md:text-[32px] max-md:mb-12">
         How it works
       </h2>
       
-      <div className="relative max-w-4xl mx-auto">
+      <div className="relative max-w-5xl mx-auto">
         {/* Timeline Line */}
         <div 
           ref={timelineRef}
-          className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-[#787878] max-md:hidden"
-          style={{ height: `${(steps.length - 1) * 128 + 64}px` }}
+          className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-[#2A2A2A] max-md:hidden"
+          style={{ height: `${(steps.length - 1) * 128 + 48}px`, top: '24px' }}
         >
           {/* Animated Blue Line */}
           <div 
-            className="absolute top-0 left-0 w-full bg-gradient-to-b from-[#246BFD] to-[#4F80FF] transition-all duration-300 ease-out"
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-[#246BFD] to-[#4F80FF] transition-all duration-500 ease-out"
             style={{ 
               height: `${timelineProgress * 100}%`,
-              boxShadow: '0 0 20px rgba(36, 107, 253, 0.5)'
+              boxShadow: '0 0 15px rgba(36, 107, 253, 0.4)'
             }}
           />
         </div>
