@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
           
-          <form onSubmit={handleSubscribe} className="flex w-full gap-2 text-xs font-medium tracking-[-0.18px] mt-[77px] max-md:mt-10">
+          <form onSubmit={handleSubscribe} className="flex w-full gap-2 text-xs font-medium tracking-[-0.18px] mt-[40px] max-md:mt-10">
             <div className="flex items-center gap-2 text-[#787878] w-[227px]">
               <input
                 type="email"
