@@ -98,23 +98,20 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold text-gray-900">
-            Share Your Venture Confession ✨
+            Venture Confession
           </DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <Textarea
-              placeholder="Share a heartfelt thought about your venture journey..."
+              placeholder="What’s on your mind....."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="min-h-[120px] resize-none"
               maxLength={300}
             />
             <div className="flex justify-between items-center mt-2">
-              <span className="text-sm text-gray-500">
-                Share your honest venture reflection
-              </span>
               <span className={`text-sm ${message.length > 280 ? 'text-red-500' : 'text-gray-400'}`}>
                 {message.length}/300
               </span>
