@@ -155,11 +155,11 @@ const RoleSelection: React.FC = () => {
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
         {/* Logo */}
         <div className="mb-16">
-          {/* <h1 className="text-5xl font-bold text-center">
-            FindMy<span className="text-blue-600">CoFounder</span>
-          </h1> */}
-           <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
-        <OnboardingLogo />
+         <img 
+              src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
+              alt="FindMyCoFounder Logo"
+              className="h-12 md:h-16 lg:h-20 w-auto mx-auto object-contain"
+              /> 
           <p className="text-gray-600 text-lg text-center mt-4">Choose your path to success</p>
         </div>
 
