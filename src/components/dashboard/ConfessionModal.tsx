@@ -114,7 +114,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
               maxLength={300}
             />
             <div className="flex justify-end items-center mt-2">
-              <span className={`text-sm ${message.length > 280 ? 'text-red-500' : 'text-gray-400'}`}>
+              <span className={`text-base ${message.length > 280 ? 'text-red-500' : 'text-gray-400'}`}>
                 {message.length}/300
               </span>
             </div>
@@ -134,7 +134,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
               disabled={isSubmitting || !message.trim()}
               className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
             >
-              {isSubmitting ? 'Sharing...' : 'Share Confession ✨'}
+              {isSubmitting ? 'Sharing...' : 'Share Confession'}
             </Button>
           </div>
         </form>
