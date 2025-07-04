@@ -112,7 +112,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
               className="min-h-[300px] resize-none"
               maxLength={300}
             />
-            <div className="flex justify-between items-center text-right mt-2">
+            <div className="flex justify-end items-center mt-2">
               <span className={`text-sm ${message.length > 280 ? 'text-red-500' : 'text-gray-400'}`}>
                 {message.length}/300
               </span>
