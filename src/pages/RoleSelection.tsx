@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import OnboardingLogo from '@/components/onboarding/OnboardingLogo';
 import { User, Users, DollarSign, Check } from 'lucide-react';
 
 interface LocationState {
@@ -154,9 +155,11 @@ const RoleSelection: React.FC = () => {
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
         {/* Logo */}
         <div className="mb-16">
-          <h1 className="text-5xl font-bold text-center">
+          {/* <h1 className="text-5xl font-bold text-center">
             FindMy<span className="text-blue-600">CoFounder</span>
-          </h1>
+          </h1> */}
+           <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
+        <OnboardingLogo />
           <p className="text-gray-600 text-lg text-center mt-4">Choose your path to success</p>
         </div>
 
