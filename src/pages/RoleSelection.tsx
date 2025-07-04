@@ -210,7 +210,7 @@ const RoleSelection: React.FC = () => {
               <div
                 key={role.id}
                 onClick={() => handleRoleSelect(role.id)}
-                className={`relative p-8 bg-white rounded-3xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-105 transform ${
+                className={`relative p-8 bg-[rgba(32,92,211,0.1)] rounded-3xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-105 transform ${
                   isSelected
                     ? 'ring-4 ring-blue-500 shadow-2xl scale-105'
                     : 'hover:bg-gray-50'
