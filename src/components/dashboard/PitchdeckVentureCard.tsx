@@ -40,12 +40,23 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               src={logoUrl} 
               alt={`${ventureName} logo`}
               className="w-full h-full object-cover"
+              onError={(e) => {
+                console.error('Failed to load image:', logoUrl);
+                const target = e.target as HTMLImageElement;
+                target.style.display = 'none';
+                // Show fallback icon
+                const fallback = target.nextElementSibling as HTMLElement;
+                if (fallback) fallback.style.display = 'flex';
+              }}
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-white/20">
-              <Building2 className="h-16 w-16 text-white/60" />
-            </div>
-          )}
+          ) : null}
+          {/* Fallback placeholder */}
+          <div 
+            className="w-full h-full flex items-center justify-center bg-white/20"
+            style={{ display: logoUrl ? 'none' : 'flex' }}
+          >
+            <Building2 className="h-16 w-16 text-white/60" />
+          </div>
         </div>
         
         {/* Content Section */}

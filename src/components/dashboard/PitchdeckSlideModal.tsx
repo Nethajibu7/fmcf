@@ -65,6 +65,27 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
+      // Validate file type
+      const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
+      if (!allowedTypes.includes(file.type)) {
+        toast({
+          title: "Invalid File Type",
+          description: "Please upload a PNG, JPG, JPEG, or SVG file.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Validate file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        toast({
+          title: "File Too Large",
+          description: "Please upload an image smaller than 5MB.",
+          variant: "destructive",
+        });
+        return;
+      }
+
       setFormData(prev => ({
         ...prev,
         logo: file
@@ -75,24 +96,47 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   const uploadLogo = async (file: File): Promise<string | null> => {
     if (!user) return null;
 
-    const fileExt = file.name.split('.').pop();
-    const fileName = `${user.id}-${Date.now()}.${fileExt}`;
-    const filePath = `logos/${fileName}`;
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+      const filePath = fileName;
 
-    const { error } = await supabase.storage
-      .from('venture-logos')
-      .upload(filePath, file);
+      console.log('Uploading file to path:', filePath);
 
-    if (error) {
-      console.error('Error uploading logo:', error);
+      const { data, error } = await supabase.storage
+        .from('pitchdeck-images')
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: false
+        });
+
+      if (error) {
+        console.error('Error uploading logo:', error);
+        toast({
+          title: "Upload Error",
+          description: `Failed to upload image: ${error.message}`,
+          variant: "destructive",
+        });
+        return null;
+      }
+
+      console.log('Upload successful:', data);
+
+      const { data: publicUrlData } = supabase.storage
+        .from('pitchdeck-images')
+        .getPublicUrl(filePath);
+
+      console.log('Public URL:', publicUrlData.publicUrl);
+      return publicUrlData.publicUrl;
+    } catch (error) {
+      console.error('Unexpected error during upload:', error);
+      toast({
+        title: "Upload Error",
+        description: "An unexpected error occurred during upload.",
+        variant: "destructive",
+      });
       return null;
     }
-
-    const { data } = supabase.storage
-      .from('venture-logos')
-      .getPublicUrl(filePath);
-
-    return data.publicUrl;
   };
 
   const handleCreateSlide = async () => {
@@ -114,13 +158,27 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       return;
     }
 
+    if (!formData.logo) {
+      toast({
+        title: "Image Required",
+        description: "Please upload an image before creating the slide.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {
-      let logoUrl = null;
-      if (formData.logo) {
-        logoUrl = await uploadLogo(formData.logo);
+      console.log('Starting image upload...');
+      const logoUrl = await uploadLogo(formData.logo);
+      
+      if (!logoUrl) {
+        console.error('Failed to upload logo');
+        return;
       }
+
+      console.log('Image uploaded successfully, creating slide record...');
 
       const { error } = await supabase
         .from('pitchdeck_slides')
@@ -140,11 +198,13 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         console.error('Error creating slide:', error);
         toast({
           title: "Error",
-          description: "Failed to create pitch deck slide. Please try again.",
+          description: `Failed to create pitch deck slide: ${error.message}`,
           variant: "destructive",
         });
         return;
       }
+
+      console.log('Slide created successfully');
 
       toast({
         title: "Success!",
@@ -260,7 +320,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               <label className="relative cursor-pointer">
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/jpg,image/svg+xml"
                   onChange={handleLogoUpload}
                   className="hidden"
                 />
@@ -345,7 +405,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           <div className="flex justify-end pt-4">
             <Button
               onClick={handleCreateSlide}
-              disabled={loading}
+              disabled={loading || !formData.logo}
               className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Creating...' : 'Create Slide'}
