@@ -155,11 +155,11 @@ const RoleSelection: React.FC = () => {
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
         {/* Logo */}
         <div className="mb-16">
-         <img 
-              src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
-              alt="FindMyCoFounder Logo"
-              className="h-12 md:h-16 lg:h-20 w-auto mx-auto object-contain"
-              /> 
+        <img 
+            src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
+            alt="FindMyCoFounder Logo"
+            className="h-8 w-auto mx-auto object-contain"
+          /> 
         </div>
 
         {/* Step Indicator */}
