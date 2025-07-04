@@ -95,7 +95,8 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      {/* <DialogContent className="sm:max-w-md"> */}
+      <DialogContent className="max-w-[45rem]">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold text-gray-900">
             Venture Confession
