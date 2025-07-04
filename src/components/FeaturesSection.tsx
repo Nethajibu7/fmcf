@@ -11,7 +11,12 @@ interface FeatureCardProps {
 
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon, icons, title, description, className = "" }) => {
   return (
-    <article className={`self-stretch flex min-w-60 min-h-[0px] flex-col items-stretch tracking-[-0.5px] justify-center my-auto p-8 rounded-lg max-md:px-5 ${className}`}>
+    <article
+  className={`self-stretch flex min-w-60 min-h-[0px] flex-col items-stretch tracking-[-0.5px] justify-center my-auto p-8 rounded-lg max-md:px-5 ${className}`}
+  style={{
+    background: 'linear-gradient(180deg, rgba(247, 245, 246, 0.00) 0%, #F7F5F6 100%)',
+  }}
+>
       <div className="w-full flex-1">
         {icons ? (
           <div className="flex gap-2">
