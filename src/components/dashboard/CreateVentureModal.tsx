@@ -13,11 +13,13 @@ import { PitchdeckSlideModal } from './PitchdeckSlideModal';
 interface CreateVentureModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onSlideCreated?: () => void;
 }
 
 export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
   open,
   onOpenChange,
+  onSlideCreated,
 }) => {
   const [pitchdeckModalOpen, setPitchdeckModalOpen] = useState(false);
 
@@ -92,7 +94,8 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
       {/* Pitchdeck Slide Modal */}
       <PitchdeckSlideModal 
         open={pitchdeckModalOpen} 
-        onOpenChange={setPitchdeckModalOpen} 
+        onOpenChange={setPitchdeckModalOpen}
+        onSlideCreated={onSlideCreated}
       />
     </>
   );

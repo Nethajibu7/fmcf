@@ -16,11 +16,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Upload, X } from 'lucide-react';
+import { Upload } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 interface PitchdeckSlideModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onSlideCreated?: () => void;
 }
 
 const colorSwatches = [
@@ -34,9 +38,13 @@ const colorSwatches = [
 export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   open,
   onOpenChange,
+  onSlideCreated,
 }) => {
+  const { user } = useAuth();
+  const { toast } = useToast();
   const [selectedColor, setSelectedColor] = useState(colorSwatches[0]);
   const [customColor, setCustomColor] = useState('#FF0000');
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     ventureName: '',
     logo: null as File | null,
@@ -64,10 +72,109 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
     }
   };
 
-  const handleCreateSlide = () => {
-    console.log('Creating slide with data:', formData, 'Color:', selectedColor);
-    // Handle slide creation logic here
-    onOpenChange(false);
+  const uploadLogo = async (file: File): Promise<string | null> => {
+    if (!user) return null;
+
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${user.id}-${Date.now()}.${fileExt}`;
+    const filePath = `logos/${fileName}`;
+
+    const { error } = await supabase.storage
+      .from('venture-logos')
+      .upload(filePath, file);
+
+    if (error) {
+      console.error('Error uploading logo:', error);
+      return null;
+    }
+
+    const { data } = supabase.storage
+      .from('venture-logos')
+      .getPublicUrl(filePath);
+
+    return data.publicUrl;
+  };
+
+  const handleCreateSlide = async () => {
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please log in to create a pitch deck slide.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!formData.ventureName || !formData.category || !formData.marketShare || !formData.stage || !formData.ask) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      let logoUrl = null;
+      if (formData.logo) {
+        logoUrl = await uploadLogo(formData.logo);
+      }
+
+      const { error } = await supabase
+        .from('pitchdeck_slides')
+        .insert({
+          user_id: user.id,
+          venture_name: formData.ventureName,
+          logo_url: logoUrl,
+          category: formData.category,
+          description: formData.caption,
+          market_share: formData.marketShare,
+          stage: formData.stage,
+          ask: formData.ask,
+          background_color: selectedColor,
+        });
+
+      if (error) {
+        console.error('Error creating slide:', error);
+        toast({
+          title: "Error",
+          description: "Failed to create pitch deck slide. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "Success!",
+        description: "Your pitch deck slide has been created successfully.",
+      });
+
+      // Reset form
+      setFormData({
+        ventureName: '',
+        logo: null,
+        category: '',
+        marketShare: '',
+        stage: '',
+        ask: '',
+        caption: '',
+      });
+      setSelectedColor(colorSwatches[0]);
+
+      onSlideCreated?.();
+      onOpenChange(false);
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -79,14 +186,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <DialogTitle className="text-3xl font-bold text-gray-900">
               Pitchdeck Slides
             </DialogTitle>
-            {/* <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => onOpenChange(false)}
-              className="h-8 w-8 rounded-full hover:bg-gray-100"
-            >
-              <X className="h-5 w-5" />
-            </Button> */}
           </div>
         </DialogHeader>
 
@@ -246,9 +345,10 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           <div className="flex justify-end pt-4">
             <Button
               onClick={handleCreateSlide}
-              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+              disabled={loading}
+              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Create Slide
+              {loading ? 'Creating...' : 'Create Slide'}
             </Button>
           </div>
         </div>

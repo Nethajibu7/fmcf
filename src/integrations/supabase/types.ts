@@ -45,6 +45,51 @@ export type Database = {
         }
         Relationships: []
       }
+      pitchdeck_slides: {
+        Row: {
+          ask: string
+          background_color: string
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          logo_url: string | null
+          market_share: string
+          stage: string
+          updated_at: string
+          user_id: string
+          venture_name: string
+        }
+        Insert: {
+          ask: string
+          background_color?: string
+          category: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo_url?: string | null
+          market_share: string
+          stage: string
+          updated_at?: string
+          user_id: string
+          venture_name: string
+        }
+        Update: {
+          ask?: string
+          background_color?: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo_url?: string | null
+          market_share?: string
+          stage?: string
+          updated_at?: string
+          user_id?: string
+          venture_name?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

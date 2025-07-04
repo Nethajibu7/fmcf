@@ -10,6 +10,7 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
+import { PitchdeckVentureCard } from '@/components/dashboard/PitchdeckVentureCard';
 import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -21,12 +22,47 @@ interface UserProfile {
   role?: string;
 }
 
+interface PitchdeckSlide {
+  id: string;
+  venture_name: string;
+  logo_url?: string;
+  category: string;
+  description?: string;
+  market_share: string;
+  stage: string;
+  ask: string;
+  background_color: string;
+  created_at: string;
+}
+
 const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [pitchdeckSlides, setPitchdeckSlides] = useState<PitchdeckSlide[]>([]);
   const [loading, setLoading] = useState(true);
   const [profileProgress, setProfileProgress] = useState(65);
   const [createVentureModalOpen, setCreateVentureModalOpen] = useState(false);
+
+  const fetchPitchdeckSlides = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching pitchdeck slides:', error);
+        return;
+      }
+
+      setPitchdeckSlides(data || []);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -62,7 +98,12 @@ const FounderDashboard: React.FC = () => {
     };
 
     fetchUserProfile();
+    fetchPitchdeckSlides();
   }, [user]);
+
+  const handleSlideCreated = () => {
+    fetchPitchdeckSlides();
+  };
 
   if (loading) {
     return (
@@ -314,6 +355,24 @@ const FounderDashboard: React.FC = () => {
               <div className="animate-fade-in [animation-delay:600ms]">
                 <VentureCard />
               </div>
+              
+              {/* Display Pitchdeck Slides */}
+              {pitchdeckSlides.map((slide, index) => (
+                <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${700 + index * 100}ms` }}>
+                  <PitchdeckVentureCard
+                    id={slide.id}
+                    ventureName={slide.venture_name}
+                    logoUrl={slide.logo_url}
+                    category={slide.category}
+                    description={slide.description}
+                    marketShare={slide.market_share}
+                    stage={slide.stage}
+                    ask={slide.ask}
+                    backgroundColor={slide.background_color}
+                    createdAt={slide.created_at}
+                  />
+                </div>
+              ))}
             </div>
           </main>
         </ScrollArea>
@@ -332,6 +391,7 @@ const FounderDashboard: React.FC = () => {
       <CreateVentureModal 
         open={createVentureModalOpen} 
         onOpenChange={setCreateVentureModalOpen} 
+        onSlideCreated={handleSlideCreated}
       />
     </div>
   );
