@@ -42,7 +42,7 @@ const RoleSelection: React.FC = () => {
     {
       id: 'founder',
       title: 'Founder',
-      description: 'Build and lead your venture from the ground up',
+      description: 'Build and lead your venture.',
       icon: User,
       color: 'from-blue-500 to-purple-600',
       bgColor: 'bg-gradient-to-br from-blue-50 to-purple-50',
@@ -50,7 +50,7 @@ const RoleSelection: React.FC = () => {
     {
       id: 'co-founder',
       title: 'Co-Founder',
-      description: 'Join forces with like-minded entrepreneurs',
+      description: 'Join a venture you believe in',
       icon: Users,
       color: 'from-green-500 to-blue-600',
       bgColor: 'bg-gradient-to-br from-green-50 to-blue-50',
@@ -58,7 +58,7 @@ const RoleSelection: React.FC = () => {
     {
       id: 'investor',
       title: 'Investor',
-      description: 'Discover and back the next big opportunity',
+      description: 'Discover and back ventures',
       icon: DollarSign,
       color: 'from-purple-500 to-pink-600',
       bgColor: 'bg-gradient-to-br from-purple-50 to-pink-50',
