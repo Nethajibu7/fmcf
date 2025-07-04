@@ -1,8 +1,8 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 import OnboardingLogo from '@/components/onboarding/OnboardingLogo';
 import ProgressIndicator from '@/components/onboarding/ProgressIndicator';
 import OnboardingForm from '@/components/onboarding/OnboardingForm';
@@ -15,10 +15,51 @@ const Onboarding: React.FC = () => {
     email: '',
     phoneNumber: ''
   });
+  const [checkingCompletion, setCheckingCompletion] = useState(true);
   
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  // Check if user has already completed onboarding
+  useEffect(() => {
+    const checkOnboardingCompletion = async () => {
+      if (!user) return;
+
+      try {
+        const { data: onboardingData, error } = await supabase
+          .from('onboarding_data')
+          .select('*')
+          .eq('user_id', user.id)
+          .single();
+
+        if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
+          console.error('Error checking onboarding completion:', error);
+          setCheckingCompletion(false);
+          return;
+        }
+
+        if (onboardingData) {
+          // User has already completed onboarding, redirect to dashboard
+          navigate('/dashboard');
+          return;
+        }
+
+        // User hasn't completed onboarding, pre-fill form with user data
+        setFormData({
+          fullName: user.user_metadata?.full_name || user.user_metadata?.name || '',
+          email: user.email || '',
+          phoneNumber: ''
+        });
+      } catch (error) {
+        console.error('Error checking onboarding completion:', error);
+      } finally {
+        setCheckingCompletion(false);
+      }
+    };
+
+    checkOnboardingCompletion();
+  }, [user, navigate]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -71,6 +112,18 @@ const Onboarding: React.FC = () => {
   const handleNext = () => {
     setCurrentStep(Math.min(3, currentStep + 1));
   };
+
+  // Show loading while checking completion status
+  if (checkingCompletion) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen relative overflow-hidden">

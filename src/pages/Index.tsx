@@ -1,5 +1,4 @@
-
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
@@ -12,21 +11,54 @@ import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 import { useSignupModal } from '@/hooks/useSignupModal';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 
 const Index: React.FC = () => {
   const { isOpen, openModal, closeModal } = useSignupModal();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const [checkingOnboarding, setCheckingOnboarding] = useState(false);
 
-  // Redirect authenticated users to onboarding
+  // Check if user has completed onboarding and redirect appropriately
   useEffect(() => {
-    if (user && !loading) {
-      navigate('/onboarding');
-    }
+    const checkUserOnboardingStatus = async () => {
+      if (user && !loading) {
+        setCheckingOnboarding(true);
+        
+        try {
+          // Check if user has onboarding data (completed onboarding)
+          const { data: onboardingData, error } = await supabase
+            .from('onboarding_data')
+            .select('*')
+            .eq('user_id', user.id)
+            .single();
+
+          if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
+            console.error('Error checking onboarding status:', error);
+            setCheckingOnboarding(false);
+            return;
+          }
+
+          if (onboardingData) {
+            // User has completed onboarding, redirect to dashboard
+            navigate('/dashboard');
+          } else {
+            // User hasn't completed onboarding, redirect to onboarding
+            navigate('/onboarding');
+          }
+        } catch (error) {
+          console.error('Error checking onboarding status:', error);
+        } finally {
+          setCheckingOnboarding(false);
+        }
+      }
+    };
+
+    checkUserOnboardingStatus();
   }, [user, loading, navigate]);
 
-  // Show loading while checking auth state
-  if (loading) {
+  // Show loading while checking auth state or onboarding status
+  if (loading || checkingOnboarding) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
