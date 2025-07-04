@@ -38,7 +38,7 @@ export const WhyChooseSection: React.FC = () => {
         className="left-[358px] top-[427px]"
       />
       
-      <Benefit
+    <Benefit
   title="Easy Collaboration"
   description="Once you're matched, our built-in tools make connecting, collaborating, and growing your business or investments a breeze."
   className="right-[272px] bottom-[489px]"
