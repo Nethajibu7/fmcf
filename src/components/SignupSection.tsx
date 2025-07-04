@@ -27,30 +27,30 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
 
   const modalContent = <SignupModal onClose={() => setIsOpen(false)} />;
 
-  // if (!showTriggerButton) {
-  //   return (
-  //     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-  //       {modalContent}
-  //     </Dialog>
-  //   );
-  // }
+  if (!showTriggerButton) {
+    return (
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        {modalContent}
+      </Dialog>
+    );
+  }
 
   return (
-    // <section className="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
-    //   {/* <SignupHero /> */}
+    <section className="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+      {/* <SignupHero /> */}
       
-    //   <Dialog open={isOpen} onOpenChange={setIsOpen}>
-    //     <DialogTrigger asChild>
-    //       <Button 
-    //         size="lg"
-    //         className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 absolute"
-    //       >
-    //         Sign up for free
-    //       </Button>
-    //     </DialogTrigger>
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogTrigger asChild>
+          <Button 
+            size="lg"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 absolute"
+          >
+            Sign up for free
+          </Button>
+        </DialogTrigger>
         
-    //     {modalContent}
-    //   </Dialog>
-    // </section>
+        {modalContent}
+      </Dialog>
+    </section>
   );
 };
