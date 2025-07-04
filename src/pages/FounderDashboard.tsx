@@ -344,6 +344,31 @@ const FounderDashboard: React.FC = () => {
               </div>
             </div>
 
+            {/* Pitchdeck Slides Grid */}
+            {pitchdeckSlides.length > 0 && (
+              <div className="mb-6 md:mb-8">
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">Your Venture Cards</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {pitchdeckSlides.map((slide, index) => (
+                    <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                      <PitchdeckVentureCard
+                        id={slide.id}
+                        ventureName={slide.venture_name}
+                        logoUrl={slide.logo_url}
+                        category={slide.category}
+                        description={slide.description}
+                        marketShare={slide.market_share}
+                        stage={slide.stage}
+                        ask={slide.ask}
+                        backgroundColor={slide.background_color}
+                        createdAt={slide.created_at}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Content Cards */}
             <div className="space-y-4 md:space-y-6">
               <div className="animate-fade-in [animation-delay:400ms]">
@@ -355,24 +380,6 @@ const FounderDashboard: React.FC = () => {
               <div className="animate-fade-in [animation-delay:600ms]">
                 <VentureCard />
               </div>
-              
-              {/* Display Pitchdeck Slides */}
-              {pitchdeckSlides.map((slide, index) => (
-                <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${700 + index * 100}ms` }}>
-                  <PitchdeckVentureCard
-                    id={slide.id}
-                    ventureName={slide.venture_name}
-                    logoUrl={slide.logo_url}
-                    category={slide.category}
-                    description={slide.description}
-                    marketShare={slide.market_share}
-                    stage={slide.stage}
-                    ask={slide.ask}
-                    backgroundColor={slide.background_color}
-                    createdAt={slide.created_at}
-                  />
-                </div>
-              ))}
             </div>
           </main>
         </ScrollArea>
