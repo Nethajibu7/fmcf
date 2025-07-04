@@ -97,7 +97,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               <button
                 key={index}
                 onClick={() => setSelectedColor(color)}
-                className={`w-12 h-12 rounded-2xl transition-all duration-200 hover:scale-110 ${
+                className={`w-20 h-20 rounded-2xl transition-all duration-200 hover:scale-110 ${
                   selectedColor === color
                     ? 'ring-4 ring-gray-300 ring-offset-2'
                     : 'hover:ring-2 hover:ring-gray-200 hover:ring-offset-1'
