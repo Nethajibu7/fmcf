@@ -106,7 +106,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               />
             ))}
             {/* Custom Color Picker */}
-            {/* <div className="relative">
+            <div className="relative">
               <input
                 type="color"
                 value={customColor}
@@ -115,39 +115,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                   setSelectedColor(e.target.value);
                 }}
                 className="w-12 h-12 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0"
-              /> */}
-            <div className="relative w-12 h-12">
-  {/* Hidden color input */}
-  <input
-    type="color"
-    value={customColor}
-    onChange={(e) => {
-      setCustomColor(e.target.value);
-      setSelectedColor(e.target.value);
-    }}
-    className="w-12 h-12 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0 z-10"
-  />
-
-  {/* Visible SVG icon */}
-  <div className="absolute inset-0 pointer-events-none z-0">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
-      <g clipPath="url(#clip0_575_13957)">
-        <mask id="mask0_575_13957" style={{ maskType: "luminance" }} maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80">
-          <path d="M79.9964 0H0.00390625V80H79.9964V0Z" fill="white"/>
-        </mask>
-        <g mask="url(#mask0_575_13957)">
-          <!-- ⬇️ Insert the full SVG paths here (very long, so trimmed here for brevity) -->
-        </g>
-      </g>
-      <defs>
-        <clipPath id="clip0_575_13957">
-          <rect width="79.9925" height="80" fill="white" transform="translate(0.00390625)" />
-        </clipPath>
-      </defs>
-    </svg>
-  </div>
-</div>
-
+              />
               <div
                 className={`w-12 h-12 rounded-2xl border-4 border-white shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer ${
                   selectedColor === customColor
