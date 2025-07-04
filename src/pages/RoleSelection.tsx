@@ -271,22 +271,13 @@ const RoleSelection: React.FC = () => {
                 </div>
               ) : (
                 <>
-                  Continue to Questions
+                  Continue
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5-5 5M6 12h12" />
                   </svg>
                 </>
               )}
             </Button>
-          </div>
-        )}
-
-        {/* Selected role info */}
-        {selectedRole && (
-          <div className="mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200 animate-fade-in">
-            <p className="text-sm text-blue-800 text-center">
-              <strong>Selected Role:</strong> {roles.find(r => r.id === selectedRole)?.title}
-            </p>
           </div>
         )}
       </div>
