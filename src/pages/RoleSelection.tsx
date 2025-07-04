@@ -173,9 +173,9 @@ const RoleSelection: React.FC = () => {
           
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
-              2
+              3
             </div>
-            <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Choose Your Role</span>
+            <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Select your role</span>
           </div>
           
           <div className="flex-1 h-px bg-gray-300 mx-6"></div>
@@ -184,7 +184,7 @@ const RoleSelection: React.FC = () => {
             <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
               3
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-500">Answer Questions</span>
+            {/* <span className="ml-3 text-sm font-medium text-gray-500">Answer Questions</span> */}
           </div>
           
           <div className="flex-1 h-px bg-gray-300 mx-6"></div>
@@ -193,7 +193,7 @@ const RoleSelection: React.FC = () => {
             <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
               4
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
+            {/* <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span> */}
           </div>
         </div>
 
