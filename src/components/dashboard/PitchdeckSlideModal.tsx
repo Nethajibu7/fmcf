@@ -79,14 +79,14 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <DialogTitle className="text-3xl font-bold text-gray-900">
               Pitchdeck Slides
             </DialogTitle>
-            <Button
+            {/* <Button
               variant="ghost"
               size="icon"
               onClick={() => onOpenChange(false)}
               className="h-8 w-8 rounded-full hover:bg-gray-100"
             >
               <X className="h-5 w-5" />
-            </Button>
+            </Button> */}
           </div>
         </DialogHeader>
 
