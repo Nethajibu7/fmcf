@@ -169,7 +169,7 @@ const RoleSelection: React.FC = () => {
             <span className="ml-3 text-sm font-medium text-gray-700">Personal Info</span>
           </div>
           
-          <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-6"></div>
+          <div className="flex-1 h-[5px] bg-gradient-to-r from-green-400 to-blue-400 mx-6"></div>
           
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
