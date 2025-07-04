@@ -160,7 +160,6 @@ const RoleSelection: React.FC = () => {
               alt="FindMyCoFounder Logo"
               className="h-12 md:h-16 lg:h-20 w-auto mx-auto object-contain"
               /> 
-          <p className="text-gray-600 text-lg text-center mt-4">Choose your path to success</p>
         </div>
 
         {/* Step Indicator */}
