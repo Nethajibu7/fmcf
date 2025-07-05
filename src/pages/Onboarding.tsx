@@ -1,8 +1,11 @@
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { LogOut } from 'lucide-react';
 import OnboardingLogo from '@/components/onboarding/OnboardingLogo';
 import ProgressIndicator from '@/components/onboarding/ProgressIndicator';
 import OnboardingForm from '@/components/onboarding/OnboardingForm';
@@ -17,7 +20,7 @@ const Onboarding: React.FC = () => {
   });
   const [checkingCompletion, setCheckingCompletion] = useState(true);
   
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -96,6 +99,35 @@ const Onboarding: React.FC = () => {
     });
   };
 
+  const handleLogout = async () => {
+    try {
+      const { error } = await signOut();
+      if (error) {
+        toast({
+          title: "Logout Error",
+          description: "There was an issue signing you out. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "See you again soon! 👋",
+        description: "You've been signed out peacefully. Your data is safely stored.",
+        variant: "default",
+      });
+      
+      navigate('/auth');
+    } catch (error) {
+      console.error('Logout error:', error);
+      toast({
+        title: "Logout Error",
+        description: "There was an issue signing you out. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleRestart = () => {
     setCurrentStep(1);
     setFormData({
@@ -136,6 +168,19 @@ const Onboarding: React.FC = () => {
       >
         {/* Overlay for better content readability */}
         <div className="absolute inset-0 bg-white/80 backdrop-blur-sm"></div>
+      </div>
+
+      {/* Logout Button - Top Right */}
+      <div className="absolute top-6 right-6 z-20">
+        <Button
+          onClick={handleLogout}
+          variant="outline"
+          size="sm"
+          className="bg-white/90 hover:bg-white border-gray-300 text-gray-700 hover:text-gray-900 shadow-sm"
+        >
+          <LogOut className="w-4 h-4 mr-2" />
+          Sign out
+        </Button>
       </div>
 
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
