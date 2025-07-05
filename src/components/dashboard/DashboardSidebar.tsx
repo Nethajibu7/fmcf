@@ -4,8 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Users, MessageCircle, CreditCard, Settings, ChevronDown } from 'lucide-react';
+import { Users, MessageCircle, CreditCard } from 'lucide-react';
+import { UserProfileDropdown } from './UserProfileDropdown';
 
 interface UserProfile {
   full_name: string | null;
@@ -138,22 +138,13 @@ export const DashboardSidebar: React.FC = () => {
       </div>
 
       {/* User Profile Section */}
-      <div className="p-6 border-t border-gray-200">
-        <div className="flex items-center space-x-3">
-          <Avatar className="w-10 h-10">
-            <AvatarImage src={userProfile?.avatar_url || undefined} alt={displayName} />
-            <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium text-sm">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1 min-w-0">
-            <p className="font-bold text-gray-900 truncate">{displayName}</p>
-            <p className="text-sm text-gray-500 truncate">{userRole}</p>
-          </div>
-          <Button variant="ghost" size="sm" className="p-1 h-auto">
-            <ChevronDown className="w-4 h-4 text-gray-400" />
-          </Button>
-        </div>
+      <div className="border-t border-gray-200">
+        <UserProfileDropdown
+          displayName={displayName}
+          userRole={userRole}
+          avatarUrl={userProfile?.avatar_url}
+          initials={initials}
+        />
       </div>
     </div>
   );
