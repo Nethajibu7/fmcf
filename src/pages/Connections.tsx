@@ -12,7 +12,7 @@ const mockConnections = [
     name: 'Jay Vaughn',
     country: 'USA',
     bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Investor',
+    role: 'Investor' as const,
     profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
     ventureCount: 6,
     connectionCount: 400
@@ -22,7 +22,7 @@ const mockConnections = [
     name: 'Jay Vaughn',
     country: 'USA',
     bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Co-Founder',
+    role: 'Co-Founder' as const,
     profileImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
     ventureCount: 6,
     connectionCount: 400
@@ -32,7 +32,7 @@ const mockConnections = [
     name: 'Jay Vaughn',
     country: 'USA',
     bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Co-Founder',
+    role: 'Co-Founder' as const,
     profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
     ventureCount: 6,
     connectionCount: 400
@@ -42,7 +42,7 @@ const mockConnections = [
     name: 'Jay Vaughn',
     country: 'USA',
     bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Investor',
+    role: 'Investor' as const,
     profileImage: 'https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face',
     ventureCount: 6,
     connectionCount: 400
@@ -52,7 +52,7 @@ const mockConnections = [
     name: 'Jay Vaughn',
     country: 'USA',
     bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Investor',
+    role: 'Investor' as const,
     profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
     ventureCount: 6,
     connectionCount: 400
@@ -62,7 +62,7 @@ const mockConnections = [
     name: 'Jay Vaughn',
     country: 'USA',
     bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Co-Founder',
+    role: 'Co-Founder' as const,
     profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
     ventureCount: 6,
     connectionCount: 400
