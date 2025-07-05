@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Users, MessageCircle, CreditCard } from 'lucide-react';
 import { UserProfileDropdown } from './UserProfileDropdown';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 interface UserProfile {
   full_name: string | null;
@@ -18,6 +19,8 @@ interface OnboardingData {
 
 export const DashboardSidebar: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [userRole, setUserRole] = useState<string>('Member');
   const [loading, setLoading] = useState(true);
@@ -76,6 +79,8 @@ export const DashboardSidebar: React.FC = () => {
   const displayName = userProfile?.full_name || user?.email || 'User';
   const initials = getInitials(userProfile?.full_name);
 
+  const isActive = (path: string) => location.pathname === path;
+
   return (
     <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
@@ -94,24 +99,58 @@ export const DashboardSidebar: React.FC = () => {
       <div className="flex-1 p-6">
         <nav className="space-y-2">
           <Button
-            variant="secondary"
-            className="w-full justify-start bg-blue-50 text-blue-700 hover:bg-blue-100"
+            variant={isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard') ? "secondary" : "ghost"}
+            className={`w-full justify-start ${
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100' 
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
+            onClick={() => {
+              if (userRole === 'Founder') navigate('/founder/dashboard');
+              else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
+              else if (userRole === 'Investor') navigate('/investor/dashboard');
+              else navigate('/dashboard');
+            }}
           >
             <div className="w-5 h-5 bg-blue-600 rounded mr-3"></div>
             Dashboard
           </Button>
           
-          <Button variant="ghost" className="w-full justify-start text-gray-700 hover:bg-gray-50">
+          <Button 
+            variant={isActive('/ventures') ? "secondary" : "ghost"} 
+            className={`w-full justify-start ${
+              isActive('/ventures') 
+                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100' 
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
+            onClick={() => navigate('/ventures')}
+          >
             <Users className="w-5 h-5 mr-3" />
             Ventures
           </Button>
           
-          <Button variant="ghost" className="w-full justify-start text-gray-700 hover:bg-gray-50">
+          <Button 
+            variant={isActive('/connections') ? "secondary" : "ghost"} 
+            className={`w-full justify-start ${
+              isActive('/connections') 
+                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100' 
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
+            onClick={() => navigate('/connections')}
+          >
             <MessageCircle className="w-5 h-5 mr-3" />
             Connections
           </Button>
           
-          <Button variant="ghost" className="w-full justify-start text-gray-700 hover:bg-gray-50">
+          <Button 
+            variant={isActive('/subscription') ? "secondary" : "ghost"} 
+            className={`w-full justify-start ${
+              isActive('/subscription') 
+                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100' 
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
+            onClick={() => navigate('/subscription')}
+          >
             <CreditCard className="w-5 h-5 mr-3" />
             Subscription
           </Button>
