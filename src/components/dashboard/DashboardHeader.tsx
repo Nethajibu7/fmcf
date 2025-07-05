@@ -1,14 +1,57 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Mail, Bell } from 'lucide-react';
 
-interface DashboardHeaderProps {
-  userName: string;
+interface UserProfile {
+  full_name: string;
+  role?: string;
 }
 
-export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) => {
+export const DashboardHeader: React.FC = () => {
+  const { user } = useAuth();
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('onboarding_data')
+          .select('full_name, role')
+          .eq('user_id', user.id)
+          .single();
+
+        if (error) {
+          console.error('Error fetching user profile:', error);
+          return;
+        }
+
+        if (data) {
+          setUserProfile(data);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserProfile();
+  }, [user]);
+
+  const getFirstName = (fullName: string) => {
+    return fullName.split(' ')[0];
+  };
+
+  const displayName = userProfile?.full_name ? getFirstName(userProfile.full_name) : 'Friend';
+  const displayRole = userProfile?.role ? ` as ${userProfile.role}` : '';
+
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4">
       <div className="flex items-center justify-between">
@@ -26,8 +69,12 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
 
         {/* Welcome Message */}
         <div className="flex-1 text-center">
-          <h2 className="text-xl font-semibold text-gray-900">Hello, {userName}</h2>
-          <p className="text-sm text-gray-600">Welcome back and let's create something today</p>
+          <h2 className="text-xl font-semibold text-gray-900">
+            Hello, {displayName}! 👋
+          </h2>
+          <p className="text-sm text-gray-600">
+            Welcome back{displayRole} and let's create something amazing today
+          </p>
         </div>
 
         {/* Actions */}

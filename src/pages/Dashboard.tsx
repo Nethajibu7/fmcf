@@ -74,14 +74,12 @@ const Dashboard: React.FC = () => {
     );
   }
 
-  const firstName = userProfile?.full_name?.split(' ')[0] || 'User';
-
   return (
     <div className="min-h-screen bg-gray-50 flex">
       <DashboardSidebar />
       
       <div className="flex-1 flex flex-col">
-        <DashboardHeader userName={firstName} />
+        <DashboardHeader />
         
         <div className="flex flex-1">
           <main className="flex-1 p-6 overflow-y-auto">

@@ -1,10 +1,64 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Users, MessageCircle, CreditCard, Settings } from 'lucide-react';
 
+interface UserProfile {
+  full_name: string;
+  role?: string;
+}
+
 export const DashboardSidebar: React.FC = () => {
+  const { user } = useAuth();
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('onboarding_data')
+          .select('full_name, role')
+          .eq('user_id', user.id)
+          .single();
+
+        if (error) {
+          console.error('Error fetching user profile:', error);
+          return;
+        }
+
+        if (data) {
+          setUserProfile(data);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserProfile();
+  }, [user]);
+
+  // Get user initials for avatar
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
+  const displayName = userProfile?.full_name || 'User';
+  const displayRole = userProfile?.role || 'Member';
+  const initials = getInitials(displayName);
+
   return (
     <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
@@ -69,12 +123,12 @@ export const DashboardSidebar: React.FC = () => {
       {/* User Profile */}
       <div className="p-6 border-t border-gray-200">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
-            <span className="text-gray-600 font-medium">BM</span>
+          <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <span className="text-white font-medium text-sm">{initials}</span>
           </div>
           <div className="flex-1">
-            <p className="font-medium text-gray-900">Bay Max</p>
-            <p className="text-sm text-gray-500">Founder</p>
+            <p className="font-medium text-gray-900">{displayName}</p>
+            <p className="text-sm text-gray-500">{displayRole}</p>
           </div>
           <Button variant="ghost" size="sm">
             <Settings className="w-4 h-4" />
