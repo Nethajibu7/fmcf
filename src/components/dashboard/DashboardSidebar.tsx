@@ -4,36 +4,53 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Users, MessageCircle, CreditCard, Settings } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Users, MessageCircle, CreditCard, Settings, ChevronDown } from 'lucide-react';
 
 interface UserProfile {
-  full_name: string;
-  role?: string;
+  full_name: string | null;
+  avatar_url: string | null;
+}
+
+interface OnboardingData {
+  role: string | null;
 }
 
 export const DashboardSidebar: React.FC = () => {
   const { user } = useAuth();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [userRole, setUserRole] = useState<string>('Member');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchUserProfile = async () => {
+    const fetchUserData = async () => {
       if (!user) return;
 
       try {
-        const { data, error } = await supabase
+        // Fetch from profiles table
+        const { data: profileData, error: profileError } = await supabase
+          .from('profiles')
+          .select('full_name, avatar_url')
+          .eq('id', user.id)
+          .single();
+
+        if (profileError) {
+          console.error('Error fetching user profile:', profileError);
+        } else if (profileData) {
+          setUserProfile(profileData);
+        }
+
+        // Fetch role from onboarding_data table
+        const { data: onboardingData, error: onboardingError } = await supabase
           .from('onboarding_data')
-          .select('full_name, role')
+          .select('role')
           .eq('user_id', user.id)
           .single();
 
-        if (error) {
-          console.error('Error fetching user profile:', error);
-          return;
-        }
-
-        if (data) {
-          setUserProfile(data);
+        if (onboardingError) {
+          console.error('Error fetching user role:', onboardingError);
+        } else if (onboardingData?.role) {
+          setUserRole(onboardingData.role);
         }
       } catch (error) {
         console.error('Error:', error);
@@ -42,11 +59,12 @@ export const DashboardSidebar: React.FC = () => {
       }
     };
 
-    fetchUserProfile();
+    fetchUserData();
   }, [user]);
 
-  // Get user initials for avatar
-  const getInitials = (name: string) => {
+  // Get user initials for avatar fallback
+  const getInitials = (name: string | null) => {
+    if (!name) return 'U';
     return name
       .split(' ')
       .map(word => word.charAt(0))
@@ -55,9 +73,8 @@ export const DashboardSidebar: React.FC = () => {
       .slice(0, 2);
   };
 
-  const displayName = userProfile?.full_name || 'User';
-  const displayRole = userProfile?.role || 'Member';
-  const initials = getInitials(displayName);
+  const displayName = userProfile?.full_name || user?.email || 'User';
+  const initials = getInitials(userProfile?.full_name);
 
   return (
     <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
@@ -120,18 +137,21 @@ export const DashboardSidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* User Profile */}
+      {/* User Profile Section */}
       <div className="p-6 border-t border-gray-200">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-            <span className="text-white font-medium text-sm">{initials}</span>
+          <Avatar className="w-10 h-10">
+            <AvatarImage src={userProfile?.avatar_url || undefined} alt={displayName} />
+            <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium text-sm">
+              {initials}
+            </AvatarFallback>
+          </Avatar>
+          <div className="flex-1 min-w-0">
+            <p className="font-bold text-gray-900 truncate">{displayName}</p>
+            <p className="text-sm text-gray-500 truncate">{userRole}</p>
           </div>
-          <div className="flex-1">
-            <p className="font-medium text-gray-900">{displayName}</p>
-            <p className="text-sm text-gray-500">{displayRole}</p>
-          </div>
-          <Button variant="ghost" size="sm">
-            <Settings className="w-4 h-4" />
+          <Button variant="ghost" size="sm" className="p-1 h-auto">
+            <ChevronDown className="w-4 h-4 text-gray-400" />
           </Button>
         </div>
       </div>
