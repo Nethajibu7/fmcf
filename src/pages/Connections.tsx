@@ -37,36 +37,6 @@ const mockConnections = [
     ventureCount: 6,
     connectionCount: 400
   },
-  {
-    id: '4',
-    name: 'Jay Vaughn',
-    country: 'USA',
-    bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Investor' as const,
-    profileImage: 'https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face',
-    ventureCount: 6,
-    connectionCount: 400
-  },
-  {
-    id: '5',
-    name: 'Jay Vaughn',
-    country: 'USA',
-    bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Investor' as const,
-    profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
-    ventureCount: 6,
-    connectionCount: 400
-  },
-  {
-    id: '6',
-    name: 'Jay Vaughn',
-    country: 'USA',
-    bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-    role: 'Co-Founder' as const,
-    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
-    ventureCount: 6,
-    connectionCount: 400
-  }
 ];
 
 const Connections: React.FC = () => {
@@ -79,7 +49,7 @@ const Connections: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-100 flex">
       <DashboardSidebar />
       
       <div className="flex-1 flex flex-col">
