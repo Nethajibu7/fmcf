@@ -109,7 +109,7 @@ export const DashboardSidebar: React.FC = () => {
               if (userRole === 'Founder') navigate('/founder/dashboard');
               else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
               else if (userRole === 'Investor') navigate('/investor/dashboard');
-              else navigate('/dashboard');
+              else navigate('/founder/dashboard');
             }}
           >
             <div className="w-5 h-5 bg-blue-600 rounded mr-3"></div>
