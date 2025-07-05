@@ -43,7 +43,7 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
     <div className="flex gap-4 items-start">
       {/* Left: Avatar + Role */}
       <div className="flex flex-col items-center min-w-[100px]">
-        <Avatar className="w-16 h-16 mb-3">
+        <Avatar className="w-18 h-18 mb-3">
           <AvatarImage src={connection.profileImage} alt={connection.name} />
           <AvatarFallback className="bg-blue-600 text-white text-lg font-semibold">
             {getInitials(connection.name)}
