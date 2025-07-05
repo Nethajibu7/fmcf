@@ -14,6 +14,8 @@ import { PitchdeckVentureCard } from '@/components/dashboard/PitchdeckVentureCar
 import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConfessionModal } from '@/components/dashboard/ConfessionModal';
+import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
+import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface UserProfile {
@@ -36,14 +38,24 @@ interface PitchdeckSlide {
   created_at: string;
 }
 
+interface WeatherUpdate {
+  id: string;
+  venture_name: string;
+  caption: string;
+  weather_status: 'sunny' | 'cloudy' | 'stormy';
+  created_at: string;
+}
+
 const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [pitchdeckSlides, setPitchdeckSlides] = useState<PitchdeckSlide[]>([]);
+  const [weatherUpdates, setWeatherUpdates] = useState<WeatherUpdate[]>([]);
   const [loading, setLoading] = useState(true);
   const [profileProgress, setProfileProgress] = useState(65);
   const [createVentureModalOpen, setCreateVentureModalOpen] = useState(false);
   const [confessionModalOpen, setConfessionModalOpen] = useState(false);
+  const [weatherUpdateModalOpen, setWeatherUpdateModalOpen] = useState(false);
   const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
 
   const fetchPitchdeckSlides = async () => {
@@ -62,6 +74,27 @@ const FounderDashboard: React.FC = () => {
       }
 
       setPitchdeckSlides(data || []);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  const fetchWeatherUpdates = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('venture_weather_updates')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching weather updates:', error);
+        return;
+      }
+
+      setWeatherUpdates(data || []);
     } catch (error) {
       console.error('Error:', error);
     }
@@ -102,6 +135,7 @@ const FounderDashboard: React.FC = () => {
 
     fetchUserProfile();
     fetchPitchdeckSlides();
+    fetchWeatherUpdates();
   }, [user]);
 
   const handleSlideCreated = () => {
@@ -110,6 +144,10 @@ const FounderDashboard: React.FC = () => {
 
   const handleConfessionSubmitted = () => {
     setConfessionRefreshTrigger(prev => prev + 1);
+  };
+
+  const handleWeatherUpdatePosted = () => {
+    fetchWeatherUpdates();
   };
 
   if (loading) {
@@ -181,7 +219,10 @@ const FounderDashboard: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:100ms]">
+              <Card 
+                className="border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group animate-fade-in [animation-delay:100ms]"
+                onClick={() => setWeatherUpdateModalOpen(true)}
+              >
                 <CardContent className="p-4 md:p-6">
                   <div className="flex items-center space-x-3 md:space-x-4">
                     <div className="rounded-xl group-hover:transition-colors duration-200 group-hover:scale-105">
@@ -354,6 +395,26 @@ const FounderDashboard: React.FC = () => {
               </div>
             </div>
 
+            {/* Weather Updates Section */}
+            {weatherUpdates.length > 0 && (
+              <div className="mb-6 md:mb-8">
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">Weather Updates</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {weatherUpdates.map((update, index) => (
+                    <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                      <WeatherUpdateCard
+                        id={update.id}
+                        ventureName={update.venture_name}
+                        caption={update.caption}
+                        weatherStatus={update.weather_status}
+                        createdAt={update.created_at}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Pitchdeck Slides Grid */}
             {pitchdeckSlides.length > 0 && (
               <div className="mb-6 md:mb-8">
@@ -409,6 +470,13 @@ const FounderDashboard: React.FC = () => {
         open={createVentureModalOpen} 
         onOpenChange={setCreateVentureModalOpen} 
         onSlideCreated={handleSlideCreated}
+      />
+
+      {/* Weather Update Modal */}
+      <WeatherUpdateModal
+        open={weatherUpdateModalOpen}
+        onOpenChange={setWeatherUpdateModalOpen}
+        onUpdatePosted={handleWeatherUpdatePosted}
       />
 
       {/* Confession Modal */}

@@ -141,6 +141,36 @@ export type Database = {
         }
         Relationships: []
       }
+      venture_weather_updates: {
+        Row: {
+          caption: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+          venture_name: string
+          weather_status: string
+        }
+        Insert: {
+          caption: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+          venture_name: string
+          weather_status: string
+        }
+        Update: {
+          caption?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+          venture_name?: string
+          weather_status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
