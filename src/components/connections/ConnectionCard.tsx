@@ -54,7 +54,7 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
         </Badge>
       </div>
 
-      {/* Right Section: Name, Country, Bio */}
+      {/* Right Section: Info */}
       <div className="flex-1">
         <h3 className="font-semibold text-lg text-gray-900">
           {connection.name}
@@ -66,7 +66,7 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
           {connection.bio}
         </p>
 
-        {/* CTA Button */}
+        {/* Full-width Button */}
         <Button
           className={`w-full mb-4 ${connection.role === 'Co-Founder' ? 'bg-purple-600 hover:bg-purple-700' : ''}`}
           variant={getButtonVariant(connection.role)}
@@ -84,17 +84,17 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
           {getButtonText(connection.role)}
         </Button>
 
-        {/* Bottom Stats */}
-        <div className="flex items-center justify-between w-full pt-4 border-t border-gray-100">
-          <div className="flex items-center space-x-1 text-sm text-gray-600">
+        {/* Bottom Row: Ventures (left) | Connections (right) */}
+        <div className="flex justify-between items-center border-t border-gray-100 pt-4 text-sm text-gray-600">
+          <div className="flex items-center space-x-1">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="..." clipRule="evenodd" />
+              <path fillRule="evenodd" d="M4 4a2 2 0..." clipRule="evenodd" />
             </svg>
             <span>{connection.ventureCount} Ventures</span>
           </div>
-          <div className="flex items-center space-x-1 text-sm text-gray-600">
+          <div className="flex items-center space-x-1">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="..." />
+              <path d="M13 6a3 3 0 11-6 0..." />
             </svg>
             <span>{connection.connectionCount} Connections</span>
           </div>
@@ -103,5 +103,6 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
     </div>
   </CardContent>
 </Card>
+
   );
 };
