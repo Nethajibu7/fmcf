@@ -38,10 +38,10 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
   };
 
   return (
-    <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200 bg-white">
+      <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200 bg-white">
   <CardContent className="p-6">
     <div className="flex gap-4 items-start">
-      {/* Left Section: Avatar and Role */}
+      {/* Left: Avatar + Role */}
       <div className="flex flex-col items-center min-w-[100px]">
         <Avatar className="w-16 h-16 mb-3">
           <AvatarImage src={connection.profileImage} alt={connection.name} />
@@ -49,50 +49,36 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({ connection }) =>
             {getInitials(connection.name)}
           </AvatarFallback>
         </Avatar>
-        <Badge className={`px-3 py-1 text-xs font-medium ${getRoleBadgeColor(connection.role)}`}>
-          {connection.role}
-        </Badge>
+        <span className="text-sm font-medium text-gray-800">{connection.role}</span>
       </div>
 
-      {/* Right Section: Info */}
+      {/* Right: Info Section */}
       <div className="flex-1">
-        <h3 className="font-semibold text-lg text-gray-900">
-          {connection.name}
-        </h3>
-        <p className="text-sm text-gray-600 mb-1">
-          {connection.country}
-        </p>
-        <p className="text-sm text-gray-700 leading-relaxed mb-4">
+        <h3 className="font-semibold text-lg text-gray-900">{connection.name}</h3>
+        <p className="text-sm text-gray-600">{connection.country}</p>
+        <p className="text-sm text-gray-700 leading-relaxed mt-1 mb-4">
           {connection.bio}
         </p>
 
-        {/* Full-width Button */}
-        <Button
-          className={`w-full mb-4 ${connection.role === 'Co-Founder' ? 'bg-purple-600 hover:bg-purple-700' : ''}`}
-          variant={getButtonVariant(connection.role)}
+        {/* Full Width Button */}
+        <button
+          className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-full font-medium text-white bg-gradient-to-r from-black to-purple-800 hover:from-gray-800 hover:to-purple-700 transition-all border border-black"
         >
-          {connection.role === 'Co-Founder' && (
-            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-            </svg>
-          )}
-          {connection.role === 'Investor' && (
-            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385..." clipRule="evenodd" />
-            </svg>
-          )}
-          {getButtonText(connection.role)}
-        </Button>
+          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385..." clipRule="evenodd" />
+          </svg>
+          Connect for opportunity
+        </button>
 
-        {/* Bottom Row: Ventures (left) | Connections (right) */}
-        <div className="flex justify-between items-center border-t border-gray-100 pt-4 text-sm text-gray-600">
-          <div className="flex items-center space-x-1">
+        {/* Bottom Stats */}
+        <div className="flex justify-between items-center pt-4 text-sm text-gray-700">
+          <div className="flex items-center gap-1">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M4 4a2 2 0..." clipRule="evenodd" />
             </svg>
             <span>{connection.ventureCount} Ventures</span>
           </div>
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center gap-1">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M13 6a3 3 0 11-6 0..." />
             </svg>
