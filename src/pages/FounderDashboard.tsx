@@ -94,7 +94,13 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
-      setWeatherUpdates(data || []);
+      // Type assertion to ensure weather_status matches our expected union type
+      const typedWeatherUpdates: WeatherUpdate[] = (data || []).map(update => ({
+        ...update,
+        weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy'
+      }));
+
+      setWeatherUpdates(typedWeatherUpdates);
     } catch (error) {
       console.error('Error:', error);
     }
