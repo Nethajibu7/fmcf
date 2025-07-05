@@ -1,56 +1,15 @@
 
-import React, { useEffect, useState } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
+import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Mail, Bell } from 'lucide-react';
 
-interface UserProfile {
-  full_name: string;
-  role?: string;
+interface DashboardHeaderProps {
+  userName?: string;
 }
 
-export const DashboardHeader: React.FC = () => {
-  const { user } = useAuth();
-  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchUserProfile = async () => {
-      if (!user) return;
-
-      try {
-        const { data, error } = await supabase
-          .from('onboarding_data')
-          .select('full_name, role')
-          .eq('user_id', user.id)
-          .single();
-
-        if (error) {
-          console.error('Error fetching user profile:', error);
-          return;
-        }
-
-        if (data) {
-          setUserProfile(data);
-        }
-      } catch (error) {
-        console.error('Error:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUserProfile();
-  }, [user]);
-
-  const getFirstName = (fullName: string) => {
-    return fullName.split(' ')[0];
-  };
-
-  const displayName = userProfile?.full_name ? getFirstName(userProfile.full_name) : 'Friend';
-  const displayRole = userProfile?.role ? ` as ${userProfile.role}` : '';
+export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) => {
+  const displayName = userName || 'Friend';
 
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4">
@@ -73,7 +32,7 @@ export const DashboardHeader: React.FC = () => {
             Hello, {displayName}! 👋
           </h2>
           <p className="text-sm text-gray-600">
-            Welcome back{displayRole} and let's create something amazing today
+            Welcome back and let's create something amazing today
           </p>
         </div>
 
