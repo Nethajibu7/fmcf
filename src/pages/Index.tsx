@@ -6,6 +6,7 @@ import { DescriptionSection } from '@/components/DescriptionSection';
 import { FeaturesSection } from '@/components/FeaturesSection';
 import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { WhyChooseSection } from '@/components/WhyChooseSection';
+import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 import { useSignupModal } from '@/hooks/useSignupModal';
@@ -124,8 +125,18 @@ const Index: React.FC = () => {
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
+      <SignupSection />
       <CTASection />
       <Footer />
+      
+      {/* Global signup modal that can be triggered from header and hero */}
+      {!user && (
+        <SignupSection 
+          isModalOpen={isOpen} 
+          onModalOpenChange={closeModal} 
+          showTriggerButton={false} 
+        />
+      )}
     </div>
   );
 };
