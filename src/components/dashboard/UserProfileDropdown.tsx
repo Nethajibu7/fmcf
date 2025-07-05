@@ -112,29 +112,3 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
     </DropdownMenu>
   );
 };
-</DropdownMenuTrigger>
-
-<DropdownMenuContent 
-  align="end" 
-  className="w-48 bg-white border border-gray-200 shadow-lg rounded-lg"
-  sideOffset={5}
->
-  <DropdownMenuItem 
-    onClick={handleLogout}
-    className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
-  >
-    <LogOut className="w-4 h-4 mr-3" />
-    Log out
-  </DropdownMenuItem>
-  
-  <DropdownMenuItem 
-    onClick={handleSettings}
-    className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
-  >
-    <Settings className="w-4 h-4 mr-3" />
-    Settings
-  </DropdownMenuItem>
-</DropdownMenuContent>
-</DropdownMenu>
-);
-};
