@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
@@ -103,9 +104,12 @@ const Index: React.FC = () => {
                   </button>
                   <div className="flex gap-2 text-2xl text-white text-center tracking-[-1px] leading-[5] mt-12 max-md:mt-10">
                     <span className="font-normal">New to FMCF?</span>
-                    <a href="#join" className="font-semibold underline hover:opacity-80 transition-opacity">
+                    <button 
+                      onClick={openModal}
+                      className="font-semibold underline hover:opacity-80 transition-opacity"
+                    >
                       Join now
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -125,11 +129,10 @@ const Index: React.FC = () => {
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
-      <SignupSection />
       <CTASection />
       <Footer />
       
-      {/* Global signup modal that can be triggered from header and hero */}
+      {/* Hidden signup modal that can be triggered from header and "Join now" link */}
       {!user && (
         <SignupSection 
           isModalOpen={isOpen} 
