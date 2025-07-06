@@ -1,5 +1,4 @@
 
-
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -18,6 +17,14 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
   };
 
   const handleAuthClick = () => {
+    if (onSignupClick) {
+      onSignupClick();
+    } else {
+      navigate('/auth');
+    }
+  };
+
+  const handleJoinNowClick = () => {
     if (onSignupClick) {
       onSignupClick();
     } else {
@@ -71,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
           ) : (
             <div className="flex flex-col sm:flex-row items-center gap-2">
               <button 
-                onClick={openModal}
+                onClick={handleJoinNowClick}
                 className="rounded bg-[#1C1C1C] gap-2.5 text-[#F7F5F6] px-3 sm:px-4 py-2 text-xs sm:text-sm hover:bg-opacity-90 transition-all whitespace-nowrap order-2 sm:order-1"
               >
                 Join now
