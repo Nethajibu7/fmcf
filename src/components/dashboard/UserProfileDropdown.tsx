@@ -80,7 +80,9 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 min-w-0 text-left">
-              <p className="font-bold text-gray-900 truncate">{displayName}</p>
+              <p className="font-bold text-gray-900 truncate">
+                {displayName || 'User'}
+              </p>
               <p className="text-sm text-gray-500 truncate">{userRole}</p>
             </div>
             <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />

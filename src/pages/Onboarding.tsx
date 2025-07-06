@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -19,6 +18,7 @@ const Onboarding: React.FC = () => {
     phoneNumber: ''
   });
   const [checkingCompletion, setCheckingCompletion] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const { user, signOut } = useAuth();
   const { toast } = useToast();
@@ -72,11 +72,40 @@ const Onboarding: React.FC = () => {
     }));
   };
 
-  const handleConfirmDetails = () => {
-    if (!formData.fullName || !formData.email) {
+  const isValidEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const isValidPhoneNumber = (phone: string) => {
+    const phoneRegex = /^\+?[\d\s\-\(\)]{10,}$/;
+    return phoneRegex.test(phone.replace(/\s/g, ''));
+  };
+
+  const handleConfirmDetails = async () => {
+    // Validate all fields
+    if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
       toast({
-        title: "Missing Information",
-        description: "Please fill in your full name and email.",
+        title: "Invalid Full Name",
+        description: "Please enter a full name with at least 2 characters.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!formData.email || !isValidEmail(formData.email)) {
+      toast({
+        title: "Invalid Email",
+        description: "Please enter a valid email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!formData.phoneNumber || !isValidPhoneNumber(formData.phoneNumber)) {
+      toast({
+        title: "Invalid Phone Number",
+        description: "Please enter a valid phone number with at least 10 digits.",
         variant: "destructive",
       });
       return;
@@ -91,12 +120,51 @@ const Onboarding: React.FC = () => {
       return;
     }
 
-    // Pass the form data to role selection page via URL state
-    navigate('/role-selection', { 
-      state: { 
-        onboardingData: formData 
-      } 
-    });
+    setIsSubmitting(true);
+
+    try {
+      // Update the user's profile in Supabase profiles table
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .upsert({
+          id: user.id,
+          full_name: formData.fullName.trim(),
+          email: formData.email,
+        });
+
+      if (profileError) {
+        console.error('Error updating profile:', profileError);
+        toast({
+          title: "Profile Update Error",
+          description: "There was an issue updating your profile. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Pass the form data to role selection page via URL state
+      navigate('/role-selection', { 
+        state: { 
+          onboardingData: formData 
+        } 
+      });
+
+      toast({
+        title: "Details Confirmed! ✅",
+        description: "Your information has been saved successfully.",
+        variant: "default",
+      });
+
+    } catch (error) {
+      console.error('Error in handleConfirmDetails:', error);
+      toast({
+        title: "Unexpected Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleLogout = async () => {
@@ -192,7 +260,7 @@ const Onboarding: React.FC = () => {
           formData={formData}
           onInputChange={handleInputChange}
           onConfirmDetails={handleConfirmDetails}
-          isSubmitting={false}
+          isSubmitting={isSubmitting}
         />
 
         <OnboardingNavigation
