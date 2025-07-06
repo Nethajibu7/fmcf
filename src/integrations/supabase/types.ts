@@ -171,6 +171,57 @@ export type Database = {
         }
         Relationships: []
       }
+      ventures: {
+        Row: {
+          business_model: string[] | null
+          competitive_advantage: string | null
+          created_at: string
+          funding_stage: string | null
+          growth_strategy: string | null
+          id: string
+          industry: string | null
+          location: string | null
+          revenue_model: string | null
+          target_market: string | null
+          team_size: number | null
+          updated_at: string
+          user_id: string
+          venture_name: string
+        }
+        Insert: {
+          business_model?: string[] | null
+          competitive_advantage?: string | null
+          created_at?: string
+          funding_stage?: string | null
+          growth_strategy?: string | null
+          id?: string
+          industry?: string | null
+          location?: string | null
+          revenue_model?: string | null
+          target_market?: string | null
+          team_size?: number | null
+          updated_at?: string
+          user_id: string
+          venture_name: string
+        }
+        Update: {
+          business_model?: string[] | null
+          competitive_advantage?: string | null
+          created_at?: string
+          funding_stage?: string | null
+          growth_strategy?: string | null
+          id?: string
+          industry?: string | null
+          location?: string | null
+          revenue_model?: string | null
+          target_market?: string | null
+          team_size?: number | null
+          updated_at?: string
+          user_id?: string
+          venture_name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

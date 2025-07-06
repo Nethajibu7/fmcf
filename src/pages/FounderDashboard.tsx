@@ -148,6 +148,11 @@ const FounderDashboard: React.FC = () => {
     fetchPitchdeckSlides();
   };
 
+  const handleVentureCreated = () => {
+    // You can add logic here to fetch and display ventures if needed
+    console.log('Venture created successfully');
+  };
+
   const handleConfessionSubmitted = () => {
     setConfessionRefreshTrigger(prev => prev + 1);
   };
@@ -476,6 +481,7 @@ const FounderDashboard: React.FC = () => {
         open={createVentureModalOpen} 
         onOpenChange={setCreateVentureModalOpen} 
         onSlideCreated={handleSlideCreated}
+        onVentureCreated={handleVentureCreated}
       />
 
       {/* Weather Update Modal */}
