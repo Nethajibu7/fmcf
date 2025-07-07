@@ -16,6 +16,7 @@ import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
 import InvestorDashboard from "./pages/InvestorDashboard";
 import Connections from "./pages/Connections";
+import ProfileDetail from "./pages/ProfileDetail";
 import ProfileSettings from "./pages/ProfileSettings";
 import NotFound from "./pages/NotFound";
 
@@ -92,6 +93,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Connections />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/profile/:userId" 
+              element={
+                <ProtectedRoute>
+                  <ProfileDetail />
                 </ProtectedRoute>
               } 
             />

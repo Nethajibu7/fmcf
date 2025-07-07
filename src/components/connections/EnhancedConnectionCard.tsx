@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -30,6 +31,8 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   onConnect,
   onViewProfile
 }) => {
+  const navigate = useNavigate();
+
   const getInitials = (name: string) => {
     return name
       .split(' ')
@@ -66,8 +69,8 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   };
 
   const handleButtonClick = () => {
-    if (connection.connectionStatus === 'accepted' && onViewProfile) {
-      onViewProfile(connection.userId);
+    if (connection.connectionStatus === 'accepted') {
+      navigate(`/profile/${connection.userId}`);
     } else if (connection.connectionStatus === 'none') {
       onConnect(connection.userId);
     }
