@@ -17,6 +17,8 @@ interface Notification {
   is_read: boolean;
   created_at: string;
   related_user_id: string | null;
+  sender_name?: string;
+  sender_avatar?: string;
 }
 
 export const NotificationsList: React.FC = () => {
@@ -31,7 +33,10 @@ export const NotificationsList: React.FC = () => {
       
       const { data, error } = await supabase
         .from('notifications')
-        .select('*')
+        .select(`
+          *,
+          related_user:profiles!related_user_id(full_name, avatar_url)
+        `)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(10);
@@ -41,7 +46,11 @@ export const NotificationsList: React.FC = () => {
         return [];
       }
 
-      return data as Notification[];
+      return data.map(notification => ({
+        ...notification,
+        sender_name: notification.related_user?.full_name || 'Unknown User',
+        sender_avatar: notification.related_user?.avatar_url
+      })) as Notification[];
     },
     enabled: !!user,
   });
@@ -66,6 +75,19 @@ export const NotificationsList: React.FC = () => {
         .eq('id', notificationId);
 
       if (notificationError) throw notificationError;
+
+      // Create acceptance notification for the sender
+      const { error: acceptanceNotificationError } = await supabase
+        .from('notifications')
+        .insert({
+          user_id: relatedUserId,
+          type: 'connection_accepted',
+          title: 'Connection Accepted',
+          message: `${user.user_metadata?.full_name || user.email} accepted your connection request!`,
+          related_user_id: user.id
+        });
+
+      if (acceptanceNotificationError) throw acceptanceNotificationError;
 
       toast({
         title: "Connection Accepted! 🎉",
@@ -124,6 +146,15 @@ export const NotificationsList: React.FC = () => {
     }
   };
 
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -159,9 +190,18 @@ export const NotificationsList: React.FC = () => {
         <Card key={notification.id} className={`border-0 shadow-sm hover:shadow-md transition-shadow ${!notification.is_read ? 'bg-blue-50' : 'bg-white'}`}>
           <CardContent className="p-6">
             <div className="flex items-start space-x-4">
+              <Avatar className="w-12 h-12">
+                <AvatarImage src={notification.sender_avatar || undefined} />
+                <AvatarFallback className="bg-blue-500 text-white">
+                  {getInitials(notification.sender_name || 'U')}
+                </AvatarFallback>
+              </Avatar>
               <div className="flex-1">
                 <h3 className="font-semibold text-gray-900 mb-2">{notification.title}</h3>
-                <p className="text-gray-600 text-sm mb-3">{notification.message}</p>
+                <p className="text-gray-600 text-sm mb-3">
+                  <span className="font-medium">{notification.sender_name}</span>{' '}
+                  {notification.message.replace(notification.sender_name + ' ', '')}
+                </p>
                 
                 {notification.type === 'connection_request' && !notification.is_read && (
                   <div className="flex space-x-2">

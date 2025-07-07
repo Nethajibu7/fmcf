@@ -1,11 +1,11 @@
-
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, Mail, Bell } from 'lucide-react';
+import { Search, Mail } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery } from '@tanstack/react-query';
+import { NotificationDropdown } from '@/components/notifications/NotificationDropdown';
 
 interface DashboardHeaderProps {
   userName?: string;
@@ -152,14 +152,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
               2
             </span>
           </Button>
-          <Button variant="ghost" size="sm" className="relative">
-            <Bell className="h-5 w-5" />
-            {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-                {unreadCount > 9 ? '9+' : unreadCount}
-              </span>
-            )}
-          </Button>
+          <NotificationDropdown unreadCount={unreadCount} />
         </div>
       </div>
     </header>

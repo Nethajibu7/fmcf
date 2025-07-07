@@ -3,11 +3,11 @@ import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { ConnectionsHeader } from '@/components/connections/ConnectionsHeader';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
-import { ConnectionCard } from '@/components/connections/ConnectionCard';
+import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 interface Profile {
   id: string;
@@ -34,13 +34,11 @@ interface Connection {
 const Connections: React.FC = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Debug: Log authentication state
-  console.log('User authentication state:', { user: user?.id, isAuthenticated: !!user });
-
-  // Fetch profiles from Supabase with better error handling
+  // Fetch profiles from Supabase
   const { data: profiles, isLoading, error, refetch } = useQuery({
     queryKey: ['profiles'],
     queryFn: async () => {
@@ -115,8 +113,6 @@ const Connections: React.FC = () => {
     return connection;
   }) || [];
 
-  console.log('Final connections array:', connections);
-
   const handleConnect = async (connectionId: string) => {
     if (!user) {
       toast({
@@ -157,7 +153,7 @@ const Connections: React.FC = () => {
       });
 
       // Refetch connection statuses to update UI
-      refetch();
+      queryClient.invalidateQueries({ queryKey: ['connections'] });
     } catch (error) {
       console.error('Error sending connection request:', error);
       toast({
@@ -168,12 +164,19 @@ const Connections: React.FC = () => {
     }
   };
 
+  const handleViewProfile = (connectionId: string) => {
+    // Navigate to profile page or open profile modal
+    console.log('Viewing profile for user:', connectionId);
+    toast({
+      title: "Profile View",
+      description: "Profile viewing feature coming soon!",
+    });
+  };
+
   const filteredConnections = connections.filter(connection =>
     connection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     connection.bio.toLowerCase().includes(searchQuery.toLowerCase())
   );
-
-  console.log('Filtered connections for display:', filteredConnections);
 
   // Handle error state
   if (error) {
@@ -247,15 +250,6 @@ const Connections: React.FC = () => {
             onFilterChange={setActiveFilter}
           />
           
-          {/* Debug info - remove in production */}
-          <div className="mb-4 p-4 bg-blue-50 rounded-lg text-sm text-blue-800">
-            <p><strong>Debug Info:</strong></p>
-            <p>Total profiles fetched: {profiles?.length || 0}</p>
-            <p>Filtered connections: {filteredConnections.length}</p>
-            <p>User authenticated: {user ? 'Yes' : 'No'}</p>
-            <p>Loading: {isLoading ? 'Yes' : 'No'}</p>
-          </div>
-          
           {filteredConnections.length === 0 ? (
             <div className="text-center py-12">
               <h3 className="text-lg font-medium text-gray-900 mb-2">No connections found</h3>
@@ -269,10 +263,11 @@ const Connections: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
               {filteredConnections.map((connection) => (
-                <ConnectionCard
+                <EnhancedConnectionCard
                   key={connection.id}
                   connection={connection}
                   onConnect={handleConnect}
+                  onViewProfile={handleViewProfile}
                 />
               ))}
             </div>
