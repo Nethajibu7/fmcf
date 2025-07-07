@@ -276,7 +276,7 @@ const Questionnaire: React.FC = () => {
             Profile Complete!
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            Welcome to FindMyCoFounder. Redirecting to your dashboard...
+            Welcome to Find My CoFounder...
           </p>
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
         </div>
@@ -288,19 +288,19 @@ const Questionnaire: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30 py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
+        {/* <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">
             FindMy<span className="text-blue-600">CoFounder</span>
           </h1>
-          <h2 className="text-2xl font-semibold text-gray-800 mb-2">
-            Tell us more about yourself
-          </h2>
-          <p className="text-gray-600">
-            Help us match you with the right opportunities as a {selectedRole}
-          </p>
+        </div> */}
+        <div className="text-center mb-12">
+          <img 
+            src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
+            alt="FindMyCoFounder Logo"
+            className="h-8 md:h-10 w-auto mx-auto object-contain"
+          />
         </div>
-
-        {/* Progress Indicator */}
+         {/* Progress Indicator */}
         <div className="flex items-center justify-center mb-12 w-full max-w-3xl mx-auto">
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full text-sm font-semibold shadow-lg">
@@ -308,30 +308,30 @@ const Questionnaire: React.FC = () => {
             </div>
             <span className="ml-3 text-sm font-medium text-gray-600">Personal Info</span>
           </div>
-          
+
           <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-4"></div>
-          
+
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full text-sm font-semibold shadow-lg">
               <Check className="w-5 h-5" />
             </div>
             <span className="ml-3 text-sm font-medium text-gray-600">Role Selection</span>
           </div>
-          
+
           <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-4"></div>
-          
+
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
-              3
+              4
             </div>
             <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Answer Questions</span>
           </div>
-          
+
           <div className="flex-1 h-px bg-gray-300 mx-4"></div>
-          
+
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
-              4
+              5
             </div>
             <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
           </div>
