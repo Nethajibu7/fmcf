@@ -4,21 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Mail, Bell } from 'lucide-react';
 
-// interface DashboardHeaderProps {
-//   userName?: string;
-// }
-
-interface UserProfileDropdownProps {
-  displayName: string;
-  userRole: string;
+interface DashboardHeaderProps {
+  userName?: string;
 }
 
-// export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) => {
-export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
-  displayName,
-  userRole,
-  }) => {
-  // const displayName = userName || 'Friend';
+export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) => {
+  const displayName = userName || 'Friend';
 
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4">
