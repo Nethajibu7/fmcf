@@ -161,7 +161,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   return (
     <div className="fixed bottom-0 right-8 z-50 animate-slide-in-right">
-      <Card className="w-80 h-96 flex flex-col shadow-xl border-0">
+      <Card className="w-85 h-100 flex flex-col shadow-xl border-0">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b bg-white rounded-t-lg">
           <div className="flex items-center space-x-3">
