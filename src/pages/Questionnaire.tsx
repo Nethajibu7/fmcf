@@ -322,7 +322,7 @@ const Questionnaire: React.FC = () => {
           
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
-              3
+              4
             </div>
             <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Answer Questions</span>
           </div>
@@ -331,9 +331,9 @@ const Questionnaire: React.FC = () => {
           
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
-              4
+              5
             </div>
-            <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
+            <span className="ml-3 text-sm font-medium text-gray-500"></span>
           </div>
         </div>
 
