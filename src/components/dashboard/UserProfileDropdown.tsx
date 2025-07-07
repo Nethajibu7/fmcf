@@ -60,12 +60,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
   };
 
   const handleSettings = () => {
-    // Placeholder for settings functionality
-    toast({
-      title: "Settings",
-      description: "Settings page coming soon!",
-      variant: "default",
-    });
+    navigate('/settings/profile');
   };
 
   return (
@@ -96,19 +91,19 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
         sideOffset={5}
       >
         <DropdownMenuItem 
-          onClick={handleLogout}
-          className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
-        >
-          <LogOut className="w-4 h-4 mr-3" />
-          Log out
-        </DropdownMenuItem>
-        
-        <DropdownMenuItem 
           onClick={handleSettings}
           className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
         >
           <Settings className="w-4 h-4 mr-3" />
           Settings
+        </DropdownMenuItem>
+        
+        <DropdownMenuItem 
+          onClick={handleLogout}
+          className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+        >
+          <LogOut className="w-4 h-4 mr-3" />
+          Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

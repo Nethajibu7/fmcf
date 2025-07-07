@@ -1,0 +1,469 @@
+
+import React, { useState, useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Search, 
+  Globe, 
+  Eye, 
+  Plus, 
+  Star, 
+  MapPin, 
+  ArrowLeft,
+  Edit2
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+interface ProfileData {
+  full_name: string;
+  tagline: string;
+  looking_for: string;
+  venture_status: string[];
+  what_i_look_for: string[];
+  value_i_add: string[];
+  portfolio_highlights: Array<{ title: string; subtitle: string }>;
+  equity_expectations: string;
+  location_city: string;
+  remote_preference: string;
+  avatar_url?: string;
+}
+
+const ProfileSettings: React.FC = () => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [profileData, setProfileData] = useState<ProfileData>({
+    full_name: '',
+    tagline: '',
+    looking_for: '',
+    venture_status: [],
+    what_i_look_for: [],
+    value_i_add: [],
+    portfolio_highlights: [],
+    equity_expectations: '',
+    location_city: '',
+    remote_preference: '',
+    avatar_url: ''
+  });
+
+  useEffect(() => {
+    const fetchProfileData = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .single();
+
+        if (error && error.code !== 'PGRST116') {
+          console.error('Error fetching profile:', error);
+          return;
+        }
+
+        if (data) {
+          setProfileData({
+            full_name: data.full_name || '',
+            tagline: data.tagline || 'Your professional tagline',
+            looking_for: data.looking_for || '',
+            venture_status: data.venture_status || [],
+            what_i_look_for: data.what_i_look_for || [],
+            value_i_add: data.value_i_add || [],
+            portfolio_highlights: data.portfolio_highlights || [],
+            equity_expectations: data.equity_expectations || '',
+            location_city: data.location_city || '',
+            remote_preference: data.remote_preference || '',
+            avatar_url: data.avatar_url || ''
+          });
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfileData();
+  }, [user]);
+
+  const handleSave = async () => {
+    if (!user) return;
+
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .upsert({
+          id: user.id,
+          ...profileData,
+          updated_at: new Date().toISOString()
+        });
+
+      if (error) throw error;
+
+      toast({
+        title: "Profile Updated",
+        description: "Your profile has been successfully updated.",
+      });
+    } catch (error) {
+      console.error('Error saving profile:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update profile. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const addListItem = (field: keyof ProfileData, value: string) => {
+    if (!value.trim()) return;
+    
+    setProfileData(prev => ({
+      ...prev,
+      [field]: [...(prev[field] as string[]), value.trim()]
+    }));
+  };
+
+  const removeListItem = (field: keyof ProfileData, index: number) => {
+    setProfileData(prev => ({
+      ...prev,
+      [field]: (prev[field] as string[]).filter((_, i) => i !== index)
+    }));
+  };
+
+  const addPortfolioItem = (title: string, subtitle: string) => {
+    if (!title.trim()) return;
+    
+    setProfileData(prev => ({
+      ...prev,
+      portfolio_highlights: [...prev.portfolio_highlights, { title: title.trim(), subtitle: subtitle.trim() }]
+    }));
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center space-x-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/dashboard')}
+              className="flex items-center space-x-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Dashboard</span>
+            </Button>
+            <h1 className="text-2xl font-bold text-gray-900">Profile Settings</h1>
+          </div>
+          <Button onClick={handleSave} disabled={saving}>
+            {saving ? 'Saving...' : 'Save Changes'}
+          </Button>
+        </div>
+
+        {/* Profile Header Card */}
+        <Card className="mb-6 border-0 shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-start space-x-6">
+              <div className="relative">
+                <Avatar className="w-24 h-24">
+                  <AvatarImage src={profileData.avatar_url} alt={profileData.full_name} />
+                  <AvatarFallback className="bg-gradient-to-r from-orange-400 to-yellow-500 text-white text-2xl font-bold">
+                    {profileData.full_name.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full p-0"
+                >
+                  <Edit2 className="w-4 h-4" />
+                </Button>
+              </div>
+              <div className="flex-1 space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                  <Input
+                    value={profileData.full_name}
+                    onChange={(e) => setProfileData(prev => ({ ...prev, full_name: e.target.value }))}
+                    className="text-xl font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
+                  <Input
+                    value={profileData.tagline}
+                    onChange={(e) => setProfileData(prev => ({ ...prev, tagline: e.target.value }))}
+                    placeholder="Your professional tagline"
+                    className="text-gray-600"
+                  />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Looking For */}
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Search className="w-5 h-5 text-blue-600" />
+                <span>Looking For</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Textarea
+                value={profileData.looking_for}
+                onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
+                placeholder="Describe what you're looking for..."
+                className="min-h-[100px]"
+              />
+            </CardContent>
+          </Card>
+
+          {/* Current Venture Status */}
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Globe className="w-5 h-5 text-green-600" />
+                <span>Current Venture Status</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  {profileData.venture_status.map((status, index) => (
+                    <Badge key={index} variant="secondary" className="cursor-pointer" onClick={() => removeListItem('venture_status', index)}>
+                      {status} ×
+                    </Badge>
+                  ))}
+                </div>
+                <Input
+                  placeholder="Add location/status..."
+                  onKeyPress={(e) => {
+                    if (e.key === 'Enter') {
+                      addListItem('venture_status', e.currentTarget.value);
+                      e.currentTarget.value = '';
+                    }
+                  }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* What I Look For */}
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Eye className="w-5 h-5 text-purple-600" />
+                <span>What I Look For</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <ul className="space-y-2">
+                  {profileData.what_i_look_for.map((item, index) => (
+                    <li key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span className="text-sm">• {item}</span>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => removeListItem('what_i_look_for', index)}
+                        className="text-red-500 hover:text-red-700"
+                      >
+                        ×
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+                <Input
+                  placeholder="Add what you look for..."
+                  onKeyPress={(e) => {
+                    if (e.key === 'Enter') {
+                      addListItem('what_i_look_for', e.currentTarget.value);
+                      e.currentTarget.value = '';
+                    }
+                  }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Value I Add */}
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Plus className="w-5 h-5 text-orange-600" />
+                <span>Value I Add</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <ul className="space-y-2">
+                  {profileData.value_i_add.map((item, index) => (
+                    <li key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span className="text-sm">• {item}</span>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => removeListItem('value_i_add', index)}
+                        className="text-red-500 hover:text-red-700"
+                      >
+                        ×
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+                <Input
+                  placeholder="Add value you provide..."
+                  onKeyPress={(e) => {
+                    if (e.key === 'Enter') {
+                      addListItem('value_i_add', e.currentTarget.value);
+                      e.currentTarget.value = '';
+                    }
+                  }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Full-width cards */}
+        <div className="mt-6 space-y-6">
+          {/* Portfolio Highlights */}
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Star className="w-5 h-5 text-yellow-600" />
+                <span>Portfolio Highlights</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="grid gap-4">
+                  {profileData.portfolio_highlights.map((item, index) => (
+                    <div key={index} className="p-4 bg-gray-50 rounded-lg">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h4 className="font-semibold text-gray-900">{item.title}</h4>
+                          <p className="text-sm text-gray-600">{item.subtitle}</p>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setProfileData(prev => ({
+                            ...prev,
+                            portfolio_highlights: prev.portfolio_highlights.filter((_, i) => i !== index)
+                          }))}
+                          className="text-red-500 hover:text-red-700"
+                        >
+                          ×
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Input
+                    placeholder="Company/Project name"
+                    id="portfolio-title"
+                  />
+                  <Input
+                    placeholder="Description"
+                    id="portfolio-subtitle"
+                  />
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    const title = (document.getElementById('portfolio-title') as HTMLInputElement)?.value;
+                    const subtitle = (document.getElementById('portfolio-subtitle') as HTMLInputElement)?.value;
+                    if (title) {
+                      addPortfolioItem(title, subtitle);
+                      (document.getElementById('portfolio-title') as HTMLInputElement).value = '';
+                      (document.getElementById('portfolio-subtitle') as HTMLInputElement).value = '';
+                    }
+                  }}
+                  className="w-full"
+                >
+                  Add Portfolio Item
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Bottom row */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Equity Expectations */}
+            <Card className="border-0 shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg">Equity Expectations</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Input
+                  value={profileData.equity_expectations}
+                  onChange={(e) => setProfileData(prev => ({ ...prev, equity_expectations: e.target.value }))}
+                  placeholder="e.g., Open, based on stage and responsibilities"
+                />
+              </CardContent>
+            </Card>
+
+            {/* Location Flexibility */}
+            <Card className="border-0 shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center space-x-2 text-lg">
+                  <MapPin className="w-5 h-5 text-red-600" />
+                  <span>Location Flexibility</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Based in</label>
+                    <Input
+                      value={profileData.location_city}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, location_city: e.target.value }))}
+                      placeholder="e.g., Austin, TX"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Remote Work</label>
+                    <Input
+                      value={profileData.remote_preference}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, remote_preference: e.target.value }))}
+                      placeholder="e.g., Open to remote or hybrid teams"
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProfileSettings;
