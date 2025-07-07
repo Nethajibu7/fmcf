@@ -169,7 +169,7 @@ const RoleSelection: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30 relative overflow-hidden">
       {/* Background curved lines */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* <div className="absolute inset-0 overflow-hidden">
         <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" fill="none">
           <path 
             d="M-100,200 Q300,100 600,300 T1300,250" 
@@ -190,7 +190,7 @@ const RoleSelection: React.FC = () => {
             fill="none"
           />
         </svg>
-      </div>
+      </div> */}
 
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
         {/* Logo */}
