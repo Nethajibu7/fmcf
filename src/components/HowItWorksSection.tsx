@@ -128,24 +128,23 @@ export const HowItWorksSection: React.FC = () => {
         <h2 className="text-white text-4xl lg:text-5xl xl:text-6xl font-bold text-center tracking-tight leading-tight mb-16 lg:mb-24">
           How it works
         </h2>
-        
-        <div className="relative max-w-6xl mx-auto">
-          {/* Timeline Line - Hidden on mobile */}
+         <div className="relative max-w-6xl mx-auto">
+        {/* Timeline Line - Hidden on mobile */}
+        <div 
+          ref={timelineRef}
+          className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 max-lg:hidden"
+          style={{ height: '400px', top: '40px' }}
+        >
+          {/* Animated Blue Line */}
           <div 
-            ref={timelineRef}
-            className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 max-lg:hidden"
-            style={{ height: `${(steps.length - 1) * 160 + 80}px`, top: '40px' }}
-          >
-            {/* Animated Blue Line */}
-            <div 
-              className="absolute top-0 left-0 w-full bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-700 ease-out"
-              style={{ 
-                height: `${timelineProgress * 100}%`,
-                boxShadow: '0 0 20px rgba(59, 130, 246, 0.4)'
-              }}
-            />
-          </div>
-
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-700 ease-out"
+            style={{ 
+              height: `${timelineProgress * 100}%`,
+              boxShadow: '0 0 20px rgba(59, 130, 246, 0.4)'
+            }}
+          />
+        </div>
+      </div>
           {/* Steps */}
           <div className="relative z-10">
             {steps.map((step, index) => (
