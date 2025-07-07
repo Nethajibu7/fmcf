@@ -72,6 +72,24 @@ const ProfileSettings: React.FC = () => {
         }
 
         if (data) {
+          // Safely parse portfolio_highlights
+          let portfolioHighlights: Array<{ title: string; subtitle: string }> = [];
+          if (data.portfolio_highlights) {
+            try {
+              if (Array.isArray(data.portfolio_highlights)) {
+                portfolioHighlights = data.portfolio_highlights.filter(
+                  (item): item is { title: string; subtitle: string } =>
+                    typeof item === 'object' && 
+                    item !== null && 
+                    'title' in item && 
+                    'subtitle' in item
+                );
+              }
+            } catch (e) {
+              console.error('Error parsing portfolio highlights:', e);
+            }
+          }
+
           setProfileData({
             full_name: data.full_name || '',
             tagline: data.tagline || 'Your professional tagline',
@@ -79,7 +97,7 @@ const ProfileSettings: React.FC = () => {
             venture_status: data.venture_status || [],
             what_i_look_for: data.what_i_look_for || [],
             value_i_add: data.value_i_add || [],
-            portfolio_highlights: data.portfolio_highlights || [],
+            portfolio_highlights: portfolioHighlights,
             equity_expectations: data.equity_expectations || '',
             location_city: data.location_city || '',
             remote_preference: data.remote_preference || '',
