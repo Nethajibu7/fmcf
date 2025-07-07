@@ -92,7 +92,7 @@ const Connections: React.FC = () => {
       connectionCount: Math.floor(Math.random() * 500) + 50, // Mock data
       userId: profile.id,
       isConnected: connectionStatus?.status === 'accepted',
-      connectionStatus: connectionStatus?.status || 'none'
+      connectionStatus: (connectionStatus?.status as 'none' | 'pending' | 'accepted' | 'rejected') || 'none'
     };
   }) || [];
 
