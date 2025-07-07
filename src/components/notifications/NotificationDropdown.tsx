@@ -38,12 +38,9 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
     queryFn: async () => {
       if (!user) return [];
       
-      const { data, error } = await supabase
+      const { data: notificationsData, error } = await supabase
         .from('notifications')
-        .select(`
-          *,
-          related_user:profiles!related_user_id(full_name, avatar_url)
-        `)
+        .select('*')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(20);
@@ -53,11 +50,31 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
         return [];
       }
 
-      return data.map(notification => ({
-        ...notification,
-        sender_name: notification.related_user?.full_name || 'Unknown User',
-        sender_avatar: notification.related_user?.avatar_url
-      })) as Notification[];
+      // Fetch related user data separately
+      const notificationsWithSenders = await Promise.all(
+        notificationsData.map(async (notification) => {
+          if (notification.related_user_id) {
+            const { data: userData } = await supabase
+              .from('profiles')
+              .select('full_name, avatar_url')
+              .eq('id', notification.related_user_id)
+              .single();
+
+            return {
+              ...notification,
+              sender_name: userData?.full_name || 'Unknown User',
+              sender_avatar: userData?.avatar_url
+            };
+          }
+          return {
+            ...notification,
+            sender_name: 'Unknown User',
+            sender_avatar: null
+          };
+        })
+      );
+
+      return notificationsWithSenders as Notification[];
     },
     enabled: !!user && isOpen,
   });
@@ -177,6 +194,7 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
 
       // Mark notification as read
       const { error: notificationError } = await supabase
+        .from('notifications')
         .update({ is_read: true })
         .eq('id', notificationId);
 
