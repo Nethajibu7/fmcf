@@ -331,7 +331,7 @@ const Questionnaire: React.FC = () => {
           
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
-              4
+              5
             </div>
             <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
           </div>
