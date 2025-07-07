@@ -19,8 +19,8 @@ export const CTASection: React.FC = () => {
             Ready to <span style={{ color: 'rgba(247,245,246,1)' }}>take the leap?</span>
           </h2>
         </div>
-        <div className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl text-[#1C1C1C] font-medium tracking-tight sm:tracking-[-0.18px] leading-none mt-8 sm:mt-12 md:mt-16">
-          <button className="text-[#1C1C1C] rounded gap-2.5 bg-[#F7F5F6] px-6 sm:px-8 py-3 sm:py-4 hover:bg-opacity-90 transition-all min-w-[150px] sm:min-w-[180px]">
+        <div className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl text-[#1C1C1C] font-medium tracking-tight sm:tracking-[0px] leading-none mt-8 sm:mt-12 md:mt-12">
+          <button className="text-[#1C1C1C] rounded gap-2.5 bg-[#F7F5F6] px-6 sm:px-8 py-3 sm:py-4 hover:bg-opacity-90 transition-all min-w-[150px] sm:min-w-[100%]">
             Join now
           </button>
         </div>
