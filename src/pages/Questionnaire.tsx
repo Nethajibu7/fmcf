@@ -35,6 +35,7 @@ const Questionnaire: React.FC = () => {
   const state = location.state as LocationState;
   const { onboardingData, selectedRole } = state || {};
 
+  // Redirect if missing data
   React.useEffect(() => {
     if (!onboardingData || !selectedRole) {
       toast({
@@ -46,6 +47,7 @@ const Questionnaire: React.FC = () => {
     }
   }, [onboardingData, selectedRole, navigate, toast]);
 
+  // Dynamic questions based on role
   const getQuestionsForRole = (role: string) => {
     const baseQuestions = [
       {
@@ -225,13 +227,17 @@ const Questionnaire: React.FC = () => {
 
       if (error) throw error;
 
+      // Show success animation
       setShowSuccess(true);
+      
       toast({
         title: "Profile completed successfully!",
         description: "Welcome to FindMyCoFounder!",
       });
 
+      // Wait for success animation, then redirect
       setTimeout(() => {
+        // Route based on user role
         if (selectedRole === 'founder') {
           navigate('/founder/dashboard');
         } else if (selectedRole === 'co-founder') {
@@ -239,7 +245,7 @@ const Questionnaire: React.FC = () => {
         } else if (selectedRole === 'investor') {
           navigate('/investor/dashboard');
         } else {
-          navigate('/dashboard');
+          navigate('/dashboard'); // fallback for other roles
         }
       }, 2000);
 
@@ -254,8 +260,11 @@ const Questionnaire: React.FC = () => {
     }
   };
 
-  if (!onboardingData || !selectedRole) return null;
+  if (!onboardingData || !selectedRole) {
+    return null;
+  }
 
+  // Success screen
   if (showSuccess) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50/30 flex items-center justify-center px-4">
@@ -263,8 +272,12 @@ const Questionnaire: React.FC = () => {
           <div className="mb-8">
             <CheckCircle className="w-24 h-24 text-green-500 mx-auto animate-scale-in" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Profile Complete!</h1>
-          <p className="text-xl text-gray-600 mb-8">Welcome to FindMyCoFounder. Redirecting to your dashboard...</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Profile Complete!
+          </h1>
+          <p className="text-xl text-gray-600 mb-8">
+            Welcome to FindMyCoFounder. Redirecting to your dashboard...
+          </p>
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
         </div>
       </div>
@@ -274,12 +287,17 @@ const Questionnaire: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30 py-12 px-4">
       <div className="max-w-4xl mx-auto">
+        {/* Header */}
         <div className="text-center mb-12">
-          <img 
-            src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
-            alt="FindMyCoFounder Logo"
-            className="h-8 md:h-10 w-auto mx-auto object-contain"
-          />
+          <h1 className="text-4xl font-bold mb-4">
+            FindMy<span className="text-blue-600">CoFounder</span>
+          </h1>
+          <h2 className="text-2xl font-semibold text-gray-800 mb-2">
+            Tell us more about yourself
+          </h2>
+          <p className="text-gray-600">
+            Help us match you with the right opportunities as a {selectedRole}
+          </p>
         </div>
 
         {/* Progress Indicator */}
@@ -290,30 +308,30 @@ const Questionnaire: React.FC = () => {
             </div>
             <span className="ml-3 text-sm font-medium text-gray-600">Personal Info</span>
           </div>
-
+          
           <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-4"></div>
-
+          
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full text-sm font-semibold shadow-lg">
               <Check className="w-5 h-5" />
             </div>
             <span className="ml-3 text-sm font-medium text-gray-600">Role Selection</span>
           </div>
-
+          
           <div className="flex-1 h-px bg-gradient-to-r from-green-400 to-blue-400 mx-4"></div>
-
+          
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
-              4
+              3
             </div>
             <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Answer Questions</span>
           </div>
-
+          
           <div className="flex-1 h-px bg-gray-300 mx-4"></div>
-
+          
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-500 rounded-full text-sm font-semibold">
-              5
+              4
             </div>
             <span className="ml-3 text-sm font-medium text-gray-500">Dashboard</span>
           </div>
@@ -360,12 +378,15 @@ const Questionnaire: React.FC = () => {
                         <Checkbox
                           id={`${question.id}-${option}`}
                           checked={(answers[question.id] as string[] || []).includes(option)}
-                          onCheckedChange={(checked) =>
+                          onCheckedChange={(checked) => 
                             handleCheckboxChange(question.id, option, checked as boolean)
                           }
                           className="rounded-md"
                         />
-                        <Label htmlFor={`${question.id}-${option}`} className="text-gray-700 cursor-pointer flex-1">
+                        <Label 
+                          htmlFor={`${question.id}-${option}`}
+                          className="text-gray-700 cursor-pointer flex-1"
+                        >
                           {option}
                         </Label>
                       </div>
@@ -375,6 +396,7 @@ const Questionnaire: React.FC = () => {
               </div>
             ))}
 
+            {/* Submit Button */}
             <div className="pt-4">
               <Button
                 type="submit"
