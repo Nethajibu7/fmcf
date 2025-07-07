@@ -37,35 +37,51 @@ const Connections: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Fetch profiles from Supabase
-  const { data: profiles, isLoading, refetch } = useQuery({
+  // Debug: Log authentication state
+  console.log('User authentication state:', { user: user?.id, isAuthenticated: !!user });
+
+  // Fetch profiles from Supabase with better error handling
+  const { data: profiles, isLoading, error, refetch } = useQuery({
     queryKey: ['profiles'],
     queryFn: async () => {
+      console.log('Starting profiles fetch...');
+      
       const { data, error } = await supabase
         .from('profiles')
-        .select('*')
-        .neq('id', user?.id || ''); // Exclude current user
+        .select('*');
+
+      console.log('Profiles query result:', { data, error, count: data?.length });
 
       if (error) {
         console.error('Error fetching profiles:', error);
         throw error;
       }
 
-      return data as Profile[];
+      // Filter out current user if authenticated
+      const filteredData = data?.filter(profile => profile.id !== user?.id) || [];
+      console.log('Filtered profiles (excluding current user):', filteredData);
+
+      return filteredData as Profile[];
     },
-    enabled: !!user,
   });
 
   // Fetch connection statuses
   const { data: connectionStatuses } = useQuery({
     queryKey: ['connections', user?.id],
     queryFn: async () => {
-      if (!user) return [];
+      if (!user) {
+        console.log('No user, skipping connections fetch');
+        return [];
+      }
+      
+      console.log('Fetching connections for user:', user.id);
       
       const { data, error } = await supabase
         .from('connections')
         .select('recipient_id, status')
         .eq('requester_id', user.id);
+
+      console.log('Connections query result:', { data, error });
 
       if (error) {
         console.error('Error fetching connections:', error);
@@ -81,7 +97,7 @@ const Connections: React.FC = () => {
   const connections: Connection[] = profiles?.map(profile => {
     const connectionStatus = connectionStatuses?.find(conn => conn.recipient_id === profile.id);
     
-    return {
+    const connection = {
       id: profile.id,
       name: profile.full_name || profile.email || 'Unknown User',
       country: 'Unknown', // You might want to add this to profiles table
@@ -94,7 +110,12 @@ const Connections: React.FC = () => {
       isConnected: connectionStatus?.status === 'accepted',
       connectionStatus: (connectionStatus?.status as 'none' | 'pending' | 'accepted' | 'rejected') || 'none'
     };
+
+    console.log('Transformed connection:', connection);
+    return connection;
   }) || [];
+
+  console.log('Final connections array:', connections);
 
   const handleConnect = async (connectionId: string) => {
     if (!user) {
@@ -105,6 +126,8 @@ const Connections: React.FC = () => {
       });
       return;
     }
+
+    console.log('Attempting to connect with user:', connectionId);
 
     try {
       const { error } = await supabase
@@ -150,6 +173,38 @@ const Connections: React.FC = () => {
     connection.bio.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  console.log('Filtered connections for display:', filteredConnections);
+
+  // Handle error state
+  if (error) {
+    console.error('Query error:', error);
+    return (
+      <div className="min-h-screen bg-gray-100 flex">
+        <DashboardSidebar />
+        <div className="flex-1 flex flex-col">
+          <ConnectionsHeader 
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+          />
+          <main className="flex-1 p-6 overflow-y-auto">
+            <div className="text-center py-12">
+              <h3 className="text-lg font-medium text-red-600 mb-2">Error Loading Profiles</h3>
+              <p className="text-gray-500 mb-4">
+                {error?.message || 'Failed to load user profiles. Please try again.'}
+              </p>
+              <button 
+                onClick={() => refetch()}
+                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+              >
+                Retry
+              </button>
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-100 flex">
@@ -192,10 +247,24 @@ const Connections: React.FC = () => {
             onFilterChange={setActiveFilter}
           />
           
+          {/* Debug info - remove in production */}
+          <div className="mb-4 p-4 bg-blue-50 rounded-lg text-sm text-blue-800">
+            <p><strong>Debug Info:</strong></p>
+            <p>Total profiles fetched: {profiles?.length || 0}</p>
+            <p>Filtered connections: {filteredConnections.length}</p>
+            <p>User authenticated: {user ? 'Yes' : 'No'}</p>
+            <p>Loading: {isLoading ? 'Yes' : 'No'}</p>
+          </div>
+          
           {filteredConnections.length === 0 ? (
             <div className="text-center py-12">
               <h3 className="text-lg font-medium text-gray-900 mb-2">No connections found</h3>
-              <p className="text-gray-500">Try adjusting your search or check back later for new users.</p>
+              <p className="text-gray-500">
+                {profiles?.length === 0 
+                  ? "No user profiles found in the database. Try creating some user accounts first."
+                  : "Try adjusting your search or check back later for new users."
+                }
+              </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
