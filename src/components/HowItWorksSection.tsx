@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import { User, Users, Rocket } from 'lucide-react';
 
@@ -14,8 +15,7 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
   const isLeft = position === 'left';
   
   return (
-    // <div className={`flex items-center gap-8 lg:gap-16 mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
-    <div className={`flex items-center gap-[5.5rem] lg:gap-custom-gap mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
+    <div className={`flex items-center gap-[5.5rem] lg:gap-16 mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
       {/* Content */}
       <div className={`flex-1 max-w-sm xl:max-w-md ${isLeft ? 'text-right max-lg:text-center' : 'text-left max-lg:text-center'} transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : `opacity-0 translate-y-8`}`}>
         <h3 className="text-white text-2xl lg:text-3xl xl:text-[32px] font-bold leading-tight mb-4 tracking-tight">
@@ -128,23 +128,23 @@ export const HowItWorksSection: React.FC = () => {
         <h2 className="text-white text-4xl lg:text-5xl xl:text-6xl font-bold text-center tracking-tight leading-tight mb-16 lg:mb-24">
           How it works
         </h2>
-         <div className="relative max-w-6xl mx-auto">
-        {/* Timeline Line - Hidden on mobile */}
-        <div 
-          ref={timelineRef}
-          className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 max-lg:hidden"
-          style={{ height: '400px', top: '40px' }}
-        >
-          {/* Animated Blue Line */}
+        <div className="relative max-w-6xl mx-auto">
+          {/* Timeline Line - Hidden on mobile */}
           <div 
-            className="absolute top-0 left-0 w-full bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-700 ease-out"
-            style={{ 
-              height: `${timelineProgress * 100}%`,
-              boxShadow: '0 0 20px rgba(59, 130, 246, 0.4)'
-            }}
-          />
-        </div>
-      </div>
+            ref={timelineRef}
+            className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 max-lg:hidden"
+            style={{ height: '400px', top: '40px' }}
+          >
+            {/* Animated Blue Line */}
+            <div 
+              className="absolute top-0 left-0 w-full bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-700 ease-out"
+              style={{ 
+                height: `${timelineProgress * 100}%`,
+                boxShadow: '0 0 20px rgba(59, 130, 246, 0.4)'
+              }}
+            />
+          </div>
+          
           {/* Steps */}
           <div className="relative z-10">
             {steps.map((step, index) => (
