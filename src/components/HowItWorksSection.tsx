@@ -7,21 +7,21 @@ interface StepProps {
   title: string;
   description: string;
   position: 'left' | 'right';
-  isActive: boolean;
+  isVisible: boolean;
   stepNumber: number;
 }
 
-const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, isActive, stepNumber }) => {
+const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, isVisible, stepNumber }) => {
   const isLeft = position === 'left';
   
   return (
-    <div className={`flex items-center gap-12 mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-md:flex-col max-md:text-center max-md:gap-6`}>
+    <div className={`flex items-center gap-8 lg:gap-16 mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
       {/* Content */}
-      <div className={`flex-1 max-w-md ${isLeft ? 'text-right' : 'text-left'} max-md:text-center transition-all duration-700 ${isActive ? 'opacity-100 translate-x-0' : `opacity-0 ${isLeft ? 'translate-x-8' : '-translate-x-8'}`}`}>
-        <h3 className="text-[#F7F5F6] text-[28px] font-semibold leading-tight mb-3 max-md:text-2xl">
+      <div className={`flex-1 max-w-sm xl:max-w-md ${isLeft ? 'text-right max-lg:text-center' : 'text-left max-lg:text-center'} transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : `opacity-0 translate-y-8`}`}>
+        <h3 className="text-white text-2xl lg:text-3xl xl:text-[32px] font-bold leading-tight mb-4 tracking-tight">
           {title}
         </h3>
-        <p className="text-[#B0B0B0] text-base font-normal leading-6 max-md:text-sm">
+        <p className="text-gray-300 text-base lg:text-lg font-normal leading-relaxed tracking-wide">
           {description}
         </p>
       </div>
@@ -30,17 +30,17 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
       <div className="relative z-10 flex-shrink-0">
         <div 
           className={`
-            w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all duration-700 ease-out
-            ${isActive 
-              ? 'bg-[#246BFD] border-[#246BFD] scale-110 shadow-lg shadow-blue-500/30' 
-              : 'bg-[#2A2A2A] border-[#4A4A4A]'
+            w-16 h-16 lg:w-20 lg:h-20 rounded-full border-2 flex items-center justify-center transition-all duration-700 ease-out
+            ${isVisible 
+              ? 'bg-blue-600 border-blue-500 scale-100 shadow-xl shadow-blue-500/30' 
+              : 'bg-gray-800 border-gray-600 scale-95'
             }
           `}
         >
           <Icon 
-            size={20} 
-            className={`transition-all duration-500 ${
-              isActive ? 'text-white' : 'text-[#787878]'
+            size={24} 
+            className={`lg:w-7 lg:h-7 transition-all duration-500 ${
+              isVisible ? 'text-white' : 'text-gray-400'
             }`}
           />
         </div>
@@ -52,7 +52,7 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
 export const HowItWorksSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
-  const [activeStep, setActiveStep] = useState(-1);
+  const [visibleSteps, setVisibleSteps] = useState<boolean[]>([false, false, false]);
   const [timelineProgress, setTimelineProgress] = useState(0);
 
   const steps = [
@@ -87,8 +87,8 @@ export const HowItWorksSection: React.FC = () => {
       const windowHeight = window.innerHeight;
 
       // Calculate if section is in view
-      const sectionStart = sectionTop - windowHeight * 0.6;
-      const sectionEnd = sectionTop + sectionHeight - windowHeight * 0.4;
+      const sectionStart = sectionTop - windowHeight * 0.7;
+      const sectionEnd = sectionTop + sectionHeight - windowHeight * 0.3;
 
       if (scrollY >= sectionStart && scrollY <= sectionEnd) {
         // Calculate progress through the section (0 to 1)
@@ -97,21 +97,18 @@ export const HowItWorksSection: React.FC = () => {
         // Update timeline progress
         setTimelineProgress(progress);
         
-        // Update active step based on progress - more granular control
-        if (progress < 0.2) {
-          setActiveStep(-1);
-        } else if (progress < 0.5) {
-          setActiveStep(0);
-        } else if (progress < 0.8) {
-          setActiveStep(1);
-        } else {
-          setActiveStep(2);
-        }
+        // Update visible steps based on progress - more granular control
+        const newVisibleSteps = [false, false, false];
+        if (progress > 0.15) newVisibleSteps[0] = true;
+        if (progress > 0.45) newVisibleSteps[1] = true;
+        if (progress > 0.75) newVisibleSteps[2] = true;
+        
+        setVisibleSteps(newVisibleSteps);
       } else if (scrollY < sectionStart) {
-        setActiveStep(-1);
+        setVisibleSteps([false, false, false]);
         setTimelineProgress(0);
       } else if (scrollY > sectionEnd) {
-        setActiveStep(2);
+        setVisibleSteps([true, true, true]);
         setTimelineProgress(1);
       }
     };
@@ -125,42 +122,44 @@ export const HowItWorksSection: React.FC = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative flex w-full flex-col bg-[#0F0F0F] pt-24 pb-24 px-4 max-md:py-16"
+      className="relative flex w-full flex-col bg-gray-900 pt-20 pb-20 lg:pt-32 lg:pb-32 px-4 sm:px-6 lg:px-8"
     >
-      <h2 className="text-[#F7F5F6] text-[48px] font-semibold text-center tracking-[-2px] leading-tight mb-20 max-md:text-[32px] max-md:mb-12">
-        How it works
-      </h2>
-      
-      <div className="relative max-w-5xl mx-auto">
-        {/* Timeline Line */}
-        <div 
-          ref={timelineRef}
-          className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-[#2A2A2A] max-md:hidden"
-          style={{ height: `${(steps.length - 1) * 128 + 48}px`, top: '24px' }}
-        >
-          {/* Animated Blue Line */}
+      <div className="max-w-7xl mx-auto w-full">
+        <h2 className="text-white text-4xl lg:text-5xl xl:text-6xl font-bold text-center tracking-tight leading-tight mb-16 lg:mb-24">
+          How it works
+        </h2>
+        
+        <div className="relative max-w-6xl mx-auto">
+          {/* Timeline Line - Hidden on mobile */}
           <div 
-            className="absolute top-0 left-0 w-full bg-gradient-to-b from-[#246BFD] to-[#4F80FF] transition-all duration-500 ease-out"
-            style={{ 
-              height: `${timelineProgress * 100}%`,
-              boxShadow: '0 0 15px rgba(36, 107, 253, 0.4)'
-            }}
-          />
-        </div>
-
-        {/* Steps */}
-        <div className="relative z-10">
-          {steps.map((step, index) => (
-            <Step
-              key={index}
-              icon={step.icon}
-              title={step.title}
-              description={step.description}
-              position={step.position}
-              isActive={index <= activeStep}
-              stepNumber={index + 1}
+            ref={timelineRef}
+            className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 max-lg:hidden"
+            style={{ height: `${(steps.length - 1) * 160 + 80}px`, top: '40px' }}
+          >
+            {/* Animated Blue Line */}
+            <div 
+              className="absolute top-0 left-0 w-full bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-700 ease-out"
+              style={{ 
+                height: `${timelineProgress * 100}%`,
+                boxShadow: '0 0 20px rgba(59, 130, 246, 0.4)'
+              }}
             />
-          ))}
+          </div>
+
+          {/* Steps */}
+          <div className="relative z-10">
+            {steps.map((step, index) => (
+              <Step
+                key={index}
+                icon={step.icon}
+                title={step.title}
+                description={step.description}
+                position={step.position}
+                isVisible={visibleSteps[index]}
+                stepNumber={index + 1}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
