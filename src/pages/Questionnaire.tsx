@@ -322,7 +322,7 @@ const Questionnaire: React.FC = () => {
           
           <div className="flex items-center">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full text-sm font-semibold shadow-lg animate-pulse">
-              3
+              4
             </div>
             <span className="ml-3 text-sm font-medium text-blue-600 font-semibold">Answer Questions</span>
           </div>
