@@ -1,15 +1,73 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Mail, Bell } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 
 interface DashboardHeaderProps {
   userName?: string;
 }
 
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) => {
-  const displayName = userName || 'Friend';
+  const { user } = useAuth();
+  const [fullName, setFullName] = useState<string>('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserName = async () => {
+      if (!user) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        // First try to get the name from onboarding_data table
+        const { data: onboardingData, error: onboardingError } = await supabase
+          .from('onboarding_data')
+          .select('full_name')
+          .eq('user_id', user.id)
+          .single();
+
+        if (onboardingError && onboardingError.code !== 'PGRST116') {
+          console.error('Error fetching onboarding data:', onboardingError);
+        }
+
+        if (onboardingData?.full_name) {
+          setFullName(onboardingData.full_name);
+        } else {
+          // Fallback to profiles table or user metadata
+          const { data: profileData, error: profileError } = await supabase
+            .from('profiles')
+            .select('full_name')
+            .eq('id', user.id)
+            .single();
+
+          if (profileError && profileError.code !== 'PGRST116') {
+            console.error('Error fetching profile data:', profileError);
+          }
+
+          if (profileData?.full_name) {
+            setFullName(profileData.full_name);
+          } else if (user.user_metadata?.full_name) {
+            setFullName(user.user_metadata.full_name);
+          } else if (user.user_metadata?.name) {
+            setFullName(user.user_metadata.name);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching user name:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserName();
+  }, [user]);
+
+  // Use prop userName first, then fetched fullName, then fallback
+  const displayName = userName || fullName || 'Hey there!';
 
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4">
@@ -29,7 +87,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
         {/* Welcome Message */}
         <div className="flex-1 text-center">
           <h2 className="text-xl font-semibold text-gray-900">
-            Hello, {displayName}! 👋
+            Hello, {loading ? '...' : displayName}! 👋
           </h2>
           <p className="text-sm text-gray-600">
             Welcome back and let's create something amazing today
@@ -46,7 +104,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
           </Button>
           <Button variant="ghost" size="sm" className="relative">
             <Bell className="h-5 w-5" />
-            <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+            <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
               5
             </span>
           </Button>
