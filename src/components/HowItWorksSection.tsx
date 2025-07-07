@@ -14,7 +14,8 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
   const isLeft = position === 'left';
   
   return (
-    <div className={`flex items-center gap-8 lg:gap-16 mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
+    // <div className={`flex items-center gap-8 lg:gap-16 mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
+    <div className={`flex items-center gap-8 lg:gap-custom-gap mb-24 lg:mb-32 ${isLeft ? 'flex-row' : 'flex-row-reverse'} max-lg:flex-col max-lg:text-center max-lg:gap-6`}>
       {/* Content */}
       <div className={`flex-1 max-w-sm xl:max-w-md ${isLeft ? 'text-right max-lg:text-center' : 'text-left max-lg:text-center'} transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : `opacity-0 translate-y-8`}`}>
         <h3 className="text-white text-2xl lg:text-3xl xl:text-[32px] font-bold leading-tight mb-4 tracking-tight">
