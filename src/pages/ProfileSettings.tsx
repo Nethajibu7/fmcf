@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -7,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { ProfileImageUpload } from '@/components/ProfileImageUpload';
 import { 
   Search, 
   Globe, 
@@ -16,8 +15,7 @@ import {
   Plus, 
   Star, 
   MapPin, 
-  ArrowLeft,
-  Edit2
+  ArrowLeft
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -145,6 +143,13 @@ const ProfileSettings: React.FC = () => {
     }
   };
 
+  const handleImageUploadSuccess = (newAvatarUrl: string) => {
+    setProfileData(prev => ({
+      ...prev,
+      avatar_url: newAvatarUrl
+    }));
+  };
+
   const addListItem = (field: keyof ProfileData, value: string) => {
     if (!value.trim()) return;
     
@@ -204,21 +209,11 @@ const ProfileSettings: React.FC = () => {
         <Card className="mb-6 border-0 shadow-sm">
           <CardContent className="p-6">
             <div className="flex items-start space-x-6">
-              <div className="relative">
-                <Avatar className="w-24 h-24">
-                  <AvatarImage src={profileData.avatar_url} alt={profileData.full_name} />
-                  <AvatarFallback className="bg-gradient-to-r from-orange-400 to-yellow-500 text-white text-2xl font-bold">
-                    {profileData.full_name.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
-                  </AvatarFallback>
-                </Avatar>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full p-0"
-                >
-                  <Edit2 className="w-4 h-4" />
-                </Button>
-              </div>
+              <ProfileImageUpload
+                currentAvatarUrl={profileData.avatar_url}
+                fullName={profileData.full_name}
+                onUploadSuccess={handleImageUploadSuccess}
+              />
               <div className="flex-1 space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
