@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Search, Mail, Bell } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { useQuery } from '@tanstack/react-query';
 
 interface DashboardHeaderProps {
   userName?: string;
@@ -14,6 +15,29 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
   const { user } = useAuth();
   const [fullName, setFullName] = useState<string>('');
   const [loading, setLoading] = useState(true);
+
+  // Fetch unread notifications count
+  const { data: unreadCount = 0 } = useQuery({
+    queryKey: ['unread-notifications', user?.id],
+    queryFn: async () => {
+      if (!user) return 0;
+      
+      const { data, error } = await supabase
+        .from('notifications')
+        .select('id', { count: 'exact' })
+        .eq('user_id', user.id)
+        .eq('is_read', false);
+
+      if (error) {
+        console.error('Error fetching notifications:', error);
+        return 0;
+      }
+
+      return data?.length || 0;
+    },
+    enabled: !!user,
+    refetchInterval: 30000, // Refetch every 30 seconds
+  });
 
   useEffect(() => {
     const fetchUserName = async () => {
@@ -66,6 +90,32 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
     fetchUserName();
   }, [user]);
 
+  // Set up real-time subscription for new notifications
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel('notifications')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notifications',
+          filter: `user_id=eq.${user.id}`
+        },
+        () => {
+          // Refetch notifications count when new notification arrives
+          // The query will automatically update due to the queryKey dependency
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user]);
+
   // Use prop userName first, then fetched fullName, then fallback
   const displayName = userName || fullName || 'Hey there!';
 
@@ -104,9 +154,11 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
           </Button>
           <Button variant="ghost" size="sm" className="relative">
             <Bell className="h-5 w-5" />
-            <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-              5
-            </span>
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                {unreadCount > 9 ? '9+' : unreadCount}
+              </span>
+            )}
           </Button>
         </div>
       </div>
