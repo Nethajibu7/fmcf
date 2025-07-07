@@ -160,25 +160,52 @@ export type Database = {
           avatar_url: string | null
           created_at: string | null
           email: string | null
+          equity_expectations: string | null
           full_name: string | null
           id: string
+          location_city: string | null
+          looking_for: string | null
+          portfolio_highlights: Json | null
+          remote_preference: string | null
+          tagline: string | null
           updated_at: string | null
+          value_i_add: string[] | null
+          venture_status: string[] | null
+          what_i_look_for: string[] | null
         }
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
           email?: string | null
+          equity_expectations?: string | null
           full_name?: string | null
           id: string
+          location_city?: string | null
+          looking_for?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          tagline?: string | null
           updated_at?: string | null
+          value_i_add?: string[] | null
+          venture_status?: string[] | null
+          what_i_look_for?: string[] | null
         }
         Update: {
           avatar_url?: string | null
           created_at?: string | null
           email?: string | null
+          equity_expectations?: string | null
           full_name?: string | null
           id?: string
+          location_city?: string | null
+          looking_for?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          tagline?: string | null
           updated_at?: string | null
+          value_i_add?: string[] | null
+          venture_status?: string[] | null
+          what_i_look_for?: string[] | null
         }
         Relationships: []
       }
