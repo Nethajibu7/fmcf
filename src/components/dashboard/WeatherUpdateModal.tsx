@@ -216,7 +216,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
                   className={`
                     relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold
                     ${option.bgColor} ${option.hoverColor}
-                    ${isSelected ? 'ring-4 ring-blue-300 ring-offset-2' : ''}
+                    ${isSelected ? 'ring-4 ring-blue-500 ring-offset-2' : ''}
                   `}
                   onClick={() => setSelectedWeather(option.id as WeatherStatus)}
                 >
