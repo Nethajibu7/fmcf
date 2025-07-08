@@ -1,5 +1,3 @@
-
-
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
@@ -75,6 +73,10 @@ const Index: React.FC = () => {
     navigate('/auth');
   };
 
+  const handleJoinNow = () => {
+    navigate('/signin');
+  };
+
   return (
     <div className="bg-white overflow-hidden">
       <div className="bg-white w-full pb-0 max-md:pb-16">
@@ -109,7 +111,7 @@ const Index: React.FC = () => {
                   <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-lg sm:text-xl md:text-2xl text-white text-center tracking-tight sm:tracking-[-1px] leading-relaxed mt-8 sm:mt-10 md:mt-12">
                     <span className="font-normal">New to FMCF?</span>
                     <button 
-                      onClick={openModal}
+                      onClick={handleJoinNow}
                       className="font-semibold underline hover:opacity-80 transition-opacity"
                     >
                       Join now
