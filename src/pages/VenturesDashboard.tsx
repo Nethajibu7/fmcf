@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
+import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -137,10 +138,10 @@ const VenturesDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="flex-1 lg:ml-64">
+      {/* Main Content - White Background */}
+      <div className="flex-1 lg:ml-64 lg:mr-80 bg-white">
         {/* Header */}
-        <header className="bg-white border-b border-gray-200 px-6 py-4">
+        <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Search Bar */}
             <div className="flex-1 max-w-md">
@@ -179,129 +180,57 @@ const VenturesDashboard: React.FC = () => {
         </header>
 
         {/* Content Area */}
-        <div className="flex">
-          {/* Main Ventures Grid */}
-          <div className="flex-1 p-6">
-            <div className="grid grid-cols-2 gap-6">
-              {displayVentures.map((venture, index) => {
-                const weather = getWeatherStatus(venture.id);
-                return (
-                  <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
-                    <CardContent className="p-0">
-                      {/* Card Header with Logo */}
-                      <div className="relative bg-black rounded-t-2xl p-6 h-32 flex items-center justify-center">
-                        <div className="text-center">
-                          <div className="text-blue-400 text-2xl font-bold mb-2">Agroptima</div>
-                          <div className="flex items-center justify-center">
-                            <div className="w-12 h-1 bg-yellow-400 rounded"></div>
-                          </div>
-                        </div>
-                        {/* Weather Status Icon */}
-                        <div className="absolute top-4 right-4 bg-white rounded-full p-2">
-                          <span className="text-lg">{weather.icon}</span>
+        <div className="p-6">
+          <div className="grid grid-cols-2 gap-6">
+            {displayVentures.map((venture, index) => {
+              const weather = getWeatherStatus(venture.id);
+              return (
+                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
+                  <CardContent className="p-0">
+                    {/* Card Header with Logo */}
+                    <div className="relative bg-black rounded-t-2xl p-6 h-32 flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="text-blue-400 text-2xl font-bold mb-2">Agroptima</div>
+                        <div className="flex items-center justify-center">
+                          <div className="w-12 h-1 bg-yellow-400 rounded"></div>
                         </div>
                       </div>
+                      {/* Weather Status Icon */}
+                      <div className="absolute top-4 right-4 bg-white rounded-full p-2">
+                        <span className="text-lg">{weather.icon}</span>
+                      </div>
+                    </div>
+                    
+                    {/* Card Content */}
+                    <div className="p-6">
+                      <Badge className="bg-gray-100 text-gray-600 text-sm px-3 py-1 mb-3 border-0">
+                        {venture.category}
+                      </Badge>
                       
-                      {/* Card Content */}
-                      <div className="p-6">
-                        <Badge className="bg-gray-100 text-gray-600 text-sm px-3 py-1 mb-3 border-0">
-                          {venture.category}
-                        </Badge>
-                        
-                        <h3 className="font-semibold text-gray-900 mb-4">
-                          {venture.venture_name}
-                        </h3>
-                        
-                        <Button 
-                          onClick={() => handleViewVenture(venture.id)}
-                          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
-                        >
-                          View Venture
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Sidebar */}
-          <div className="w-80 p-6 space-y-6">
-            {/* Create New Venture */}
-            <Card className="bg-white rounded-2xl shadow-sm border-0">
-              <CardContent className="p-6">
-                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-3 font-medium flex items-center justify-center space-x-2">
-                  <Plus className="w-4 h-4" />
-                  <span>Create a new venture</span>
-                </Button>
-                <p className="text-sm text-gray-500 mt-2 text-center">
-                  Launch your innovative new venture
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Filter Section */}
-            <Card className="bg-white rounded-2xl shadow-sm border-0">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-2">
-                    <Filter className="w-4 h-4 text-gray-600" />
-                    <span className="font-medium text-gray-900">FILTER</span>
-                  </div>
-                  
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="outline" className="text-sm text-gray-600 border-gray-300">
-                        {sortBy}
-                        <ChevronDown className="w-4 h-4 ml-2" />
+                      <h3 className="font-semibold text-gray-900 mb-4">
+                        {venture.venture_name}
+                      </h3>
+                      
+                      <Button 
+                        onClick={() => handleViewVenture(venture.id)}
+                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
+                      >
+                        View Venture
                       </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => setSortBy('Most Relevant')}>
-                        Most Relevant
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setSortBy('Newest')}>
-                        Newest
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setSortBy('Oldest')}>
-                        Oldest
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
-                {/* Weather Status Filters */}
-                <div className="space-y-3">
-                  <Button
-                    variant={weatherFilter === 'sunny' ? 'default' : 'ghost'}
-                    className="w-full justify-start text-gray-700 hover:bg-gray-50"
-                    onClick={() => setWeatherFilter(weatherFilter === 'sunny' ? 'all' : 'sunny')}
-                  >
-                    <span className="mr-3">🌞</span>
-                    Going well
-                  </Button>
-                  
-                  <Button
-                    variant={weatherFilter === 'rainy' ? 'default' : 'ghost'}
-                    className="w-full justify-start text-gray-700 hover:bg-gray-50"
-                    onClick={() => setWeatherFilter(weatherFilter === 'rainy' ? 'all' : 'rainy')}
-                  >
-                    <span className="mr-3">🌧️</span>
-                    Facing challenges
-                  </Button>
-                  
-                  <Button
-                    variant={weatherFilter === 'cloudy' ? 'default' : 'ghost'}
-                    className="w-full justify-start text-gray-700 hover:bg-gray-50"
-                    onClick={() => setWeatherFilter(weatherFilter === 'cloudy' ? 'all' : 'cloudy')}
-                  >
-                    <span className="mr-3">☁️</span>
-                    Uncertain
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+      {/* Right Sidebar with #F7F5F6 Background */}
+      <div className="hidden lg:block">
+        <div className="fixed top-0 right-0 h-full w-80 bg-[#F7F5F6] border-l border-gray-200 shadow-sm z-20">
+          <div className="pt-16">
+            <FilterSidebar />
           </div>
         </div>
       </div>

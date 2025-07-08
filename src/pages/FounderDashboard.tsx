@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -183,15 +184,15 @@ const FounderDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div className="flex-1 lg:ml-64 lg:mr-64 flex flex-col min-h-screen">
+      {/* Main Content Area - White Background */}
+      <div className="flex-1 lg:ml-64 lg:mr-80 flex flex-col min-h-screen bg-white">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">
           <DashboardHeader userName={firstName} />
         </div>
 
         {/* Scrollable Content */}
-        <ScrollArea className="flex-1 bg-[#eff6ff] rounded-[20px]">
+        <ScrollArea className="flex-1">
           <main className="p-4 md:p-6 pb-20 lg:pb-6">
             {/* Founder-specific Action Cards Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
@@ -467,9 +468,9 @@ const FounderDashboard: React.FC = () => {
         </ScrollArea>
       </div>
 
-      {/* Fixed Right Filter Sidebar - Desktop Only */}
+      {/* Fixed Right Filter Sidebar - Enhanced with #F7F5F6 Background */}
       <div className="hidden lg:block">
-        <div className="fixed top-0 right-0 h-full w-64 bg-gray-50 border-l border-gray-200 shadow-sm z-20">
+        <div className="fixed top-0 right-0 h-full w-80 bg-[#F7F5F6] border-l border-gray-200 shadow-sm z-20">
           <div className="pt-16">
             <FilterSidebar />
           </div>
