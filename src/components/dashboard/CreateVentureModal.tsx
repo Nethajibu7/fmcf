@@ -51,7 +51,7 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
 
           <div className="space-y-4 pt-4 pb-2">
             {/* New Venture Creation Option */}
-            <Card 
+            {/* <Card 
               className="border-0 shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group bg-gradient-to-br from-green-50 to-emerald-50 hover:from-green-100 hover:to-emerald-100"
               onClick={handleNewVentureClick}
             >
@@ -70,7 +70,7 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </Card> */}
 
             {/* New Venture Card Option */}
             <Card 
