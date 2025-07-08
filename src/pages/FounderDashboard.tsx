@@ -185,7 +185,7 @@ const FounderDashboard: React.FC = () => {
       </div>
 
       {/* Main Content Area - White Background */}
-      <div className="flex-1 lg:ml-64 lg:mr-80 flex flex-col min-h-screen bg [#F7F5F6]">
+      <div className="flex-1 lg:ml-64 lg:mr-80 flex flex-col min-h-screen bg-[#F7F5F6]">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">
           <DashboardHeader userName={firstName} />
