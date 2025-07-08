@@ -133,7 +133,7 @@ export const HowItWorksSection: React.FC = () => {
           <div 
             ref={timelineRef}
             className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 max-lg:hidden"
-            style={{ height: '400px', top: '40px' }}
+            style={{ height: '510px', top: '40px' }}
           >
             {/* Animated Blue Line */}
             <div 
