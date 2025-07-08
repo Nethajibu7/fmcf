@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -53,7 +54,8 @@ const Onboarding: React.FC = () => {
         setFormData({
           fullName: user.user_metadata?.full_name || user.user_metadata?.name || '',
           email: user.email || '',
-          phoneNumber: ''
+          phoneNumber: '',
+          countryCode: '+1'
         });
       } catch (error) {
         console.error('Error checking onboarding completion:', error);
@@ -209,7 +211,8 @@ const Onboarding: React.FC = () => {
     setFormData({
       fullName: '',
       email: '',
-      phoneNumber: ''
+      phoneNumber: '',
+      countryCode: '+1'
     });
   };
 
