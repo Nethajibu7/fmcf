@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Sun, Cloud, CloudRain } from 'lucide-react';
+import { Sun, Cloud, CloudRain, X } from 'lucide-react';
 
 interface WeatherUpdateModalProps {
   open: boolean;
@@ -37,35 +37,29 @@ const weatherOptions = [
   {
     id: 'sunny',
     label: 'Sunny',
-    description: 'Going Well',
+    description: '(going well)',
     icon: Sun,
     emoji: '☀️',
-    bgColor: 'bg-yellow-50',
-    borderColor: 'border-yellow-200',
-    selectedBg: 'bg-yellow-100',
-    selectedBorder: 'border-yellow-300',
+    bgColor: 'bg-blue-500',
+    hoverColor: 'hover:bg-blue-600',
   },
   {
     id: 'cloudy',
     label: 'Cloudy',
-    description: 'Uncertain',
+    description: '(uncertain)',
     icon: Cloud,
     emoji: '☁️',
-    bgColor: 'bg-gray-50',
-    borderColor: 'border-gray-200',
-    selectedBg: 'bg-gray-100',
-    selectedBorder: 'border-gray-300',
+    bgColor: 'bg-slate-600',
+    hoverColor: 'hover:bg-slate-700',
   },
   {
     id: 'stormy',
     label: 'Stormy',
-    description: 'Challenging',
+    description: '(challenging)',
     icon: CloudRain,
     emoji: '⛈️',
-    bgColor: 'bg-blue-50',
-    borderColor: 'border-blue-200',
-    selectedBg: 'bg-blue-100',
-    selectedBorder: 'border-blue-300',
+    bgColor: 'bg-slate-800',
+    hoverColor: 'hover:bg-slate-900',
   },
 ];
 
@@ -169,22 +163,35 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md mx-auto mt-[10vh]">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-semibold text-gray-900">
-            Post Venture Weather Update
-          </DialogTitle>
-        </DialogHeader>
+      <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden">
+        {/* Header Image Section */}
+        <div className="relative">
+          <img 
+            src="/lovable-uploads/71e68ba9-9da5-4f5e-96e5-3b2520dd7cb5.png" 
+            alt="Progress Weather Report" 
+            className="w-full h-48 object-cover"
+          />
+          <button
+            onClick={() => onOpenChange(false)}
+            className="absolute top-4 right-4 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center transition-colors"
+          >
+            <X className="h-4 w-4 text-gray-600" />
+          </button>
+        </div>
 
-        <div className="space-y-6 py-4">
+        {/* Content Section */}
+        <div className="p-8 space-y-6">
+          <DialogHeader className="text-center pb-0">
+            <DialogTitle className="text-2xl font-bold text-gray-900">
+              Progress Weather Report
+            </DialogTitle>
+          </DialogHeader>
+
           {/* Venture Selection */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">
-              Select Venture
-            </label>
+          <div className="space-y-3">
             <Select value={selectedVenture} onValueChange={setSelectedVenture}>
-              <SelectTrigger>
-                <SelectValue placeholder="Choose a venture..." />
+              <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
+                <SelectValue placeholder="Select Venture" />
               </SelectTrigger>
               <SelectContent>
                 {ventures.map((venture) => (
@@ -202,67 +209,44 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
           </div>
 
           {/* Caption */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">
-              Caption
-            </label>
+          <div className="space-y-3">
             <Textarea
-              placeholder="Share what's happening with your venture..."
+              placeholder="Caption"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              className="min-h-[100px] resize-none"
+              className="min-h-[120px] rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg resize-none p-4"
             />
           </div>
 
-          {/* Weather Mood Cards */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">
-              How's your venture doing?
-            </label>
-            <div className="grid grid-cols-1 gap-3">
-              {weatherOptions.map((option) => {
-                const Icon = option.icon;
-                const isSelected = selectedWeather === option.id;
-                
-                return (
-                  <div
-                    key={option.id}
-                    className={`
-                      relative cursor-pointer rounded-lg border-2 p-4 transition-all duration-200
-                      ${isSelected 
-                        ? `${option.selectedBg} ${option.selectedBorder}` 
-                        : `${option.bgColor} ${option.borderColor} hover:${option.selectedBg}`
-                      }
-                    `}
-                    onClick={() => setSelectedWeather(option.id as WeatherStatus)}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <div className="text-2xl">{option.emoji}</div>
-                      <div className="flex-1">
-                        <div className="font-medium text-gray-900">
-                          {option.label}
-                        </div>
-                        <div className="text-sm text-gray-600">
-                          {option.description}
-                        </div>
-                      </div>
-                      {isSelected && (
-                        <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center">
-                          <div className="w-2 h-2 bg-white rounded-full"></div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+          {/* Weather Options */}
+          <div className="grid grid-cols-3 gap-4">
+            {weatherOptions.map((option) => {
+              const isSelected = selectedWeather === option.id;
+              
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`
+                    relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold
+                    ${option.bgColor} ${option.hoverColor}
+                    ${isSelected ? 'ring-4 ring-blue-300 ring-offset-2' : ''}
+                  `}
+                  onClick={() => setSelectedWeather(option.id as WeatherStatus)}
+                >
+                  <div className="text-3xl mb-2">{option.emoji}</div>
+                  <div className="text-lg font-bold">{option.label}</div>
+                  <div className="text-sm opacity-90">{option.description}</div>
+                </button>
+              );
+            })}
           </div>
 
           {/* Submit Button */}
           <Button 
             onClick={handleSubmit} 
             disabled={loading || !selectedVenture || !caption || !selectedWeather}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+            className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
           >
             {loading ? 'Posting...' : 'Post Update'}
           </Button>
