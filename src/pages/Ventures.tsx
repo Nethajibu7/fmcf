@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -116,6 +115,10 @@ const Ventures: React.FC = () => {
       default:
         return <Sun className="w-4 h-4 text-yellow-500" />;
     }
+  };
+
+  const handleViewVenture = (ventureId: string) => {
+    window.location.href = `/ventures/${ventureId}`;
   };
 
   const filteredVentures = pitchdeckSlides.filter(venture => {
@@ -266,9 +269,7 @@ const Ventures: React.FC = () => {
                           </h3>
                           <Button 
                             className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                            onClick={() => {
-                              console.log('View venture:', venture.id);
-                            }}
+                            onClick={() => handleViewVenture(venture.id)}
                           >
                             View Venture
                           </Button>
