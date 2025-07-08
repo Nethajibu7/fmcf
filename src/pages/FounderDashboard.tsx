@@ -468,13 +468,13 @@ const FounderDashboard: React.FC = () => {
       </div>
 
       {/* Fixed Right Filter Sidebar - Desktop Only */}
-      {/* <div className="hidden lg:block">
+      <div className="hidden lg:block">
         <div className="fixed top-0 right-0 h-full w-64 bg-gray-50 border-l border-gray-200 shadow-sm z-20">
           <div className="pt-16">
             <FilterSidebar />
           </div>
         </div>
-      </div> */}
+      </div>
 
       {/* Create Venture Modal */}
       <CreateVentureModal 
