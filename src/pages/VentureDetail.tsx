@@ -93,257 +93,268 @@ const VentureDetail: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
-        {/* Header with Hero Image */}
-        <div className="relative h-64 bg-gradient-to-r from-blue-600 to-purple-700 overflow-hidden">
-          {/* Background cityscape effect */}
-          <div className="absolute inset-0 bg-black/20"></div>
-          <div 
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1200 400\'%3E%3Cpath d=\'M0,400 L0,200 L100,180 L200,160 L300,140 L400,120 L500,100 L600,80 L700,100 L800,120 L900,140 L1000,160 L1100,180 L1200,200 L1200,400 Z\' fill=\'%23ffffff\' fill-opacity=\'0.1\'/%3E%3C/svg%3E")',
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: 'cover',
-              backgroundPosition: 'bottom'
-            }}
-          ></div>
+        {/* Hero Section with Farm Background */}
+        <div 
+          className="relative h-80 overflow-hidden"
+          style={{
+            backgroundImage: 'url("https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        >
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-black/30"></div>
           
           {/* Back button */}
           <div className="absolute top-6 left-6 z-10">
             <Button
               onClick={() => navigate('/ventures')}
               variant="ghost"
-              className="text-white hover:bg-white/20 border border-white/30"
+              className="text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Ventures
+              Back
             </Button>
           </div>
 
-          {/* Edit button */}
-          <div className="absolute top-6 right-6 z-10">
-            <Button className="bg-white/20 hover:bg-white/30 text-white border border-white/30">
-              <Edit2 className="w-4 h-4 mr-2" />
-              Edit Venture
-            </Button>
-          </div>
+          {/* Content Container */}
+          <div className="absolute bottom-0 left-0 right-0 p-8">
+            <div className="max-w-7xl mx-auto">
+              {/* Venture Info */}
+              <div className="flex items-center space-x-6 mb-8">
+                {/* Logo */}
+                <div className="w-24 h-24 rounded-full bg-black flex items-center justify-center flex-shrink-0 border-4 border-white/20">
+                  {venture.logo_url ? (
+                    <img 
+                      src={venture.logo_url} 
+                      alt={venture.venture_name}
+                      className="w-full h-full object-cover rounded-full"
+                    />
+                  ) : (
+                    <div className="text-center">
+                      <div className="text-blue-400 text-lg font-bold mb-1">Agroptima</div>
+                      <div className="w-8 h-1 bg-yellow-400 rounded mx-auto"></div>
+                    </div>
+                  )}
+                </div>
 
-          {/* Venture Info Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
-            <div className="flex items-center space-x-4">
-              {/* Logo */}
-              <div className="w-20 h-20 bg-green-500 rounded-2xl flex items-center justify-center flex-shrink-0">
-                {venture.logo_url ? (
-                  <img 
-                    src={venture.logo_url} 
-                    alt={venture.venture_name}
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
-                ) : (
-                  <span className="text-white text-2xl font-bold">
-                    {venture.venture_name.substring(0, 2).toUpperCase()}
-                  </span>
-                )}
+                {/* Venture Details */}
+                <div className="text-white">
+                  <Badge className="bg-blue-600 text-white mb-3 text-sm px-3 py-1">
+                    Agritech
+                  </Badge>
+                  <h1 className="text-4xl font-bold mb-2">Agroptima</h1>
+                  <p className="text-white/90 text-lg font-medium">Smart Roots. Stronger Harvests.</p>
+                </div>
+
+                {/* Edit Button */}
+                <div className="ml-auto">
+                  <Button className="bg-black/70 hover:bg-black/80 text-white border border-white/30 backdrop-blur-sm px-6 py-3 rounded-full">
+                    <Edit2 className="w-4 h-4 mr-2" />
+                    Edit Venture
+                  </Button>
+                </div>
               </div>
 
-              {/* Venture Details */}
-              <div className="text-white">
-                <Badge className="bg-blue-600 text-white mb-2 text-xs">
-                  {venture.category}
-                </Badge>
-                <h1 className="text-3xl font-bold mb-1">{venture.venture_name}</h1>
-                <p className="text-white/80 text-sm">Smart Roots. Stronger Harvests.</p>
+              {/* Funding Cards */}
+              <div className="flex space-x-4">
+                <Card className="bg-blue-600 text-white border-0 min-w-[220px] rounded-2xl shadow-lg">
+                  <CardContent className="p-6">
+                    <div className="text-white text-base font-medium leading-relaxed">
+                      <div>Raising $5M</div>
+                      <div>Series A to</div>
+                      <div>scale ops and</div>
+                      <div>enhance AI</div>
+                      <div>capabilities.</div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="bg-blue-700 text-white border-0 min-w-[160px] rounded-2xl shadow-lg">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-white/80 text-sm mb-2">Amount Raised:</div>
+                    <div className="text-3xl font-bold">$2.1M</div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-blue-600 text-white border-0 min-w-[220px] rounded-2xl shadow-lg">
+                  <CardContent className="p-6">
+                    <div className="text-white text-base font-medium leading-relaxed">
+                      <div>Raising $5M</div>
+                      <div>Series A to</div>
+                      <div>scale ops and</div>
+                      <div>enhance AI</div>
+                      <div>capabilities.</div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
-            </div>
-
-            {/* Funding Cards */}
-            <div className="flex space-x-4 mt-6">
-              <Card className="bg-blue-600 text-white border-0 min-w-[200px]">
-                <CardContent className="p-4">
-                  <div className="text-xs text-blue-200 mb-1">Raising $5M</div>
-                  <div className="text-xs text-blue-200 mb-1">Series A to</div>
-                  <div className="text-xs text-blue-200 mb-1">scale opsand</div>
-                  <div className="text-xs text-blue-200">enhance AI</div>
-                  <div className="text-xs text-blue-200">capabilities.</div>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-blue-700 text-white border-0 min-w-[120px]">
-                <CardContent className="p-4 text-center">
-                  <div className="text-xs text-blue-200 mb-1">Amount Raised:</div>
-                  <div className="text-2xl font-bold">$2.1M</div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-blue-600 text-white border-0 min-w-[200px]">
-                <CardContent className="p-4">
-                  <div className="text-xs text-blue-200 mb-1">Raising $5M</div>
-                  <div className="text-xs text-blue-200 mb-1">Series A to</div>
-                  <div className="text-xs text-blue-200 mb-1">scale opsand</div>
-                  <div className="text-xs text-blue-200 mb-1">enhance AI</div>
-                  <div className="text-xs text-blue-200">capabilities.</div>
-                </CardContent>
-              </Card>
             </div>
           </div>
         </div>
 
         {/* Content Area */}
-        <div className="p-6">
-          {/* Tabs */}
-          <Tabs defaultValue="overview" className="w-full">
-            <TabsList className="bg-gray-100 mb-6">
-              <TabsTrigger value="overview" className="flex items-center space-x-2">
-                <span>📊</span>
-                <span>Overview</span>
-              </TabsTrigger>
-              <TabsTrigger value="progress" className="flex items-center space-x-2">
-                <TrendingUp className="w-4 h-4" />
-                <span>Progress Trends</span>
-              </TabsTrigger>
-              <TabsTrigger value="metrics" className="flex items-center space-x-2">
-                <BarChart3 className="w-4 h-4" />
-                <span>Performance Metrics</span>
-              </TabsTrigger>
-            </TabsList>
+        <div className="bg-gray-50 p-8">
+          <div className="max-w-7xl mx-auto">
+            {/* Tabs */}
+            <Tabs defaultValue="overview" className="w-full">
+              <TabsList className="bg-white mb-8 p-1 rounded-xl shadow-sm border-0">
+                <TabsTrigger value="overview" className="flex items-center space-x-2 px-6 py-3 rounded-lg data-[state=active]:bg-blue-50 data-[state=active]:text-blue-600">
+                  <span className="text-lg">📊</span>
+                  <span className="font-medium">Overview</span>
+                </TabsTrigger>
+                <TabsTrigger value="progress" className="flex items-center space-x-2 px-6 py-3 rounded-lg data-[state=active]:bg-blue-50 data-[state=active]:text-blue-600">
+                  <TrendingUp className="w-5 h-5" />
+                  <span className="font-medium">Progress Trends</span>
+                </TabsTrigger>
+                <TabsTrigger value="metrics" className="flex items-center space-x-2 px-6 py-3 rounded-lg data-[state=active]:bg-blue-50 data-[state=active]:text-blue-600">
+                  <BarChart3 className="w-5 h-5" />
+                  <span className="font-medium">Performance Metrics</span>
+                </TabsTrigger>
+              </TabsList>
 
-            <TabsContent value="overview">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Problem & Solution */}
-                <div className="lg:col-span-2 space-y-6">
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-3 mb-4">
-                        <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                          <span className="text-blue-600 text-sm">💡</span>
+              <TabsContent value="overview">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  {/* Problem & Solution */}
+                  <div className="lg:col-span-2 space-y-8">
+                    <Card className="bg-white rounded-2xl shadow-sm border-0">
+                      <CardContent className="p-8">
+                        <div className="flex items-start space-x-4 mb-8">
+                          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span className="text-blue-600 text-lg">ℹ️</span>
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-gray-900 text-lg mb-3">Problem:</h3>
+                            <p className="text-gray-700 leading-relaxed">
+                              Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <h3 className="font-semibold text-gray-900 mb-2">Problem:</h3>
-                          <p className="text-gray-700 text-sm leading-relaxed">
-                            Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.
-                          </p>
-                        </div>
-                      </div>
 
-                      <div className="flex items-start space-x-3">
-                        <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                          <span className="text-green-600 text-sm">✅</span>
+                        <div className="flex items-start space-x-4">
+                          <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span className="text-green-600 text-lg">✅</span>
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-gray-900 text-lg mb-3">Solution</h3>
+                            <p className="text-gray-700 leading-relaxed">
+                              Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <h3 className="font-semibold text-gray-900 mb-2">Solution:</h3>
-                          <p className="text-gray-700 text-sm leading-relaxed">
-                            Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.
-                          </p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                      </CardContent>
+                    </Card>
 
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-3">
-                        <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                          <span className="text-purple-600 text-sm">🎯</span>
+                    <Card className="bg-white rounded-2xl shadow-sm border-0">
+                      <CardContent className="p-8">
+                        <div className="flex items-start space-x-4">
+                          <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span className="text-purple-600 text-lg">🎯</span>
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-gray-900 text-lg mb-4">Market Opportunity</h3>
+                            <ul className="text-gray-700 space-y-3 leading-relaxed">
+                              <li>• <strong>Target Market:</strong> Small and mid-sized farms in North America, LATAM, and East Africa.</li>
+                              <li>• <strong>TAM (Total Addressable Market):</strong> $80B globally in precision agriculture.</li>
+                              <li>• <strong>Growth Potential:</strong> 12.5% CAGR in AgTech sector (2024-2030).</li>
+                              <li>• <strong>Initial Beachhead Market:</strong> 500,000 farms in the U.S. Midwest and Kenya's agricultural regions.</li>
+                            </ul>
+                          </div>
                         </div>
-                        <div>
-                          <h3 className="font-semibold text-gray-900 mb-3">Market Opportunity</h3>
-                          <ul className="text-gray-700 text-sm space-y-2">
-                            <li>• <strong>Target Market:</strong> Small and mid-sized farms in North America, LATAM, and East Africa.</li>
-                            <li>• <strong>TAM (Total Addressable Market):</strong> $80B globally in precision agriculture.</li>
-                            <li>• <strong>Growth Potential:</strong> 12.5% CAGR in AgTech sector (2024-2030).</li>
-                            <li>• <strong>Initial Beachhead Market:</strong> 500,000 farms in the U.S. Midwest and Kenya's agricultural regions.</li>
-                          </ul>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Right Sidebar Stats */}
+                  <div className="space-y-8">
+                    <Card className="bg-white rounded-2xl shadow-sm border-0">
+                      <CardContent className="p-8">
+                        <h3 className="font-bold text-gray-900 text-lg mb-6 text-center">
+                          1,200+ paying farms onboarded across the U.S.
+                        </h3>
+                        
+                        {/* Bar Chart */}
+                        <div className="space-y-4 mb-8">
+                          <div className="flex items-end justify-between h-32 bg-gray-50 rounded-xl p-4">
+                            <div className="flex flex-col items-center">
+                              <div className="w-6 bg-blue-500 rounded-t" style={{ height: '60%' }}></div>
+                              <span className="text-xs text-gray-500 mt-2">Dec2</span>
+                            </div>
+                            <div className="flex flex-col items-center">
+                              <div className="w-6 bg-blue-600 rounded-t" style={{ height: '80%' }}></div>
+                              <span className="text-xs text-gray-500 mt-2">Dec3</span>
+                            </div>
+                            <div className="flex flex-col items-center">
+                              <div className="w-6 bg-blue-500 rounded-t" style={{ height: '70%' }}></div>
+                              <span className="text-xs text-gray-500 mt-2">Dec4</span>
+                            </div>
+                            <div className="flex flex-col items-center">
+                              <div className="w-6 bg-blue-400 rounded-t" style={{ height: '50%' }}></div>
+                              <span className="text-xs text-gray-500 mt-2">Dec5</span>
+                            </div>
+                            <div className="flex flex-col items-center">
+                              <div className="w-6 bg-blue-600 rounded-t" style={{ height: '90%' }}></div>
+                              <span className="text-xs text-gray-500 mt-2">Dec6</span>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+
+                        <div className="text-center mb-8">
+                          <p className="font-semibold text-gray-900">70% customer retention rate.</p>
+                        </div>
+
+                        {/* Circle Chart */}
+                        <div className="text-center">
+                          <div className="relative w-24 h-24 mx-auto mb-4">
+                            <svg className="w-24 h-24 transform -rotate-90">
+                              <circle
+                                cx="48"
+                                cy="48"
+                                r="40"
+                                stroke="#e5e7eb"
+                                strokeWidth="8"
+                                fill="none"
+                              />
+                              <circle
+                                cx="48"
+                                cy="48"
+                                r="40"
+                                stroke="#6366f1"
+                                strokeWidth="8"
+                                fill="none"
+                                strokeDasharray={`${2 * Math.PI * 40 * 0.7} ${2 * Math.PI * 40}`}
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <span className="text-2xl font-bold text-gray-900">70%</span>
+                            </div>
+                          </div>
+                          <p className="font-semibold text-gray-900">Avg. yield increase of 22% reported</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
                 </div>
+              </TabsContent>
 
-                {/* Right Sidebar Stats */}
-                <div className="space-y-6">
-                  <Card>
-                    <CardContent className="p-6">
-                      <h3 className="font-semibold text-gray-900 mb-4 text-center">
-                        1,200+ paying farms onboarded across the U.S.
-                      </h3>
-                      
-                      {/* Bar Chart */}
-                      <div className="space-y-3 mb-6">
-                        <div className="flex items-end justify-between h-32">
-                          <div className="flex flex-col items-center">
-                            <div className="w-8 bg-blue-500 rounded-t" style={{ height: '60%' }}></div>
-                            <span className="text-xs text-gray-500 mt-1">Dec 2</span>
-                          </div>
-                          <div className="flex flex-col items-center">
-                            <div className="w-8 bg-blue-600 rounded-t" style={{ height: '80%' }}></div>
-                            <span className="text-xs text-gray-500 mt-1">Dec 3</span>
-                          </div>
-                          <div className="flex flex-col items-center">
-                            <div className="w-8 bg-blue-500 rounded-t" style={{ height: '70%' }}></div>
-                            <span className="text-xs text-gray-500 mt-1">Dec 4</span>
-                          </div>
-                          <div className="flex flex-col items-center">
-                            <div className="w-8 bg-blue-400 rounded-t" style={{ height: '50%' }}></div>
-                            <span className="text-xs text-gray-500 mt-1">Dec 5</span>
-                          </div>
-                          <div className="flex flex-col items-center">
-                            <div className="w-8 bg-blue-600 rounded-t" style={{ height: '90%' }}></div>
-                            <span className="text-xs text-gray-500 mt-1">Dec 6</span>
-                          </div>
-                        </div>
-                        <p className="text-sm font-medium text-center">70% customer retention rate.</p>
-                      </div>
-
-                      {/* Circle Chart */}
-                      <div className="text-center">
-                        <div className="relative w-24 h-24 mx-auto mb-3">
-                          <svg className="w-24 h-24 transform -rotate-90">
-                            <circle
-                              cx="48"
-                              cy="48"
-                              r="40"
-                              stroke="#e5e7eb"
-                              strokeWidth="8"
-                              fill="none"
-                            />
-                            <circle
-                              cx="48"
-                              cy="48"
-                              r="40"
-                              stroke="#6366f1"
-                              strokeWidth="8"
-                              fill="none"
-                              strokeDasharray={`${2 * Math.PI * 40 * 0.7} ${2 * Math.PI * 40}`}
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-2xl font-bold text-gray-900">70%</span>
-                          </div>
-                        </div>
-                        <p className="text-sm font-medium">Avg. yield increase of 22% reported</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+              <TabsContent value="progress">
+                <div className="text-center py-16">
+                  <TrendingUp className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">Progress Trends</h3>
+                  <p className="text-gray-600">Progress tracking and analytics coming soon.</p>
                 </div>
-              </div>
-            </TabsContent>
+              </TabsContent>
 
-            <TabsContent value="progress">
-              <div className="text-center py-12">
-                <TrendingUp className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Progress Trends</h3>
-                <p className="text-gray-600">Progress tracking and analytics coming soon.</p>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="metrics">
-              <div className="text-center py-12">
-                <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Performance Metrics</h3>
-                <p className="text-gray-600">Detailed performance metrics and KPIs coming soon.</p>
-              </div>
-            </TabsContent>
-          </Tabs>
+              <TabsContent value="metrics">
+                <div className="text-center py-16">
+                  <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">Performance Metrics</h3>
+                  <p className="text-gray-600">Detailed performance metrics and KPIs coming soon.</p>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </div>
         </div>
       </div>
     </div>
