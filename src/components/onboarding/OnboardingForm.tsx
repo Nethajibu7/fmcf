@@ -144,7 +144,7 @@ const countryCodes = [
         
         {/* Phone Number Section */}
         <div>
-          <div className="text-sm font-medium text-gray-700 mb-2">Phone Number</div>
+          <div className="text-sm font-medium text-gray-700 mb-2"></div>
           <div className={`flex border rounded-lg shadow-sm bg-white transition-colors ${
             getFieldError('phoneNumber') 
               ? 'border-red-300 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500' 
@@ -187,7 +187,7 @@ const countryCodes = [
             <Input
               name="phoneNumber"
               type="tel"
-              placeholder="111 111 1111"
+              placeholder="Phone Number"
               value={formData.phoneNumber}
               onChange={onInputChange}
               disabled={isSubmitting}
