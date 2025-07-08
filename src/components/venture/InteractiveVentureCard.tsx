@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Edit2, TrendingUp, BarChart3, Check, X } from 'lucide-react';
+import { Edit2, TrendingUp, BarChart3, Check, X, Settings } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -25,9 +25,19 @@ interface InteractiveVentureCardProps {
 }
 
 const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture, onSave }) => {
+  const [isEditMode, setIsEditMode] = useState(false);
   const [editingField, setEditingField] = useState<string | null>(null);
   const [editData, setEditData] = useState<VentureData>(venture);
   const [hasChanges, setHasChanges] = useState(false);
+
+  const handleEditModeToggle = () => {
+    setIsEditMode(!isEditMode);
+    if (!isEditMode) {
+      setEditData(venture);
+      setHasChanges(false);
+      setEditingField(null);
+    }
+  };
 
   const handleEdit = (field: string) => {
     setEditingField(field);
@@ -46,11 +56,14 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
   const handleSaveChanges = () => {
     onSave(editData);
     setHasChanges(false);
+    setIsEditMode(false);
   };
 
   const handleCancelChanges = () => {
     setEditData(venture);
     setHasChanges(false);
+    setIsEditMode(false);
+    setEditingField(null);
   };
 
   const handleInputChange = (field: string, value: string) => {
@@ -74,6 +87,19 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
         {/* Content Container */}
         <div className="absolute bottom-0 left-0 right-0 p-8">
           <div className="max-w-7xl mx-auto">
+            {/* Initial Edit Button - Only shown when not in edit mode */}
+            {!isEditMode && (
+              <div className="absolute top-6 right-6 z-10">
+                <Button
+                  onClick={handleEditModeToggle}
+                  className="bg-black/70 hover:bg-black/80 text-white rounded-full px-6 py-3 shadow-lg transition-all duration-300 hover:shadow-xl"
+                >
+                  <Settings className="w-4 h-4 mr-2" />
+                  Edit Venture
+                </Button>
+              </div>
+            )}
+
             {/* Venture Info */}
             <div className="flex items-center space-x-6 mb-8">
               {/* Logo */}
@@ -96,7 +122,7 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
               <div className="text-white">
                 <div className="flex items-center gap-2 mb-3">
                   <Badge className="bg-blue-600 text-white text-sm px-3 py-1">
-                    {editingField === 'category' ? (
+                    {editingField === 'category' && isEditMode ? (
                       <div className="flex items-center gap-2">
                         <Input
                           value={editData.category}
@@ -124,17 +150,19 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                     ) : (
                       <div className="flex items-center gap-2">
                         {editData.category}
-                        <Edit2 
-                          className="w-3 h-3 cursor-pointer opacity-70 hover:opacity-100" 
-                          onClick={() => handleEdit('category')}
-                        />
+                        {isEditMode && (
+                          <Edit2 
+                            className="w-3 h-3 cursor-pointer opacity-70 hover:opacity-100 transition-opacity" 
+                            onClick={() => handleEdit('category')}
+                          />
+                        )}
                       </div>
                     )}
                   </Badge>
                 </div>
                 
                 <div className="flex items-center gap-2 mb-2">
-                  {editingField === 'venture_name' ? (
+                  {editingField === 'venture_name' && isEditMode ? (
                     <div className="flex items-center gap-2">
                       <Input
                         value={editData.venture_name}
@@ -160,18 +188,20 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                       </Button>
                     </div>
                   ) : (
-                    <>
+                    <div className="flex items-center gap-2">
                       <h1 className="text-4xl font-bold">{editData.venture_name}</h1>
-                      <Edit2 
-                        className="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 ml-2" 
-                        onClick={() => handleEdit('venture_name')}
-                      />
-                    </>
+                      {isEditMode && (
+                        <Edit2 
+                          className="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 ml-2 transition-opacity" 
+                          onClick={() => handleEdit('venture_name')}
+                        />
+                      )}
+                    </div>
                   )}
                 </div>
                 
                 <div className="flex items-center gap-2">
-                  {editingField === 'description' ? (
+                  {editingField === 'description' && isEditMode ? (
                     <div className="flex items-center gap-2">
                       <Input
                         value={editData.description}
@@ -197,13 +227,15 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                       </Button>
                     </div>
                   ) : (
-                    <>
+                    <div className="flex items-center gap-2">
                       <p className="text-white/90 text-lg font-medium">{editData.description}</p>
-                      <Edit2 
-                        className="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100" 
-                        onClick={() => handleEdit('description')}
-                      />
-                    </>
+                      {isEditMode && (
+                        <Edit2 
+                          className="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity" 
+                          onClick={() => handleEdit('description')}
+                        />
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
@@ -211,18 +243,44 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
 
             {/* Funding Cards */}
             <div className="flex space-x-4">
-              <Card className="bg-blue-600 text-white border-0 min-w-[220px] rounded-2xl shadow-lg">
-                <CardContent className="p-6">
+              <Card className="bg-blue-600 text-white border-0 min-w-[220px] rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl">
+                <CardContent className="p-6 relative">
+                  {isEditMode && (
+                    <Edit2 
+                      className="absolute top-3 right-3 w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity" 
+                      onClick={() => handleEdit('fundraising_text')}
+                    />
+                  )}
                   <div className="flex items-start justify-between">
                     <div className="text-white text-base font-medium leading-relaxed">
-                      {editingField === 'fundraising_text' ? (
-                        <Textarea
-                          value={editData.fundraising_text}
-                          onChange={(e) => handleInputChange('fundraising_text', e.target.value)}
-                          className="bg-white/20 border-white/30 text-white placeholder-white/70 resize-none"
-                          rows={5}
-                          autoFocus
-                        />
+                      {editingField === 'fundraising_text' && isEditMode ? (
+                        <div className="space-y-2">
+                          <Textarea
+                            value={editData.fundraising_text}
+                            onChange={(e) => handleInputChange('fundraising_text', e.target.value)}
+                            className="bg-white/20 border-white/30 text-white placeholder-white/70 resize-none"
+                            rows={5}
+                            autoFocus
+                          />
+                          <div className="flex gap-2">
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              onClick={() => handleSave('fundraising_text')}
+                              className="h-6 text-xs hover:bg-white/20"
+                            >
+                              <Check className="h-3 w-3" />
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              onClick={() => handleCancel('fundraising_text')}
+                              className="h-6 text-xs hover:bg-white/20"
+                            >
+                              <X className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
                       ) : (
                         <div>
                           {editData.fundraising_text.split('\n').map((line, i) => (
@@ -231,48 +289,29 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                         </div>
                       )}
                     </div>
-                    {editingField === 'fundraising_text' ? (
-                      <div className="flex flex-col gap-1 ml-2">
-                        <Button 
-                          size="sm" 
-                          variant="ghost" 
-                          onClick={() => handleSave('fundraising_text')}
-                          className="h-6 w-6 p-0 hover:bg-white/20"
-                        >
-                          <Check className="h-3 w-3" />
-                        </Button>
-                        <Button 
-                          size="sm" 
-                          variant="ghost" 
-                          onClick={() => handleCancel('fundraising_text')}
-                          className="h-6 w-6 p-0 hover:bg-white/20"
-                        >
-                          <X className="h-3 w-3" />
-                        </Button>
-                      </div>
-                    ) : (
-                      <Edit2 
-                        className="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 flex-shrink-0" 
-                        onClick={() => handleEdit('fundraising_text')}
-                      />
-                    )}
                   </div>
                 </CardContent>
               </Card>
               
-              <Card className="bg-gradient-to-br from-blue-600 to-blue-700 text-white border-0 min-w-[160px] rounded-2xl shadow-xl">
-                <CardContent className="p-6 text-center">
+              <Card className="bg-gradient-to-br from-blue-600 to-blue-700 text-white border-0 min-w-[160px] rounded-2xl shadow-xl transition-all duration-300 hover:shadow-2xl">
+                <CardContent className="p-6 text-center relative">
+                  {isEditMode && (
+                    <Edit2 
+                      className="absolute top-3 right-3 w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity" 
+                      onClick={() => handleEdit('amount_raised')}
+                    />
+                  )}
                   <div className="text-white/80 text-sm mb-2">Amount Raised:</div>
                   <div className="flex items-center justify-center gap-2">
-                    {editingField === 'amount_raised' ? (
-                      <div className="flex items-center gap-2">
+                    {editingField === 'amount_raised' && isEditMode ? (
+                      <div className="flex flex-col items-center gap-2">
                         <Input
                           value={editData.amount_raised}
                           onChange={(e) => handleInputChange('amount_raised', e.target.value)}
                           className="text-2xl font-bold bg-white/20 border-white/30 text-white text-center w-20"
                           autoFocus
                         />
-                        <div className="flex flex-col gap-1">
+                        <div className="flex gap-1">
                           <Button 
                             size="sm" 
                             variant="ghost" 
@@ -292,20 +331,19 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                         </div>
                       </div>
                     ) : (
-                      <>
-                        <div className="text-3xl font-bold">{editData.amount_raised}</div>
-                        <Edit2 
-                          className="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100" 
-                          onClick={() => handleEdit('amount_raised')}
-                        />
-                      </>
+                      <div className="text-3xl font-bold">{editData.amount_raised}</div>
                     )}
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-blue-600 text-white border-0 min-w-[220px] rounded-2xl shadow-lg">
-                <CardContent className="p-6">
+              <Card className="bg-blue-600 text-white border-0 min-w-[220px] rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl">
+                <CardContent className="p-6 relative">
+                  {isEditMode && (
+                    <Edit2 
+                      className="absolute top-3 right-3 w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity" 
+                    />
+                  )}
                   <div className="text-white text-base font-medium leading-relaxed">
                     <div>Raising $5M</div>
                     <div>Series A to</div>
@@ -316,28 +354,31 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                 </CardContent>
               </Card>
             </div>
-
-            {/* Action Buttons */}
-            {hasChanges && (
-              <div className="flex justify-center gap-4 mt-6">
-                <Button 
-                  variant="outline" 
-                  onClick={handleCancelChanges}
-                  className="bg-white/20 border-white/30 text-white hover:bg-white/30 rounded-full px-6"
-                >
-                  Cancel
-                </Button>
-                <Button 
-                  onClick={handleSaveChanges}
-                  className="bg-black/70 hover:bg-black/80 text-white rounded-full px-8 shadow-lg"
-                >
-                  Save Changes
-                </Button>
-              </div>
-            )}
           </div>
         </div>
       </div>
+
+      {/* Floating Action Bar - Only shown when in edit mode and has changes */}
+      {isEditMode && (
+        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 animate-fade-in">
+          <div className="bg-white rounded-full shadow-2xl border border-gray-200 px-6 py-3 flex items-center gap-4">
+            <Button 
+              variant="outline" 
+              onClick={handleCancelChanges}
+              className="rounded-full px-6 hover:bg-gray-50 transition-colors"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleSaveChanges}
+              className="bg-black hover:bg-gray-800 text-white rounded-full px-8 shadow-lg transition-all duration-200 hover:shadow-xl"
+              disabled={!hasChanges}
+            >
+              Save Changes
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Content Area */}
       <div className="bg-gray-50 p-8">
@@ -373,14 +414,14 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-3">
                             <h3 className="font-bold text-gray-900 text-lg">Problem:</h3>
-                            {editingField !== 'problem' && (
+                            {isEditMode && editingField !== 'problem' && (
                               <Edit2 
-                                className="w-4 h-4 cursor-pointer text-gray-400 hover:text-gray-600" 
+                                className="w-4 h-4 cursor-pointer text-gray-400 hover:text-gray-600 transition-colors" 
                                 onClick={() => handleEdit('problem')}
                               />
                             )}
                           </div>
-                          {editingField === 'problem' ? (
+                          {editingField === 'problem' && isEditMode ? (
                             <div className="space-y-2">
                               <Textarea
                                 value={editData.problem}
@@ -422,14 +463,14 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-3">
                             <h3 className="font-bold text-gray-900 text-lg">Solution</h3>
-                            {editingField !== 'solution' && (
+                            {isEditMode && editingField !== 'solution' && (
                               <Edit2 
-                                className="w-4 h-4 cursor-pointer text-gray-400 hover:text-gray-600" 
+                                className="w-4 h-4 cursor-pointer text-gray-400 hover:text-gray-600 transition-colors" 
                                 onClick={() => handleEdit('solution')}
                               />
                             )}
                           </div>
-                          {editingField === 'solution' ? (
+                          {editingField === 'solution' && isEditMode ? (
                             <div className="space-y-2">
                               <Textarea
                                 value={editData.solution}
