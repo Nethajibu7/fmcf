@@ -32,7 +32,7 @@ const Step: React.FC<StepProps> = ({ icon: Icon, title, description, position, i
           className={`
             w-16 h-16 lg:w-20 lg:h-20 rounded-full border-2 flex items-center justify-center transition-all duration-700 ease-out
           ${isVisible 
-                ? 'bg-#497AF9 border-blue-500 scale-100 shadow-xl shadow-blue-500/30' 
+                ? 'bg-497AF9 border-blue-500 scale-100 shadow-xl shadow-blue-500/30' 
                 : 'bg-gray-800 border-gray-600 scale-95'
               }
           `}
