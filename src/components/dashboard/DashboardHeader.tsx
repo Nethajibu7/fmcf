@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,6 +25,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
   const [fullName, setFullName] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [activeChats, setActiveChats] = useState<ActiveChat[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Fetch unread notifications count
   const { data: unreadCount = 0 } = useQuery({
@@ -126,6 +126,12 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
     };
   }, [user]);
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle search functionality here
+    console.log('Search query:', searchQuery);
+  };
+
   const handleOpenChat = (userId: string, userName: string, userAvatar?: string) => {
     const existingChat = activeChats.find(chat => chat.userId === userId);
     
@@ -173,24 +179,24 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
       <header className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Search */}
-    <form onSubmit={handleSearchSubmit} className="bg-white border-blue-50 border flex items-stretch gap-7 text-base text-gray-600 font-normal px-[30px] py-[18px] rounded-[100px] border-solid max-md:px-5">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/e77a0f9f5b6d5d6b13beeb6d298cc903a2025dca?placeholderIfAbsent=true"
-            className="aspect-[1] object-contain w-[22px] stroke-[2px] stroke-[#6634F2] shrink-0"
-            alt=""
-            aria-hidden="true"
-          />
-          <label htmlFor="search-input" className="sr-only">Search venture/connections</label>
-          <input
-            id="search-input"
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search venture/connections"
-            className="border-blue-50 border basis-auto grow shrink border-solid bg-transparent outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            aria-label="Search ventures and connections"
-          />
-        </form>
+          <form onSubmit={handleSearchSubmit} className="bg-white border-blue-50 border flex items-stretch gap-7 text-base text-gray-600 font-normal px-[30px] py-[18px] rounded-[100px] border-solid max-md:px-5">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/e77a0f9f5b6d5d6b13beeb6d298cc903a2025dca?placeholderIfAbsent=true"
+              className="aspect-[1] object-contain w-[22px] stroke-[2px] stroke-[#6634F2] shrink-0"
+              alt=""
+              aria-hidden="true"
+            />
+            <label htmlFor="search-input" className="sr-only">Search venture/connections</label>
+            <input
+              id="search-input"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search venture/connections"
+              className="border-blue-50 border basis-auto grow shrink border-solid bg-transparent outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              aria-label="Search ventures and connections"
+            />
+          </form>
 
           {/* Welcome Message */}
           <div className="flex-1 text-center">

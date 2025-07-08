@@ -11,7 +11,7 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
-import { FilterSidebar } from '@/components/dashboard/FilterSidebar';
+import { FilterPanel } from '@/components/dashboard/FilterSidebar';
 
 interface UserProfile {
   full_name: string;
@@ -211,7 +211,7 @@ const Dashboard: React.FC = () => {
         <div className="hidden lg:block">
           <div className="fixed top-0 right-0 h-full w-80 bg-[#F7F5F6] border-l border-gray-200 shadow-sm z-20">
             <div className="pt-16">
-              <FilterSidebar />
+              <FilterPanel />
             </div>
           </div>
         </div>
