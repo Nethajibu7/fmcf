@@ -121,23 +121,33 @@ export const DashboardSidebar: React.FC = () => {
       {/* Navigation */}
       <div className="flex-1 p-6">
         <nav className="space-y-2">
-          <Button
-            variant={isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard') ? "secondary" : "ghost"}
-            className={`w-full justify-start ${
-              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
-                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100' 
-                : 'text-gray-700 hover:bg-gray-50'
-            }`}
-            onClick={() => {
-              if (userRole === 'Founder') navigate('/founder/dashboard');
-              else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
-              else if (userRole === 'Investor') navigate('/investor/dashboard');
-              else navigate('/founder/dashboard');
-            }}
-          >
-            <div className="w-5 h-5 bg-blue-600 rounded mr-3"></div>
-            Dashboard
-          </Button>
+         <Button
+  variant={
+    isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+      ? 'secondary'
+      : 'ghost'
+  }
+  className={`w-full justify-start ${
+    isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+      ? 'text-white hover:opacity-90'
+      : 'text-gray-700 hover:bg-gray-50'
+  }`}
+  style={
+    isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+      ? { backgroundColor: '#3467F1' }
+      : {}
+  }
+  onClick={() => {
+    if (userRole === 'Founder') navigate('/founder/dashboard');
+    else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
+    else if (userRole === 'Investor') navigate('/investor/dashboard');
+    else navigate('/founder/dashboard');
+  }}
+>
+  <div className="w-5 h-5 bg-white rounded mr-3"></div>
+  Dashboard
+</Button>
+
           
           <Button 
             variant={isActive('/ventures') ? "secondary" : "ghost"} 
