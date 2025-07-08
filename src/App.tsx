@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,6 +17,7 @@ import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
 import InvestorDashboard from "./pages/InvestorDashboard";
 import Ventures from "./pages/Ventures";
+import VenturesDashboard from "./pages/VenturesDashboard";
 import VentureDetail from "./pages/VentureDetail";
 import Connections from "./pages/Connections";
 import ProfileDetail from "./pages/ProfileDetail";
@@ -96,6 +98,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Ventures />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/dashboard/ventures" 
+              element={
+                <ProtectedRoute>
+                  <VenturesDashboard />
                 </ProtectedRoute>
               } 
             />

@@ -150,13 +150,18 @@ export const DashboardSidebar: React.FC = () => {
 
           
           <Button 
-            variant={isActive('/ventures') ? "secondary" : "ghost"} 
+            variant={isActive('/dashboard/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
-              isActive('/ventures') 
-                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100' 
+              isActive('/dashboard/ventures') 
+                ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
-            onClick={() => navigate('/ventures')}
+            style={
+              isActive('/dashboard/ventures')
+                ? { backgroundColor: '#3467F1' }
+                : {}
+            }
+            onClick={() => navigate('/dashboard/ventures')}
           >
             <Users className="w-5 h-5 mr-3" />
             Ventures
