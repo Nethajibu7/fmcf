@@ -4,7 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Settings, FileText, TrendingUp, BarChart3 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Settings, FileText, TrendingUp, BarChart3, Edit } from 'lucide-react';
 
 interface InteractiveVentureCardProps {
   venture: {
@@ -38,6 +41,13 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
   const handleCancel = () => {
     setEditedVenture(venture);
     setIsEditMode(false);
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setEditedVenture(prev => ({
+      ...prev,
+      [field]: value
+    }));
   };
 
   return (
@@ -81,17 +91,51 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
 
                   {/* Venture Details */}
                   <div>
-                    <Badge className="bg-blue-100 text-blue-600 text-sm px-3 py-1 mb-3 border-0">
-                      {venture.category}
-                    </Badge>
+                    <div className="flex items-center space-x-2 mb-3">
+                      <Badge className="bg-blue-100 text-blue-600 text-sm px-3 py-1 border-0">
+                        {isEditMode ? (
+                          <Input
+                            value={editedVenture.category}
+                            onChange={(e) => handleInputChange('category', e.target.value)}
+                            className="h-6 text-sm bg-transparent border-none p-0 text-blue-600 font-medium"
+                          />
+                        ) : (
+                          venture.category
+                        )}
+                      </Badge>
+                      {isEditMode && <Edit className="w-4 h-4 text-gray-400" />}
+                    </div>
                     
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                      {venture.venture_name}
-                    </h1>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <h1 className="text-3xl font-bold text-gray-900">
+                        {isEditMode ? (
+                          <Input
+                            value={editedVenture.venture_name}
+                            onChange={(e) => handleInputChange('venture_name', e.target.value)}
+                            className="text-3xl font-bold bg-transparent border-none p-0 text-gray-900"
+                          />
+                        ) : (
+                          venture.venture_name
+                        )}
+                      </h1>
+                      {isEditMode && <Edit className="w-4 h-4 text-gray-400" />}
+                    </div>
                     
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      {venture.description}
-                    </p>
+                    <div className="flex items-center space-x-2">
+                      <p className="text-gray-600 text-lg leading-relaxed">
+                        {isEditMode ? (
+                          <Input
+                            value={editedVenture.description}
+                            onChange={(e) => handleInputChange('description', e.target.value)}
+                            className="text-lg bg-transparent border-none p-0 text-gray-600"
+                            placeholder="Smart Roots. Stronger Harvests."
+                          />
+                        ) : (
+                          venture.description
+                        )}
+                      </p>
+                      {isEditMode && <Edit className="w-4 h-4 text-gray-400" />}
+                    </div>
                   </div>
                 </div>
 
@@ -100,27 +144,54 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                   {/* Info Boxes */}
                   <div className="flex items-center space-x-4">
                     {/* Left Box */}
-                    <Card className="bg-blue-600 text-white border-0 min-w-[180px] rounded-2xl shadow-xl">
+                    <Card className="bg-blue-600 text-white border-0 min-w-[180px] rounded-2xl shadow-xl relative">
                       <CardContent className="p-4">
+                        {isEditMode && (
+                          <Edit className="absolute top-2 right-2 w-4 h-4 text-white/70" />
+                        )}
                         <div className="text-white text-sm font-medium leading-relaxed">
-                          {venture.fundraising_text.split('\n').map((line, i) => (
-                            <div key={i}>{line}</div>
-                          ))}
+                          {isEditMode ? (
+                            <Textarea
+                              value={editedVenture.fundraising_text}
+                              onChange={(e) => handleInputChange('fundraising_text', e.target.value)}
+                              className="bg-transparent border-none text-white text-sm p-0 resize-none h-20"
+                            />
+                          ) : (
+                            venture.fundraising_text.split('\n').map((line, i) => (
+                              <div key={i}>{line}</div>
+                            ))
+                          )}
                         </div>
                       </CardContent>
                     </Card>
 
                     {/* Center Box (Highlighted) */}
-                    <Card className="bg-gradient-to-br from-blue-600 to-blue-700 text-white border-0 min-w-[140px] rounded-2xl shadow-2xl ring-2 ring-blue-300/50">
+                    <Card className="bg-gradient-to-br from-blue-600 to-blue-700 text-white border-0 min-w-[140px] rounded-2xl shadow-2xl ring-2 ring-blue-300/50 relative">
                       <CardContent className="p-4 text-center">
+                        {isEditMode && (
+                          <Edit className="absolute top-2 right-2 w-4 h-4 text-white/70" />
+                        )}
                         <div className="text-white/80 text-xs mb-2">Amount Raised:</div>
-                        <div className="text-xl font-bold">{venture.amount_raised}</div>
+                        <div className="text-xl font-bold">
+                          {isEditMode ? (
+                            <Input
+                              value={editedVenture.amount_raised}
+                              onChange={(e) => handleInputChange('amount_raised', e.target.value)}
+                              className="bg-transparent border-none text-white text-xl font-bold text-center p-0"
+                            />
+                          ) : (
+                            venture.amount_raised
+                          )}
+                        </div>
                       </CardContent>
                     </Card>
 
                     {/* Right Box */}
-                    <Card className="bg-blue-600 text-white border-0 min-w-[180px] rounded-2xl shadow-xl">
+                    <Card className="bg-blue-600 text-white border-0 min-w-[180px] rounded-2xl shadow-xl relative">
                       <CardContent className="p-4">
+                        {isEditMode && (
+                          <Edit className="absolute top-2 right-2 w-4 h-4 text-white/70" />
+                        )}
                         <div className="text-white text-sm font-medium leading-relaxed">
                           {venture.fundraising_text.split('\n').map((line, i) => (
                             <div key={i}>{line}</div>
@@ -130,14 +201,34 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
                     </Card>
                   </div>
 
-                  {/* Edit Button */}
-                  <Button
-                    onClick={handleEdit}
-                    className="bg-black hover:bg-gray-800 text-white rounded-full px-6 py-3 shadow-2xl transition-all duration-300 hover:shadow-3xl flex items-center space-x-2 ml-4"
-                  >
-                    <Settings className="w-4 h-4" />
-                    <span className="font-medium">Edit Venture</span>
-                  </Button>
+                  {/* Action Buttons */}
+                  <div className="ml-4 flex space-x-3">
+                    {isEditMode ? (
+                      <>
+                        <Button
+                          onClick={handleCancel}
+                          variant="outline"
+                          className="rounded-full px-6 py-3 border-gray-300 text-gray-700 hover:bg-gray-50"
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          onClick={handleSave}
+                          className="bg-black hover:bg-gray-800 text-white rounded-full px-6 py-3 shadow-2xl transition-all duration-300 hover:shadow-3xl"
+                        >
+                          Save Changes
+                        </Button>
+                      </>
+                    ) : (
+                      <Button
+                        onClick={handleEdit}
+                        className="bg-black hover:bg-gray-800 text-white rounded-full px-6 py-3 shadow-2xl transition-all duration-300 hover:shadow-3xl flex items-center space-x-2"
+                      >
+                        <Settings className="w-4 h-4" />
+                        <span className="font-medium">Edit Venture</span>
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -174,21 +265,43 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
 
           <TabsContent value="overview" className="mt-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Card className="bg-white rounded-2xl shadow-sm border-0">
+              <Card className="bg-white rounded-2xl shadow-sm border-0 relative">
                 <CardContent className="p-6">
+                  {isEditMode && (
+                    <Edit className="absolute top-4 right-4 w-4 h-4 text-gray-400" />
+                  )}
                   <h3 className="text-lg font-semibold text-gray-900 mb-4">Problem Statement</h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {venture.problem || 'Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.'}
-                  </p>
+                  {isEditMode ? (
+                    <Textarea
+                      value={editedVenture.problem || 'Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.'}
+                      onChange={(e) => handleInputChange('problem', e.target.value)}
+                      className="text-gray-600 leading-relaxed resize-none h-24"
+                    />
+                  ) : (
+                    <p className="text-gray-600 leading-relaxed">
+                      {venture.problem || 'Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.'}
+                    </p>
+                  )}
                 </CardContent>
               </Card>
 
-              <Card className="bg-white rounded-2xl shadow-sm border-0">
+              <Card className="bg-white rounded-2xl shadow-sm border-0 relative">
                 <CardContent className="p-6">
+                  {isEditMode && (
+                    <Edit className="absolute top-4 right-4 w-4 h-4 text-gray-400" />
+                  )}
                   <h3 className="text-lg font-semibold text-gray-900 mb-4">Solution</h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {venture.solution || 'Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.'}
-                  </p>
+                  {isEditMode ? (
+                    <Textarea
+                      value={editedVenture.solution || 'Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.'}
+                      onChange={(e) => handleInputChange('solution', e.target.value)}
+                      className="text-gray-600 leading-relaxed resize-none h-24"
+                    />
+                  ) : (
+                    <p className="text-gray-600 leading-relaxed">
+                      {venture.solution || 'Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.'}
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </div>
