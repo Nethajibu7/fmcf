@@ -44,7 +44,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
       return;
     }
 
-    if (message.length > 300) {
+    if (message.length > 600) {
       toast({
         title: "Message too long",
         description: "Your confession must be 300 characters or less.",
@@ -111,7 +111,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             className="min-h-[300px] resize-none border border-[#4B5563]"
-            maxLength={300}
+            maxLength={600}
           />
             <div className="flex justify-end items-center mt-2">
               <span className={`text-lg ${message.length > 280 ? 'text-red-500' : 'text-gray-400'}`}>
