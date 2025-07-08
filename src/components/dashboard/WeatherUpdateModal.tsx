@@ -166,11 +166,11 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden">
         {/* Header Image Section */}
         <div className="relative">
-          <img 
+          {/* <img 
             src="/lovable-uploads/71e68ba9-9da5-4f5e-96e5-3b2520dd7cb5.png" 
             alt="Progress Weather Report" 
             className="w-full h-48 object-cover"
-          />
+          /> */}
           <button
             onClick={() => onOpenChange(false)}
             className="absolute top-4 right-4 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center transition-colors"
