@@ -44,7 +44,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
       return;
     }
 
-    if (message.length > 300) {
+    if (message.wordCount > 300) {
       toast({
         title: "Message too long",
         description: "Your confession must be 300 characters or less.",
@@ -105,19 +105,20 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
-         <div>
-              <Textarea
-                placeholder="What’s on your mind....."
-                value={message}
-                onChange={handleChange}
-                className="min-h-[300px] resize-none border border-[#4B5563]"
-              />
-              <div className="flex justify-end items-center mt-2">
-                <span className={`text-lg ${wordCount > 280 ? 'text-red-500' : 'text-gray-400'}`}>
-                  {wordCount}/300 words
-                </span>
-              </div>
+          <div>
+          <Textarea
+            placeholder="What’s on your mind....."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className="min-h-[300px] resize-none border border-[#4B5563]"
+            maxLength={300}
+          />
+            <div className="flex justify-end items-center mt-2">
+              <span className={`text-lg ${message.wordCount > 280 ? 'text-red-500' : 'text-gray-400'}`}>
+                {message.wordCount}/300
+              </span>
             </div>
+          </div>
           
           <div className="flex justify-end space-x-3">
             <Button
