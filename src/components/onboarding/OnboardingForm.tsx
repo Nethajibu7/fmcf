@@ -157,7 +157,7 @@ const countryCodes = [
                 onValueChange={(value) => onSelectChange('countryCode', value)}
                 disabled={isSubmitting}
               >
-                <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-0 focus:ring-offset-0 border-r border-gray-200">
+                <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-1 focus:ring-offset-0 border-r border-gray-200">
                   <div className="flex items-center gap-2">
                     <span className="text-lg">
                       {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
@@ -191,7 +191,7 @@ const countryCodes = [
               value={formData.phoneNumber}
               onChange={onInputChange}
               disabled={isSubmitting}
-              className="flex-1 h-14 border-0 rounded-l-none rounded-r-lg focus:ring-0 focus:ring-offset-0 text-base placeholder:text-gray-400"
+              className="flex-1 h-14 border-0 rounded-l-none rounded-r-lg focus:ring-1 focus:ring-offset-0 text-base placeholder:text-gray-400"
             />
           </div>
           {getFieldError('phoneNumber') && (
