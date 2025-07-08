@@ -162,7 +162,7 @@ const countryCodes = [
                     <span className="text-lg">
                       {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
                     </span>
-                    <ChevronDown className="h-4 w-4 text-gray-400" />
+                    {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
                   </div>
                 </SelectTrigger>
                 <SelectContent className="bg-white border border-gray-200 shadow-lg">
