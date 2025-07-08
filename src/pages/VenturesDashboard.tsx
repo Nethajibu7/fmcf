@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -71,6 +70,10 @@ const VenturesDashboard: React.FC = () => {
       { status: 'cloudy', icon: '☁️' }
     ];
     return statuses[Math.floor(Math.random() * statuses.length)];
+  };
+
+  const handleViewVenture = (ventureId: string) => {
+    window.location.href = `/ventures/${ventureId}`;
   };
 
   const mockVentures = [
@@ -209,7 +212,10 @@ const VenturesDashboard: React.FC = () => {
                           {venture.venture_name}
                         </h3>
                         
-                        <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium">
+                        <Button 
+                          onClick={() => handleViewVenture(venture.id)}
+                          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
+                        >
                           View Venture
                         </Button>
                       </div>
