@@ -15,6 +15,7 @@ import Dashboard from "./pages/Dashboard";
 import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
 import InvestorDashboard from "./pages/InvestorDashboard";
+import Ventures from "./pages/Ventures";
 import Connections from "./pages/Connections";
 import ProfileDetail from "./pages/ProfileDetail";
 import ProfileSettings from "./pages/ProfileSettings";
@@ -85,6 +86,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <InvestorDashboard />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/ventures" 
+              element={
+                <ProtectedRoute>
+                  <Ventures />
                 </ProtectedRoute>
               } 
             />
