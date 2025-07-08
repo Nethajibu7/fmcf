@@ -15,7 +15,8 @@ const Onboarding: React.FC = () => {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    phoneNumber: ''
+    phoneNumber: '',
+    countryCode: '+1'
   });
   const [checkingCompletion, setCheckingCompletion] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -66,6 +67,13 @@ const Onboarding: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSelectChange = (name: string, value: string) => {
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -259,6 +267,7 @@ const Onboarding: React.FC = () => {
         <OnboardingForm
           formData={formData}
           onInputChange={handleInputChange}
+          onSelectChange={handleSelectChange}
           onConfirmDetails={handleConfirmDetails}
           isSubmitting={isSubmitting}
         />

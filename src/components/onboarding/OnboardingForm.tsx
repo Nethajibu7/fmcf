@@ -2,16 +2,20 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ChevronDown } from 'lucide-react';
 
 interface FormData {
   fullName: string;
   email: string;
   phoneNumber: string;
+  countryCode: string;
 }
 
 interface OnboardingFormProps {
   formData: FormData;
   onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onSelectChange: (name: string, value: string) => void;
   onConfirmDetails: () => void;
   isSubmitting?: boolean;
 }
@@ -19,9 +23,24 @@ interface OnboardingFormProps {
 const OnboardingForm: React.FC<OnboardingFormProps> = ({ 
   formData, 
   onInputChange, 
+  onSelectChange,
   onConfirmDetails,
   isSubmitting = false
 }) => {
+  // Country codes data
+  const countryCodes = [
+    { code: '+1', country: 'US', flag: '🇺🇸' },
+    { code: '+1', country: 'CA', flag: '🇨🇦' },
+    { code: '+44', country: 'UK', flag: '🇬🇧' },
+    { code: '+33', country: 'FR', flag: '🇫🇷' },
+    { code: '+49', country: 'DE', flag: '🇩🇪' },
+    { code: '+91', country: 'IN', flag: '🇮🇳' },
+    { code: '+86', country: 'CN', flag: '🇨🇳' },
+    { code: '+81', country: 'JP', flag: '🇯🇵' },
+    { code: '+61', country: 'AU', flag: '🇦🇺' },
+    { code: '+55', country: 'BR', flag: '🇧🇷' },
+  ];
+
   // Validation functions
   const isValidEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -38,7 +57,8 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
     return (
       formData.fullName.trim().length >= 2 &&
       isValidEmail(formData.email) &&
-      isValidPhoneNumber(formData.phoneNumber)
+      isValidPhoneNumber(formData.phoneNumber) &&
+      formData.countryCode
     );
   };
 
@@ -99,20 +119,58 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
           )}
         </div>
         
+        {/* Phone Number Section */}
         <div>
-          <Input
-            name="phoneNumber"
-            type="tel"
-            placeholder="Phone number *"
-            value={formData.phoneNumber}
-            onChange={onInputChange}
-            disabled={isSubmitting}
-            className={`w-full h-14 px-4 border rounded-lg focus:ring-1 text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
-              getFieldError('phoneNumber') 
-                ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
-                : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
-            }`}
-          />
+          <div className="text-sm font-medium text-gray-700 mb-2">Phone Number</div>
+          <div className={`flex border rounded-lg shadow-sm bg-white transition-colors ${
+            getFieldError('phoneNumber') 
+              ? 'border-red-300 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500' 
+              : 'border-blue-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500'
+          }`}>
+            {/* Country Code Selector */}
+            <div className="flex-shrink-0">
+              <Select 
+                value={formData.countryCode || '+1'} 
+                onValueChange={(value) => onSelectChange('countryCode', value)}
+                disabled={isSubmitting}
+              >
+                <SelectTrigger className="h-14 w-32 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-0 focus:ring-offset-0 border-r border-gray-200">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">
+                      {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
+                    </span>
+                    <ChevronDown className="h-4 w-4 text-gray-400" />
+                  </div>
+                </SelectTrigger>
+                <SelectContent className="bg-white border border-gray-200 shadow-lg">
+                  {countryCodes.map((country) => (
+                    <SelectItem 
+                      key={`${country.code}-${country.country}`} 
+                      value={country.code}
+                      className="hover:bg-gray-50 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="text-lg">{country.flag}</span>
+                        <span className="text-sm font-medium">{country.code}</span>
+                        <span className="text-xs text-gray-500">{country.country}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            
+            {/* Phone Number Input */}
+            <Input
+              name="phoneNumber"
+              type="tel"
+              placeholder="111 111 1111"
+              value={formData.phoneNumber}
+              onChange={onInputChange}
+              disabled={isSubmitting}
+              className="flex-1 h-14 border-0 rounded-l-none rounded-r-lg focus:ring-0 focus:ring-offset-0 text-base placeholder:text-gray-400"
+            />
+          </div>
           {getFieldError('phoneNumber') && (
             <p className="text-red-500 text-sm mt-1">{getFieldError('phoneNumber')}</p>
           )}
