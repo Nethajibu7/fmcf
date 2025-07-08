@@ -342,56 +342,6 @@ const FounderDashboard: React.FC = () => {
               </Card>
             </div>
 
-            {/* Profile Completion Card */}
-            <Card className="border-0 shadow-sm mb-6 md:mb-8 animate-fade-in [animation-delay:300ms]">
-              <CardContent className="p-4 md:p-6">
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center space-x-3 md:space-x-4">
-                    <div className="relative">
-                      <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
-                        <span className="text-white font-semibold text-sm md:text-lg">
-                          {Math.round(profileProgress)}%
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-sm md:text-base">Complete your founder profile</h3>
-                      <p className="text-xs md:text-sm text-gray-600">Complete your profile to attract potential co-founders</p>
-                    </div>
-                  </div>
-                  <div className="w-20 h-20 md:w-24 md:h-24 relative">
-                    <svg className="w-20 h-20 md:w-24 md:h-24 transform -rotate-90" viewBox="0 0 100 100">
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="45"
-                        stroke="#e5e7eb"
-                        strokeWidth="8"
-                        fill="none"
-                      />
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="45"
-                        stroke="url(#gradient)"
-                        strokeWidth="8"
-                        fill="none"
-                        strokeDasharray={`${profileProgress * 2.83} 283`}
-                        strokeLinecap="round"
-                        className="transition-all duration-1000 ease-out"
-                      />
-                      <defs>
-                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#3b82f6" />
-                          <stop offset="100%" stopColor="#8b5cf6" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
             {/* Filter Section - Mobile Only */}
             <div className="flex items-center justify-between mb-4 md:mb-6 lg:hidden">
               <div className="flex items-center space-x-4">
