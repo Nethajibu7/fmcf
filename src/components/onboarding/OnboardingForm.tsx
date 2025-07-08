@@ -28,18 +28,41 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
   isSubmitting = false
 }) => {
   // Country codes data
-  const countryCodes = [
-    { code: '+1', country: 'US', flag: '🇺🇸' },
-    { code: '+1', country: 'CA', flag: '🇨🇦' },
-    { code: '+44', country: 'UK', flag: '🇬🇧' },
-    { code: '+33', country: 'FR', flag: '🇫🇷' },
-    { code: '+49', country: 'DE', flag: '🇩🇪' },
-    { code: '+91', country: 'IN', flag: '🇮🇳' },
-    { code: '+86', country: 'CN', flag: '🇨🇳' },
-    { code: '+81', country: 'JP', flag: '🇯🇵' },
-    { code: '+61', country: 'AU', flag: '🇦🇺' },
-    { code: '+55', country: 'BR', flag: '🇧🇷' },
-  ];
+const countryCodes = [
+  { code: '+1', country: 'US', flag: '🇺🇸' },
+  { code: '+1', country: 'CA', flag: '🇨🇦' },
+  { code: '+44', country: 'GB', flag: '🇬🇧' },
+  { code: '+91', country: 'IN', flag: '🇮🇳' },
+  { code: '+81', country: 'JP', flag: '🇯🇵' },
+  { code: '+61', country: 'AU', flag: '🇦🇺' },
+  { code: '+86', country: 'CN', flag: '🇨🇳' },
+  { code: '+49', country: 'DE', flag: '🇩🇪' },
+  { code: '+33', country: 'FR', flag: '🇫🇷' },
+  { code: '+39', country: 'IT', flag: '🇮🇹' },
+  { code: '+7', country: 'RU', flag: '🇷🇺' },
+  { code: '+82', country: 'KR', flag: '🇰🇷' },
+  { code: '+971', country: 'AE', flag: '🇦🇪' },
+  { code: '+966', country: 'SA', flag: '🇸🇦' },
+  { code: '+92', country: 'PK', flag: '🇵🇰' },
+  { code: '+880', country: 'BD', flag: '🇧🇩' },
+  { code: '+34', country: 'ES', flag: '🇪🇸' },
+  { code: '+351', country: 'PT', flag: '🇵🇹' },
+  { code: '+47', country: 'NO', flag: '🇳🇴' },
+  { code: '+46', country: 'SE', flag: '🇸🇪' },
+  { code: '+41', country: 'CH', flag: '🇨🇭' },
+  { code: '+31', country: 'NL', flag: '🇳🇱' },
+  { code: '+48', country: 'PL', flag: '🇵🇱' },
+  { code: '+90', country: 'TR', flag: '🇹🇷' },
+  { code: '+234', country: 'NG', flag: '🇳🇬' },
+  { code: '+27', country: 'ZA', flag: '🇿🇦' },
+  { code: '+998', country: 'UZ', flag: '🇺🇿' },
+  { code: '+964', country: 'IQ', flag: '🇮🇶' },
+  { code: '+20', country: 'EG', flag: '🇪🇬' },
+  { code: '+66', country: 'TH', flag: '🇹🇭' },
+  { code: '+63', country: 'PH', flag: '🇵🇭' },
+  // ... add more as needed
+];
+
 
   // Validation functions
   const isValidEmail = (email: string) => {
