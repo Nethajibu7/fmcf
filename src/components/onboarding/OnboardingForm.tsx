@@ -157,12 +157,12 @@ const countryCodes = [
                 onValueChange={(value) => onSelectChange('countryCode', value)}
                 disabled={isSubmitting}
               >
-                <SelectTrigger className="h-14 w-32 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-0 focus:ring-offset-0 border-r border-gray-200">
+                <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-0 focus:ring-offset-0 border-r border-gray-200">
                   <div className="flex items-center gap-2">
                     <span className="text-lg">
                       {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
                     </span>
-                    {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
+                    <ChevronDown className="h-4 w-4 text-gray-400" />
                   </div>
                 </SelectTrigger>
                 <SelectContent className="bg-white border border-gray-200 shadow-lg">
