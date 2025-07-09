@@ -143,7 +143,7 @@ export const FilterSection: React.FC = () => {
       {showAdvanced && (
         <Card className="mt-4 bg-white/90 backdrop-blur-sm border-0 shadow-lg rounded-2xl animate-fade-in">
           <CardContent className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-0 lg:grid-cols-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full">
               {/* Content Type Filters */}
               <div>
                 <h4 className="font-semibold text-gray-900 mb-3 text-sm">Content Type</h4>
