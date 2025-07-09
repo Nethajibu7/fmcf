@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -25,7 +24,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!user) {
       toast({
         title: "Authentication required",
@@ -44,7 +43,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
       return;
     }
 
-    if (message.length > 600) {
+    if (message.length > 300) {
       toast({
         title: "Message too long",
         description: "Your confession must be 300 characters or less.",
@@ -95,31 +94,29 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      {/* <DialogContent className="sm:max-w-md"> */}
       <DialogContent className="max-w-[45rem]">
         <DialogHeader>
-          {/* <DialogTitle className="text-xl font-semibold text-gray-900"> */}
           <DialogTitle className="text-[35px] leading-[100%] font-semibold text-gray-900">
             Venture Confession
           </DialogTitle>
         </DialogHeader>
-        
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-          <Textarea
-            placeholder="What’s on your mind....."
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="min-h-[300px] resize-none border border-[#4B5563]"
-            maxLength={600}
-          />
+            <Textarea
+              placeholder="What’s on your mind....."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="min-h-[300px] resize-none border border-[#4B5563]"
+              maxLength={300}
+            />
             <div className="flex justify-end items-center mt-2">
-              <span className={`text-lg ${message.length > 580 ? 'text-red-500' : 'text-gray-400'}`}>
-                {message.length}/600
+              <span className={`text-lg ${message.length > 280 ? 'text-red-500' : 'text-gray-400'}`}>
+                {message.length}/300
               </span>
             </div>
           </div>
-          
+
           <div className="flex justify-end space-x-3">
             <Button
               type="button"
