@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -100,30 +99,25 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                 <p className="text-gray-800 text-sm leading-relaxed mb-4">
                   {confession.message}
                 </p>
-                
-                <div className="flex items-center space-x-6 text-sm text-gray-500 mb-4">
-                  <div className="flex items-center space-x-1">
-                    <Heart className="h-4 w-4" />
-                    <span>Send Hug</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Comment</span>
-                  </div>
-                </div>
-                
-                <div className="flex items-center space-x-3">
+
+                {/* Button Row */}
+                <div className="flex items-center flex-wrap gap-2">
                   <button className="flex items-center space-x-2 px-4 py-2 bg-pink-50 text-pink-600 rounded-lg hover:bg-pink-100 transition-colors">
                     <Heart className="h-4 w-4" />
                     <span>Send Hug</span>
                   </button>
+
                   <button className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
                     <Reply className="h-4 w-4" />
                     <span>Comment</span>
                   </button>
+
                   <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
+                    <MessageCircle className="h-4 w-4" />
                     <span>Connect</span>
-                    <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
+                  </button>
+
+                  <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
                     <Lightbulb className="h-4 w-4" />
                     <span>Revive This Idea</span>
                   </button>
