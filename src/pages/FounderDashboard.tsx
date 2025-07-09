@@ -263,7 +263,7 @@ const FounderDashboard: React.FC = () => {
 
             {/* Share Venture Confession Card */}
             <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setConfessionModalOpen(true)}
             >
               <CardContent className="p-6 flex flex-col justify-center h-full">
