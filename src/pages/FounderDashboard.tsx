@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -225,7 +226,7 @@ const FounderDashboard: React.FC = () => {
         {/* Main Content */}
         <main className="p-6">
           {/* Action Cards Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <Card 
               className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setCreateVentureModalOpen(true)}
@@ -329,7 +330,6 @@ const FounderDashboard: React.FC = () => {
 
           {/* Feed Section */}
           <div className="space-y-6">
-
             <div className="animate-fade-in [animation-delay:400ms]">
               <NotificationCard />
             </div>
