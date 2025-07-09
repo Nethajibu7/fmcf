@@ -13,8 +13,8 @@ interface ModernWeatherCardProps {
   humidity: number;
   windSpeed: number;
   weatherIcon: string;
-  onRefresh?: () => void;
-  onForecast?: () => void;
+  onCelebrate?: () => void;
+  onConnect?: () => void;
 }
 
 export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
@@ -26,8 +26,8 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   humidity,
   windSpeed,
   weatherIcon,
-  onRefresh,
-  onForecast,
+  onCelebrate,
+  onConnect,
 }) => {
   const formatTimestamp = (timeString: string) => {
     return `Updated ${timeString}`;
@@ -91,19 +91,19 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         <div className="flex space-x-4">
           <Button
             variant="outline"
-            onClick={onRefresh}
+            onClick={onCelebrate}
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
+            Celebrate
           </Button>
           <Button
             variant="outline"
-            onClick={onForecast}
+            onClick={onConnect}
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <Globe className="h-4 w-4 mr-2" />
-            Forecast
+            Connect
           </Button>
         </div>
       </CardContent>
