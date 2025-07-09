@@ -76,7 +76,7 @@ export const FilterSection: React.FC = () => {
                 <div className="p-2 bg-gray-50 rounded-xl">
                   <Filter className="h-4 w-4 text-gray-600" />
                 </div>
-                <span className="font-semibold text-gray-900 text-sm tracking-wide uppercase"></span>
+                {/* <span className="font-semibold text-gray-900 text-sm tracking-wide uppercase"></span> */}
               </div>
               
               <Button
@@ -85,7 +85,7 @@ export const FilterSection: React.FC = () => {
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className="text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl"
               >
-                filters
+                FILTERS
                 <ChevronDown className={`h-4 w-4 ml-1 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
               </Button>
             </div>
@@ -176,24 +176,6 @@ export const FilterSection: React.FC = () => {
                     </label>
                   ))}
                 </div>
-              </div>
-
-              {/* Date Range */}
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-3 text-sm">Date Range</h4>
-                <Select>
-                  <SelectTrigger className="w-full bg-white border-gray-200 rounded-xl text-sm">
-                    <SelectValue placeholder="Select period" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border-gray-200 rounded-xl shadow-lg">
-                    <SelectItem value="today">Today</SelectItem>
-                    <SelectItem value="week">This Week</SelectItem>
-                    <SelectItem value="month">This Month</SelectItem>
-                    <SelectItem value="quarter">This Quarter</SelectItem>
-                    <SelectItem value="year">This Year</SelectItem>
-                    <SelectItem value="custom">Custom Range</SelectItem>
-                  </SelectContent>
-                </Select>
               </div>
             </div>
           </CardContent>
