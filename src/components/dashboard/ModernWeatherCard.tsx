@@ -43,18 +43,18 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     return `Updated ${timeString}`;
   };
 
-  const getWeatherCondition = () => {
-    switch (weatherStatus) {
-      case 'sunny':
-        return 'Sunny & Bright';
-      case 'cloudy':
-        return 'Cloudy & Uncertain';
-      case 'stormy':
-        return 'Stormy & Challenging';
-      default:
-        return 'Perfect Weather';
-    }
-  };
+  // const getWeatherCondition = () => {
+  //   switch (weatherStatus) {
+  //     case 'sunny':
+  //       return 'Sunny & Bright';
+  //     case 'cloudy':
+  //       return 'Cloudy & Uncertain';
+  //     case 'stormy':
+  //       return 'Stormy & Challenging';
+  //     default:
+  //       return 'Perfect Weather';
+  //   }
+  // };
 
   const handleConnect = async () => {
     if (!user || !userId || user.id === userId) {
@@ -116,7 +116,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         {/* Weather Title */}
         <div className="mb-4">
           <h2 className="text-3xl font-bold text-white leading-tight">
-            {location} - {getWeatherCondition()} {weatherIcon}
+            {location} -  {weatherIcon}
           </h2>
         </div>
 
