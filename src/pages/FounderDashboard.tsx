@@ -18,7 +18,6 @@ import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { WeatherShowcase } from '@/components/dashboard/WeatherShowcase';
 
 interface UserProfile {
   full_name: string;
@@ -97,7 +96,6 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
-      // Type assertion to ensure weather_status matches our expected union type
       const typedWeatherUpdates: WeatherUpdate[] = (data || []).map(update => ({
         ...update,
         weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy'
@@ -127,7 +125,6 @@ const FounderDashboard: React.FC = () => {
 
         if (data) {
           setUserProfile(data);
-          // Calculate profile completeness
           let completeness = 0;
           if (data.full_name) completeness += 25;
           if (data.email) completeness += 25;
@@ -152,7 +149,6 @@ const FounderDashboard: React.FC = () => {
   };
 
   const handleVentureCreated = () => {
-    // You can add logic here to fetch and display ventures if needed
     console.log('Venture created successfully');
   };
 
@@ -188,9 +184,9 @@ const FounderDashboard: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-screen">
-        {/* Header */}
+        {/* Header Section */}
         <header
-          className="sticky top-0 z-10 bg-[#F7F5F6] border-bborder-blue-50 px-6 py-4 mt-[25px]"
+          className="sticky top-0 z-10 bg-[#F7F5F6] border-b border-blue-50 px-6 py-4 mt-[25px]"
           style={{ borderRadius: '35px 35px 0px 0px' }}
         >
           <div className="flex items-center justify-between">
@@ -231,9 +227,9 @@ const FounderDashboard: React.FC = () => {
 
         {/* Main Content */}
         <main className="p-6 bg-[#F7F5F6]">
-          {/* Top 4-Card Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {/* Founder Dashboard Card */}
+          {/* Four Action Cards Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 animate-fade-in">
+            {/* Create New Venture Card */}
             <Card 
               className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setCreateVentureModalOpen(true)}
@@ -244,14 +240,14 @@ const FounderDashboard: React.FC = () => {
                     <Plus className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Create a new venture</h3>
+                    <h3 className="font-semibold text-gray-900 mb-1">Create New Venture</h3>
                     <p className="text-sm text-gray-600">Launch your innovative new venture</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Post Venture Weather Update Card */}
+            {/* Post Weather Report Card */}
             <Card 
               className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setWeatherUpdateModalOpen(true)}
@@ -261,7 +257,7 @@ const FounderDashboard: React.FC = () => {
                   <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
                     <CloudSun className="h-5 w-5 text-white" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-sm">Post Weather Update</h3>
+                  <h3 className="font-semibold text-gray-900 text-sm">Post Weather Report</h3>
                 </div>
                 <p className="text-xs text-gray-600">Share progress insights</p>
               </CardContent>
@@ -300,16 +296,48 @@ const FounderDashboard: React.FC = () => {
             </Card>
           </div>
 
-          {/* Filter Panel - Show/Hide based on state */}
+          {/* Filter Panel */}
           {showFilterPanel && (
             <div className="mb-8 animate-fade-in">
               <FilterSection />
             </div>
           )}
 
-          {/* Weather Updates Section - Display user's actual weather updates */}
+          {/* PitchdeckVentureCard Section */}
+          {pitchdeckSlides.length > 0 && (
+            <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Your Ventures</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {pitchdeckSlides.map((slide, index) => (
+                  <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                    <PitchdeckVentureCard
+                      id={slide.id}
+                      ventureName={slide.venture_name}
+                      logoUrl={slide.logo_url}
+                      category={slide.category}
+                      description={slide.description}
+                      marketShare={slide.market_share}
+                      stage={slide.stage}
+                      ask={slide.ask}
+                      backgroundColor={slide.background_color}
+                      createdAt={slide.created_at}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* MessageCard Section */}
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Community Feed</h2>
+            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+          </div>
+
+          {/* ModernWeatherCard Section */}
           {weatherUpdates.length > 0 && (
-            <div className="mb-8">
+            <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Weather Updates</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {weatherUpdates.map((update, index) => {
                   const getWeatherIcon = (status: string) => {
@@ -352,42 +380,6 @@ const FounderDashboard: React.FC = () => {
               </div>
             </div>
           )}
-
-          {/* Weather Showcase Section */}
-          <div className="mb-8">
-            <WeatherShowcase />
-          </div>
-
-          {/* Venture Cards Section */}
-          {pitchdeckSlides.length > 0 && (
-            <div className="mb-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {pitchdeckSlides.map((slide, index) => (
-                  <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <PitchdeckVentureCard
-                      id={slide.id}
-                      ventureName={slide.venture_name}
-                      logoUrl={slide.logo_url}
-                      category={slide.category}
-                      description={slide.description}
-                      marketShare={slide.market_share}
-                      stage={slide.stage}
-                      ask={slide.ask}
-                      backgroundColor={slide.background_color}
-                      createdAt={slide.created_at}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Feed Section */}
-          <div className="space-y-6">
-            <div className="animate-fade-in [animation-delay:500ms]">
-              <MessageCard refreshTrigger={confessionRefreshTrigger} />
-            </div>
-          </div>
         </main>
       </div>
 
