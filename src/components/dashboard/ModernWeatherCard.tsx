@@ -134,22 +134,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </p>
         </div>
 
-        {/* Weather Stats */}
-        <div className="flex items-center space-x-8 mb-8">
-          <div className="flex items-center space-x-2">
-            <Thermometer className="h-5 w-5 text-white opacity-80" />
-            <span className="text-white font-semibold">{temperature}°</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <Droplets className="h-5 w-5 text-white opacity-80" />
-            <span className="text-white font-semibold">{humidity}%</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <Wind className="h-5 w-5 text-white opacity-80" />
-            <span className="text-white font-semibold">{windSpeed} km/h</span>
-          </div>
-        </div>
-
         {/* Action Buttons */}
         <div className="flex space-x-4">
           <Button
