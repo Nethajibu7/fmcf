@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -14,6 +15,7 @@ import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConfessionModal } from '@/components/dashboard/ConfessionModal';
 import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
+import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { WeatherShowcase } from '@/components/dashboard/WeatherShowcase';
