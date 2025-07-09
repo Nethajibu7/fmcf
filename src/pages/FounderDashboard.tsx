@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
+import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { PitchdeckVentureCard } from '@/components/dashboard/PitchdeckVentureCard';
@@ -328,8 +329,15 @@ const FounderDashboard: React.FC = () => {
 
           {/* Feed Section */}
           <div className="space-y-6">
+
+            <div className="animate-fade-in [animation-delay:400ms]">
+              <NotificationCard />
+            </div>
             <div className="animate-fade-in [animation-delay:500ms]">
               <MessageCard refreshTrigger={confessionRefreshTrigger} />
+            </div>
+            <div className="animate-fade-in [animation-delay:600ms]">
+              <VentureCard />
             </div>
           </div>
         </main>
