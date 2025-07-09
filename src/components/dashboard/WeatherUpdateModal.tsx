@@ -40,7 +40,7 @@ const weatherOptions = [
     description: '(going well)',
     icon: Sun,
     emoji: '☀️',
-    bgColor: 'bg-blue-500',
+    bgColor: 'bg-[#205CD3]',
     hoverColor: 'hover:bg-blue-600',
   },
   {
@@ -49,7 +49,7 @@ const weatherOptions = [
     description: '(uncertain)',
     icon: Cloud,
     emoji: '☁️',
-    bgColor: 'bg-slate-600',
+    bgColor: 'bg-[#3E3A49]',
     hoverColor: 'hover:bg-slate-700',
   },
   {
@@ -58,7 +58,7 @@ const weatherOptions = [
     description: '(challenging)',
     icon: CloudRain,
     emoji: '⛈️',
-    bgColor: 'bg-slate-800',
+    bgColor: 'bg-[#091735]',
     hoverColor: 'hover:bg-slate-900',
   },
 ];
