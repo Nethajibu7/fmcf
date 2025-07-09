@@ -123,6 +123,9 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                   </button>
                   <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
                     <span>Connect</span>
+                    <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
+                    <Lightbulb className="h-4 w-4" />
+                    <span>Revive This Idea</span>
                   </button>
                 </div>
               </div>
