@@ -186,7 +186,10 @@ const FounderDashboard: React.FC = () => {
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-screen">
         {/* Header */}
-        <header className="sticky top-0 z-10 bg-[#F7F5F6] border-b border-gray-100 px-6 py-4">
+        <header
+          className="sticky top-0 z-10 bg-[#F7F5F6] border-b border-gray-100 px-6 py-4 mt-[10px]"
+          style={{ borderRadius: '0px 10px 0px 10px' }}
+        >
           <div className="flex items-center justify-between">
             {/* Search Bar */}
             <div className="flex-1 max-w-lg">
