@@ -229,7 +229,7 @@ const FounderDashboard: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {/* Founder Dashboard Card */}
                         <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setCreateVentureModalOpen(true)}
             >
               <CardContent className="p-6">
@@ -247,7 +247,7 @@ const FounderDashboard: React.FC = () => {
 
             {/* Post Venture Weather Update Card */}
             <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setWeatherUpdateModalOpen(true)}
             >
               <CardContent className="p-6 flex flex-col justify-center h-full">
@@ -279,7 +279,7 @@ const FounderDashboard: React.FC = () => {
 
             {/* Filter Card */}
             <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setShowFilterPanel(!showFilterPanel)}
             >
               <CardContent className="p-6 flex flex-col justify-center h-full">
