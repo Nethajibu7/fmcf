@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -92,6 +93,19 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
     }
   };
 
+  const getCharacterCountColor = () => {
+    if (message.length > 600) return 'text-red-500';
+    if (message.length > 580) return 'text-amber-500';
+    return 'text-gray-400';
+  };
+
+  const getCharacterCountMessage = () => {
+    const remaining = 600 - message.length;
+    if (remaining < 0) return `${Math.abs(remaining)} characters over limit`;
+    if (remaining <= 20) return `${remaining} characters left`;
+    return `${message.length}/600`;
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[45rem]">
@@ -104,15 +118,15 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <Textarea
-              placeholder="What’s on your mind....."
+              placeholder="What's on your mind....."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="min-h-[300px] resize-none border border-[#4B5563]"
-              maxLength={600}
+              maxLength={650} // Allow slight overflow for better UX
             />
             <div className="flex justify-end items-center mt-2">
-              <span className={`text-lg ${message.length > 580 ? 'text-red-500' : 'text-gray-400'}`}>
-                {message.length}/600
+              <span className={`text-lg font-medium ${getCharacterCountColor()}`}>
+                {getCharacterCountMessage()}
               </span>
             </div>
           </div>
@@ -128,7 +142,7 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
             </Button>
             <Button
               type="submit"
-              disabled={isSubmitting || !message.trim()}
+              disabled={isSubmitting || !message.trim() || message.length > 600}
               className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
             >
               {isSubmitting ? 'Sharing...' : 'Share Confession'}
