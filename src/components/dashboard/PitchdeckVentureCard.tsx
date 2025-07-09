@@ -32,7 +32,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
       className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-3xl overflow-hidden group cursor-pointer max-w-sm"
       style={{ backgroundColor }}
     >
-      <CardContent className="p-5">
+      <CardContent className="p-0">
         {/* Fixed-Size Image Section */}
         <div className="w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden">
           {logoUrl ? (
@@ -64,9 +64,9 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
           {/* Header */}
           <div className="mb-4">
             <h3 className="text-xl font-bold mb-2 leading-tight">{ventureName}</h3>
-            <Badge variant="secondary" className="bg-white/20 text-white border-white/30 text-xs">
+            {/* <Badge variant="secondary" className="bg-white/20 text-white border-white/30 text-xs">
               {category}
-            </Badge>
+            </Badge> */}
           </div>
 
           {/* Description */}
@@ -78,6 +78,14 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
 
           {/* Metadata Grid */}
           <div className="space-y-4 mb-6">
+            <div className="flex items-center space-x-3">
+              <TrendingUp className="h-4 w-4 text-white/80 flex-shrink-0" />
+              <div>
+                <p className="text-xs text-white/70 mb-1">Category</p>
+                <p className="text-sm font-semibold">{category}</p>
+              </div>
+            </div>
+            
             <div className="flex items-center space-x-3">
               <TrendingUp className="h-4 w-4 text-white/80 flex-shrink-0" />
               <div>
