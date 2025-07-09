@@ -91,35 +91,40 @@ export const FilterSection: React.FC = () => {
             </div>
 
             {/* Sort and Actions */}
-            
-            <div className="flex items-center space-x-4 relative">
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40 bg-white border-gray-200 rounded-xl text-sm">
-                  <SelectValue placeholder="Sort by" />
-                </SelectTrigger>
-            
-                <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg relative">
-                  {/* Clear All button inside dropdown top-right */}
-                  {(activeTags.length > 0 || filters.some(f => f.checked)) && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={clearAllFilters}
-                      className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-xl text-xs z-10"
-                    >
-                      Clear All
-                    </Button>
-                  )}
-            
-                  <div className="pt-8"> {/* Push items down to avoid overlap with button */}
-                    <SelectItem value="Most Recent">Most Recent</SelectItem>
-                    <SelectItem value="Most Popular">Most Popular</SelectItem>
-                    <SelectItem value="Oldest First">Oldest First</SelectItem>
-                    <SelectItem value="Alphabetical">Alphabetical</SelectItem>
-                  </div>
-                </SelectContent>
-              </Select>
+            <div className="flex items-center space-x-4">
+              
+
+             <Select value={sortBy} onValueChange={setSortBy}>
+  <SelectTrigger className="w-40 bg-white border-gray-200 rounded-xl text-sm">
+    <SelectValue placeholder="Sort by" />
+  </SelectTrigger>
+
+  <SelectContent className="relative bg-white border border-gray-200 rounded-xl shadow-lg">
+    
+    {/* Button wrapper */}
+    {(activeTags.length > 0 || filters.some(f => f.checked)) && (
+      <div className="absolute top-2 right-2 z-10">
+        <button
+          onClick={clearAllFilters}
+          className="text-gray-500 hover:text-gray-700 hover:bg-gray-100 text-xs rounded px-2 py-1"
+        >
+          Clear All
+        </button>
+      </div>
+    )}
+
+    {/* Dropdown items with padding to avoid overlap */}
+    <div className="pt-10">
+      <SelectItem value="Most Recent">Most Recent</SelectItem>
+      <SelectItem value="Most Popular">Most Popular</SelectItem>
+      <SelectItem value="Oldest First">Oldest First</SelectItem>
+      <SelectItem value="Alphabetical">Alphabetical</SelectItem>
+    </div>
+  </SelectContent>
+</Select>
+
             </div>
+          </div>
 
           {/* Active Filter Tags */}
           {activeTags.length > 0 && (
