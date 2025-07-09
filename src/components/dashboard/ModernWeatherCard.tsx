@@ -1,11 +1,11 @@
-
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { RefreshCw, Globe, Thermometer, Droplets, Wind } from 'lucide-react';
+import { RefreshCw, Globe } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { formatDistanceToNow } from 'date-fns';
 
 interface ModernWeatherCardProps {
   userName: string;
@@ -40,21 +40,9 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const { toast } = useToast();
 
   const formatTimestamp = (timeString: string) => {
-    return `Updated ${timeString}`;
+    const date = new Date(timeString);
+    return `Updated ${formatDistanceToNow(date, { addSuffix: true })}`;
   };
-
-  // const getWeatherCondition = () => {
-  //   switch (weatherStatus) {
-  //     case 'sunny':
-  //       return 'Sunny & Bright';
-  //     case 'cloudy':
-  //       return 'Cloudy & Uncertain';
-  //     case 'stormy':
-  //       return 'Stormy & Challenging';
-  //     default:
-  //       return 'Perfect Weather';
-  //   }
-  // };
 
   const handleConnect = async () => {
     if (!user || !userId || user.id === userId) {
@@ -68,7 +56,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         .insert({
           requester_id: user.id,
           recipient_id: userId,
-          status: 'pending'
+          status: 'pending',
         });
 
       if (error) {
