@@ -1,9 +1,7 @@
-
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Search, Plus, Bell, MessageCircle, Settings, User } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery } from '@tanstack/react-query';
@@ -49,7 +47,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
       return data?.length || 0;
     },
     enabled: !!user,
-    refetchInterval: 30000,
+    refetchInterval: 30000, // Refetch every 30 seconds
   });
 
   useEffect(() => {
@@ -60,6 +58,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
       }
 
       try {
+        // First try to get the name from onboarding_data table
         const { data: onboardingData, error: onboardingError } = await supabase
           .from('onboarding_data')
           .select('full_name')
@@ -73,6 +72,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
         if (onboardingData?.full_name) {
           setFullName(onboardingData.full_name);
         } else {
+          // Fallback to profiles table or user metadata
           const { data: profileData, error: profileError } = await supabase
             .from('profiles')
             .select('full_name')
@@ -128,6 +128,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Handle search functionality here
     console.log('Search query:', searchQuery);
   };
 
@@ -135,6 +136,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
     const existingChat = activeChats.find(chat => chat.userId === userId);
     
     if (existingChat) {
+      // If chat exists but is minimized, restore it
       if (existingChat.isMinimized) {
         setActiveChats(prev => 
           prev.map(chat => 
@@ -145,6 +147,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
         );
       }
     } else {
+      // Create new chat
       setActiveChats(prev => [...prev, {
         userId,
         userName,
@@ -168,73 +171,47 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) =>
     );
   };
 
-  const displayName = userName || fullName || 'Founder';
-  const firstName = displayName.split(' ')[0];
-  const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase();
+  // Use prop userName first, then fetched fullName, then fallback
+  const displayName = userName || fullName || 'Hey there!';
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
-        <div className="flex items-center justify-between h-16 px-6 lg:px-8">
-          {/* Left Section - Logo/Brand */}
+      <header className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="flex items-center justify-between">
+          {/* Search */}
+          <form onSubmit={handleSearchSubmit} className="bg-white border-blue-50 border flex items-stretch gap-7 text-base text-gray-600 font-normal px-[30px] py-[18px] rounded-[100px] border-solid max-md:px-5">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/e77a0f9f5b6d5d6b13beeb6d298cc903a2025dca?placeholderIfAbsent=true"
+              className="aspect-[1] object-contain w-[22px] stroke-[2px] stroke-[#6634F2] shrink-0"
+              alt=""
+              aria-hidden="true"
+            />
+            <label htmlFor="search-input" className="sr-only">Search venture/connections</label>
+            <input
+              id="search-input"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search venture/connections"
+              className="border-blue-50 border basis-auto grow shrink border-solid bg-transparent outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              aria-label="Search ventures and connections"
+            />
+          </form>
+
+          {/* Welcome Message */}
+          <div className="flex-1 text-center">
+            <h2 className="text-xl font-semibold text-gray-900">
+              Hello, {loading ? '...' : displayName}! 👋
+            </h2>
+            <p className="text-sm text-gray-600">
+              Welcome back and let's create something amazing today
+            </p>
+          </div>
+
+          {/* Actions */}
           <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">V</span>
-              </div>
-              <h1 className="text-xl font-bold text-gray-900 hidden sm:block">VentureSpace</h1>
-            </div>
-          </div>
-
-          {/* Center Section - Search */}
-          <div className="flex-1 max-w-xl mx-4 lg:mx-8">
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <div className="relative flex items-center">
-                <Search className="absolute left-3 h-4 w-4 text-gray-400" />
-                <Input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search ventures, connections..."
-                  className="pl-10 pr-4 h-10 bg-gray-50 border-gray-200 rounded-full focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                />
-              </div>
-            </form>
-          </div>
-
-          {/* Right Section - Actions & Profile */}
-          <div className="flex items-center space-x-3">
-            {/* Quick Action Button */}
-            <Button 
-              size="sm" 
-              className="hidden md:flex items-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full px-4 h-9"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Create</span>
-            </Button>
-
-            {/* Notifications */}
-            <div className="flex items-center space-x-2">
-              <MessageNotificationDropdown onOpenChat={handleOpenChat} />
-              <NotificationDropdown unreadCount={unreadCount} />
-            </div>
-
-            {/* Profile Section */}
-            <div className="flex items-center space-x-3 pl-3 border-l border-gray-200">
-              <div className="hidden md:block text-right">
-                <p className="text-sm font-medium text-gray-900">
-                  Hello, {loading ? '...' : firstName}! 👋
-                </p>
-                <p className="text-xs text-gray-500">Ready to build today?</p>
-              </div>
-              
-              <Avatar className="h-9 w-9 ring-2 ring-gray-100 hover:ring-blue-200 transition-all duration-200">
-                <AvatarImage src={user?.user_metadata?.avatar_url} alt={displayName} />
-                <AvatarFallback className="bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 font-semibold text-sm">
-                  {initials}
-                </AvatarFallback>
-              </Avatar>
-            </div>
+            <MessageNotificationDropdown onOpenChat={handleOpenChat} />
+            <NotificationDropdown unreadCount={unreadCount} />
           </div>
         </div>
       </header>
