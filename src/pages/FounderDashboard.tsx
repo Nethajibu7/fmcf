@@ -228,15 +228,20 @@ const FounderDashboard: React.FC = () => {
           {/* Top 4-Card Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {/* Founder Dashboard Card */}
-            <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl h-32">
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-blue-500 rounded-xl">
-                    <LayoutDashboard className="h-5 w-5 text-white" />
+                        <Card 
+              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              onClick={() => setCreateVentureModalOpen(true)}
+            >
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
+                    <Plus className="h-6 w-6 text-blue-600" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-sm">Founder Dashboard</h3>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">Create a new venture</h3>
+                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
+                  </div>
                 </div>
-                <p className="text-xs text-gray-600">Your command center</p>
               </CardContent>
             </Card>
 
