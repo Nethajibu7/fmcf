@@ -327,61 +327,6 @@ const FounderDashboard: React.FC = () => {
             </div>
           )}
 
-          {/* Feed Section */}
-          <div className="space-y-6">
-            <Card className="bg-white border border-gray-100 rounded-2xl shadow-sm">
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <Avatar className="h-12 w-12">
-                    <AvatarFallback className="bg-gray-100 text-gray-600 font-medium">
-                      JS
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <div className="flex items-center space-x-2 mb-2">
-                      <h3 className="font-semibold text-gray-900">John Stuart</h3>
-                    </div>
-                    <p className="text-gray-700 leading-relaxed mb-4">
-                      What is the meaning of life? Perhaps it's a question that surfaces when hard 
-                      lessons are learned the hard way. Like building a beautifully designed app, 
-                      packed with features, only to realize after 18 months of development and 
-                      $200K in funding that no one really needed it. The market was never 
-                      validated, and in the end, only 500 users signed up—because people were 
-                      already content with the existing solutions.
-                    </p>
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <div className="flex items-center space-x-4">
-                        <button className="flex items-center space-x-1 hover:text-red-500 transition-colors">
-                          <Heart className="h-4 w-4" />
-                          <span>132 Hugs</span>
-                        </button>
-                        <button className="flex items-center space-x-1 hover:text-blue-500 transition-colors">
-                          <MessageCircle className="h-4 w-4" />
-                          <span>8 Comments</span>
-                        </button>
-                      </div>
-                      <button className="text-blue-600 hover:text-blue-700 font-medium">
-                        View More
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <div className="animate-fade-in [animation-delay:400ms]">
-              <NotificationCard />
-            </div>
-            <div className="animate-fade-in [animation-delay:500ms]">
-              <MessageCard refreshTrigger={confessionRefreshTrigger} />
-            </div>
-            <div className="animate-fade-in [animation-delay:600ms]">
-              <VentureCard />
-            </div>
-          </div>
-        </main>
-      </div>
-
       {/* Modals */}
       <CreateVentureModal 
         open={createVentureModalOpen} 
