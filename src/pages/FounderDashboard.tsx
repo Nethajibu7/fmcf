@@ -187,7 +187,7 @@ const FounderDashboard: React.FC = () => {
       <div className="lg:ml-64 min-h-screen">
         {/* Header */}
         <header
-          className="sticky top-0 z-10 bg-[#F7F5F6] border-b border-gray-100 px-6 py-4 mt-[25px]"
+          className="sticky top-0 z-10 bg-[#F7F5F6] border-bborder-blue-50 px-6 py-4 mt-[25px]"
           style={{ borderRadius: '35px 35px 0px 0px' }}
         >
           <div className="flex items-center justify-between">
