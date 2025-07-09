@@ -79,11 +79,13 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
 
           {/* Metadata Grid */}
           <div className="space-y-4 mb-6">
-            <div className="flex items-center space-x-3">
-                <Briefcase className="h-4 w-4 text-white/80 flex-shrink-0" />
-              <div>
-                <p className="text-xs text-white/70 mb-1">Category</p>
-                <p className="text-sm font-semibold">{category}</p>
+            <div className="flex items-start space-x-3">
+              <div className="flex flex-col">
+                <p className="text-xs text-white/70 mb-1 flex items-center space-x-1">
+                  <Briefcase className="h-3.5 w-3.5 text-white/70" />
+                  <span>Category</span>
+                </p>
+                <p className="text-sm font-semibold text-white">{category}</p>
               </div>
             </div>
             
