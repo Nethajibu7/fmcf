@@ -37,7 +37,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
       className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-3xl overflow-hidden group cursor-pointer max-w-sm"
       style={{ backgroundColor }}
     >
-      <CardContent className="p-0">
+      <CardContent className="p-3">
         {/* Image Section */}
         <div className="w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden">
           {logoUrl ? (
