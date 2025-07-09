@@ -65,11 +65,11 @@ export const FilterSection: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto mb-8">
+    <div className="w-full max-w-23rem ml-auto mb-8">
       {/* Main Filter Bar */}
       <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
         <CardContent className="p-6">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
             {/* Filter Header */}
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-3">
