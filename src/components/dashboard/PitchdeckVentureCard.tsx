@@ -110,7 +110,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
           </div>
 
           {/* Ask Section */}
-          <div className="bg-white/10 rounded-2xl">
+          <div>
             <div className="flex items-start space-x-3">
               <HandCoins className="h-4 w-4 text-white/80 flex-shrink-0 mt-0.5" />
               <div>
