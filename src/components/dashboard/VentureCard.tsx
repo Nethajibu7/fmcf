@@ -6,7 +6,7 @@ import { Lightbulb } from 'lucide-react';
 
 export const VentureCard: React.FC = () => {
   return (
-    <Card className="border-0 shadow-sm hover:shadow-md transition-shadow bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+    <Card className="bg-gradient-to-r from-blue-600 to-blue-700 text-white border-0 rounded-2xl shadow-lg">
       <CardContent className="p-6">
         <div className="flex items-start space-x-4">
           <Avatar className="h-12 w-12">
