@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { MessageCircle, Heart, Reply, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDistanceToNow } from 'date-fns';
@@ -19,6 +19,7 @@ interface MessageCardProps {
 export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [confessions, setConfessions] = useState<Confession[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
 
   const fetchConfessions = async () => {
     try {
@@ -44,6 +45,10 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   useEffect(() => {
     fetchConfessions();
   }, [refreshTrigger]);
+
+  const toggleExpand = (id: string) => {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   if (loading) {
     return (
@@ -96,9 +101,25 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                     {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
                   </span>
                 </div>
-                <p className="text-gray-800 text-sm leading-relaxed mb-4">
-                  {confession.message}
+
+                <p className="text-gray-800 text-sm leading-relaxed mb-2 whitespace-pre-wrap">
+                  {expanded[confession.id]
+                    ? confession.message
+                    : confession.message.length > 300
+                    ? `${confession.message.slice(0, 300)}...`
+                    : confession.message}
                 </p>
+
+                {confession.message.length > 300 && (
+                  <div className="flex justify-center mb-4">
+                    <button
+                      onClick={() => toggleExpand(confession.id)}
+                      className="text-blue-600 text-sm font-medium hover:underline"
+                    >
+                      {expanded[confession.id] ? 'View Less' : 'View More'}
+                    </button>
+                  </div>
+                )}
 
                 {/* Button Row */}
                 <div className="flex items-center flex-wrap gap-2">
