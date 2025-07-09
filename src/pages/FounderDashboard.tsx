@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -361,7 +360,7 @@ const FounderDashboard: React.FC = () => {
           {/* Venture Cards Section */}
           {pitchdeckSlides.length > 0 && (
             <div className="mb-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
                 {pitchdeckSlides.map((slide, index) => (
                   <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
                     <PitchdeckVentureCard
