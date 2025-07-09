@@ -348,17 +348,19 @@ const FounderDashboard: React.FC = () => {
           )}
 
           {/* Feed Section */}
- <div className="flex flex-wrap gap-6">
-  {/* <div className="animate-fade-in [animation-delay:400ms]">
-    <NotificationCard />
-  </div> */}
-  <div className="animate-fade-in [animation-delay:500ms]">
-    <MessageCard refreshTrigger={confessionRefreshTrigger} />
-  </div>
-  {/* <div className="animate-fade-in [animation-delay:600ms]">
-    <VentureCard />
-  </div> */}
-</div>
+          <div className="space-y-6">
+            {/* <div className="animate-fade-in [animation-delay:400ms]">
+              <NotificationCard />
+            </div> */}
+            <div className="animate-fade-in [animation-delay:500ms]">
+              <MessageCard refreshTrigger={confessionRefreshTrigger} />
+            </div>
+            {/* <div className="animate-fade-in [animation-delay:600ms]">
+              <VentureCard />
+            </div> */}
+          </div>
+        </main>
+      </div>
 
       {/* Modals */}
       <CreateVentureModal 
