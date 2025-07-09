@@ -14,6 +14,7 @@ import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConfessionModal } from '@/components/dashboard/ConfessionModal';
 import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
+import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface UserProfile {
@@ -212,7 +213,6 @@ const FounderDashboard: React.FC = () => {
             <div className="flex items-center space-x-4">
               <Button variant="ghost" size="sm" className="relative">
                 <MessageCircle className="h-5 w-5 text-gray-600" />
-                {/* <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full"></span> */}
               </Button>
               <Button variant="ghost" size="sm" className="relative">
                 <Bell className="h-5 w-5 text-gray-600" />
@@ -280,6 +280,9 @@ const FounderDashboard: React.FC = () => {
               </CardContent>
             </Card>
           </div>
+
+          {/* Filter Section - Placed directly below action cards */}
+          <FilterSection />
 
           {/* Venture Cards Section */}
           {pitchdeckSlides.length > 0 && (
