@@ -224,7 +224,7 @@ const FounderDashboard: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="p-6">
+        <main className="p-6 bg-[#F7F5F6]">
           {/* Top 4-Card Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {/* Founder Dashboard Card */}
