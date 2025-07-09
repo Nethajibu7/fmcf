@@ -17,6 +17,7 @@ import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
+import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface UserProfile {
@@ -47,6 +48,16 @@ interface WeatherUpdate {
   created_at: string;
 }
 
+interface SearchResult {
+  id: string;
+  type: 'venture' | 'user' | 'confession';
+  title: string;
+  description?: string;
+  venture_name?: string;
+  full_name?: string;
+  message?: string;
+}
+
 const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -59,6 +70,8 @@ const FounderDashboard: React.FC = () => {
   const [weatherUpdateModalOpen, setWeatherUpdateModalOpen] = useState(false);
   const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
   const [showFilterPanel, setShowFilterPanel] = useState(false);
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [showSearchResults, setShowSearchResults] = useState(false);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -160,6 +173,11 @@ const FounderDashboard: React.FC = () => {
     fetchWeatherUpdates();
   };
 
+  const handleSearchResults = (results: SearchResult[]) => {
+    setSearchResults(results);
+    setShowSearchResults(results.length > 0);
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -184,46 +202,48 @@ const FounderDashboard: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-screen">
-        {/* Header Section */}
-        <header
-          className="sticky top-0 z-10 bg-[#F7F5F6] border-b border-blue-50 px-6 py-4 mt-[25px]"
-          style={{ borderRadius: '35px 35px 0px 0px' }}
-        >
-          <div className="flex items-center justify-between">
-            {/* Search Bar */}
-            <div className="flex-1 max-w-lg">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <input
-                  type="text"
-                  placeholder="Search venture/connections"
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                />
+        {/* Enhanced Header Section */}
+        <DashboardHeader 
+          userName={firstName}
+          onSearchResults={handleSearchResults}
+        />
+
+        {/* Search Results Section */}
+        {showSearchResults && (
+          <div className="p-6 bg-white border-b border-gray-200">
+            <div className="max-w-6xl mx-auto">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {searchResults.map((result) => (
+                  <Card key={`${result.type}-${result.id}`} className="hover:shadow-md transition-shadow cursor-pointer">
+                    <CardContent className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h4 className="font-medium text-gray-900">{result.title}</h4>
+                        <span className={`text-xs px-2 py-1 rounded-full ${
+                          result.type === 'venture' ? 'bg-blue-100 text-blue-700' :
+                          result.type === 'user' ? 'bg-green-100 text-green-700' :
+                          'bg-purple-100 text-purple-700'
+                        }`}>
+                          {result.type}
+                        </span>
+                      </div>
+                      {result.description && (
+                        <p className="text-sm text-gray-600">{result.description}</p>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
-            </div>
-
-            {/* Welcome Message */}
-            <div className="hidden md:block text-center mx-8">
-              <h1 className="text-xl font-semibold text-gray-900">
-                Hello, {firstName}! 👋
-              </h1>
-              <p className="text-sm text-gray-600">
-                Welcome back and let's create something amazing today
-              </p>
-            </div>
-
-            {/* Actions */}
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="relative">
-                <MessageCircle className="h-5 w-5 text-gray-600" />
-              </Button>
-              <Button variant="ghost" size="sm" className="relative">
-                <Bell className="h-5 w-5 text-gray-600" />
-                <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full"></span>
+              <Button 
+                variant="ghost" 
+                onClick={() => setShowSearchResults(false)}
+                className="mt-4"
+              >
+                Hide Results
               </Button>
             </div>
           </div>
-        </header>
+        )}
 
         {/* Main Content */}
         <main className="p-6 bg-[#F7F5F6]">
