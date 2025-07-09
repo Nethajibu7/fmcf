@@ -349,15 +349,15 @@ const FounderDashboard: React.FC = () => {
 
           {/* Feed Section */}
           <div className="space-y-6">
-            <div className="animate-fade-in [animation-delay:400ms]">
+            {/* <div className="animate-fade-in [animation-delay:400ms]">
               <NotificationCard />
-            </div>
+            </div> */}
             <div className="animate-fade-in [animation-delay:500ms]">
               <MessageCard refreshTrigger={confessionRefreshTrigger} />
             </div>
-            <div className="animate-fade-in [animation-delay:600ms]">
+            {/* <div className="animate-fade-in [animation-delay:600ms]">
               <VentureCard />
-            </div>
+            </div> */}
           </div>
         </main>
       </div>
