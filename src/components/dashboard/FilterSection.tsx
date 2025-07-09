@@ -76,7 +76,7 @@ export const FilterSection: React.FC = () => {
                 <div className="p-2 bg-gray-50 rounded-xl">
                   <Filter className="h-4 w-4 text-gray-600" />
                 </div>
-                <span className="font-semibold text-gray-900 text-sm tracking-wide uppercase">Filter</span>
+                <span className="font-semibold text-gray-900 text-sm tracking-wide uppercase"></span>
               </div>
               
               <Button
@@ -85,7 +85,7 @@ export const FilterSection: React.FC = () => {
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className="text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl"
               >
-                Advanced
+                filters
                 <ChevronDown className={`h-4 w-4 ml-1 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
               </Button>
             </div>
@@ -174,27 +174,6 @@ export const FilterSection: React.FC = () => {
                         {filter.label}
                       </span>
                     </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Quick Filter Tags */}
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-3 text-sm">Quick Filters</h4>
-                <div className="flex flex-wrap gap-2">
-                  {presetTags.map((tag) => (
-                    <button
-                      key={tag.id}
-                      onClick={() => addFilterTag(tag)}
-                      disabled={activeTags.some(t => t.id === tag.id)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                        activeTags.some(t => t.id === tag.id)
-                          ? 'bg-blue-100 text-blue-600 cursor-not-allowed'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-gray-900'
-                      }`}
-                    >
-                      {tag.label}
-                    </button>
                   ))}
                 </div>
               </div>
