@@ -247,7 +247,7 @@ const FounderDashboard: React.FC = () => {
 
             {/* Post Venture Weather Update Card */}
             <Card 
-              className="bg-gradient-to-br from-orange-50 to-amber-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
+              className="bg-white-to-br from-orange-50 to-amber-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
               onClick={() => setWeatherUpdateModalOpen(true)}
             >
               <CardContent className="p-6 flex flex-col justify-center h-full">
@@ -263,7 +263,7 @@ const FounderDashboard: React.FC = () => {
 
             {/* Share Venture Confession Card */}
             <Card 
-              className="bg-gradient-to-br from-purple-50 to-pink-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
+              className="bg-white-to-br from-purple-50 to-pink-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
               onClick={() => setConfessionModalOpen(true)}
             >
               <CardContent className="p-6 flex flex-col justify-center h-full">
@@ -279,7 +279,7 @@ const FounderDashboard: React.FC = () => {
 
             {/* Filter Card */}
             <Card 
-              className="bg-gradient-to-br from-gray-50 to-slate-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
+              className="bg-white-to-br from-gray-50 to-slate-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
               onClick={() => setShowFilterPanel(!showFilterPanel)}
             >
               <CardContent className="p-6 flex flex-col justify-center h-full">
