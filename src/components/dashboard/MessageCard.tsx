@@ -84,72 +84,70 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   }
 
   return (
-<div className="space-y-6">
-  {confessions.map((confession) => (
-    <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow">
-      <CardContent className="p-6">
-        <div className="flex items-start space-x-4">
-          <Avatar className="h-12 w-12">
-            <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
-              {confession.user_id.substring(0, 2).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <div className="flex items-center space-x-2 mb-2">
-              <h3 className="font-semibold text-gray-900">Anonymous Founder</h3>
-              <span className="text-sm text-gray-500">
-                {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
-              </span>
-            </div>
+    <div className="space-y-6">
+      {confessions.map((confession) => (
+        <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-6">
+            <div className="flex items-start space-x-4">
+              <Avatar className="h-12 w-12">
+                <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
+                  {confession.user_id.substring(0, 2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div className="flex-1">
+                <div className="flex items-center space-x-2 mb-2">
+                  <h3 className="font-semibold text-gray-900">Anonymous Founder</h3>
+                  <span className="text-sm text-gray-500">
+                    {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
+                  </span>
+                </div>
 
-            {confession.message.length > 300 ? (
-              <div className="flex justify-between items-start mb-4 gap-4">
-                <p className="text-gray-800 text-sm leading-relaxed whitespace-pre-wrap flex-1">
+                <p className="text-gray-800 text-sm leading-relaxed mb-2 whitespace-pre-wrap">
                   {expanded[confession.id]
                     ? confession.message
-                    : `${confession.message.slice(0, 300)}...`}
+                    : confession.message.length > 300
+                    ? `${confession.message.slice(0, 300)}...`
+                    : confession.message}
                 </p>
-                <button
-                  onClick={() => toggleExpand(confession.id)}
-                  className="text-blue-600 text-sm font-medium hover:underline whitespace-nowrap"
-                >
-                  {expanded[confession.id] ? 'View Less' : 'View More'}
-                </button>
+
+                {confession.message.length > 300 && (
+                  <div className="flex justify-center mb-4">
+                    <button
+                      onClick={() => toggleExpand(confession.id)}
+                      className="text-blue-600 text-sm font-medium hover:underline"
+                    >
+                      {expanded[confession.id] ? 'View Less' : 'View More'}
+                    </button>
+                  </div>
+                )}
+
+                {/* Button Row */}
+                <div className="flex items-center flex-wrap gap-2">
+                  <button className="flex items-center space-x-2 px-4 py-2 bg-pink-50 text-pink-600 rounded-lg hover:bg-pink-100 transition-colors">
+                    <Heart className="h-4 w-4" />
+                    <span>Send Hug</span>
+                  </button>
+
+                  <button className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                    <Reply className="h-4 w-4" />
+                    <span>Comment</span>
+                  </button>
+
+                  <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Connect</span>
+                  </button>
+
+                  <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
+                    <Lightbulb className="h-4 w-4" />
+                    <span>Revive This Idea</span>
+                  </button>
+                </div>
               </div>
-            ) : (
-              <p className="text-gray-800 text-sm leading-relaxed mb-4 whitespace-pre-wrap">
-                {confession.message}
-              </p>
-            )}
-
-            {/* Button Row */}
-            <div className="flex items-center flex-wrap gap-2">
-              <button className="flex items-center space-x-2 px-4 py-2 bg-pink-50 text-pink-600 rounded-lg hover:bg-pink-100 transition-colors">
-                <Heart className="h-4 w-4" />
-                <span>Send Hug</span>
-              </button>
-
-              <button className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
-                <Reply className="h-4 w-4" />
-                <span>Comment</span>
-              </button>
-
-              <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
-                <MessageCircle className="h-4 w-4" />
-                <span>Connect</span>
-              </button>
-
-              <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
-                <Lightbulb className="h-4 w-4" />
-                <span>Revive This Idea</span>
-              </button>
             </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  ))}
-</div>
-
+          </CardContent>
+        </Card>
+      ))}
+    </div>
   );
 };
