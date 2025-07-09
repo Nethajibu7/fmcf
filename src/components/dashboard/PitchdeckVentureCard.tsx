@@ -80,7 +80,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
           )}
 
           {/* Horizontal Metadata Row */}
-          <div className="flex justify-between gap-6 mb-6 flex-wrap">
+          <div className="flex justify-between gap-[1rem] mb-6 flex-wrap">
             {/* Category */}
             <div className="flex items-start space-x-2 min-w-[100px]">
               <Briefcase className="h-4 w-4 text-white/70 mt-0.5" />
