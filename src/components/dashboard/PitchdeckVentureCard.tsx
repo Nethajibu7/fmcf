@@ -1,7 +1,13 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Building2, BarChart, Rocket, HandCoins, Briefcase, Proportions } from 'lucide-react';
+import {
+  Building2,
+  BarChart,
+  HandCoins,
+  Briefcase,
+  Proportions,
+} from 'lucide-react';
 
 interface PitchdeckVentureCardProps {
   id: string;
@@ -32,7 +38,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
       style={{ backgroundColor }}
     >
       <CardContent className="p-0">
-        {/* Fixed-Size Image Section */}
+        {/* Image Section */}
         <div className="w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden">
           {logoUrl ? (
             <img
@@ -48,7 +54,6 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               }}
             />
           ) : null}
-          {/* Fallback placeholder */}
           <div
             className="w-full h-full flex items-center justify-center bg-white/20"
             style={{ display: logoUrl ? 'none' : 'flex' }}
@@ -74,46 +79,43 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
             </p>
           )}
 
-          {/* Metadata Grid */}
-          <div className="space-y-4 mb-6">
-            <div className="flex items-start space-x-3">
-              <div className="flex flex-col">
-                <p className="text-xs text-white/70 mb-1 flex items-center space-x-1">
-                  <Briefcase className="h-3.5 w-3.5 text-white/70" />
-                  <span>Category</span>
-                </p>
+          {/* Horizontal Metadata Row */}
+          <div className="flex justify-between gap-6 mb-6 flex-wrap">
+            {/* Category */}
+            <div className="flex items-start space-x-2 min-w-[100px]">
+              <Briefcase className="h-4 w-4 text-white/70 mt-0.5" />
+              <div>
+                <p className="text-xs text-white/70 mb-1">Category</p>
                 <p className="text-sm font-semibold text-white">{category}</p>
               </div>
             </div>
 
-            <div className="flex items-start space-x-3">
-              <div className="flex flex-col">
-                <p className="text-xs text-white/70 mb-1 flex items-center space-x-1">
-                  <BarChart className="h-3.5 w-3.5 text-white/70" />
-                  <span>Market Share</span>
-                </p>
+            {/* Market Share */}
+            <div className="flex items-start space-x-2 min-w-[100px]">
+              <BarChart className="h-4 w-4 text-white/70 mt-0.5" />
+              <div>
+                <p className="text-xs text-white/70 mb-1">Market Share</p>
                 <p className="text-sm font-semibold text-white">{marketShare}</p>
               </div>
             </div>
 
-            <div className="flex items-start space-x-3">
-              <div className="flex flex-col">
-                <p className="text-xs text-white/70 mb-1 flex items-center space-x-1">
-                  <Proportions className="h-3.5 w-3.5 text-white/70" />
-                  <span>Stage</span>
-                </p>
+            {/* Stage */}
+            <div className="flex items-start space-x-2 min-w-[100px]">
+              <Proportions className="h-4 w-4 text-white/70 mt-0.5" />
+              <div>
+                <p className="text-xs text-white/70 mb-1">Stage</p>
                 <p className="text-sm font-semibold text-white">{stage}</p>
               </div>
             </div>
+          </div>
 
-            {/* Ask Section */}
-            <div className="bg-white/10 rounded-2xl p-4 backdrop-blur-sm">
-              <div className="flex items-start space-x-3">
-                <HandCoins className="h-4 w-4 text-white/80 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-xs text-white/70 mb-1">Ask</p>
-                  <p className="text-sm font-medium leading-relaxed">{ask}</p>
-                </div>
+          {/* Ask Section */}
+          <div className="bg-white/10 rounded-2xl p-4 backdrop-blur-sm">
+            <div className="flex items-start space-x-3">
+              <HandCoins className="h-4 w-4 text-white/80 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs text-white/70 mb-1">Ask</p>
+                <p className="text-sm font-medium leading-relaxed">{ask}</p>
               </div>
             </div>
           </div>
