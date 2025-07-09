@@ -336,9 +336,6 @@ const FounderDashboard: React.FC = () => {
             <div className="animate-fade-in [animation-delay:500ms]">
               <MessageCard refreshTrigger={confessionRefreshTrigger} />
             </div>
-            <div className="animate-fade-in [animation-delay:600ms]">
-              <VentureCard />
-            </div>
           </div>
         </main>
       </div>
