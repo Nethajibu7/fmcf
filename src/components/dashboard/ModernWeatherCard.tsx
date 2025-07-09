@@ -41,7 +41,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
-    return `Updated ${formatDistanceToNow(date, { addSuffix: true })}`;
+    return formatDistanceToNow(date, { addSuffix: true });
   };
 
   const handleConnect = async () => {
