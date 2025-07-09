@@ -146,7 +146,7 @@ export const FilterSection: React.FC = () => {
             <div className="grid grid-cols-1">
               {/* Content Type Filters */}
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 text-sm">Content Type</h4>
+                {/* <h4 className="font-semibold text-gray-900 mb-3 text-sm">Content Type</h4> */}
                 <div className="space-y-2">
                   {filters.map((filter) => (
                     <label
