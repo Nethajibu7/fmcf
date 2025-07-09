@@ -2,7 +2,8 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Building2, TrendingUp, Rocket, DollarSign, Briefcase } from 'lucide-react';
+import { Building2, TrendingUp, Rocket, DollarSign, } from 'lucide-react';
+import { Briefcase } from 'lucide-vue-next';
 
 interface PitchdeckVentureCardProps {
   id: string;
