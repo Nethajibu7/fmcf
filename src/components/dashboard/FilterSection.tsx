@@ -91,32 +91,7 @@ export const FilterSection: React.FC = () => {
             </div>
 
             {/* Sort and Actions */}
-            {/* <div className="flex items-center space-x-4">
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40 bg-white border-gray-200 rounded-xl text-sm">
-                  <SelectValue placeholder="Sort by" />
-                </SelectTrigger>
-                <SelectContent className="bg-white border-gray-200 rounded-xl shadow-lg">
-                  <SelectItem value="Most Recent">Most Recent</SelectItem>
-                  <SelectItem value="Most Popular">Most Popular</SelectItem>
-                  <SelectItem value="Oldest First">Oldest First</SelectItem>
-                  <SelectItem value="Alphabetical">Alphabetical</SelectItem>
-                </SelectContent>
-              </Select>
-
-              {(activeTags.length > 0 || filters.some(f => f.checked)) && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={clearAllFilters}
-                  className="text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-xl text-xs"
-                >
-                  Clear All
-                </Button>
-              )}
-            </div>
-          </div> */}
-
+            
             <div className="flex items-center space-x-4 relative">
               <Select value={sortBy} onValueChange={setSortBy}>
                 <SelectTrigger className="w-40 bg-white border-gray-200 rounded-xl text-sm">
