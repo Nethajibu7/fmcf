@@ -16,6 +16,7 @@ import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { WeatherShowcase } from '@/components/dashboard/WeatherShowcase';
 
 interface UserProfile {
   full_name: string;
@@ -231,7 +232,7 @@ const FounderDashboard: React.FC = () => {
           {/* Top 4-Card Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {/* Founder Dashboard Card */}
-                        <Card 
+            <Card 
               className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
               onClick={() => setCreateVentureModalOpen(true)}
             >
@@ -304,6 +305,11 @@ const FounderDashboard: React.FC = () => {
             </div>
           )}
 
+          {/* Weather Showcase Section */}
+          <div className="mb-8">
+            <WeatherShowcase />
+          </div>
+
           {/* Venture Cards Section */}
           {pitchdeckSlides.length > 0 && (
             <div className="mb-8">
@@ -349,15 +355,9 @@ const FounderDashboard: React.FC = () => {
 
           {/* Feed Section */}
           <div className="space-y-6">
-            {/* <div className="animate-fade-in [animation-delay:400ms]">
-              <NotificationCard />
-            </div> */}
             <div className="animate-fade-in [animation-delay:500ms]">
               <MessageCard refreshTrigger={confessionRefreshTrigger} />
             </div>
-            {/* <div className="animate-fade-in [animation-delay:600ms]">
-              <VentureCard />
-            </div> */}
           </div>
         </main>
       </div>
