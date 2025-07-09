@@ -338,17 +338,41 @@ const FounderDashboard: React.FC = () => {
           {weatherUpdates.length > 0 && (
             <div className="mb-8">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {weatherUpdates.map((update, index) => (
-                  <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <WeatherUpdateCard
-                      id={update.id}
-                      ventureName={update.venture_name}
-                      caption={update.caption}
-                      weatherStatus={update.weather_status}
-                      createdAt={update.created_at}
-                    />
-                  </div>
-                ))}
+                {weatherUpdates.map((update, index) => {
+                  const getWeatherIcon = (status: string) => {
+                    switch (status) {
+                      case 'sunny': return '☀️';
+                      case 'cloudy': return '☁️';
+                      case 'stormy': return '⛈️';
+                      default: return '🌤️';
+                    }
+                  };
+
+                  const getTemperature = (status: string) => {
+                    switch (status) {
+                      case 'sunny': return 28;
+                      case 'cloudy': return 22;
+                      case 'stormy': return 18;
+                      default: return 25;
+                    }
+                  };
+
+                  return (
+                    <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                      <WeatherUpdateCard
+                        userName={userProfile?.full_name || 'Founder'}
+                        location={update.venture_name}
+                        timestamp={new Date(update.created_at).toLocaleString()}
+                        description={update.caption}
+                        temperature={getTemperature(update.weather_status)}
+                        humidity={Math.floor(Math.random() * 30) + 50}
+                        windSpeed={Math.floor(Math.random() * 15) + 5}
+                        weatherIcon={getWeatherIcon(update.weather_status)}
+                        onRefresh={() => handleWeatherUpdatePosted()}
+                      />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
