@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Building2, TrendingUp, Rocket, HandCoins, } from 'lucide-react';
-import { Briefcase, ChartNoAxesCombined, Proportions  } from 'lucide-react';
+import { Briefcase, ChartNoAxesCombined, Proportions } from 'lucide-react';
 
 interface PitchdeckVentureCardProps {
   id: string;
