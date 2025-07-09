@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { ModernWeatherCard } from './ModernWeatherCard';
+import { WeatherUpdateCard } from './WeatherUpdateCard';
 
 export const WeatherShowcase: React.FC = () => {
   const handleRefresh = () => {
@@ -12,9 +13,10 @@ export const WeatherShowcase: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">Weather Updates</h2>
       
+      {/* Modern Weather Cards Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <ModernWeatherCard
           userName="Mike Chen"
@@ -40,6 +42,33 @@ export const WeatherShowcase: React.FC = () => {
           weatherIcon="⛅"
           onRefresh={handleRefresh}
           onForecast={handleForecast}
+        />
+      </div>
+
+      {/* New Weather Update Cards Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <WeatherUpdateCard
+          userName="Alex Rivera"
+          location="Barcelona"
+          timestamp="30 minutes ago"
+          description="Gentle breeze and clear skies create the perfect atmosphere for creative thinking."
+          temperature={23}
+          humidity={58}
+          windSpeed={6}
+          weatherIcon="🌤️"
+          onRefresh={handleRefresh}
+        />
+        
+        <WeatherUpdateCard
+          userName="Emma Thompson"
+          location="Amsterdam"
+          timestamp="45 minutes ago"
+          description="Light drizzle brings a cozy mood—ideal for focused deep work sessions."
+          temperature={18}
+          humidity={78}
+          windSpeed={4}
+          weatherIcon="🌦️"
+          onRefresh={handleRefresh}
         />
       </div>
     </div>
