@@ -2,8 +2,8 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Building2, TrendingUp, Rocket, DollarSign, } from 'lucide-react';
-import { Briefcase } from 'lucide-react';
+import { Building2, TrendingUp, Rocket, HandCoins, } from 'lucide-react';
+import { Briefcase, ChartNoAxesCombined, Proportions  } from 'lucide-react';
 
 interface PitchdeckVentureCardProps {
   id: string;
@@ -88,30 +88,33 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
                 <p className="text-sm font-semibold text-white">{category}</p>
               </div>
             </div>
-            
-            <div className="flex items-center space-x-3">
-              <TrendingUp className="h-4 w-4 text-white/80 flex-shrink-0" />
-              <div>
-                <p className="text-xs text-white/70 mb-1">Market Share</p>
-                <p className="text-sm font-semibold">{marketShare}</p>
+
+             <div className="flex items-start space-x-3">
+              <div className="flex flex-col">
+                <p className="text-xs text-white/70 mb-1 flex items-center space-x-1">
+                  <ChartNoAxesCombined className="h-3.5 w-3.5 text-white/70" />
+                  <span>Market Share</span>
+                </p>
+                <p className="text-sm font-semibold text-white">{marketShare}</p>
               </div>
             </div>
-            
-            <div className="flex items-center space-x-3">
-              <Rocket className="h-4 w-4 text-white/80 flex-shrink-0" />
-              <div>
-                <p className="text-xs text-white/70 mb-1">Stage</p>
-                <p className="text-sm font-semibold">{stage}</p>
+
+            <div className="flex items-start space-x-3">
+              <div className="flex flex-col">
+                <p className="text-xs text-white/70 mb-1 flex items-center space-x-1">
+                  <Proportions  className="h-3.5 w-3.5 text-white/70" />
+                  <span>Stage</span>
+                </p>
+                <p className="text-sm font-semibold text-white">{stage}</p>
               </div>
             </div>
-          </div>
 
           {/* Ask Section */}
           <div className="bg-white/10 rounded-2xl p-4 backdrop-blur-sm">
             <div className="flex items-start space-x-3">
-              <DollarSign className="h-4 w-4 text-white/80 flex-shrink-0 mt-0.5" />
+              <HandCoins  className="h-4 w-4 text-white/80 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs text-white/70 mb-1">Funding Ask</p>
+                <p className="text-xs text-white/70 mb-1">Ask</p>
                 <p className="text-sm font-medium leading-relaxed">{ask}</p>
               </div>
             </div>
