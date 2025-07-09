@@ -65,7 +65,7 @@ export const FilterSection: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-23rem ml-auto mb-8">
+      <div className="w-full ml-auto mb-8" style={{ maxWidth: '23rem' }}>
       {/* Main Filter Bar */}
       <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
         <CardContent className="p-6">
