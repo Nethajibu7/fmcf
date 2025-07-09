@@ -1,11 +1,10 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus } from 'lucide-react';
+import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus, CloudSun, LayoutDashboard } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
@@ -57,6 +56,7 @@ const FounderDashboard: React.FC = () => {
   const [confessionModalOpen, setConfessionModalOpen] = useState(false);
   const [weatherUpdateModalOpen, setWeatherUpdateModalOpen] = useState(false);
   const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
+  const [showFilterPanel, setShowFilterPanel] = useState(false);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -225,65 +225,76 @@ const FounderDashboard: React.FC = () => {
 
         {/* Main Content */}
         <main className="p-6">
-          {/* Action Cards Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
-              onClick={() => setCreateVentureModalOpen(true)}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
-                    <Plus className="h-6 w-6 text-blue-600" />
+          {/* Top 4-Card Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {/* Founder Dashboard Card */}
+            <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl h-32">
+              <CardContent className="p-6 flex flex-col justify-center h-full">
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="p-2 bg-blue-500 rounded-xl">
+                    <LayoutDashboard className="h-5 w-5 text-white" />
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Create a new venture</h3>
-                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
-                  </div>
+                  <h3 className="font-semibold text-gray-900 text-sm">Founder Dashboard</h3>
                 </div>
+                <p className="text-xs text-gray-600">Your command center</p>
               </CardContent>
             </Card>
 
+            {/* Post Venture Weather Update Card */}
             <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              className="bg-gradient-to-br from-orange-50 to-amber-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
               onClick={() => setWeatherUpdateModalOpen(true)}
             >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-purple-50 rounded-xl group-hover:bg-purple-100 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-purple-600">
-                      <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M2 12H0M17.66 17.66l1.41 1.41M12 20v2"/>
-                      <circle cx="12" cy="12" r="5"/>
-                    </svg>
+              <CardContent className="p-6 flex flex-col justify-center h-full">
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
+                    <CloudSun className="h-5 w-5 text-white" />
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Post venture weather update</h3>
-                    <p className="text-sm text-gray-600">Update with latest progress insights</p>
-                  </div>
+                  <h3 className="font-semibold text-gray-900 text-sm">Post Weather Update</h3>
                 </div>
+                <p className="text-xs text-gray-600">Share progress insights</p>
               </CardContent>
             </Card>
 
+            {/* Share Venture Confession Card */}
             <Card 
-              className="bg-white border border-gray-100 hover:shadow-lg transition-all duration-300 cursor-pointer group rounded-2xl"
+              className="bg-gradient-to-br from-purple-50 to-pink-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
               onClick={() => setConfessionModalOpen(true)}
             >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-green-50 rounded-xl group-hover:bg-green-100 transition-colors">
-                    <MessageSquare className="h-6 w-6 text-green-600" />
+              <CardContent className="p-6 flex flex-col justify-center h-full">
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
+                    <MessageSquare className="h-5 w-5 text-white" />
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Share venture confession</h3>
-                    <p className="text-sm text-gray-600">Reveal honest venture reflections</p>
-                  </div>
+                  <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
                 </div>
+                <p className="text-xs text-gray-600">Honest reflections</p>
+              </CardContent>
+            </Card>
+
+            {/* Filter Card */}
+            <Card 
+              className="bg-gradient-to-br from-gray-50 to-slate-50 border-0 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group rounded-2xl h-32"
+              onClick={() => setShowFilterPanel(!showFilterPanel)}
+            >
+              <CardContent className="p-6 flex flex-col justify-center h-full">
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
+                    <Filter className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
+                </div>
+                <p className="text-xs text-gray-600">Refine your view</p>
               </CardContent>
             </Card>
           </div>
 
-          {/* Filter Section - Placed directly below action cards */}
-          <FilterSection />
+          {/* Filter Panel - Show/Hide based on state */}
+          {showFilterPanel && (
+            <div className="mb-8 animate-fade-in">
+              <FilterSection />
+            </div>
+          )}
 
           {/* Venture Cards Section */}
           {pitchdeckSlides.length > 0 && (
