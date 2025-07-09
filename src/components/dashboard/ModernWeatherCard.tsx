@@ -116,7 +116,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         {/* Weather Title */}
         <div className="mb-4">
           <h2 className="text-3xl font-bold text-white leading-tight">
-            {location} -  {weatherIcon}
+            {location}
           </h2>
         </div>
 
