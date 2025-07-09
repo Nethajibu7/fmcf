@@ -3,6 +3,9 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RefreshCw, Globe, Thermometer, Droplets, Wind } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 interface ModernWeatherCardProps {
   userName: string;
@@ -13,6 +16,8 @@ interface ModernWeatherCardProps {
   humidity: number;
   windSpeed: number;
   weatherIcon: string;
+  weatherStatus?: 'sunny' | 'cloudy' | 'stormy';
+  userId?: string;
   onCelebrate?: () => void;
   onConnect?: () => void;
 }
@@ -26,11 +31,69 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   humidity,
   windSpeed,
   weatherIcon,
+  weatherStatus = 'sunny',
+  userId,
   onCelebrate,
   onConnect,
 }) => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+
   const formatTimestamp = (timeString: string) => {
     return `Updated ${timeString}`;
+  };
+
+  const getWeatherCondition = () => {
+    switch (weatherStatus) {
+      case 'sunny':
+        return 'Sunny & Bright';
+      case 'cloudy':
+        return 'Cloudy & Uncertain';
+      case 'stormy':
+        return 'Stormy & Challenging';
+      default:
+        return 'Perfect Weather';
+    }
+  };
+
+  const handleConnect = async () => {
+    if (!user || !userId || user.id === userId) {
+      if (onConnect) onConnect();
+      return;
+    }
+
+    try {
+      const { error } = await supabase
+        .from('connections')
+        .insert({
+          requester_id: user.id,
+          recipient_id: userId,
+          status: 'pending'
+        });
+
+      if (error) {
+        console.error('Error sending connection request:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to send connection request. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      toast({
+        title: 'Connection Request Sent! 🤝',
+        description: `Your connection request has been sent to ${userName}.`,
+        variant: 'default',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   return (
@@ -53,7 +116,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         {/* Weather Title */}
         <div className="mb-4">
           <h2 className="text-3xl font-bold text-white leading-tight">
-            {location} - Weather Update {weatherIcon}
+            {location} - {getWeatherCondition()} {weatherIcon}
           </h2>
         </div>
 
@@ -99,7 +162,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </Button>
           <Button
             variant="outline"
-            onClick={onConnect}
+            onClick={handleConnect}
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <Globe className="h-4 w-4 mr-2" />

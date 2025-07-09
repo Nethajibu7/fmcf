@@ -4,12 +4,16 @@ import { ModernWeatherCard } from './ModernWeatherCard';
 import { WeatherUpdateCard } from './WeatherUpdateCard';
 
 export const WeatherShowcase: React.FC = () => {
-  const handleRefresh = () => {
-    console.log('Refreshing weather data...');
+  const handleCelebrate = () => {
+    console.log('Celebrating weather update...');
   };
 
-  const handleForecast = () => {
-    console.log('Opening forecast...');
+  const handleConnect = () => {
+    console.log('Connecting with user...');
+  };
+
+  const handleRefresh = () => {
+    console.log('Refreshing weather data...');
   };
 
   return (
@@ -27,8 +31,8 @@ export const WeatherShowcase: React.FC = () => {
           humidity={65}
           windSpeed={12}
           weatherIcon="☀️"
-          onRefresh={handleRefresh}
-          onForecast={handleForecast}
+          onCelebrate={handleCelebrate}
+          onConnect={handleConnect}
         />
         
         <ModernWeatherCard
@@ -40,8 +44,8 @@ export const WeatherShowcase: React.FC = () => {
           humidity={72}
           windSpeed={8}
           weatherIcon="⛅"
-          onRefresh={handleRefresh}
-          onForecast={handleForecast}
+          onCelebrate={handleCelebrate}
+          onConnect={handleConnect}
         />
       </div>
 
