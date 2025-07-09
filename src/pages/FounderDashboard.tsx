@@ -18,7 +18,6 @@ import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { WeatherShowcase } from '@/components/dashboard/WeatherShowcase';
 
 interface UserProfile {
   full_name: string;
@@ -152,7 +151,6 @@ const FounderDashboard: React.FC = () => {
   };
 
   const handleVentureCreated = () => {
-    // You can add logic here to fetch and display ventures if needed
     console.log('Venture created successfully');
   };
 
@@ -188,9 +186,9 @@ const FounderDashboard: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-screen">
-        {/* Header */}
+        {/* Header Section - Fixed at top */}
         <header
-          className="sticky top-0 z-10 bg-[#F7F5F6] border-bborder-blue-50 px-6 py-4 mt-[25px]"
+          className="sticky top-0 z-10 bg-[#F7F5F6] border-b border-blue-50 px-6 py-4 mt-[25px] transition-all duration-300"
           style={{ borderRadius: '35px 35px 0px 0px' }}
         >
           <div className="flex items-center justify-between">
@@ -201,7 +199,7 @@ const FounderDashboard: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Search venture/connections"
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                 />
               </div>
             </div>
@@ -230,86 +228,126 @@ const FounderDashboard: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="p-6 bg-[#F7F5F6]">
-          {/* Top 4-Card Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {/* Founder Dashboard Card */}
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
-              onClick={() => setCreateVentureModalOpen(true)}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
-                    <Plus className="h-6 w-6 text-blue-600" />
+        <main className="p-6 bg-[#F7F5F6] space-y-8">
+          {/* Four Action Cards Section */}
+          <div className="animate-fade-in">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Create New Venture Card */}
+              <Card 
+                className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl transform hover:scale-105"
+                onClick={() => setCreateVentureModalOpen(true)}
+              >
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
+                      <Plus className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900 mb-1">Create New Venture</h3>
+                      <p className="text-sm text-gray-600">Launch your innovative idea</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Create a new venture</h3>
-                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
 
-            {/* Post Venture Weather Update Card */}
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
-              onClick={() => setWeatherUpdateModalOpen(true)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
-                    <CloudSun className="h-5 w-5 text-white" />
+              {/* Post Weather Report Card */}
+              <Card 
+                className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl transform hover:scale-105"
+                onClick={() => setWeatherUpdateModalOpen(true)}
+              >
+                <CardContent className="p-6 flex flex-col justify-center h-full">
+                  <div className="flex items-center space-x-3 mb-2">
+                    <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
+                      <CloudSun className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 text-sm">Post Weather Report</h3>
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-sm">Post Weather Update</h3>
-                </div>
-                <p className="text-xs text-gray-600">Share progress insights</p>
-              </CardContent>
-            </Card>
+                  <p className="text-xs text-gray-600">Share progress insights</p>
+                </CardContent>
+              </Card>
 
-            {/* Share Venture Confession Card */}
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
-              onClick={() => setConfessionModalOpen(true)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
-                    <MessageSquare className="h-5 w-5 text-white" />
+              {/* Share Venture Confession Card */}
+              <Card 
+                className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl transform hover:scale-105"
+                onClick={() => setConfessionModalOpen(true)}
+              >
+                <CardContent className="p-6 flex flex-col justify-center h-full">
+                  <div className="flex items-center space-x-3 mb-2">
+                    <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
+                      <MessageSquare className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
-                </div>
-                <p className="text-xs text-gray-600">Honest reflections</p>
-              </CardContent>
-            </Card>
+                  <p className="text-xs text-gray-600">Honest reflections</p>
+                </CardContent>
+              </Card>
 
-            {/* Filter Card */}
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
-              onClick={() => setShowFilterPanel(!showFilterPanel)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
-                    <Filter className="h-5 w-5 text-white" />
+              {/* Filter Card */}
+              <Card 
+                className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl transform hover:scale-105"
+                onClick={() => setShowFilterPanel(!showFilterPanel)}
+              >
+                <CardContent className="p-6 flex flex-col justify-center h-full">
+                  <div className="flex items-center space-x-3 mb-2">
+                    <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
+                      <Filter className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
-                </div>
-                <p className="text-xs text-gray-600">Refine your view</p>
-              </CardContent>
-            </Card>
+                  <p className="text-xs text-gray-600">Refine your view</p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
           {/* Filter Panel - Show/Hide based on state */}
           {showFilterPanel && (
-            <div className="mb-8 animate-fade-in">
+            <div className="animate-fade-in transition-all duration-300">
               <FilterSection />
             </div>
           )}
 
-          {/* Weather Updates Section - Display user's actual weather updates */}
+          {/* PitchdeckVentureCard Section */}
+          {pitchdeckSlides.length > 0 && (
+            <div className="animate-fade-in [animation-delay:200ms]">
+              <div className="mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Your Ventures</h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {pitchdeckSlides.map((slide, index) => (
+                  <div key={slide.id} className="animate-fade-in transition-all duration-300" style={{ animationDelay: `${index * 100}ms` }}>
+                    <PitchdeckVentureCard
+                      id={slide.id}
+                      ventureName={slide.venture_name}
+                      logoUrl={slide.logo_url}
+                      category={slide.category}
+                      description={slide.description}
+                      marketShare={slide.market_share}
+                      stage={slide.stage}
+                      ask={slide.ask}
+                      backgroundColor={slide.background_color}
+                      createdAt={slide.created_at}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* MessageCard Section */}
+          <div className="animate-fade-in [animation-delay:400ms] transition-all duration-300">
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Community Feed</h2>
+            </div>
+            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+          </div>
+
+          {/* ModernWeatherCard Section */}
           {weatherUpdates.length > 0 && (
-            <div className="mb-8">
+            <div className="animate-fade-in [animation-delay:600ms] transition-all duration-300">
+              <div className="mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Weather Updates</h2>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {weatherUpdates.map((update, index) => {
                   const getWeatherIcon = (status: string) => {
@@ -331,7 +369,7 @@ const FounderDashboard: React.FC = () => {
                   };
 
                   return (
-                    <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                    <div key={update.id} className="animate-fade-in transition-all duration-300" style={{ animationDelay: `${index * 100}ms` }}>
                       <ModernWeatherCard
                         userName={userProfile?.full_name || 'Founder'}
                         location={update.venture_name}
@@ -352,42 +390,6 @@ const FounderDashboard: React.FC = () => {
               </div>
             </div>
           )}
-
-          {/* Weather Showcase Section */}
-          <div className="mb-8">
-            <WeatherShowcase />
-          </div>
-
-          {/* Venture Cards Section */}
-          {pitchdeckSlides.length > 0 && (
-            <div className="mb-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {pitchdeckSlides.map((slide, index) => (
-                  <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <PitchdeckVentureCard
-                      id={slide.id}
-                      ventureName={slide.venture_name}
-                      logoUrl={slide.logo_url}
-                      category={slide.category}
-                      description={slide.description}
-                      marketShare={slide.market_share}
-                      stage={slide.stage}
-                      ask={slide.ask}
-                      backgroundColor={slide.background_color}
-                      createdAt={slide.created_at}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Feed Section */}
-          <div className="space-y-6">
-            <div className="animate-fade-in [animation-delay:500ms]">
-              <MessageCard refreshTrigger={confessionRefreshTrigger} />
-            </div>
-          </div>
         </main>
       </div>
 
