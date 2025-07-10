@@ -143,23 +143,14 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
         {/* Middle Section - Button */}
         <div className="mt-6">
-            <Button
+          <Button
             onClick={handleButtonClick}
             disabled={isButtonDisabled}
-            className={`w-full h-12 rounded-xl font-semibold text-sm text-white transition-all duration-200 
-                        bg-gradient-to-r from-[#6634F2] to-[#1FDDEE] 
-                        flex items-center justify-center gap-2 relative overflow-hidden disabled:opacity-60`}
+            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getButtonStyles()} flex items-center justify-center gap-2`}
           >
-            {isLoading && (
-              <Loader2 className="h-4 w-4 animate-spin absolute left-3 text-white" />
-            )}
-            {!isLoading && showProfileIcon && (
-              <User className="h-4 w-4 text-white" />
-            )}
-            <span className="z-10">{getButtonText()}</span>
-            {isLoading && (
-              <Loader2 className="h-4 w-4 animate-spin absolute right-3 text-white" />
-            )}
+            {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+            {showProfileIcon && !isLoading && <User className="h-4 w-4" />}
+            {getButtonText()}
           </Button>
         </div>
 
