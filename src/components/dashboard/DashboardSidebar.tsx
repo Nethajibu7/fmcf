@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Users, Handshake, HandCoins, LayoutDashboard, BriefcaseBusiness } from 'lucide-react';
+import { LayoutDashboard, BriefcaseBusiness, Handshake } from 'lucide-react';
 import { UserProfileDropdown } from './UserProfileDropdown';
 import { useNavigate, useLocation } from 'react-router-dom';
 
