@@ -1,13 +1,13 @@
-
 import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
-import { ConnectionsHeader } from '@/components/connections/ConnectionsHeader';
+import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 
 interface Profile {
   id: string;
@@ -35,6 +35,7 @@ const Connections: React.FC = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -165,18 +166,29 @@ const Connections: React.FC = () => {
   };
 
   const handleViewProfile = (connectionId: string) => {
-    // Navigate to profile page or open profile modal
-    console.log('Viewing profile for user:', connectionId);
-    toast({
-      title: "Profile View",
-      description: "Profile viewing feature coming soon!",
-    });
+    navigate(`/profile/${connectionId}`);
   };
 
-  const filteredConnections = connections.filter(connection =>
-    connection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    connection.bio.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Filter connections based on active filter
+  const getFilteredConnections = () => {
+    let filtered = connections.filter(connection =>
+      connection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      connection.bio.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    switch (activeFilter) {
+      case 'recent':
+        return filtered.filter(conn => conn.connectionStatus === 'accepted');
+      case 'requested':
+        return filtered.filter(conn => conn.connectionStatus === 'pending');
+      case 'recommended':
+        return filtered.filter(conn => conn.connectionStatus === 'none');
+      default:
+        return filtered;
+    }
+  };
+
+  const filteredConnections = getFilteredConnections();
 
   // Handle error state
   if (error) {
@@ -185,10 +197,7 @@ const Connections: React.FC = () => {
       <div className="min-h-screen bg-gray-50 flex">
         <DashboardSidebar />
         <div className="flex-1 flex flex-col">
-          <ConnectionsHeader 
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-          />
+          <DashboardHeader userName="Connections" />
           <main className="flex-1 p-8 overflow-y-auto">
             <div className="text-center py-16">
               <h3 className="text-lg font-medium text-red-600 mb-2">Error Loading Profiles</h3>
@@ -213,10 +222,7 @@ const Connections: React.FC = () => {
       <div className="min-h-screen bg-gray-50 flex">
         <DashboardSidebar />
         <div className="flex-1 flex flex-col">
-          <ConnectionsHeader 
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-          />
+          <DashboardHeader userName="Connections" />
           <main className="flex-1 p-8 overflow-y-auto">
             <ConnectionsFilters
               activeFilter={activeFilter}
@@ -247,12 +253,13 @@ const Connections: React.FC = () => {
       <DashboardSidebar />
       
       <div className="flex-1 flex flex-col">
-        <ConnectionsHeader 
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-        />
+        <DashboardHeader userName="Max, Network builds net worth" />
         
         <main className="flex-1 p-8 overflow-y-auto bg-[#F7F5F6]">
+          <div className="mb-4">
+            <p className="text-gray-600">Connections create opportunities.</p>
+          </div>
+
           <ConnectionsFilters
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
