@@ -82,74 +82,77 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   const showProfileIcon = connection.connectionStatus === 'accepted' || connection.role === 'Co-Founder';
 
   return (
-    <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
-      <CardContent className="p-8">
-        <div className="flex flex-col items-center text-center space-y-6 h-full">
-          {/* Avatar with Role Badge */}
-          <div className="relative">
-            <Avatar className="w-20 h-20 ring-4 ring-gray-50 group-hover:ring-gray-100 transition-all duration-300">
-              <AvatarImage 
-                src={connection.profileImage} 
-                alt={connection.name}
-                className="object-cover"
-              />
-              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-lg">
-                {getInitials(connection.name)}
-              </AvatarFallback>
-            </Avatar>
-            {/* Role Badge positioned below avatar */}
-            <div className="mt-3">
-              <Badge 
-                variant="secondary" 
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  connection.role === 'Investor' 
-                    ? 'bg-green-50 text-green-700 border-green-200' 
-                    : 'bg-blue-50 text-blue-700 border-blue-200'
-                }`}
-              >
-                {connection.role}
-              </Badge>
-            </div>
-          </div>
-
-          {/* Name and Location */}
-          <div className="space-y-1">
-            <h3 className="font-bold text-xl text-gray-900 group-hover:text-blue-600 transition-colors duration-200">
-              {connection.name}
-            </h3>
-            <p className="text-sm font-medium text-gray-500">{connection.country}</p>
-          </div>
-
-          {/* Bio */}
-          <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 flex-1">
-            {connection.bio}
-          </p>
-
-          {/* Action Button */}
-          <Button
-            onClick={handleButtonClick}
-            disabled={isButtonDisabled}
-            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getButtonStyles()} flex items-center justify-center gap-2`}
-          >
-            {showProfileIcon && <User className="h-4 w-4" />}
-            {getButtonText()}
-          </Button>
-
-          {/* Stats Footer */}
-          <div className="flex items-center justify-center space-x-8 pt-4 border-t border-gray-100 w-full">
-            <div className="flex items-center space-x-2 text-gray-600">
-              <Briefcase className="h-4 w-4" />
-              <span className="text-sm font-medium">{connection.ventureCount}</span>
-              <span className="text-xs text-gray-500">Ventures</span>
-            </div>
-            <div className="flex items-center space-x-2 text-gray-600">
-              <Users className="h-4 w-4" />
-              <span className="text-sm font-medium">{connection.connectionCount}</span>
-              <span className="text-xs text-gray-500">Connections</span>
-            </div>
-          </div>
+<Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
+  <CardContent className="p-8 h-full flex flex-col justify-between">
+    {/* Top Section - Profile + Info */}
+    <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-6 w-full">
+      {/* Left - Avatar + Role */}
+      <div className="flex flex-col items-center">
+        <div className="relative">
+          <Avatar className="w-20 h-20 ring-4 ring-gray-50 group-hover:ring-gray-100 transition-all duration-300">
+            <AvatarImage 
+              src={connection.profileImage} 
+              alt={connection.name}
+              className="object-cover"
+            />
+            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-lg">
+              {getInitials(connection.name)}
+            </AvatarFallback>
+          </Avatar>
         </div>
-      </CardContent>
-    </Card>
+        <div className="mt-3">
+          <Badge 
+            variant="secondary" 
+            className={`px-3 py-1 text-xs font-semibold rounded-full ${
+              connection.role === 'Investor' 
+                ? 'bg-green-50 text-green-700 border-green-200' 
+                : 'bg-blue-50 text-blue-700 border-blue-200'
+            }`}
+          >
+            {connection.role}
+          </Badge>
+        </div>
+      </div>
+
+      {/* Right - Name, Country, Bio */}
+      <div className="text-left flex-1 space-y-1">
+        <h3 className="font-bold text-xl text-gray-900 group-hover:text-blue-600 transition-colors duration-200">
+          {connection.name}
+        </h3>
+        <p className="text-sm font-medium text-gray-500">{connection.country}</p>
+        <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
+          {connection.bio}
+        </p>
+      </div>
+    </div>
+
+    {/* Middle Section - Button */}
+    <div className="mt-6">
+      <Button
+        onClick={handleButtonClick}
+        disabled={isButtonDisabled}
+        className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getButtonStyles()} flex items-center justify-center gap-2`}
+      >
+        {showProfileIcon && <User className="h-4 w-4" />}
+        {getButtonText()}
+      </Button>
+    </div>
+
+    {/* Bottom Section - Stats */}
+    <div className="flex items-center justify-center space-x-8 pt-6 border-t border-gray-100 mt-6">
+      <div className="flex items-center space-x-2 text-gray-600">
+        <Briefcase className="h-4 w-4" />
+        <span className="text-sm font-medium">{connection.ventureCount}</span>
+        <span className="text-xs text-gray-500">Ventures</span>
+      </div>
+      <div className="flex items-center space-x-2 text-gray-600">
+        <Users className="h-4 w-4" />
+        <span className="text-sm font-medium">{connection.connectionCount}</span>
+        <span className="text-xs text-gray-500">Connections</span>
+      </div>
+    </div>
+  </CardContent>
+</Card>
+
   );
 };
