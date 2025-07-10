@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -44,6 +45,31 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     return formatDistanceToNow(date, { addSuffix: true });
   };
 
+  const getWeatherTheme = (status: 'sunny' | 'cloudy' | 'stormy') => {
+    switch (status) {
+      case 'sunny':
+        return {
+          gradient: 'bg-gradient-to-br from-blue-500 via-purple-500 to-purple-600',
+          description: 'Bright and optimistic vibes'
+        };
+      case 'cloudy':
+        return {
+          gradient: 'bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800',
+          description: 'Thoughtful and contemplative mood'
+        };
+      case 'stormy':
+        return {
+          gradient: 'bg-gradient-to-br from-slate-800 via-slate-900 to-black',
+          description: 'Intense and focused energy'
+        };
+      default:
+        return {
+          gradient: 'bg-gradient-to-br from-blue-500 via-purple-500 to-purple-600',
+          description: 'Bright and optimistic vibes'
+        };
+    }
+  };
+
   const handleConnect = async () => {
     if (!user || !userId || user.id === userId) {
       if (onConnect) onConnect();
@@ -84,8 +110,10 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     }
   };
 
+  const weatherTheme = getWeatherTheme(weatherStatus);
+
   return (
-    <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden bg-gradient-to-br from-blue-500 via-purple-500 to-purple-600 text-white">
+    <Card className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white`}>
       <CardContent className="p-8 relative">
         {/* Weather Icon - Top Right */}
         <div className="absolute top-6 right-6">
