@@ -20,7 +20,7 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
             
             <TabsTrigger 
               value="all" 
-              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white-900 data-[state=active]:text-gray data-[state=active]:shadow-sm transition-all duration-200"
             >
               <TableOfContents className="w-4 h-4" />
               All
@@ -28,7 +28,7 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
             
             <TabsTrigger 
               value="recent" 
-              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white-900 data-[state=active]:text-gray data-[state=active]:shadow-sm transition-all duration-200"
             >
               <History className="w-4 h-4" />
               Recent
@@ -36,7 +36,7 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
             
             <TabsTrigger 
               value="requested" 
-              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white-900 data-[state=active]:text-gray data-[state=active]:shadow-sm transition-all duration-200"
             >
               <Hourglass className="w-4 h-4" />
               Requested
@@ -44,7 +44,7 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
             
             <TabsTrigger 
               value="recommended" 
-              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white-900 data-[state=active]:text-gray data-[state=active]:shadow-sm transition-all duration-200"
             >
               <FileUser className="w-4 h-4" />
               Recommended
