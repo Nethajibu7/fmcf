@@ -177,24 +177,25 @@ const Connections: React.FC = () => {
       connection.bio.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
-switch (activeFilter) {
-  case 'all':
-    // Include all types: none, pending, and accepted (i.e., recent ones)
-    return filtered.filter(conn =>
-      ['none', 'pending', 'accepted'].includes(conn.connectionStatus)
-    );
-  case 'recent':
-    // Only accepted connections
-    return filtered.filter(conn => conn.connectionStatus === 'accepted');
-  case 'requested':
-    // Only pending connection requests
-    return filtered.filter(conn => conn.connectionStatus === 'pending');
-  case 'recommended':
-    // Only users with no interaction
-    return filtered.filter(conn => conn.connectionStatus === 'none');
-  default:
-    return filtered;
-}
+    switch (activeFilter) {
+      case 'all':
+        // Show users with no interaction AND users with pending requests for a comprehensive view
+        return filtered.filter(conn => 
+          conn.connectionStatus === 'none' || conn.connectionStatus === 'pending'
+        );
+      case 'recent':
+        // Show only accepted connections
+        return filtered.filter(conn => conn.connectionStatus === 'accepted');
+      case 'requested':
+        // Show only pending connection requests
+        return filtered.filter(conn => conn.connectionStatus === 'pending');
+      case 'recommended':
+        // Show users with no interaction, similar to 'all' but can have different recommendation logic
+        return filtered.filter(conn => conn.connectionStatus === 'none');
+      default:
+        return filtered;
+    }
+  };
 
   const filteredConnections = getFilteredConnections();
 
