@@ -252,7 +252,7 @@ const Connections: React.FC = () => {
           onSearchChange={setSearchQuery}
         />
         
-        <main className="flex-1 p-8 overflow-y-auto">
+        <main className="flex-1 p-8 overflow-y-auto bg-[#F7F5F6]">
           <ConnectionsFilters
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
