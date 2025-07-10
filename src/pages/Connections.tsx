@@ -179,10 +179,8 @@ const Connections: React.FC = () => {
 
     switch (activeFilter) {
       case 'all':
-        // Show users with no interaction AND users with pending requests for a comprehensive view
-        return filtered.filter(conn => 
-          conn.connectionStatus === 'none' || conn.connectionStatus === 'pending'
-        );
+        // Show EVERYTHING - all users regardless of connection status
+        return filtered;
       case 'recent':
         // Show only accepted connections
         return filtered.filter(conn => conn.connectionStatus === 'accepted');
@@ -190,7 +188,7 @@ const Connections: React.FC = () => {
         // Show only pending connection requests
         return filtered.filter(conn => conn.connectionStatus === 'pending');
       case 'recommended':
-        // Show users with no interaction, similar to 'all' but can have different recommendation logic
+        // Show users with no interaction
         return filtered.filter(conn => conn.connectionStatus === 'none');
       default:
         return filtered;
@@ -278,7 +276,7 @@ const Connections: React.FC = () => {
             <div className="text-center py-16">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">No connections found</h3>
               <p className="text-gray-500 text-lg">
-                {activeFilter === 'all' && "Discover new connections and track your networking journey!"}
+                {activeFilter === 'all' && "Start exploring and building your network!"}
                 {activeFilter === 'recent' && "You haven't made any connections yet."}
                 {activeFilter === 'requested' && "You haven't sent any connection requests yet."}
                 {activeFilter === 'recommended' && "No recommendations available at the moment."}
