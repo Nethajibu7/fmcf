@@ -15,6 +15,18 @@ interface SignupModalProps {
 }
 
 export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSignIn }) => {
+  const handleFormSuccess = () => {
+    console.log('Signup successful, closing modal');
+    onClose();
+  };
+
+  const handleSwitchToSignIn = () => {
+    console.log('Switching to sign-in modal');
+    if (onSwitchToSignIn) {
+      onSwitchToSignIn();
+    }
+  };
+
   return (
     <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden">
       <div className="p-8">
@@ -26,7 +38,10 @@ export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSig
         </DialogHeader>
 
         <SocialAuthButtons />
-        <SignupForm onSubmitSuccess={onClose} onSwitchToSignIn={onSwitchToSignIn} />
+        <SignupForm 
+          onSubmitSuccess={handleFormSuccess} 
+          onSwitchToSignIn={handleSwitchToSignIn} 
+        />
       </div>
     </DialogContent>
   );

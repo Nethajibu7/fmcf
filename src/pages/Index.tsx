@@ -27,6 +27,7 @@ const Index: React.FC = () => {
     switchToSignUp, 
     switchToSignIn 
   } = useAuthModal();
+  
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -38,24 +39,26 @@ const Index: React.FC = () => {
         setCheckingOnboarding(true);
         
         try {
+          console.log('Checking onboarding status for user:', user.id);
+          
           // Check if user has onboarding data (completed onboarding)
           const { data: onboardingData, error } = await supabase
             .from('onboarding_data')
             .select('*')
             .eq('user_id', user.id)
-            .single();
+            .maybeSingle();
 
-          if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
+          if (error) {
             console.error('Error checking onboarding status:', error);
             setCheckingOnboarding(false);
             return;
           }
 
           if (onboardingData) {
-            // User has completed onboarding, redirect to dashboard
+            console.log('User has completed onboarding, redirecting to dashboard');
             navigate('/dashboard');
           } else {
-            // User hasn't completed onboarding, redirect to onboarding
+            console.log('User has not completed onboarding, redirecting to onboarding');
             navigate('/onboarding');
           }
         } catch (error) {
@@ -82,10 +85,12 @@ const Index: React.FC = () => {
   }
 
   const handleSignIn = () => {
+    console.log('Opening sign-in modal');
     openSignIn();
   };
 
   const handleJoinNow = () => {
+    console.log('Navigating to sign-in page');
     navigate('/sign-in');
   };
 
@@ -160,7 +165,7 @@ const Index: React.FC = () => {
           </Dialog>
           
           <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-            <SignupModal onClose={closeModals} />
+            <SignupModal onClose={closeModals} onSwitchToSignIn={switchToSignIn} />
           </Dialog>
         </>
       )}

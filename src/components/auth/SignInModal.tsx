@@ -38,23 +38,26 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
     }
 
     setLoading(true);
+    console.log('Sign-in attempt started for:', email.trim());
 
     try {
-      console.log('Attempting sign-in for:', email.trim());
-      const result = await signIn(email.trim(), password);
+      const result = await signIn(email.trim().toLowerCase(), password);
+      console.log('Sign-in result:', result);
 
       if (result.error) {
         console.error('Sign-in error details:', result.error);
         
-        let errorMessage = result.error.message;
+        let errorMessage = result.error.message || 'Sign-in failed';
         
-        // Handle specific error cases
+        // Handle specific error cases with user-friendly messages
         if (result.error.message?.includes('Invalid login credentials')) {
-          errorMessage = "Invalid email or password. Please double-check your credentials.";
+          errorMessage = "The email or password you entered is incorrect. Please double-check your credentials and try again.";
         } else if (result.error.message?.includes('too_many_requests')) {
           errorMessage = "Too many login attempts. Please wait a few minutes and try again.";
         } else if (result.error.message?.includes('Email not confirmed')) {
           errorMessage = "Please check your email and confirm your account before signing in.";
+        } else if (result.error.message?.includes('signup_disabled')) {
+          errorMessage = "New signups are currently disabled. Please contact support.";
         }
 
         toast({
@@ -62,6 +65,11 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           description: errorMessage,
           variant: "destructive",
         });
+        
+        // Log additional debug info
+        console.log('Email used:', email.trim().toLowerCase());
+        console.log('Password provided:', password ? 'Yes' : 'No');
+        console.log('Full error object:', result.error);
       } else {
         console.log('Sign-in successful!');
         toast({
@@ -84,6 +92,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
 
   const handleGoogleAuth = async () => {
     try {
+      console.log('Starting Google auth...');
       const { error } = await signInWithGoogle();
       if (error) {
         console.error('Google auth error:', error);
@@ -105,6 +114,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
 
   const handleLinkedInAuth = async () => {
     try {
+      console.log('Starting LinkedIn auth...');
       const { error } = await signInWithLinkedIn();
       if (error) {
         console.error('LinkedIn auth error:', error);
@@ -187,6 +197,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
               disabled={loading}
+              autoComplete="email"
             />
           </div>
 
@@ -201,6 +212,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
               disabled={loading}
+              autoComplete="current-password"
             />
           </div>
 
@@ -213,13 +225,13 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           </Button>
         </form>
 
-        {/* Debug Info - Remove this in production */}
+        {/* Debug Info - Helpful for troubleshooting */}
         <div className="mt-4 p-3 bg-blue-50 rounded-lg text-sm">
           <p className="text-blue-800 font-medium">Having trouble signing in?</p>
           <ul className="text-blue-700 mt-1 space-y-1">
             <li>• Make sure your email and password are correct</li>
             <li>• Check if you need to confirm your email first</li>
-            <li>• Try the "Forgot password" option if needed</li>
+            <li>• Try resetting your password if needed</li>
           </ul>
         </div>
 
