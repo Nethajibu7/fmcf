@@ -156,7 +156,7 @@ const VenturesDashboard: React.FC = () => {
   return (
     <FounderLayout>
       <div className="p-6">
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-3 gap-6">
           {/* Create New Venture Card */}
           <Card 
             className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200 hover:border-blue-300"
