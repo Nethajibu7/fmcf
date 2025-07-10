@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Users, Briefcase, MapPin } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Users, Briefcase, User } from 'lucide-react';
 
 interface Connection {
   id: string;
@@ -51,21 +52,21 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
       case 'rejected':
         return 'Request Declined';
       default:
-        return 'Connect for opportunity';
+        return connection.role === 'Investor' ? 'Connect for opportunity' : 'View Profile';
     }
   };
 
-  const getButtonVariant = () => {
-    switch (connection.connectionStatus) {
-      case 'pending':
-        return 'outline';
-      case 'accepted':
-        return 'default';
-      case 'rejected':
-        return 'ghost';
-      default:
-        return 'default';
+  const getButtonStyles = () => {
+    if (connection.connectionStatus === 'pending') {
+      return 'bg-gray-100 text-gray-600 cursor-not-allowed border-gray-300';
     }
+    if (connection.connectionStatus === 'rejected') {
+      return 'bg-gray-100 text-gray-500 cursor-not-allowed border-gray-300';
+    }
+    if (connection.connectionStatus === 'accepted' || connection.role === 'Co-Founder') {
+      return 'bg-purple-600 hover:bg-purple-700 text-white border-purple-600';
+    }
+    return 'bg-gray-900 hover:bg-gray-800 text-white border-gray-900';
   };
 
   const handleButtonClick = () => {
@@ -78,85 +79,75 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
   const isButtonDisabled = connection.connectionStatus === 'pending' || connection.connectionStatus === 'rejected';
 
+  const showProfileIcon = connection.connectionStatus === 'accepted' || connection.role === 'Co-Founder';
+
   return (
-    <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-200 group">
-      <CardContent className="p-6">
-        <div className="flex flex-col items-center text-center space-y-4">
-          {/* Profile Image */}
+    <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
+      <CardContent className="p-8">
+        <div className="flex flex-col items-center text-center space-y-6 h-full">
+          {/* Avatar with Role Badge */}
           <div className="relative">
-            <Avatar className="w-16 h-16 ring-2 ring-gray-100">
+            <Avatar className="w-20 h-20 ring-4 ring-gray-50 group-hover:ring-gray-100 transition-all duration-300">
               <AvatarImage 
                 src={connection.profileImage} 
                 alt={connection.name}
                 className="object-cover"
               />
-              <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
+              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-lg">
                 {getInitials(connection.name)}
               </AvatarFallback>
             </Avatar>
-            {connection.connectionStatus === 'accepted' && (
-              <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
-              </div>
-            )}
-          </div>
-
-          {/* Name and Role */}
-          <div>
-            <h3 className="font-semibold text-gray-900 text-lg group-hover:text-blue-600 transition-colors">
-              {connection.name}
-            </h3>
-            <div className="flex items-center justify-center space-x-1 text-sm text-gray-600 mt-1">
-              <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                connection.role === 'Investor' 
-                  ? 'bg-green-100 text-green-700' 
-                  : 'bg-blue-100 text-blue-700'
-              }`}>
+            {/* Role Badge positioned below avatar */}
+            <div className="mt-3">
+              <Badge 
+                variant="secondary" 
+                className={`px-3 py-1 text-xs font-semibold rounded-full ${
+                  connection.role === 'Investor' 
+                    ? 'bg-green-50 text-green-700 border-green-200' 
+                    : 'bg-blue-50 text-blue-700 border-blue-200'
+                }`}
+              >
                 {connection.role}
-              </span>
+              </Badge>
             </div>
           </div>
 
-          {/* Location */}
-          <div className="flex items-center space-x-1 text-sm text-gray-500">
-            <MapPin className="h-4 w-4" />
-            <span>{connection.country}</span>
+          {/* Name and Location */}
+          <div className="space-y-1">
+            <h3 className="font-bold text-xl text-gray-900 group-hover:text-blue-600 transition-colors duration-200">
+              {connection.name}
+            </h3>
+            <p className="text-sm font-medium text-gray-500">{connection.country}</p>
           </div>
 
           {/* Bio */}
-          <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed">
+          <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 flex-1">
             {connection.bio}
           </p>
-
-          {/* Stats */}
-          <div className="flex items-center space-x-6 text-sm text-gray-500">
-            <div className="flex items-center space-x-1">
-              <Briefcase className="h-4 w-4" />
-              <span>{connection.ventureCount} ventures</span>
-            </div>
-            <div className="flex items-center space-x-1">
-              <Users className="h-4 w-4" />
-              <span>{connection.connectionCount} connections</span>
-            </div>
-          </div>
 
           {/* Action Button */}
           <Button
             onClick={handleButtonClick}
             disabled={isButtonDisabled}
-            variant={getButtonVariant() as any}
-            className={`w-full transition-all duration-200 ${
-              connection.connectionStatus === 'accepted'
-                ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                : connection.connectionStatus === 'pending'
-                ? 'border-orange-300 text-orange-600 cursor-not-allowed'
-                : connection.connectionStatus === 'rejected'
-                ? 'text-gray-500 cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700 text-white hover:shadow-md'
-            }`}
+            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getButtonStyles()} flex items-center justify-center gap-2`}
           >
+            {showProfileIcon && <User className="h-4 w-4" />}
             {getButtonText()}
           </Button>
+
+          {/* Stats Footer */}
+          <div className="flex items-center justify-center space-x-8 pt-4 border-t border-gray-100 w-full">
+            <div className="flex items-center space-x-2 text-gray-600">
+              <Briefcase className="h-4 w-4" />
+              <span className="text-sm font-medium">{connection.ventureCount}</span>
+              <span className="text-xs text-gray-500">Ventures</span>
+            </div>
+            <div className="flex items-center space-x-2 text-gray-600">
+              <Users className="h-4 w-4" />
+              <span className="text-sm font-medium">{connection.connectionCount}</span>
+              <span className="text-xs text-gray-500">Connections</span>
+            </div>
+          </div>
         </div>
       </CardContent>
     </Card>

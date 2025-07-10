@@ -2,6 +2,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Filter } from 'lucide-react';
 
 interface ConnectionsFiltersProps {
   activeFilter: 'all' | 'recent' | 'requested' | 'recommended';
@@ -13,30 +14,42 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
   onFilterChange
 }) => {
   return (
-    <div className="flex items-center justify-between">
-      <Tabs value={activeFilter} onValueChange={(value) => onFilterChange(value as any)}>
-        <TabsList className="grid w-auto grid-cols-4 bg-gray-100">
-          <TabsTrigger value="all" className="px-6">
-            All
-          </TabsTrigger>
-          <TabsTrigger value="recent" className="px-6">
-            Recent
-          </TabsTrigger>
-          <TabsTrigger value="requested" className="px-6">
-            Requested
-          </TabsTrigger>
-          <TabsTrigger value="recommended" className="px-6">
-            Recommended
-          </TabsTrigger>
-        </TabsList>
+    <div className="flex items-center justify-between mb-8">
+      <Tabs value={activeFilter} onValueChange={(value) => onFilterChange(value as any)} className="w-full">
+        <div className="flex items-center justify-between">
+          <TabsList className="grid w-auto grid-cols-4 bg-white border border-gray-200 h-12 p-1 rounded-xl shadow-sm">
+            <TabsTrigger 
+              value="all" 
+              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+            >
+              All
+            </TabsTrigger>
+            <TabsTrigger 
+              value="recent" 
+              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+            >
+              Recent
+            </TabsTrigger>
+            <TabsTrigger 
+              value="requested" 
+              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+            >
+              Requested
+            </TabsTrigger>
+            <TabsTrigger 
+              value="recommended" 
+              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+            >
+              Recommended
+            </TabsTrigger>
+          </TabsList>
+          
+          <Button variant="outline" className="flex items-center gap-2 h-12 px-6 bg-white border-gray-200 rounded-xl shadow-sm hover:bg-gray-50 transition-all duration-200">
+            <Filter className="w-4 h-4" />
+            <span className="font-medium">FILTER</span>
+          </Button>
+        </div>
       </Tabs>
-      
-      <Button variant="outline" className="flex items-center space-x-2">
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z" />
-        </svg>
-        <span>FILTER</span>
-      </Button>
     </div>
   );
 };

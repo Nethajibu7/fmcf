@@ -98,8 +98,8 @@ const Connections: React.FC = () => {
     const connection = {
       id: profile.id,
       name: profile.full_name || profile.email || 'Unknown User',
-      country: 'Unknown', // You might want to add this to profiles table
-      bio: 'Building the future, one connection at a time.',
+      country: 'USA', // You might want to add this to profiles table
+      bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
       role: 'Co-Founder' as const, // You might want to get this from onboarding_data
       profileImage: profile.avatar_url || `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
       ventureCount: Math.floor(Math.random() * 10) + 1, // Mock data
@@ -182,22 +182,22 @@ const Connections: React.FC = () => {
   if (error) {
     console.error('Query error:', error);
     return (
-      <div className="min-h-screen bg-gray-100 flex">
+      <div className="min-h-screen bg-gray-50 flex">
         <DashboardSidebar />
         <div className="flex-1 flex flex-col">
           <ConnectionsHeader 
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
           />
-          <main className="flex-1 p-6 overflow-y-auto">
-            <div className="text-center py-12">
+          <main className="flex-1 p-8 overflow-y-auto">
+            <div className="text-center py-16">
               <h3 className="text-lg font-medium text-red-600 mb-2">Error Loading Profiles</h3>
               <p className="text-gray-500 mb-4">
                 {error?.message || 'Failed to load user profiles. Please try again.'}
               </p>
               <button 
                 onClick={() => refetch()}
-                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+                className="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors duration-200"
               >
                 Retry
               </button>
@@ -210,21 +210,29 @@ const Connections: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex">
+      <div className="min-h-screen bg-gray-50 flex">
         <DashboardSidebar />
         <div className="flex-1 flex flex-col">
           <ConnectionsHeader 
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
           />
-          <main className="flex-1 p-6 overflow-y-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-white rounded-lg shadow-sm p-6 animate-pulse">
-                  <div className="h-16 w-16 bg-gray-200 rounded-full mx-auto mb-4"></div>
-                  <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                  <div className="h-4 bg-gray-200 rounded mb-4"></div>
-                  <div className="h-10 bg-gray-200 rounded"></div>
+          <main className="flex-1 p-8 overflow-y-auto">
+            <ConnectionsFilters
+              activeFilter={activeFilter}
+              onFilterChange={setActiveFilter}
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="bg-white rounded-2xl shadow-sm p-8 animate-pulse">
+                  <div className="flex flex-col items-center space-y-4">
+                    <div className="h-20 w-20 bg-gray-200 rounded-full"></div>
+                    <div className="h-4 bg-gray-200 rounded w-24"></div>
+                    <div className="h-4 bg-gray-200 rounded w-32"></div>
+                    <div className="h-3 bg-gray-200 rounded w-full"></div>
+                    <div className="h-3 bg-gray-200 rounded w-full"></div>
+                    <div className="h-12 bg-gray-200 rounded-xl w-full"></div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -235,7 +243,7 @@ const Connections: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-gray-50 flex">
       <DashboardSidebar />
       
       <div className="flex-1 flex flex-col">
@@ -244,16 +252,16 @@ const Connections: React.FC = () => {
           onSearchChange={setSearchQuery}
         />
         
-        <main className="flex-1 p-6 overflow-y-auto">
+        <main className="flex-1 p-8 overflow-y-auto">
           <ConnectionsFilters
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
           />
           
           {filteredConnections.length === 0 ? (
-            <div className="text-center py-12">
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No connections found</h3>
-              <p className="text-gray-500">
+            <div className="text-center py-16">
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">No connections found</h3>
+              <p className="text-gray-500 text-lg">
                 {profiles?.length === 0 
                   ? "No user profiles found in the database. Try creating some user accounts first."
                   : "Try adjusting your search or check back later for new users."
@@ -261,7 +269,7 @@ const Connections: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredConnections.map((connection) => (
                 <EnhancedConnectionCard
                   key={connection.id}
