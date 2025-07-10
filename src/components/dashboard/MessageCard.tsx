@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -34,6 +35,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         return;
       }
 
+      console.log('Fetched confessions (including connected users):', data?.length || 0);
       setConfessions(data || []);
     } catch (error) {
       console.error('Error:', error);

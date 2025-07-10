@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,6 +18,7 @@ import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 
 interface UserProfile {
   full_name: string;
@@ -80,7 +80,6 @@ const FounderDashboard: React.FC = () => {
       const { data, error } = await supabase
         .from('pitchdeck_slides')
         .select('*')
-        .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -88,6 +87,7 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
+      console.log('Fetched pitchdeck slides (including connected users):', data?.length || 0);
       setPitchdeckSlides(data || []);
     } catch (error) {
       console.error('Error:', error);
@@ -101,7 +101,6 @@ const FounderDashboard: React.FC = () => {
       const { data, error } = await supabase
         .from('venture_weather_updates')
         .select('*')
-        .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -109,6 +108,7 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
+      console.log('Fetched weather updates (including connected users):', data?.length || 0);
       const typedWeatherUpdates: WeatherUpdate[] = (data || []).map(update => ({
         ...update,
         weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy'
@@ -119,6 +119,19 @@ const FounderDashboard: React.FC = () => {
       console.error('Error:', error);
     }
   };
+
+  // Setup real-time updates
+  useRealtimeUpdates({
+    onPitchdeckUpdate: fetchPitchdeckSlides,
+    onConfessionUpdate: () => setConfessionRefreshTrigger(prev => prev + 1),
+    onWeatherUpdate: fetchWeatherUpdates,
+    onConnectionUpdate: () => {
+      // Refresh all data when connections change
+      fetchPitchdeckSlides();
+      fetchWeatherUpdates();
+      setConfessionRefreshTrigger(prev => prev + 1);
+    }
+  });
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -323,10 +336,12 @@ const FounderDashboard: React.FC = () => {
             </div>
           )}
 
-          {/* PitchdeckVentureCard Section */}
+          {/* PitchdeckVentureCard Section - Now includes connected users' ventures */}
           {pitchdeckSlides.length > 0 && (
             <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Your Ventures</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                Your Network's Ventures ({pitchdeckSlides.length})
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {pitchdeckSlides.map((slide, index) => (
                   <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
@@ -348,16 +363,18 @@ const FounderDashboard: React.FC = () => {
             </div>
           )}
 
-          {/* MessageCard Section */}
+          {/* MessageCard Section - Now includes connected users' confessions */}
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Community Feed</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
             <MessageCard refreshTrigger={confessionRefreshTrigger} />
           </div>
 
-          {/* ModernWeatherCard Section */}
+          {/* ModernWeatherCard Section - Now includes connected users' weather updates */}
           {weatherUpdates.length > 0 && (
             <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Weather Updates</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                Network Weather Updates ({weatherUpdates.length})
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
                 {weatherUpdates.map((update, index) => {
                   const getWeatherIcon = (status: string) => {
