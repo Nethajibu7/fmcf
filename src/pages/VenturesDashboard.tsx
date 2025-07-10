@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FounderLayout } from '@/layouts/FounderLayout';
+import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
+import { Plus, Lightbulb } from 'lucide-react';
 
 interface Venture {
   id: string;
@@ -27,6 +29,7 @@ const VenturesDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [weatherFilter, setWeatherFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState('Most Relevant');
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   useEffect(() => {
     const fetchVentures = async () => {
@@ -66,6 +69,34 @@ const VenturesDashboard: React.FC = () => {
 
   const handleViewVenture = (ventureId: string) => {
     window.location.href = `/ventures/${ventureId}`;
+  };
+
+  const handleCreateVenture = () => {
+    setCreateModalOpen(true);
+  };
+
+  const handleVentureCreated = () => {
+    // Refresh the ventures list after creating a new one
+    if (user) {
+      const fetchVentures = async () => {
+        try {
+          const { data, error } = await supabase
+            .from('pitchdeck_slides')
+            .select('*')
+            .eq('user_id', user.id)
+            .order('created_at', { ascending: false });
+
+          if (error) {
+            console.error('Error fetching ventures:', error);
+          } else {
+            setVentures(data || []);
+          }
+        } catch (error) {
+          console.error('Error fetching ventures:', error);
+        }
+      };
+      fetchVentures();
+    }
   };
 
   const mockVentures = [
@@ -126,6 +157,33 @@ const VenturesDashboard: React.FC = () => {
     <FounderLayout>
       <div className="p-6">
         <div className="grid grid-cols-2 gap-6">
+          {/* Create New Venture Card */}
+          <Card 
+            className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200 hover:border-blue-300"
+            onClick={handleCreateVenture}
+          >
+            <CardContent className="p-0">
+              <div className="h-32 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 rounded-t-2xl group-hover:from-blue-100 group-hover:to-indigo-100 transition-all duration-300">
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
+                    <Plus className="h-6 w-6 text-white" />
+                  </div>
+                  <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
+                </div>
+              </div>
+              
+              <div className="p-6">
+                <div className="flex items-center justify-center">
+                  <div className="flex items-center space-x-2 text-gray-500 group-hover:text-blue-600 transition-colors duration-300">
+                    <Lightbulb className="h-4 w-4" />
+                    <span className="text-sm">Launch your innovative idea</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Existing Venture Cards */}
           {displayVentures.map((venture, index) => {
             const weather = getWeatherStatus(venture.id);
             return (
@@ -168,6 +226,13 @@ const VenturesDashboard: React.FC = () => {
           })}
         </div>
       </div>
+
+      {/* Create Venture Modal */}
+      <CreateVentureModal 
+        open={createModalOpen} 
+        onOpenChange={setCreateModalOpen}
+        onVentureCreated={handleVentureCreated}
+      />
     </FounderLayout>
   );
 };
