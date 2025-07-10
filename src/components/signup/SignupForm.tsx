@@ -36,6 +36,43 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Validation
+    if (!formData.name.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter your full name.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!formData.email.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter your email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!formData.password) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter a password.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      toast({
+        title: "Password Too Short",
+        description: "Password must be at least 6 characters long.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (formData.password !== formData.confirmPassword) {
       toast({
         title: "Password Error",
@@ -60,15 +97,26 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
       
       if (error) {
         console.error('Signup error:', error);
-        toast({
-          title: "Signup Error",
-          description: error.message || "Failed to create account. Please try again.",
-          variant: "destructive",
-        });
+        
+        if (error.needsConfirmation) {
+          toast({
+            title: "Check Your Email",
+            description: error.message,
+            duration: 6000,
+          });
+          onSubmitSuccess();
+          setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
+        } else {
+          toast({
+            title: "Signup Error",
+            description: error.message || "Failed to create account. Please try again.",
+            variant: "destructive",
+          });
+        }
       } else {
         toast({
           title: "Success!",
-          description: "Please check your email to confirm your account.",
+          description: "Account created successfully. You can now sign in.",
         });
         onSubmitSuccess();
         setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
@@ -130,7 +178,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
             type="password"
             value={formData.password}
             onChange={handleInputChange}
-            placeholder="Password"
+            placeholder="Password (min. 6 characters)"
             className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
             required
           />
@@ -154,7 +202,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           disabled={loading}
           className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {loading ? 'Creating Account...' : 'Get Started'}
+          {loading ? 'Creating Account...' : 'Create Account'}
         </Button>
       </form>
 

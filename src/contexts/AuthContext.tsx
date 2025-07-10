@@ -55,7 +55,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const redirectUrl = `${window.location.origin}/`;
     console.log('SignUp redirect URL:', redirectUrl);
     
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -63,14 +63,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         data: fullName ? { full_name: fullName } : undefined
       }
     });
+
+    // Check if user needs email confirmation
+    if (!error && data.user && !data.session) {
+      console.log('User created but needs email confirmation');
+      return { 
+        error: { 
+          message: 'Please check your email and click the confirmation link before signing in.',
+          needsConfirmation: true 
+        } 
+      };
+    }
+
     return { error };
   };
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
+    console.log('Attempting sign in for:', email);
+    
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
+
+    if (error) {
+      console.error('Sign in error:', error);
+      
+      // Provide more helpful error messages
+      if (error.message === 'Invalid login credentials') {
+        return { 
+          error: { 
+            message: 'Invalid email or password. Please check your credentials or confirm your email if you haven\'t already.' 
+          } 
+        };
+      }
+    }
+
     return { error };
   };
 
