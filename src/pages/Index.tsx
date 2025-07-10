@@ -118,16 +118,16 @@ const Index: React.FC = () => {
                     onClick={handleSignIn}
                     className="w-full sm:w-auto min-w-[200px] rounded bg-[#1C1C1C] gap-2.5 text-base sm:text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-6 sm:px-8 py-3 sm:py-4 hover:bg-opacity-90 transition-all"
                   >
-                    Sign up for free
+                    Join now
                   </button>
                   <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-lg sm:text-xl md:text-2xl text-white text-center tracking-tight sm:tracking-[-1px] leading-relaxed mt-8 sm:mt-10 md:mt-12">
                     <span className="font-normal">New to FMCF?</span>
-                    <button 
+                    {/* <button 
                       onClick={handleJoinNow}
                       className="font-semibold underline hover:opacity-80 transition-opacity"
                     >
                       Join now
-                    </button>
+                    </button> */}
                   </div>
                 </div>
               </div>
