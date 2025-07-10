@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Users, MessageCircle, CreditCard } from 'lucide-react';
+import { Users, Handshake, HandCoins, LayoutDashboard, BriefcaseBusiness } from 'lucide-react';
 import { UserProfileDropdown } from './UserProfileDropdown';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -144,9 +144,10 @@ export const DashboardSidebar: React.FC = () => {
     else navigate('/founder/dashboard');
   }}
 >
-  <div className="w-5 h-5 bg-white rounded mr-3"></div>
-  Dashboard
-</Button>
+          <Button className="flex items-center">
+            <LayoutDashboard className="w-5 h-5 text-white mr-3" />
+            Dashboard
+          </Button>
 
           
           <Button 
@@ -163,7 +164,8 @@ export const DashboardSidebar: React.FC = () => {
             }
             onClick={() => navigate('/dashboard/ventures')}
           >
-            <Users className="w-5 h-5 mr-3" />
+          <Button className="flex items-center">
+            <BriefcaseBusiness className="w-5 h-5 mr-3" />
             Ventures
           </Button>
           
@@ -176,7 +178,7 @@ export const DashboardSidebar: React.FC = () => {
             }`}
             onClick={() => navigate('/connections')}
           >
-            <MessageCircle className="w-5 h-5 mr-3" />
+            <Handshake className="w-5 h-5 mr-3" />
             Connections
           </Button>
           
@@ -189,7 +191,7 @@ export const DashboardSidebar: React.FC = () => {
             }`}
             onClick={() => navigate('/subscription')}
           >
-            <CreditCard className="w-5 h-5 mr-3" />
+            <HandCoins className="w-5 h-5 mr-3" />
             Subscription
           </Button>
         </nav>
