@@ -177,11 +177,17 @@ const Connections: React.FC = () => {
     );
 
     switch (activeFilter) {
+      case 'all':
+        // Show only users with no interaction (none status)
+        return filtered.filter(conn => conn.connectionStatus === 'none');
       case 'recent':
+        // Show users with accepted connections
         return filtered.filter(conn => conn.connectionStatus === 'accepted');
       case 'requested':
+        // Show only pending connection requests
         return filtered.filter(conn => conn.connectionStatus === 'pending');
       case 'recommended':
+        // Show users with no interaction (none status) - similar to 'all' but could have different logic
         return filtered.filter(conn => conn.connectionStatus === 'none');
       default:
         return filtered;
@@ -267,12 +273,17 @@ const Connections: React.FC = () => {
           
           {filteredConnections.length === 0 ? (
             <div className="text-center py-16">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No connections found</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {activeFilter === 'all' && 'No new connections available'}
+                {activeFilter === 'recent' && 'No recent connections'}
+                {activeFilter === 'requested' && 'No pending requests'}
+                {activeFilter === 'recommended' && 'No recommended connections'}
+              </h3>
               <p className="text-gray-500 text-lg">
-                {profiles?.length === 0 
-                  ? "No user profiles found in the database. Try creating some user accounts first."
-                  : "Try adjusting your search or check back later for new users."
-                }
+                {activeFilter === 'all' && 'You\'ve interacted with all available users. Check back later for new members.'}
+                {activeFilter === 'recent' && 'You haven\'t made any recent connections yet.'}
+                {activeFilter === 'requested' && 'You haven\'t sent any connection requests yet.'}
+                {activeFilter === 'recommended' && 'No new recommendations available at the moment.'}
               </p>
             </div>
           ) : (
