@@ -123,7 +123,7 @@ export const MessageNotificationDropdown: React.FC<MessageNotificationDropdownPr
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="relative">
+        <Button variant="ghost" size="sm" className="relative bg-white hover:bg-[#F7F5F6] transition-colors">
           <Mail className="h-5 w-5" />
           {unreadCount > 0 && (
             <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
