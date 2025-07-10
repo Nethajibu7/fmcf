@@ -84,7 +84,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
       <CardContent className="p-8">
-        <div className="flex flex-col items-center text-center space-y-6 h-full">
+        <div className="flex flex-row items-center text-center space-y-6 h-full">
           {/* Avatar with Role Badge */}
           <div className="relative">
             <Avatar className="w-20 h-20 ring-4 ring-gray-50 group-hover:ring-gray-100 transition-all duration-300">
