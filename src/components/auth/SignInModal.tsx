@@ -27,19 +27,43 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!email.trim() || !password.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter both email and password.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const result = await signIn(email, password);
+      console.log('Attempting sign-in for:', email.trim());
+      const result = await signIn(email.trim(), password);
 
       if (result.error) {
-        console.error('Sign-in error:', result.error);
+        console.error('Sign-in error details:', result.error);
+        
+        let errorMessage = result.error.message;
+        
+        // Handle specific error cases
+        if (result.error.message?.includes('Invalid login credentials')) {
+          errorMessage = "Invalid email or password. Please double-check your credentials.";
+        } else if (result.error.message?.includes('too_many_requests')) {
+          errorMessage = "Too many login attempts. Please wait a few minutes and try again.";
+        } else if (result.error.message?.includes('Email not confirmed')) {
+          errorMessage = "Please check your email and confirm your account before signing in.";
+        }
+
         toast({
-          title: "Sign-in Error",
-          description: result.error.message || "Failed to sign in. Please check your credentials.",
+          title: "Sign-in Failed",
+          description: errorMessage,
           variant: "destructive",
         });
       } else {
+        console.log('Sign-in successful!');
         toast({
           title: "Welcome back!",
           description: "You have been signed in successfully.",
@@ -50,7 +74,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       console.error('Unexpected sign-in error:', error);
       toast({
         title: "Error",
-        description: "An unexpected error occurred during sign-in.",
+        description: "An unexpected error occurred. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -59,22 +83,42 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
   };
 
   const handleGoogleAuth = async () => {
-    const { error } = await signInWithGoogle();
-    if (error) {
+    try {
+      const { error } = await signInWithGoogle();
+      if (error) {
+        console.error('Google auth error:', error);
+        toast({
+          title: "Google Sign-in Error",
+          description: error.message || "Failed to sign in with Google. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Google auth exception:', error);
       toast({
-        title: "Google Sign-in Error",
-        description: error.message,
+        title: "Error",
+        description: "An unexpected error occurred with Google sign-in.",
         variant: "destructive",
       });
     }
   };
 
   const handleLinkedInAuth = async () => {
-    const { error } = await signInWithLinkedIn();
-    if (error) {
+    try {
+      const { error } = await signInWithLinkedIn();
+      if (error) {
+        console.error('LinkedIn auth error:', error);
+        toast({
+          title: "LinkedIn Sign-in Error",
+          description: error.message || "Failed to sign in with LinkedIn. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('LinkedIn auth exception:', error);
       toast({
-        title: "LinkedIn Sign-in Error",
-        description: error.message,
+        title: "Error",
+        description: "An unexpected error occurred with LinkedIn sign-in.",
         variant: "destructive",
       });
     }
@@ -142,6 +186,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               placeholder="Enter your email"
               className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
+              disabled={loading}
             />
           </div>
 
@@ -155,6 +200,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               placeholder="Enter your password"
               className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
+              disabled={loading}
             />
           </div>
 
@@ -166,6 +212,16 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
         </form>
+
+        {/* Debug Info - Remove this in production */}
+        <div className="mt-4 p-3 bg-blue-50 rounded-lg text-sm">
+          <p className="text-blue-800 font-medium">Having trouble signing in?</p>
+          <ul className="text-blue-700 mt-1 space-y-1">
+            <li>• Make sure your email and password are correct</li>
+            <li>• Check if you need to confirm your email first</li>
+            <li>• Try the "Forgot password" option if needed</li>
+          </ul>
+        </div>
 
         {/* Switch to Sign Up */}
         <div className="mt-6 text-center">
