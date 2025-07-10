@@ -139,7 +139,7 @@ const VenturesDashboard: React.FC = () => {
       </div>
 
       {/* Main Content - White Background */}
-      <div className="flex-1 lg:ml-64 lg:mr-80 bg-white">
+      <div className="flex-1 lg:ml-64 bg-[#F7F5F6]">
         {/* Header */}
         <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-4">
           <div className="flex items-center justify-between">
