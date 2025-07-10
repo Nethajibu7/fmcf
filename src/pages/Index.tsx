@@ -27,7 +27,6 @@ const Index: React.FC = () => {
     switchToSignUp, 
     switchToSignIn 
   } = useAuthModal();
-  
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -39,26 +38,24 @@ const Index: React.FC = () => {
         setCheckingOnboarding(true);
         
         try {
-          console.log('User logged in successfully, checking onboarding status:', user.id);
-          
           // Check if user has onboarding data (completed onboarding)
           const { data: onboardingData, error } = await supabase
             .from('onboarding_data')
             .select('*')
             .eq('user_id', user.id)
-            .maybeSingle();
+            .single();
 
-          if (error) {
+          if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
             console.error('Error checking onboarding status:', error);
             setCheckingOnboarding(false);
             return;
           }
 
           if (onboardingData) {
-            console.log('User has completed onboarding, redirecting to dashboard');
+            // User has completed onboarding, redirect to dashboard
             navigate('/dashboard');
           } else {
-            console.log('User has not completed onboarding, redirecting to onboarding');
+            // User hasn't completed onboarding, redirect to onboarding
             navigate('/onboarding');
           }
         } catch (error) {
@@ -78,28 +75,18 @@ const Index: React.FC = () => {
       <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 text-sm sm:text-base">
-            {user ? 'Setting up your experience...' : 'Loading...'}
-          </p>
+          <p className="text-gray-600 text-sm sm:text-base">Loading...</p>
         </div>
       </div>
     );
   }
 
   const handleSignIn = () => {
-    console.log('Opening sign-in modal');
     openSignIn();
   };
 
   const handleJoinNow = () => {
-    console.log('Navigating to sign-in page');
     navigate('/sign-in');
-  };
-
-  const handleSignInSuccess = () => {
-    console.log('Sign-in successful, closing modal');
-    closeModals();
-    // The useEffect above will handle the redirection
   };
 
   return (
@@ -169,15 +156,11 @@ const Index: React.FC = () => {
       {!user && (
         <>
           <Dialog open={isSignInOpen} onOpenChange={closeModals}>
-            <SignInModal 
-              onClose={closeModals} 
-              onSwitchToSignUp={switchToSignUp}
-              onSignInSuccess={handleSignInSuccess}
-            />
+            <SignInModal onClose={closeModals} onSwitchToSignUp={switchToSignUp} />
           </Dialog>
           
           <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-            <SignupModal onClose={closeModals} onSwitchToSignIn={switchToSignIn} />
+            <SignupModal onClose={closeModals} />
           </Dialog>
         </>
       )}
