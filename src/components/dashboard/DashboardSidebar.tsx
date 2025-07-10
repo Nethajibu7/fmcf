@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { LayoutDashboard, BriefcaseBusiness, Handshake } from 'lucide-react';
+import { LayoutDashboard, BriefcaseBusiness, Handshake, HandCoins } from 'lucide-react';
 import { UserProfileDropdown } from './UserProfileDropdown';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -84,11 +84,11 @@ export const DashboardSidebar: React.FC = () => {
   return (
     <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
-       <div className="p-6 border-b border-gray-200">
+      <div className="p-6 border-b border-gray-200">
         <div className="flex items-center space-x-3">
           <div className="w-[215px] h-[81px]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="215" height="81" viewBox="0 0 215 81" fill="none">
-                <g clip-path="url(#clip0_437_14747)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="215" height="81" viewBox="0 0 215 81" fill="none">
+              <g clipPath="url(#clip0_437_14747)">
                 <path d="M11.1925 55.5735C11.2626 55.5894 11.2913 55.6149 11.2913 55.6596V57.9357C11.2913 58.0058 11.2626 58.0345 11.1925 58.0345H2.47376V64.5759H9.49973C9.56986 64.5919 9.59855 64.6174 9.59855 64.6748V66.8935C9.59855 66.9636 9.56986 66.9923 9.49973 66.9923H2.47376V75.3699C2.47376 75.4401 2.44507 75.4687 2.37493 75.4687H0.0988227C0.0286905 75.4687 0 75.4401 0 75.3699V55.6564C0.0159391 55.599 0.0414418 55.5703 0.0988227 55.5703H11.1925V55.5735Z" fill="#1C1C1C"/>
                 <path d="M14.2091 56.2141C14.8626 56.399 15.1909 56.7816 15.1909 57.3649C15.1909 57.9483 14.8658 58.2894 14.2091 58.4902H13.8839C13.3579 58.4902 13.0168 58.1332 12.8606 57.4223V57.2789C13.0168 56.568 13.3579 56.2109 13.8839 56.2109H14.2091V56.2141ZM15.0889 60.6229C15.159 60.6356 15.1877 60.6643 15.1877 60.709V75.3029C15.1877 75.3602 15.159 75.3889 15.0889 75.3889H12.9562C12.8861 75.3889 12.8574 75.3602 12.8574 75.3029V60.709C12.8734 60.6516 12.8989 60.6229 12.9562 60.6229H15.0889Z" fill="#1C1C1C"/>
                 <path d="M19.9395 60.6233C19.9969 60.6361 20.0256 60.6647 20.0256 60.7094V62.1758C20.9086 61.1652 22.0881 60.6679 23.5673 60.6679H23.6119C25.8721 60.6679 27.6381 61.551 28.9037 63.3266C29.3882 64.0375 29.6273 65.1883 29.6273 66.7694V75.3033C29.6273 75.3606 29.5986 75.3893 29.5285 75.3893H27.3959C27.3257 75.3893 27.297 75.3606 27.297 75.3033V66.728C27.297 65.1054 26.4427 63.9546 24.7372 63.2851C24.4949 63.1863 24.1825 63.1417 23.7713 63.1417H23.4716C22.6045 63.1417 21.7789 63.5242 20.9979 64.2925C20.3571 64.9906 20.032 65.9151 20.032 67.0659V75.3001C20.032 75.3575 20.0033 75.3861 19.9459 75.3861H17.8547C17.7845 75.3861 17.7559 75.3575 17.7559 75.3001V60.7062C17.7686 60.6488 17.7973 60.6201 17.8547 60.6201H19.9459L19.9395 60.6233Z" fill="#1C1C1C"/>
@@ -107,13 +107,13 @@ export const DashboardSidebar: React.FC = () => {
                 <path d="M82.4054 30.4534C83.9738 30.1665 85.5996 29.5991 87.2764 28.7384C92.4024 25.3688 95.0037 20.9633 95.0037 15.6428V15.0658C95.0037 12.5761 94.3279 10.0959 92.9794 7.6732C89.6673 2.60455 85.3286 0.0351562 80.0846 0.0351562H79.3068C76.8267 0.0351562 74.3179 0.752418 71.8218 2.17738C66.887 5.49591 64.3878 9.7931 64.3878 14.9542V15.7607C64.3878 18.2217 65.0923 20.7305 66.5013 23.2457C69.2683 27.323 72.6921 29.733 76.7055 30.4502C74.6239 30.769 72.5359 31.515 70.4478 32.704C66.9667 35.0471 64.5472 37.795 63.2051 40.9254H69.6827C72.0832 37.5145 75.2583 35.8122 79.2335 35.8122H79.6607C80.8784 35.8122 82.2045 36.0481 83.5817 36.5007C86.1256 37.6611 88.0415 39.1371 89.3485 40.9286H95.5775C95.3193 40.2879 95.0037 39.6663 94.653 39.0351C91.3727 34.0174 87.2764 31.1707 82.4022 30.4566L82.4054 30.4534ZM69.9091 15.5567V15.155C69.9091 14.1923 70.1035 13.0925 70.4861 11.8843C72.5582 7.6445 75.5101 5.58198 79.514 5.58198H79.887C80.8561 5.58198 81.9368 5.77006 83.0525 6.12072C87.3848 8.10355 89.4887 11.0874 89.4887 15.2443V15.4451C89.4887 16.6852 89.2273 17.9603 88.73 19.1972C86.693 23.1374 83.7156 25.1329 79.887 25.1329H79.514C78.5481 25.1329 77.4674 24.9544 76.2114 24.5846C71.9748 22.5125 69.9123 19.5606 69.9123 15.5599L69.9091 15.5567Z" fill="#205CD3"/>
                 <path d="M150.871 39.0319C147.591 34.0142 143.494 31.1675 138.614 30.4534C140.182 30.1665 141.808 29.5991 143.485 28.7384C148.611 25.3688 151.212 20.9633 151.212 15.6428V15.0658C151.212 12.5761 150.536 10.0991 149.188 7.6732C145.876 2.60455 141.537 0.0351562 136.293 0.0351562H135.515C133.035 0.0351562 130.526 0.752418 128.03 2.17738C123.095 5.49591 120.596 9.7931 120.596 14.9542V15.7607C120.596 18.2217 121.301 20.7305 122.71 23.2457C125.477 27.323 128.9 29.733 132.911 30.4502C130.829 30.769 128.741 31.515 126.662 32.704C123.172 35.0471 120.762 37.795 119.41 40.9254H125.888C128.288 37.5145 131.473 35.8122 135.439 35.8122H135.866C137.093 35.8122 138.41 36.0481 139.796 36.5007C142.34 37.6611 144.256 39.1371 145.563 40.9286H151.792C151.521 40.2879 151.218 39.6663 150.868 39.0351L150.871 39.0319ZM126.114 15.5567V15.155C126.114 14.1955 126.309 13.0957 126.691 11.8843C128.763 7.6445 131.718 5.58198 135.719 5.58198H136.092C137.061 5.58198 138.142 5.77006 139.258 6.12072C143.587 8.10355 145.694 11.0905 145.694 15.2443V15.4451C145.694 16.6852 145.432 17.9603 144.935 19.1972C142.898 23.1374 139.921 25.1329 136.092 25.1329H135.719C134.753 25.1329 133.673 24.9544 132.417 24.5846C128.18 22.5125 126.117 19.5606 126.117 15.5599L126.114 15.5567Z" fill="#205CD3"/>
                 <path d="M120.886 25.6044C121.256 25.4004 121.393 24.935 121.192 24.562L119.589 21.6101C119.49 21.4284 119.328 21.2977 119.13 21.2403C118.935 21.1829 118.725 21.2052 118.54 21.3041L104.399 29.2418V5.57531H118.76C119.063 5.57531 119.248 5.39041 119.248 5.09713V0.4429C119.248 0.353641 119.216 0.0635483 118.798 0.00297951H99.2633C99.0211 -0.000208322 98.8393 0.14962 98.7852 0.4429V40.7211C98.7852 41.0208 98.9637 41.1993 99.2633 41.1993H103.914C104.214 41.1993 104.393 41.0208 104.393 40.7211V34.83L120.877 25.6044H120.886Z" fill="#205CD3"/>
-                </g>
-                <defs>
+              </g>
+              <defs>
                 <clipPath id="clip0_437_14747">
-                <rect width="215" height="80.8179" fill="white"/>
+                  <rect width="215" height="80.8179" fill="white"/>
                 </clipPath>
-                </defs>
-                </svg>
+              </defs>
+            </svg>
           </div>
         </div>
       </div>
@@ -121,35 +121,33 @@ export const DashboardSidebar: React.FC = () => {
       {/* Navigation */}
       <div className="flex-1 p-6">
         <nav className="space-y-2">
-         <Button
-  variant={
-    isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
-      ? 'secondary'
-      : 'ghost'
-  }
-  className={`w-full justify-start ${
-    isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
-      ? 'text-white hover:opacity-90'
-      : 'text-gray-700 hover:bg-gray-50'
-  }`}
-  style={
-    isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
-      ? { backgroundColor: '#3467F1' }
-      : {}
-  }
-  onClick={() => {
-    if (userRole === 'Founder') navigate('/founder/dashboard');
-    else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
-    else if (userRole === 'Investor') navigate('/investor/dashboard');
-    else navigate('/founder/dashboard');
-  }}
->
-          <Button className="flex items-center">
-            <LayoutDashboard className="w-5 h-5 text-white mr-3" />
+          <Button
+            variant={
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+                ? 'secondary'
+                : 'ghost'
+            }
+            className={`w-full justify-start ${
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+                ? 'text-white hover:opacity-90'
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
+            style={
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+                ? { backgroundColor: '#3467F1' }
+                : {}
+            }
+            onClick={() => {
+              if (userRole === 'Founder') navigate('/founder/dashboard');
+              else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
+              else if (userRole === 'Investor') navigate('/investor/dashboard');
+              else navigate('/founder/dashboard');
+            }}
+          >
+            <LayoutDashboard className="w-5 h-5 mr-3" />
             Dashboard
           </Button>
 
-          
           <Button 
             variant={isActive('/dashboard/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
@@ -164,7 +162,6 @@ export const DashboardSidebar: React.FC = () => {
             }
             onClick={() => navigate('/dashboard/ventures')}
           >
-          <Button className="flex items-center">
             <BriefcaseBusiness className="w-5 h-5 mr-3" />
             Ventures
           </Button>
