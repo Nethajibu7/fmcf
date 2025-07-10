@@ -297,7 +297,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
 
   return (
     <>
-      <header className="bg-white border-b border-gray-200 px-6 py-4">
+      <header className="bg-[F7F5F6] border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Enhanced Search */}
           <div className="relative">
