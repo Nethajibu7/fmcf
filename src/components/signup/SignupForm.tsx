@@ -9,9 +9,10 @@ import { useToast } from '@/hooks/use-toast';
 
 interface SignupFormProps {
   onSubmitSuccess: () => void;
+  onSwitchToSignIn?: () => void;
 }
 
-export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
+export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -44,15 +45,24 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
       return;
     }
 
+    console.log('Signing up with data:', {
+      email: formData.email,
+      password: formData.password ? '[PROVIDED]' : '[MISSING]',
+      name: formData.name
+    });
+
     setLoading(true);
 
     try {
       const { error } = await signUp(formData.email, formData.password, formData.name);
       
+      console.log('Signup result:', { error });
+      
       if (error) {
+        console.error('Signup error:', error);
         toast({
           title: "Signup Error",
-          description: error.message,
+          description: error.message || "Failed to create account. Please try again.",
           variant: "destructive",
         });
       } else {
@@ -64,9 +74,10 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
         setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
       }
     } catch (error) {
+      console.error('Unexpected signup error:', error);
       toast({
         title: "Error",
-        description: "An unexpected error occurred.",
+        description: "An unexpected error occurred during signup.",
         variant: "destructive",
       });
     } finally {
@@ -86,7 +97,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {/* <div>
+        <div>
           <Input
             id="name"
             name="name"
@@ -97,7 +108,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
             className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
             required
           />
-        </div> */}
+        </div>
 
         <div>
           <Input
@@ -162,14 +173,18 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess }) => {
           </Label>
         </div>
         <button className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded">
-        Forgot password?
-      </button>
+          Forgot password?
+        </button>
       </div>
 
       <div className="mt-6 text-left">
         <p className="text-sm text-gray-600">
           Already have an account?{' '}
-          <button className="text-[#000] hover:text-blue-700 font-semibold">
+          <button 
+            type="button"
+            onClick={onSwitchToSignIn}
+            className="text-[#000] hover:text-blue-700 font-semibold"
+          >
             Sign in
           </button>
         </p>

@@ -8,11 +8,13 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 
 export const SignIn: React.FC = () => {
+  const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('');
   const [loading, setLoading] = useState(false);
   
-  const { signIn, signInWithGoogle, signInWithLinkedIn, user } = useAuth();
+  const { signUp, signIn, signInWithGoogle, signInWithLinkedIn, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -23,30 +25,52 @@ export const SignIn: React.FC = () => {
     }
   }, [user, navigate]);
 
-  const handleEmailSignIn = async (e: React.FormEvent) => {
+  const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      const result = await signIn(email, password);
+      let result;
+      if (isSignUp) {
+        console.log('Attempting sign up with:', { email, password: password ? '[PROVIDED]' : '[MISSING]', fullName });
+        result = await signUp(email, password, fullName);
+      } else {
+        console.log('Attempting sign in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
+        result = await signIn(email, password);
+      }
+
+      console.log('Auth result:', result);
 
       if (result.error) {
+        console.error('Authentication error:', result.error);
         toast({
-          title: "Sign-in Error",
-          description: result.error.message,
+          title: "Authentication Error",
+          description: result.error.message || "Authentication failed. Please try again.",
           variant: "destructive",
         });
       } else {
-        toast({
-          title: "Welcome back!",
-          description: "You have been signed in successfully.",
-        });
-        navigate('/onboarding');
+        if (isSignUp) {
+          toast({
+            title: "Success!",
+            description: "Please check your email to confirm your account.",
+          });
+          // Clear form after successful signup
+          setEmail('');
+          setPassword('');
+          setFullName('');
+        } else {
+          toast({
+            title: "Welcome back!",
+            description: "You have been signed in successfully.",
+          });
+          navigate('/onboarding');
+        }
       }
     } catch (error) {
+      console.error('Unexpected auth error:', error);
       toast({
         title: "Error",
-        description: "An unexpected error occurred.",
+        description: "An unexpected error occurred during authentication.",
         variant: "destructive",
       });
     } finally {
@@ -55,8 +79,10 @@ export const SignIn: React.FC = () => {
   };
 
   const handleGoogleAuth = async () => {
+    console.log('Initiating Google auth...');
     const { error } = await signInWithGoogle();
     if (error) {
+      console.error('Google auth error:', error);
       toast({
         title: "Google Sign-in Error",
         description: error.message,
@@ -66,8 +92,10 @@ export const SignIn: React.FC = () => {
   };
 
   const handleLinkedInAuth = async () => {
+    console.log('Initiating LinkedIn auth...');
     const { error } = await signInWithLinkedIn();
     if (error) {
+      console.error('LinkedIn auth error:', error);
       toast({
         title: "LinkedIn Sign-in Error",
         description: error.message,
@@ -81,10 +109,10 @@ export const SignIn: React.FC = () => {
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Welcome Back
+            {isSignUp ? 'Create Account' : 'Welcome Back'}
           </h1>
           <p className="text-gray-600">
-            Sign in to your account
+            {isSignUp ? 'Join thousands of professionals' : 'Sign in to your account'}
           </p>
         </div>
 
@@ -123,13 +151,28 @@ export const SignIn: React.FC = () => {
           </div>
           <div className="relative flex justify-center text-sm">
             <span className="px-4 bg-white text-gray-500 font-medium">
-              or sign in with email
+              or {isSignUp ? 'sign up' : 'sign in'} with email
             </span>
           </div>
         </div>
 
         {/* Email/Password Form */}
-        <form onSubmit={handleEmailSignIn} className="space-y-5">
+        <form onSubmit={handleEmailAuth} className="space-y-5">
+          {isSignUp && (
+            <div>
+              <Label htmlFor="fullName">Full Name</Label>
+              <Input
+                id="fullName"
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Enter your full name"
+                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
+                required={isSignUp}
+              />
+            </div>
+          )}
+
           <div>
             <Label htmlFor="email">Email Address</Label>
             <Input
@@ -161,20 +204,20 @@ export const SignIn: React.FC = () => {
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? 'Please wait...' : (isSignUp ? 'Create Account' : 'Sign In')}
           </Button>
         </form>
 
         {/* Toggle Sign Up / Sign In */}
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-600">
-            Don't have an account?{' '}
+            {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
             <button
               type="button"
-              onClick={() => navigate('/auth')}
+              onClick={() => setIsSignUp(!isSignUp)}
               className="text-blue-600 hover:text-blue-700 font-semibold"
             >
-              Sign up
+              {isSignUp ? 'Sign in' : 'Sign up'}
             </button>
           </p>
         </div>

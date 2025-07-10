@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
@@ -9,12 +10,23 @@ import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
-import { useSignupModal } from '@/hooks/useSignupModal';
+import { SignInModal } from '@/components/auth/SignInModal';
+import { SignupModal } from '@/components/signup/SignupModal';
+import { Dialog } from '@/components/ui/dialog';
+import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 
 const Index: React.FC = () => {
-  const { isOpen, openModal, closeModal } = useSignupModal();
+  const { 
+    isSignInOpen, 
+    isSignUpOpen, 
+    openSignIn, 
+    openSignUp, 
+    closeModals, 
+    switchToSignUp, 
+    switchToSignIn 
+  } = useAuthModal();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -70,11 +82,11 @@ const Index: React.FC = () => {
   }
 
   const handleSignIn = () => {
-    navigate('/auth');
+    openSignIn();
   };
 
   const handleJoinNow = () => {
-    navigate('/signin');
+    navigate('/sign-in');
   };
 
   return (
@@ -86,7 +98,7 @@ const Index: React.FC = () => {
             className="absolute h-full w-full object-cover inset-0"
             alt="Hero background"
           />
-          <Header onSignupClick={openModal} />
+          <Header onSignupClick={openSignUp} />
           <main className="w-full max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-8 mt-12 sm:mt-16 md:mt-20 lg:mt-[90px]">
               {/* Left Image - Hidden on mobile, shown on tablet+ */}
@@ -140,13 +152,17 @@ const Index: React.FC = () => {
       <CTASection />
       <Footer />
       
-      {/* Hidden signup modal that can be triggered from header and "Join now" link */}
+      {/* Auth Modals */}
       {!user && (
-        <SignupSection 
-          isModalOpen={isOpen} 
-          onModalOpenChange={closeModal} 
-          showTriggerButton={false} 
-        />
+        <>
+          <Dialog open={isSignInOpen} onOpenChange={closeModals}>
+            <SignInModal onClose={closeModals} onSwitchToSignUp={switchToSignUp} />
+          </Dialog>
+          
+          <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
+            <SignupModal onClose={closeModals} />
+          </Dialog>
+        </>
       )}
     </div>
   );
