@@ -1,19 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
-import { FilterPanel } from '@/components/dashboard/FilterSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Search, Bell, Mail, Plus, Filter, ChevronDown } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { FounderLayout } from '@/layouts/FounderLayout';
 
 interface Venture {
   id: string;
@@ -120,112 +111,64 @@ const VenturesDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading ventures...</p>
+      <FounderLayout>
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading ventures...</p>
+          </div>
         </div>
-      </div>
+      </FounderLayout>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Left Sidebar */}
-      <div className="hidden lg:block">
-        <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
-          <DashboardSidebar />
-        </div>
-      </div>
-
-      {/* Main Content - White Background */}
-      <div className="flex-1 lg:ml-64 bg-[#F7F5F6]">
-        {/* Header */}
-        <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
-            {/* Search Bar */}
-            <div className="flex-1 max-w-md">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <Input
-                  type="text"
-                  placeholder="Search ventures"
-                  className="pl-10 pr-4 py-2 w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-lg"
-                />
-              </div>
-            </div>
-
-            {/* Welcome Message */}
-            <div className="flex-1 text-center mx-8">
-              <h2 className="text-xl font-semibold text-gray-900">
-                Max, Venture forward with courage.
-              </h2>
-              <p className="text-sm text-gray-600">
-                Dare. Do. Learn. Grow.
-              </p>
-            </div>
-
-            {/* Notification Icons */}
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="icon" className="relative">
-                <Mail className="h-5 w-5 text-gray-600" />
-                <span className="absolute -top-1 -right-1 h-3 w-3 bg-blue-500 rounded-full"></span>
-              </Button>
-              <Button variant="ghost" size="icon" className="relative">
-                <Bell className="h-5 w-5 text-gray-600" />
-                <span className="absolute -top-1 -right-1 h-3 w-3 bg-blue-500 rounded-full"></span>
-              </Button>
-            </div>
-          </div>
-        </header>
-
-        {/* Content Area */}
-        <div className="p-6">
-          <div className="grid grid-cols-2 gap-6">
-            {displayVentures.map((venture, index) => {
-              const weather = getWeatherStatus(venture.id);
-              return (
-                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
-                  <CardContent className="p-0">
-                    {/* Card Header with Logo */}
-                    <div className="relative bg-black rounded-t-2xl p-6 h-32 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="text-blue-400 text-2xl font-bold mb-2">Agroptima</div>
-                        <div className="flex items-center justify-center">
-                          <div className="w-12 h-1 bg-yellow-400 rounded"></div>
-                        </div>
-                      </div>
-                      {/* Weather Status Icon */}
-                      <div className="absolute top-4 right-4 bg-white rounded-full p-2">
-                        <span className="text-lg">{weather.icon}</span>
+    <FounderLayout>
+      <div className="p-6">
+        <div className="grid grid-cols-2 gap-6">
+          {displayVentures.map((venture, index) => {
+            const weather = getWeatherStatus(venture.id);
+            return (
+              <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
+                <CardContent className="p-0">
+                  {/* Card Header with Logo */}
+                  <div className="relative bg-black rounded-t-2xl p-6 h-32 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="text-blue-400 text-2xl font-bold mb-2">Agroptima</div>
+                      <div className="flex items-center justify-center">
+                        <div className="w-12 h-1 bg-yellow-400 rounded"></div>
                       </div>
                     </div>
+                    {/* Weather Status Icon */}
+                    <div className="absolute top-4 right-4 bg-white rounded-full p-2">
+                      <span className="text-lg">{weather.icon}</span>
+                    </div>
+                  </div>
+                  
+                  {/* Card Content */}
+                  <div className="p-6">
+                    <Badge className="bg-gray-100 text-gray-600 text-sm px-3 py-1 mb-3 border-0">
+                      {venture.category}
+                    </Badge>
                     
-                    {/* Card Content */}
-                    <div className="p-6">
-                      <Badge className="bg-gray-100 text-gray-600 text-sm px-3 py-1 mb-3 border-0">
-                        {venture.category}
-                      </Badge>
-                      
-                      <h3 className="font-semibold text-gray-900 mb-4">
-                        {venture.venture_name}
-                      </h3>
-                      
-                      <Button 
-                        onClick={() => handleViewVenture(venture.id)}
-                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
-                      >
-                        View Venture
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+                    <h3 className="font-semibold text-gray-900 mb-4">
+                      {venture.venture_name}
+                    </h3>
+                    
+                    <Button 
+                      onClick={() => handleViewVenture(venture.id)}
+                      className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
+                    >
+                      View Venture
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </FounderLayout>
   );
 };
 
