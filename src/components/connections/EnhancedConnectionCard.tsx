@@ -44,22 +44,22 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
       .slice(0, 2);
   };
 
-  const getConnectButtonText = () => {
+  const getButtonText = () => {
     if (isLoading) return 'Connecting...';
     
     switch (connection.connectionStatus) {
       case 'pending':
         return 'Request Sent';
       case 'accepted':
-        return 'Connected';
+        return 'View Profile';
       case 'rejected':
         return 'Request Declined';
       default:
-        return 'Connect for Opportunity';
+        return connection.role === 'Investor' ? 'Connect for opportunity' : 'Connect for opportunity';
     }
   };
 
-  const getConnectButtonStyles = () => {
+  const getButtonStyles = () => {
     if (isLoading) {
       return 'bg-gradient-to-r from-[#6634F2] to-[#1FDDEE] text-white animate-pulse';
     }
@@ -71,13 +71,15 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
       return 'bg-gray-100 text-gray-500 cursor-not-allowed border-gray-300';
     }
     if (connection.connectionStatus === 'accepted') {
-      return 'bg-green-100 text-green-700 cursor-not-allowed border-green-300';
+      return 'bg-[#6634F2] hover:bg-opacity-90 text-white border-[#6634F2]';
     }
     return 'bg-black hover:shadow-md text-white border-black';
   };
 
-  const handleConnectClick = async () => {
-    if (connection.connectionStatus === 'none') {
+  const handleButtonClick = async () => {
+    if (connection.connectionStatus === 'accepted') {
+      navigate(`/profile/${connection.userId}`);
+    } else if (connection.connectionStatus === 'none') {
       setIsLoading(true);
       try {
         await onConnect(connection.userId);
@@ -90,11 +92,9 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
     }
   };
 
-  const handleViewProfileClick = () => {
-    navigate(`/profile/${connection.userId}`);
-  };
+  const isButtonDisabled = connection.connectionStatus === 'pending' || connection.connectionStatus === 'rejected' || isLoading;
 
-  const isConnectButtonDisabled = connection.connectionStatus !== 'none' || isLoading;
+  const showProfileIcon = connection.connectionStatus === 'accepted';
 
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
@@ -141,25 +141,16 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
           </div>
         </div>
 
-        {/* Middle Section - Action Buttons */}
-        <div className="mt-6 space-y-3">
-          {/* Connect Button */}
+        {/* Middle Section - Button */}
+        <div className="mt-6">
           <Button
-            onClick={handleConnectClick}
-            disabled={isConnectButtonDisabled}
-            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getConnectButtonStyles()} flex items-center justify-center gap-2`}
+            onClick={handleButtonClick}
+            disabled={isButtonDisabled}
+            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getButtonStyles()} flex items-center justify-center gap-2`}
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {getConnectButtonText()}
-          </Button>
-
-          {/* View Profile Button */}
-          <Button
-            onClick={handleViewProfileClick}
-            className="w-full h-12 rounded-xl font-semibold text-sm bg-[#6634F2] hover:bg-opacity-90 text-white border-[#6634F2] transition-all duration-200 flex items-center justify-center gap-2"
-          >
-            <User className="h-4 w-4" />
-            View Profile
+            {showProfileIcon && !isLoading && <User className="h-4 w-4" />}
+            {getButtonText()}
           </Button>
         </div>
 
