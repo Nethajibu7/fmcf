@@ -1,8 +1,7 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Filter } from 'lucide-react';
+import { Filter, TableOfContents, History, Hourglass, FileUser } from 'lucide-react';
 
 interface ConnectionsFiltersProps {
   activeFilter: 'all' | 'recent' | 'requested' | 'recommended';
@@ -18,28 +17,36 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
       <Tabs value={activeFilter} onValueChange={(value) => onFilterChange(value as any)} className="w-full">
         <div className="flex items-center justify-between">
           <TabsList className="grid w-auto grid-cols-4 bg-white border border-gray-200 h-12 p-1 rounded-xl shadow-sm">
+            
             <TabsTrigger 
               value="all" 
-              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
             >
+              <TableOfContents className="w-4 h-4" />
               All
             </TabsTrigger>
+            
             <TabsTrigger 
               value="recent" 
-              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
             >
+              <History className="w-4 h-4" />
               Recent
             </TabsTrigger>
+            
             <TabsTrigger 
               value="requested" 
-              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
             >
+              <Hourglass className="w-4 h-4" />
               Requested
             </TabsTrigger>
+            
             <TabsTrigger 
               value="recommended" 
-              className="px-8 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
+              className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200"
             >
+              <FileUser className="w-4 h-4" />
               Recommended
             </TabsTrigger>
           </TabsList>
