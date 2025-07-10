@@ -231,7 +231,7 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
   const readNotifications = notifications.filter(n => n.is_read);
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative bg-white hover:bg-[#F7F5F6] transition-colors rounded-[100px]" ref={dropdownRef}>
       <Button
         variant="ghost"
         size="sm"
