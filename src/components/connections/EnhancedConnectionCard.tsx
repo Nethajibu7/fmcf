@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Users, Briefcase, User, Loader2 } from 'lucide-react';
+import { Users, Briefcase, Handshake, Clock, User, Loader2 } from 'lucide-react';
 
 interface Connection {
   id: string;
@@ -44,36 +44,46 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
       .slice(0, 2);
   };
 
-  const getButtonText = () => {
-    if (isLoading) return 'Connecting...';
+  const getButtonConfig = () => {
+    if (isLoading) {
+      return {
+        text: 'Connecting...',
+        icon: Loader2,
+        className: 'bg-gradient-to-r from-[#6634F2] to-[#1FDDEE] text-white',
+        iconClassName: 'animate-spin'
+      };
+    }
     
     switch (connection.connectionStatus) {
       case 'pending':
-        return 'Request Sent';
+        return {
+          text: 'Request Pending',
+          icon: Clock,
+          className: 'bg-gradient-to-r from-[#6634F2] to-[#1FDDEE] text-white hover:shadow-lg hover:scale-105',
+          iconClassName: ''
+        };
       case 'accepted':
-        return 'View Profile';
+        return {
+          text: 'View Profile',
+          icon: User,
+          className: 'bg-[#6634F2] text-white hover:bg-[#5528D4] hover:shadow-lg hover:scale-105',
+          iconClassName: ''
+        };
       case 'rejected':
-        return 'Request Declined';
+        return {
+          text: 'Request Declined',
+          icon: Clock,
+          className: 'bg-gray-100 text-gray-500 cursor-not-allowed',
+          iconClassName: ''
+        };
       default:
-        return connection.role === 'Investor' ? 'Connect for opportunity' : 'Connect for opportunity';
+        return {
+          text: 'Connect for Opportunity',
+          icon: Handshake,
+          className: 'bg-[#1C1C1C] text-white hover:bg-black hover:shadow-lg hover:scale-105',
+          iconClassName: ''
+        };
     }
-  };
-
-  const getButtonStyles = () => {
-    if (isLoading) {
-      return 'bg-gradient-to-r from-[#6634F2] to-[#1FDDEE] text-white animate-pulse';
-    }
-    
-    if (connection.connectionStatus === 'pending') {
-      return 'bg-gray-100 text-gray-600 cursor-not-allowed border-gray-300';
-    }
-    if (connection.connectionStatus === 'rejected') {
-      return 'bg-gray-100 text-gray-500 cursor-not-allowed border-gray-300';
-    }
-    if (connection.connectionStatus === 'accepted') {
-      return 'bg-[#6634F2] hover:bg-opacity-90 text-white border-[#6634F2]';
-    }
-    return 'bg-black hover:shadow-md text-white border-black';
   };
 
   const handleButtonClick = async () => {
@@ -94,7 +104,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
   const isButtonDisabled = connection.connectionStatus === 'pending' || connection.connectionStatus === 'rejected' || isLoading;
 
-  const showProfileIcon = connection.connectionStatus === 'accepted';
+  const buttonConfig = getButtonConfig();
 
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
@@ -146,11 +156,10 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
           <Button
             onClick={handleButtonClick}
             disabled={isButtonDisabled}
-            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-200 ${getButtonStyles()} flex items-center justify-center gap-2`}
+            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-3 ${buttonConfig.className}`}
           >
-            {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {showProfileIcon && !isLoading && <User className="h-4 w-4" />}
-            {getButtonText()}
+            <buttonConfig.icon className={`h-4 w-4 ${buttonConfig.iconClassName}`} />
+            <span>{buttonConfig.text}</span>
           </Button>
         </div>
 
