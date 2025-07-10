@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
@@ -177,11 +178,17 @@ const Connections: React.FC = () => {
     );
 
     switch (activeFilter) {
+      case 'all':
+        // Show only users with no interaction (status: 'none')
+        return filtered.filter(conn => conn.connectionStatus === 'none');
       case 'recent':
+        // Show only accepted connections
         return filtered.filter(conn => conn.connectionStatus === 'accepted');
       case 'requested':
+        // Show only pending connection requests
         return filtered.filter(conn => conn.connectionStatus === 'pending');
       case 'recommended':
+        // Show users with no interaction, similar to 'all' but can have different recommendation logic
         return filtered.filter(conn => conn.connectionStatus === 'none');
       default:
         return filtered;
@@ -269,10 +276,10 @@ const Connections: React.FC = () => {
             <div className="text-center py-16">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">No connections found</h3>
               <p className="text-gray-500 text-lg">
-                {profiles?.length === 0 
-                  ? "No user profiles found in the database. Try creating some user accounts first."
-                  : "Try adjusting your search or check back later for new users."
-                }
+                {activeFilter === 'all' && "No new users to connect with at the moment."}
+                {activeFilter === 'recent' && "You haven't made any connections yet."}
+                {activeFilter === 'requested' && "You haven't sent any connection requests yet."}
+                {activeFilter === 'recommended' && "No recommendations available at the moment."}
               </p>
             </div>
           ) : (
