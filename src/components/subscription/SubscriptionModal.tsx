@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -77,8 +76,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               onClick={() => handleSubscribe('silver')}
             >
             <div className="text-cyan-400 font-semibold text-sm mb-2">SILVER</div>
-              <div className="text-white font-bold text-lg">$33.99</div>
-              <div className="text-white/70 text-sm">/month</div>
+            <div className="flex items-center space-x-1 text-white">
+              <span className="font-bold text-lg">$33.99</span>
+              <span className="text-white/70 text-sm">/month</span>
+            </div>
 
             {/* Gold Plan */}
             <div className="relative">
