@@ -101,43 +101,16 @@ const Subscription: React.FC = () => {
             <div className="mb-12">
               <div className="bg-white rounded-lg p-6 shadow-sm border flex justify-between mx-auto" style={{ maxWidth: '63rem' }}>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-3">
+                  {/* <div className="flex items-center space-x-3">
                     <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                       <span className="text-blue-600 font-bold text-xl">FMC</span>
                     </div>
-                    {/* <div>
+                    <div> */}
                       <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
                         Current Plan
                       </Badge>
                       <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
-                    </div> */}
-                    <div className="flex items-center gap-2">
-  <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200 flex items-center gap-1">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 52 24" fill="none">
-      <path d="M11.1856 17.7395C12.0993 17.5724...Z" fill="url(#paint0_linear_1075_40974)" />
-      <path d="M51.0724 22.7371C49.1614 19.8139...Z" fill="url(#paint1_linear_1075_40974)" />
-      <path d="M33.6041 14.9148C33.8196 14.796...Z" fill="url(#paint2_linear_1075_40974)" />
-      <defs>
-        <linearGradient id="paint0_linear_1075_40974" x1="0" y1="11.9303" x2="18.8594" y2="11.9303" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#205CD3" />
-          <stop offset="1" stopColor="#6734F3" />
-        </linearGradient>
-        <linearGradient id="paint1_linear_1075_40974" x1="32.7441" y1="11.9303" x2="51.6091" y2="11.9303" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#205CD3" />
-          <stop offset="1" stopColor="#6734F3" />
-        </linearGradient>
-        <linearGradient id="paint2_linear_1075_40974" x1="20.7285" y1="12" x2="33.8363" y2="12" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#205CD3" />
-          <stop offset="1" stopColor="#6734F3" />
-        </linearGradient>
-      </defs>
-    </svg>
-    Current Plan
-  </Badge>
-
-  <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
-</div>
-
+                    </div>
                   </div>
                 </div>
                 <div className="grid gap-4">
