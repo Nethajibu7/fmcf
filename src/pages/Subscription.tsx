@@ -1,12 +1,19 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Check } from 'lucide-react';
+import { SubscriptionModal } from '@/components/subscription/SubscriptionModal';
 
 const Subscription: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Auto-open modal when page loads
+  useEffect(() => {
+    setIsModalOpen(true);
+  }, []);
 
   const silverFeatures = [
     '30 connection requests per month',
@@ -36,6 +43,12 @@ const Subscription: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
+      {/* Subscription Modal */}
+      <SubscriptionModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
+
       {/* Fixed Left Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-100 shadow-sm z-20">
@@ -192,6 +205,17 @@ const Subscription: React.FC = () => {
                   Get Started
                 </Button>
               </div>
+            </div>
+
+            {/* Button to reopen modal */}
+            <div className="text-center mt-8">
+              <Button
+                onClick={() => setIsModalOpen(true)}
+                variant="outline"
+                className="px-6 py-2"
+              >
+                View Special Offer
+              </Button>
             </div>
           </div>
         </main>
