@@ -159,7 +159,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
               <div className="flex-1">
                 <div className="flex items-center space-x-2 mb-2">
                   <h3 className="font-semibold text-gray-900">
-                    👤 {userNames[confession.user_id] || 'Anonymous Founder'}
+                    {userNames[confession.user_id] || 'Anonymous Founder'}
                   </h3>
                   <span className="text-sm text-gray-500">
                     {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
