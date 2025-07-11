@@ -29,8 +29,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
 }) => {
   // Country codes data
 const countryCodes = [
-  { code: '+1', country: 'US', flag: '🇺🇸' },
-  { code: '+1', country: 'CA', flag: '🇨🇦' },
+  { code: '+1', country: 'US', flag: 'US' },
   { code: '+44', country: 'GB', flag: '🇬🇧' },
   { code: '+91', country: 'IN', flag: '🇮🇳' },
   { code: '+81', country: 'JP', flag: '🇯🇵' },
@@ -65,7 +64,7 @@ const countryCodes = [
 
 
   // Validation functions
-  const isValidEmail = (email: string) => {
+  const isValidEmail = (email: string) => {us
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
