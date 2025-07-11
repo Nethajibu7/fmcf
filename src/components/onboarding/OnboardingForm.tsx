@@ -52,11 +52,6 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
 
   return (
     <div className="w-full max-w-lg space-y-8">
-      {/* Welcome Animation */}
-      <div className="text-center mb-8 animate-fade-in">
-        <h2 className="text-2xl font-bold text-gray-800 mb-2">Welcome aboard! ✨</h2>
-        <p className="text-gray-600">Let's get to know you better</p>
-      </div>
 
       {/* Full Name Field */}
       <div className="animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
@@ -154,7 +149,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
             </div>
           ) : (
             <span className="flex items-center justify-center gap-2">
-              ✨ Confirm Details
+            Confirm Details
             </span>
           )}
         </Button>
