@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
@@ -34,6 +33,7 @@ const Index: React.FC = () => {
   // Check if user has completed onboarding and redirect appropriately
   useEffect(() => {
     const checkUserOnboardingStatus = async () => {
+      // Only check onboarding status if user is authenticated
       if (user && !loading) {
         setCheckingOnboarding(true);
         
@@ -63,14 +63,17 @@ const Index: React.FC = () => {
         } finally {
           setCheckingOnboarding(false);
         }
+      } else if (!loading && !user) {
+        // User is not authenticated and loading is complete - stay on home page
+        setCheckingOnboarding(false);
       }
     };
 
     checkUserOnboardingStatus();
   }, [user, loading, navigate]);
 
-  // Show loading while checking auth state or onboarding status
-  if (loading || checkingOnboarding) {
+  // Show loading while checking auth state or onboarding status (only when user is authenticated)
+  if (loading || (user && checkingOnboarding)) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center">
@@ -81,6 +84,7 @@ const Index: React.FC = () => {
     );
   }
 
+  // If user is not authenticated, show the home page content
   const handleSignIn = () => {
     openSignIn();
   };
@@ -122,12 +126,6 @@ const Index: React.FC = () => {
                   </button>
                   <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-lg sm:text-xl md:text-2xl text-white text-center tracking-tight sm:tracking-[-1px] leading-relaxed mt-8 sm:mt-10 md:mt-12">
                     <span className="font-normal">New to FMCF?</span>
-                    {/* <button 
-                      onClick={handleJoinNow}
-                      className="font-semibold underline hover:opacity-80 transition-opacity"
-                    >
-                      Join now
-                    </button> */}
                   </div>
                 </div>
               </div>
