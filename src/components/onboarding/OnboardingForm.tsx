@@ -1,6 +1,9 @@
+
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
+import { Globe } from 'lucide-react';
+import AnimatedTextField from './AnimatedTextField';
+import CountryCodeSelect from './CountryCodeSelect';
 
 interface FormData {
   fullName: string;
@@ -24,29 +27,6 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
   onConfirmDetails,
   isSubmitting = false,
 }) => {
-const countryCodes = [
-  { code: '+1', country: 'United States', flag: '🇺🇸' },
-  { code: '+91', country: 'India', flag: '🇮🇳' },
-  { code: '+86', country: 'China', flag: '🇨🇳' },
-  { code: '+62', country: 'Indonesia', flag: '🇮🇩' },
-  { code: '+55', country: 'Brazil', flag: '🇧🇷' },
-  { code: '+92', country: 'Pakistan', flag: '🇵🇰' },
-  { code: '+880', country: 'Bangladesh', flag: '🇧🇩' },
-  { code: '+234', country: 'Nigeria', flag: '🇳🇬' },
-  { code: '+7', country: 'Russia', flag: '🇷🇺' },
-  { code: '+81', country: 'Japan', flag: '🇯🇵' },
-  { code: '+44', country: 'United Kingdom', flag: '🇬🇧' },
-  { code: '+33', country: 'France', flag: '🇫🇷' },
-  { code: '+49', country: 'Germany', flag: '🇩🇪' },
-  { code: '+39', country: 'Italy', flag: '🇮🇹' },
-  { code: '+82', country: 'South Korea', flag: '🇰🇷' },
-  { code: '+63', country: 'Philippines', flag: '🇵🇭' },
-  { code: '+20', country: 'Egypt', flag: '🇪🇬' },
-  { code: '+34', country: 'Spain', flag: '🇪🇸' },
-  { code: '+90', country: 'Turkey', flag: '🇹🇷' },
-  { code: '+27', country: 'South Africa', flag: '🇿🇦' }
-];
-
   const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const isValidPhoneNumber = (phone: string) => /^\+?[\d\s\-\(\)]{10,}$/.test(phone.replace(/\s/g, ''));
 
@@ -71,10 +51,16 @@ const countryCodes = [
   };
 
   return (
-    <div className="w-full max-w-lg space-y-6">
-      {/* Full Name */}
-      <div className="relative w-full">
-        <input
+    <div className="w-full max-w-lg space-y-8">
+      {/* Welcome Animation */}
+      <div className="text-center mb-8 animate-fade-in">
+        <h2 className="text-2xl font-bold text-gray-800 mb-2">Welcome aboard! ✨</h2>
+        <p className="text-gray-600">Let's get to know you better</p>
+      </div>
+
+      {/* Full Name Field */}
+      <div className="animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
+        <AnimatedTextField
           id="fullName"
           name="fullName"
           type="text"
@@ -82,28 +68,14 @@ const countryCodes = [
           onChange={onInputChange}
           disabled={isSubmitting}
           placeholder="Full Name"
-          className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm focus:outline-none focus:ring-1 ${
-            getFieldError('fullName')
-              ? 'border-red-300 focus:border-red-500 focus:ring-red-500'
-              : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
-          }`}
+          label="Full Name *"
+          error={getFieldError('fullName')}
         />
-        <label
-          htmlFor="fullName"
-          className="absolute left-4 top-4 text-gray-400 text-base transition-all duration-200 ease-in-out 
-            peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
-            peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
-        >
-          Full Name *
-        </label>
-        {getFieldError('fullName') && (
-          <p className="text-red-500 text-sm mt-1">{getFieldError('fullName')}</p>
-        )}
       </div>
 
-      {/* Email */}
-      <div className="relative w-full">
-        <input
+      {/* Email Field */}
+      <div className="animate-slide-in-right" style={{ animationDelay: '0.2s' }}>
+        <AnimatedTextField
           id="email"
           name="email"
           type="email"
@@ -111,119 +83,91 @@ const countryCodes = [
           onChange={onInputChange}
           disabled={isSubmitting}
           placeholder="Email"
-          className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm focus:outline-none focus:ring-1 ${
-            getFieldError('email')
-              ? 'border-red-300 focus:border-red-500 focus:ring-red-500'
-              : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
-          }`}
+          label="Email Address *"
+          error={getFieldError('email')}
         />
-        <label
-          htmlFor="email"
-          className="absolute left-4 top-4 text-gray-400 text-base transition-all duration-200 ease-in-out 
-            peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
-            peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
-        >
-          Email *
-        </label>
-        {getFieldError('email') && (
-          <p className="text-red-500 text-sm mt-1">{getFieldError('email')}</p>
-        )}
       </div>
 
-      {/* Phone Number */}
-      <div className="relative w-full">
-        <div
-          className={`flex border rounded-lg shadow-sm bg-white transition-colors h-14 items-center ${
-            getFieldError('phoneNumber')
-              ? 'border-red-300 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500'
-              : 'border-blue-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500'
-          }`}
-        >
-          {/* Country Code */}
-          <div className="flex-shrink-0">
-            <Select
-              value={formData.countryCode || '+1'}
+      {/* Phone Number Field */}
+      <div className="animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
+        <div className="relative w-full">
+          <div className="flex">
+            <CountryCodeSelect
+              value={formData.countryCode}
               onValueChange={(value) => onSelectChange('countryCode', value)}
               disabled={isSubmitting}
-            >
-              <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-1 focus:ring-offset-0 border-r border-gray-200">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">
-                    {countryCodes.find((c) => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
-                  </span>
-                </div>
-              </SelectTrigger>
-              <SelectContent className="bg-white border border-gray-200 shadow-lg max-h-60 overflow-y-auto">
-                {countryCodes.map((country) => (
-                  <SelectItem
-                    key={`${country.code}-${country.country}`}
-                    value={country.code}
-                    className="hover:bg-gray-50 cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-lg">{country.flag}</span>
-                      <span className="text-sm font-medium">{country.code}</span>
-                      <span className="text-xs text-gray-500">{country.country}</span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Phone Input */}
-          <div className="relative w-full">
-            <input
-              id="phoneNumber"
-              name="phoneNumber"
-              type="tel"
-              value={formData.phoneNumber}
-              onChange={onInputChange}
-              disabled={isSubmitting}
-              placeholder="Phone Number"
-              className="peer w-full h-14 px-4 pt-6 pb-2 border-0 rounded-l-none rounded-r-lg placeholder-transparent focus:outline-none focus:ring-0 text-base"
+              error={!!getFieldError('phoneNumber')}
             />
-            <label
-              htmlFor="phoneNumber"
-              className="absolute left-4 top-4 text-gray-400 text-base transition-all duration-200 ease-in-out 
-                peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
-                peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
-            >
-              Phone Number *
-            </label>
+            
+            <div className="relative flex-1">
+              <input
+                id="phoneNumber"
+                name="phoneNumber"
+                type="tel"
+                value={formData.phoneNumber}
+                onChange={onInputChange}
+                disabled={isSubmitting}
+                placeholder=""
+                className="peer w-full h-16 px-4 pt-6 pb-2 border-2 border-l-0 rounded-r-xl text-base bg-white/90 backdrop-blur-sm
+                  transition-all duration-300 ease-in-out focus:outline-none focus:ring-0 placeholder-transparent
+                  border-gray-200 focus:border-blue-400 focus:shadow-lg focus:shadow-blue-100/50 focus:bg-white
+                  hover:border-gray-300 hover:shadow-md transform hover:scale-[1.02] focus:scale-[1.02]"
+              />
+              <label
+                htmlFor="phoneNumber"
+                className="absolute left-4 top-2 text-sm text-gray-500 transition-all duration-300 ease-in-out
+                  peer-placeholder-shown:top-5 peer-placeholder-shown:text-base
+                  peer-focus:top-2 peer-focus:text-sm peer-focus:text-blue-500 flex items-center gap-2"
+              >
+                <Globe className="w-4 h-4" />
+                Phone Number *
+              </label>
+            </div>
           </div>
+          {getFieldError('phoneNumber') && (
+            <div className="mt-2 px-1">
+              <p className="text-red-500 text-sm animate-fade-in flex items-center gap-2">
+                <span className="w-1 h-1 bg-red-500 rounded-full animate-pulse" />
+                {getFieldError('phoneNumber')}
+              </p>
+            </div>
+          )}
         </div>
-        {getFieldError('phoneNumber') && (
-          <p className="text-red-500 text-sm mt-1">{getFieldError('phoneNumber')}</p>
-        )}
       </div>
 
       {/* Submit Button */}
-      <Button
-        onClick={onConfirmDetails}
-        disabled={isSubmitting || !isFormValid()}
-        className={`w-full h-14 font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:cursor-not-allowed ${
-          isFormValid() && !isSubmitting
-            ? 'bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50'
-            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-        }`}
-      >
-        {isSubmitting ? (
-          <div className="flex items-center justify-center">
-            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-            Saving...
-          </div>
-        ) : (
-          'Confirm Details'
-        )}
-      </Button>
+      <div className="animate-slide-in-right" style={{ animationDelay: '0.4s' }}>
+        <Button
+          onClick={onConfirmDetails}
+          disabled={isSubmitting || !isFormValid()}
+          className={`w-full h-16 font-semibold text-lg rounded-xl transition-all duration-300 
+            shadow-lg hover:shadow-xl disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]
+            ${isFormValid() && !isSubmitting
+              ? 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white'
+              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+            }`}
+        >
+          {isSubmitting ? (
+            <div className="flex items-center justify-center">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
+              <span className="animate-pulse">Saving your details...</span>
+            </div>
+          ) : (
+            <span className="flex items-center justify-center gap-2">
+              ✨ Confirm Details
+            </span>
+          )}
+        </Button>
+      </div>
 
-      {!isFormValid() &&
-        (formData.fullName || formData.email || formData.phoneNumber) && (
-          <p className="text-gray-600 text-sm text-center">
-            Please fill out all required fields correctly to continue
+      {/* Form Validation Message */}
+      {!isFormValid() && (formData.fullName || formData.email || formData.phoneNumber) && (
+        <div className="animate-fade-in">
+          <p className="text-gray-600 text-sm text-center bg-blue-50 rounded-lg p-3 border border-blue-200">
+            💡 Please fill out all required fields correctly to continue
           </p>
-        )}
+        </div>
+      )}
     </div>
   );
 };
