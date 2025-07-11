@@ -69,16 +69,21 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           </div>
 
           {/* Subscription Plans */}
-          <div className="grid grid-cols-2 gap-4 mb-6">
-            {/* Silver Plan */}
-            <div 
-              className="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-4 border border-cyan-400/50 cursor-pointer hover:border-cyan-400 transition-colors"
-              onClick={() => handleSubscribe('silver')}
-            >
-              <div className="text-cyan-400 font-semibold text-sm mb-2">SILVER</div>
-              <div className="text-white font-bold text-lg">$33.99</div>
-              <div className="text-white/70 text-sm">/month</div>
+      <div className="grid grid-cols-2 gap-4 mb-6">
+          {/* Silver Plan */}
+          <div 
+            className="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-4 border border-cyan-400/50 cursor-pointer hover:border-cyan-400 transition-colors"
+            onClick={() => handleSubscribe('silver')}
+          >
+            <div className="text-cyan-400 font-semibold text-sm mb-2">SILVER</div>
+            
+            {/* Price and duration in one line */}
+            <div className="flex items-center space-x-1">
+              <span className="text-white font-bold text-lg">$33.99</span>
+              <span className="text-white/70 text-sm">/month</span>
             </div>
+          </div>
+        </div>
 
             {/* Gold Plan */}
             <div className="relative">
