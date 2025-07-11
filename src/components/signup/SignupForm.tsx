@@ -207,8 +207,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
         </Button>
       </form>
 
-      {/* Enhanced Help Section */}
-      <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-100">
       <div className="flex items-center justify-between mt-6">
         <div className="flex items-center space-x-2">
           <Checkbox
