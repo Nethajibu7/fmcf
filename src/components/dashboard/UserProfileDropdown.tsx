@@ -79,16 +79,60 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
 
   const handleLogout = async () => {
     try {
+      // First, try to get the current session to check if it's valid
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      
+      if (sessionError) {
+        console.log('Session check error:', sessionError);
+        // If session is invalid, just clear local state and redirect
+        toast({
+          title: "See you again soon! 👋",
+          description: "You've been signed out peacefully.",
+          variant: "default",
+        });
+        navigate('/auth');
+        return;
+      }
+
+      // If no session exists, user is already logged out
+      if (!session) {
+        console.log('No active session found');
+        toast({
+          title: "See you again soon! 👋",
+          description: "You've been signed out peacefully.",
+          variant: "default",
+        });
+        navigate('/auth');
+        return;
+      }
+
+      // Try to sign out with the valid session
       const { error } = await signOut();
+      
       if (error) {
+        console.error('Logout error details:', error);
+        
+        // If the error is about session not found, treat it as success
+        if (error.message?.includes('session') || error.message?.includes('Session')) {
+          toast({
+            title: "See you again soon! 👋",
+            description: "You've been signed out peacefully.",
+            variant: "default",
+          });
+          navigate('/auth');
+          return;
+        }
+        
+        // For other errors, show the error message
         toast({
           title: "Logout Error",
-          description: "There was an issue signing you out. Please try again.",
+          description: error.message || "There was an issue signing you out. Please try again.",
           variant: "destructive",
         });
         return;
       }
 
+      // Successful logout
       toast({
         title: "See you again soon! 👋",
         description: "You've been signed out peacefully. Your data is safely stored.",
@@ -97,12 +141,15 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
       
       navigate('/auth');
     } catch (error) {
-      console.error('Logout error:', error);
+      console.error('Unexpected logout error:', error);
+      
+      // Even if there's an unexpected error, still redirect to auth
       toast({
-        title: "Logout Error",
-        description: "There was an issue signing you out. Please try again.",
-        variant: "destructive",
+        title: "See you again soon! 👋",
+        description: "You've been signed out peacefully.",
+        variant: "default",
       });
+      navigate('/auth');
     }
   };
 

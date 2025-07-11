@@ -167,8 +167,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut();
-    return { error };
+    try {
+      console.log('Attempting to sign out...');
+      
+      // Check if there's a current session first
+      const { data: { session: currentSession } } = await supabase.auth.getSession();
+      
+      if (!currentSession) {
+        console.log('No active session to sign out from');
+        // Clear local state anyway
+        setSession(null);
+        setUser(null);
+        return { error: null };
+      }
+      
+      const { error } = await supabase.auth.signOut();
+      
+      if (error) {
+        console.error('Sign out error:', error);
+        
+        // If the error is about session not found, treat as success
+        if (error.message?.includes('session') || error.message?.includes('Session')) {
+          console.log('Session already expired, clearing local state');
+          setSession(null);
+          setUser(null);
+          return { error: null };
+        }
+      } else {
+        console.log('Successfully signed out');
+      }
+      
+      return { error };
+    } catch (unexpectedError) {
+      console.error('Unexpected error during sign out:', unexpectedError);
+      // Clear local state anyway
+      setSession(null);
+      setUser(null);
+      return { error: null };
+    }
   };
 
   const value = {
