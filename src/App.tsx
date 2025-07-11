@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -22,7 +21,6 @@ import VentureDetail from "./pages/VentureDetail";
 import Connections from "./pages/Connections";
 import ProfileDetail from "./pages/ProfileDetail";
 import ProfileSettings from "./pages/ProfileSettings";
-import Subscription from "./pages/Subscription";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -123,14 +121,6 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Connections />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/subscription" 
-              element={
-                <ProtectedRoute>
-                  <Subscription />
                 </ProtectedRoute>
               } 
             />
