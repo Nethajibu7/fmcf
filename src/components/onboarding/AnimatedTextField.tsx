@@ -56,14 +56,14 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
           disabled={disabled}
           placeholder=""
           className={cn(
-            "peer w-full h-16 px-4 pt-6 pb-2 border-2 rounded-xl text-base bg-white/90 ",
+            "peer w-full h-16 px-4 pt-6 pb-2 border-2 rounded-xl text-base bg-white/90 backdrop-blur-sm",
             "transition-all duration-300 ease-in-out",
             "focus:outline-none focus:ring-0",
             "placeholder-transparent",
             // Default state
             "border-gray-200 shadow-sm",
             // Focus state
-            "focus:border-blue-400 focus:shadow-lg focus:bg-white",
+            "focus:shadow-lg focus:bg-white",
             // Hover state
             "hover:border-gray-300 hover:shadow-md",
             // Error state
