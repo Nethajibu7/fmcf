@@ -129,7 +129,7 @@ const Subscription: React.FC = () => {
               {/* Silver Plan */}
               <div className="bg-gray-800 text-white rounded-2xl p-8 shadow-lg">
                 <div className="mb-6">
-                  <div className="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4">
                       <img 
                     src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
                     alt="Gold logo" 
@@ -175,7 +175,7 @@ const Subscription: React.FC = () => {
                 </Badge>
                 
                 <div className="mb-6">
-                <div className="w-12 h-12 bg-yellow-800 rounded-lg flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4">
                   <img 
                     src="/lovable-uploads/f90dce80-ee57-4e5d-a3aa-c15fa0aed237.png" 
                     alt="Silver logo" 
