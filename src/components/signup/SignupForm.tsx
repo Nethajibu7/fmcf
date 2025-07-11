@@ -209,17 +209,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
 
       {/* Enhanced Help Section */}
       <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-100">
-        <div className="flex items-start space-x-3">
-          <div className="text-blue-600 text-lg">📧</div>
-          <div>
-            <h4 className="text-sm font-semibold text-blue-900">What happens next?</h4>
-            <p className="text-xs text-blue-800 mt-1">
-              You'll receive a confirmation email. Click the link to activate your account, then you can sign in!
-            </p>
-          </div>
-        </div>
-      </div>
-
       <div className="flex items-center justify-between mt-6">
         <div className="flex items-center space-x-2">
           <Checkbox
