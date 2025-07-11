@@ -103,29 +103,33 @@ const Subscription: React.FC = () => {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-3">
                 
-                   <div>
-  <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200 flex items-center gap-2">
-    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="24" viewBox="0 0 52 24" fill="none">
-      <path d="M11.1856 17.7395C12.0993 17.5724 13.0465 17.2418 14.0234 16.7403C17.0096 14.7773 18.5251 12.2108 18.5251 9.11117V8.77502C18.5251 7.32459 18.1314 5.87972 17.3458 4.46829C15.4162 1.51542 12.8886 0.0185547 9.83362 0.0185547H9.38047C7.93561 0.0185547 6.47403 0.436414 5.01988 1.26656C2.14501 3.19986 0.689002 5.7033 0.689002 8.71002V9.17988C0.689002 10.6136 1.09943 12.0752 1.92029 13.5405C3.5323 15.9158 5.52688 17.3198 7.86504 17.7376C6.65232 17.9234 5.43588 18.3579 4.21945 19.0506C2.19144 20.4156 0.781861 22.0165 0 23.8402H3.77373C5.17217 21.8531 7.02189 20.8614 9.33776 20.8614H9.58662C10.296 20.8614 11.0686 20.9988 11.8709 21.2625C13.3529 21.9385 14.4691 22.7984 15.2305 23.8421H18.8594C18.7089 23.4688 18.5251 23.1067 18.3208 22.7389C16.4098 19.8158 14.0233 18.1574 11.1838 17.7414L11.1856 17.7395ZM3.90559 9.06103V8.82702C3.90559 8.26616 4.01888 7.62545 4.24173 6.92159C5.44888 4.45157 7.1686 3.25 9.50119 3.25H9.71847C10.283 3.25 10.9126 3.35957 11.5626 3.56386C14.0865 4.71901 15.3122 6.4573 15.3122 8.87902V8.99603C15.3122 9.71846 15.1599 10.4613 14.8702 11.1819C13.6835 13.4773 11.9489 14.6399 9.71847 14.6399H9.50119C8.93847 14.6399 8.3089 14.5359 7.57718 14.3205C5.10902 13.1133 3.90745 11.3936 3.90745 9.06288L3.90559 9.06103Z" fill="url(#paint0_linear_1075_40974)"/>
-      <path d="..." fill="url(#paint1_linear_1075_40974)"/>
-      <path d="..." fill="url(#paint2_linear_1075_40974)"/>
-      <defs>
-        <linearGradient id="paint0_linear_1075_40974" x1="0" y1="11.9303" x2="18.8594" y2="11.9303" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#205CD3"/>
-          <stop offset="1" stop-color="#6734F3"/>
-        </linearGradient>
-        <linearGradient id="paint1_linear_1075_40974" x1="32.7441" y1="11.9303" x2="51.6091" y2="11.9303" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#205CD3"/>
-          <stop offset="1" stop-color="#6734F3"/>
-        </linearGradient>
-        <linearGradient id="paint2_linear_1075_40974" x1="20.7285" y1="12" x2="33.8363" y2="12" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#205CD3"/>
-          <stop offset="1" stop-color="#6734F3"/>
-        </linearGradient>
-      </defs>
-    </svg>
+                   <div className="flex items-center gap-2">
+  {/* SVG Icon - Outside of Badge */}
+  <svg xmlns="http://www.w3.org/2000/svg" width="52" height="24" viewBox="0 0 52 24" fill="none">
+    <path d="M11.1856 17.7395C12.0993 ..." fill="url(#paint0_linear_1075_40974)" />
+    <path d="..." fill="url(#paint1_linear_1075_40974)" />
+    <path d="..." fill="url(#paint2_linear_1075_40974)" />
+    <defs>
+      <linearGradient id="paint0_linear_1075_40974" x1="0" y1="11.9303" x2="18.8594" y2="11.9303" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#205CD3"/>
+        <stop offset="1" stopColor="#6734F3"/>
+      </linearGradient>
+      <linearGradient id="paint1_linear_1075_40974" x1="32.7441" y1="11.9303" x2="51.6091" y2="11.9303" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#205CD3"/>
+        <stop offset="1" stopColor="#6734F3"/>
+      </linearGradient>
+      <linearGradient id="paint2_linear_1075_40974" x1="20.7285" y1="12" x2="33.8363" y2="12" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#205CD3"/>
+        <stop offset="1" stopColor="#6734F3"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  {/* Badge - Text Only */}
+  <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
     Current Plan
   </Badge>
+  
   <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
 </div>
 
