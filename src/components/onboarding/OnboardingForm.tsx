@@ -101,131 +101,133 @@ const countryCodes = [
   };
 
   return (
-    <div className="w-full max-w-lg space-y-6">
-      {/* Form Fields */}
-      <div className="space-y-4">
-        <div>
-          <Input
-            name="fullName"
-            type="text"
-            placeholder="Full name *"
-            value={formData.fullName}
-            onChange={onInputChange}
-            disabled={isSubmitting}
-            className={`w-full h-14 px-4 border rounded-lg text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
-              getFieldError('fullName') 
-                ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
-                : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
-            }`}
-          />
-          {getFieldError('fullName') && (
-            <p className="text-red-500 text-sm mt-1">{getFieldError('fullName')}</p>
-          )}
-        </div>
-        
-        <div>
-          <Input
-            name="email"
-            type="email"
-            placeholder="Email *"
-            value={formData.email}
-            onChange={onInputChange}
-            disabled={isSubmitting}
-            className={`w-full h-14 px-4 border rounded-lg focus:ring-1 text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
-              getFieldError('email') 
-                ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
-                : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
-            }`}
-          />
-          {getFieldError('email') && (
-            <p className="text-red-500 text-sm mt-1">{getFieldError('email')}</p>
-          )}
-        </div>
-        
-        {/* Phone Number Section */}
-        <div>
-          <div className="text-sm font-medium text-gray-700 mb-2"></div>
-          <div className={`flex border rounded-lg shadow-sm bg-white transition-colors ${
-            getFieldError('phoneNumber') 
-              ? 'border-red-300 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500' 
-              : 'border-blue-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500'
-          }`}>
-            {/* Country Code Selector */}
-            <div className="flex-shrink-0">
-              <Select 
-                value={formData.countryCode || '+1'} 
-                onValueChange={(value) => onSelectChange('countryCode', value)}
-                disabled={isSubmitting}
-              >
-                <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-1 focus:ring-offset-0 border-r border-gray-200">
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">
-                      {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
-                    </span>
-                    {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
-                  </div>
-                </SelectTrigger>
-                <SelectContent className="bg-white border border-gray-200 shadow-lg">
-                  {countryCodes.map((country) => (
-                    <SelectItem 
-                      key={`${country.code}-${country.country}`} 
-                      value={country.code}
-                      className="hover:bg-gray-50 cursor-pointer"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="text-lg">{country.flag}</span>
-                        <span className="text-sm font-medium">{country.code}</span>
-                        <span className="text-xs text-gray-500">{country.country}</span>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            {/* Phone Number Input */}
-            <Input
-              name="phoneNumber"
-              type="tel"
-              placeholder="Phone Number"
-              value={formData.phoneNumber}
-              onChange={onInputChange}
-              disabled={isSubmitting}
-              className="flex-1 h-14 border-0 rounded-l-none rounded-r-lg focus:ring-1 focus:ring-offset-0 text-base placeholder:text-gray-400"
-            />
-          </div>
-          {getFieldError('phoneNumber') && (
-            <p className="text-red-500 text-sm mt-1">{getFieldError('phoneNumber')}</p>
-          )}
-        </div>
-      </div>
-
-      {/* Confirm Details Button */}
-      <Button
-        onClick={onConfirmDetails}
-        disabled={isSubmitting || !isFormValid()}
-        className={`w-full h-14 font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:cursor-not-allowed ${
-          isFormValid() && !isSubmitting
-            ? 'bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50'
-            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+<div className="w-full max-w-lg space-y-6">
+  {/* Form Fields */}
+  <div className="space-y-4">
+    {/* Full Name */}
+    <div>
+      <Input
+        name="fullName"
+        type="text"
+        placeholder="Full name *"
+        value={formData.fullName}
+        onChange={onInputChange}
+        disabled={isSubmitting}
+        className={`w-full h-14 px-4 border rounded-lg focus:ring-1 focus-visible:ring-0 text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
+          getFieldError('fullName') 
+            ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
+            : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
         }`}
-      >
-        {isSubmitting ? (
-          <div className="flex items-center justify-center">
-            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-            Saving...
-          </div>
-        ) : (
-          'Confirm Details'
-        )}
-      </Button>
-      
-      {!isFormValid() && (formData.fullName || formData.email || formData.phoneNumber) && (
-        <p className="text-gray-600 text-sm text-center">
-          Please fill out all required fields correctly to continue
-        </p>
+      />
+      {getFieldError('fullName') && (
+        <p className="text-red-500 text-sm mt-1">{getFieldError('fullName')}</p>
       )}
     </div>
+
+    {/* Email */}
+    <div>
+      <Input
+        name="email"
+        type="email"
+        placeholder="Email *"
+        value={formData.email}
+        onChange={onInputChange}
+        disabled={isSubmitting}
+        className={`w-full h-14 px-4 border rounded-lg focus:ring-1 focus-visible:ring-0 text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
+          getFieldError('email') 
+            ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
+            : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
+        }`}
+      />
+      {getFieldError('email') && (
+        <p className="text-red-500 text-sm mt-1">{getFieldError('email')}</p>
+      )}
+    </div>
+
+    {/* Phone Number Section */}
+    <div>
+      <div className="text-sm font-medium text-gray-700 mb-2"></div>
+      <div className={`flex border rounded-lg shadow-sm bg-white transition-colors ${
+        getFieldError('phoneNumber') 
+          ? 'border-red-300 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500' 
+          : 'border-blue-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500'
+      }`}>
+        {/* Country Code Selector */}
+        <div className="flex-shrink-0">
+          <Select 
+            value={formData.countryCode || '+1'} 
+            onValueChange={(value) => onSelectChange('countryCode', value)}
+            disabled={isSubmitting}
+          >
+            <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-1 focus-visible:ring-0 focus:ring-offset-0 border-r border-gray-200">
+              <div className="flex items-center gap-2">
+                <span className="text-lg">
+                  {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
+                </span>
+              </div>
+            </SelectTrigger>
+            <SelectContent className="bg-white border border-gray-200 shadow-lg">
+              {countryCodes.map((country) => (
+                <SelectItem 
+                  key={`${country.code}-${country.country}`} 
+                  value={country.code}
+                  className="hover:bg-gray-50 cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg">{country.flag}</span>
+                    <span className="text-sm font-medium">{country.code}</span>
+                    <span className="text-xs text-gray-500">{country.country}</span>
+                  </div>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        
+        {/* Phone Number Input */}
+        <Input
+          name="phoneNumber"
+          type="tel"
+          placeholder="Phone Number"
+          value={formData.phoneNumber}
+          onChange={onInputChange}
+          disabled={isSubmitting}
+          className="flex-1 h-14 border-0 rounded-l-none rounded-r-lg focus:ring-1 focus:ring-offset-0 focus-visible:ring-0 text-base placeholder:text-gray-400"
+        />
+      </div>
+      {getFieldError('phoneNumber') && (
+        <p className="text-red-500 text-sm mt-1">{getFieldError('phoneNumber')}</p>
+      )}
+    </div>
+  </div>
+
+  {/* Confirm Details Button */}
+  <Button
+    onClick={onConfirmDetails}
+    disabled={isSubmitting || !isFormValid()}
+    className={`w-full h-14 font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:cursor-not-allowed ${
+      isFormValid() && !isSubmitting
+        ? 'bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50'
+        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+    }`}
+  >
+    {isSubmitting ? (
+      <div className="flex items-center justify-center">
+        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+        Saving...
+      </div>
+    ) : (
+      'Confirm Details'
+    )}
+  </Button>
+
+  {!isFormValid() && (formData.fullName || formData.email || formData.phoneNumber) && (
+    <p className="text-gray-600 text-sm text-center">
+      Please fill out all required fields correctly to continue
+    </p>
+  )}
+</div>
+
   );
 };
 
