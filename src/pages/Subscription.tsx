@@ -131,7 +131,10 @@ const Subscription: React.FC = () => {
   </Badge>
 
   {/* Plan Title */}
-  <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
+                     <div>
+                         <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
+                     </div>
+
 </div>
 
                     
