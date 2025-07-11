@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RefreshCw, Globe } from 'lucide-react';
@@ -39,6 +39,46 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const [actualUserName, setActualUserName] = useState<string>(userName || 'Founder');
+
+  // Fetch the actual user name from Supabase
+  useEffect(() => {
+    const fetchUserName = async () => {
+      if (!user) return;
+
+      try {
+        // First try to get name from onboarding_data table
+        const { data: onboardingData, error: onboardingError } = await supabase
+          .from('onboarding_data')
+          .select('full_name')
+          .eq('user_id', user.id)
+          .single();
+
+        if (onboardingData?.full_name) {
+          setActualUserName(onboardingData.full_name);
+          return;
+        }
+
+        // Fallback to profiles table
+        const { data: profileData, error: profileError } = await supabase
+          .from('profiles')
+          .select('full_name')
+          .eq('id', user.id)
+          .single();
+
+        if (profileData?.full_name) {
+          setActualUserName(profileData.full_name);
+        } else {
+          setActualUserName('Founder');
+        }
+      } catch (error) {
+        console.error('Error fetching user name:', error);
+        setActualUserName('Founder');
+      }
+    };
+
+    fetchUserName();
+  }, [user]);
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
@@ -97,7 +137,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
       toast({
         title: 'Connection Request Sent! 🤝',
-        description: `Your connection request has been sent to ${userName}.`,
+        description: `Your connection request has been sent to ${actualUserName}.`,
         variant: 'default',
       });
     } catch (error) {
@@ -125,7 +165,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         {/* User Name */}
         <div className="mb-6">
           <h3 className="text-2xl font-bold text-white opacity-90">
-            {userName}
+            {actualUserName}
           </h3>
         </div>
 
