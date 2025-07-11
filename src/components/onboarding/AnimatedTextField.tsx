@@ -63,7 +63,7 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
             // Default state
             "border-gray-200 shadow-sm",
             // Focus state
-            "focus:shadow-lg focus:bg-white",
+            "focus:border-blue-400 focus:shadow-lg focus:bg-white",
             // Hover state
             "hover:border-gray-300 hover:shadow-md",
             // Error state
@@ -126,17 +126,6 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
           </p>
         </div>
       )}
-
-      {/* Bottom Border Animation */}
-      <div
-        className={cn(
-          "absolute bottom-0 left-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400",
-          "transition-all duration-300 ease-in-out transform -translate-x-1/2",
-          "rounded-full",
-          isFocused && !error ? "w-full opacity-100" : "w-0 opacity-0"
-        )}
-      />
-    </div>
   );
 };
 
