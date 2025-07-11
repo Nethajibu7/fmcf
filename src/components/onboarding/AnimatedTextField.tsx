@@ -97,7 +97,7 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
         </label>
 
         {/* Focus Ring Animation */}
-        <div
+        {/* <div
           className={cn(
             "absolute inset-0 rounded-xl pointer-events-none",
             "transition-all duration-300 ease-in-out",
@@ -107,7 +107,7 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
             "opacity-0",
             isFocused && "opacity-100"
           )}
-        />
+        /> */}
 
         {/* Success Indicator */}
         {value && !error && !isFocused && (
