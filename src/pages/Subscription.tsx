@@ -113,7 +113,7 @@ const Subscription: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid gap-4">
                   {currentPlanFeatures.map((feature, index) => (
                     <div key={index} className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
