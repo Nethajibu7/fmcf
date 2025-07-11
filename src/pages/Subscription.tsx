@@ -133,7 +133,7 @@ const Subscription: React.FC = () => {
                       <img 
                     src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
                     alt="Gold logo" 
-                    className="w-12 h-8 mx-auto"
+                    className="w-16 h-8 mx-auto"
                   />
                   </div>
                   <h3 className="text-2xl font-bold mb-2">Silver</h3>
@@ -179,7 +179,7 @@ const Subscription: React.FC = () => {
                   <img 
                     src="/lovable-uploads/f90dce80-ee57-4e5d-a3aa-c15fa0aed237.png" 
                     alt="Silver logo" 
-                    className="w-12 h-8"
+                    className="w-16 h-8"
                   />
                 </div>
                   <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
