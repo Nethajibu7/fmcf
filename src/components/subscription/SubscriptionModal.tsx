@@ -76,13 +76,6 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               className="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-4 border border-cyan-400/50 cursor-pointer hover:border-cyan-400 transition-colors"
               onClick={() => handleSubscribe('silver')}
             >
-              <div className="mb-3">
-                <img 
-                  src="/lovable-uploads/f90dce80-ee57-4e5d-a3aa-c15fa0aed237.png" 
-                  alt="Silver logo" 
-                  className="w-8 h-8 mx-auto"
-                />
-              </div>
               <div className="text-cyan-400 font-semibold text-sm mb-2">SILVER</div>
               <div className="text-white font-bold text-lg">$33.99</div>
               <div className="text-white/70 text-sm">/month</div>
@@ -101,13 +94,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 className="bg-yellow-600/80 backdrop-blur-sm rounded-2xl p-4 border border-yellow-400/70 cursor-pointer hover:border-yellow-400 transition-colors"
                 onClick={() => handleSubscribe('gold')}
               >
-                <div className="mb-3">
-                  <img 
-                    src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
-                    alt="Gold logo" 
-                    className="w-8 h-8 mx-auto"
-                  />
-                </div>
+
                 <div className="text-yellow-200 font-semibold text-sm mb-2">GOLD</div>
                 <div className="text-white font-bold text-lg">$55.99</div>
                 <div className="text-white/70 text-sm">/ year</div>
