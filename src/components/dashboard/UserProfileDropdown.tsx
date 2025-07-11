@@ -90,7 +90,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
           description: "You've been signed out peacefully.",
           variant: "default",
         });
-        navigate('/auth');
+        navigate('/');
         return;
       }
 
@@ -102,7 +102,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
           description: "You've been signed out peacefully.",
           variant: "default",
         });
-        navigate('/auth');
+        navigate('/');
         return;
       }
 
@@ -119,7 +119,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
             description: "You've been signed out peacefully.",
             variant: "default",
           });
-          navigate('/auth');
+          navigate('/');
           return;
         }
         
@@ -139,17 +139,17 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
         variant: "default",
       });
       
-      navigate('/auth');
+      navigate('/');
     } catch (error) {
       console.error('Unexpected logout error:', error);
       
-      // Even if there's an unexpected error, still redirect to auth
+      // Even if there's an unexpected error, still redirect to home
       toast({
         title: "See you again soon! 👋",
         description: "You've been signed out peacefully.",
         variant: "default",
       });
-      navigate('/auth');
+      navigate('/');
     }
   };
 
