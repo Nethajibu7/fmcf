@@ -129,11 +129,11 @@ const Subscription: React.FC = () => {
               {/* Silver Plan */}
               <div className="bg-gray-800 text-white rounded-2xl p-8 shadow-lg">
                 <div className="mb-6">
-                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                  <div className="w-16 h-12 rounded-lg flex items-center justify-center mb-4">
                       <img 
                     src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
                     alt="Gold logo" 
-                    className="w-16 h-8 mx-auto"
+                    className="w-12 h-8 mx-auto"
                   />
                   </div>
                   <h3 className="text-2xl font-bold mb-2">Silver</h3>
