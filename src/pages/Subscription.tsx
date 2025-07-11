@@ -98,34 +98,31 @@ const Subscription: React.FC = () => {
             </div>
 
             {/* Current Plan Section */}
-<div className="bg-white rounded-2xl border shadow-sm p-6 flex flex-col sm:flex-row justify-between items-center gap-4 max-w-3xl mx-auto">
-      {/* Left Section: Plan Info */}
-      <div className="flex items-center space-x-4">
-        <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-          <span className="text-blue-600 font-bold text-lg">FQ</span>
-        </div>
-        <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-lg font-semibold text-gray-900">
-              Basic Plan - <span className="text-black font-bold">FREE</span> Forever
-            </h3>
-            <Badge variant="outline" className="text-blue-700 border-blue-200 bg-blue-50">
-              Current Plan
-            </Badge>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Section: Features */}
-      <div className="grid sm:grid-cols-2 gap-2 text-sm">
-        {currentPlanFeatures.map((feature, index) => (
-          <div key={index} className="flex items-center gap-2 text-gray-700">
-            <TicketCheck className="w-4 h-4" />
-            {feature}
-          </div>
-        ))}
-      </div>
-    </div>
+            <div className="mb-12">
+              <div className="bg-white rounded-lg p-6 shadow-sm border max-w-2xl mx-auto flex">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <span className="text-blue-600 font-bold text-xl">FMC</span>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
+                      <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
+                        Current Plan
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {currentPlanFeatures.map((feature, index) => (
+                    <div key={index} className="flex items-center space-x-3">
+                      <Check className="w-5 h-5 text-green-500" />
+                      <span className="text-gray-700">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
 
             {/* Subscription Plans */}
             <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
