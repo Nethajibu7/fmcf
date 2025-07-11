@@ -159,7 +159,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
       {!isFormValid() && (formData.fullName || formData.email || formData.phoneNumber) && (
         <div className="animate-fade-in">
           <p className="text-gray-600 text-sm text-center bg-blue-50 rounded-lg p-3 border border-blue-200">
-            💡 Please fill out all required fields correctly to continue
+            💡 All Required Fields Must Be Filled Out Before Continuing
           </p>
         </div>
       )}
