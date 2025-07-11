@@ -85,13 +85,13 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             <div className="relative">
               {/* Best Value Badge */}
               <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-20">
-                <span className="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                <span className="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-[7px]">
                   BEST VALUE
                 </span>
               </div>
               
               <div 
-                className="bg-yellow-600/80 backdrop-blur-sm rounded-2xl p-4 border border-yellow-400/70 cursor-pointer hover:border-yellow-400 transition-colors"
+                className="backdrop-blur-sm rounded-2xl p-4 border border-white-400/70 cursor-pointer hover:border-yellow-400 transition-colors"
                 onClick={() => handleSubscribe('gold')}
               >
 
@@ -99,7 +99,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 <div className="text-white font-bold text-lg">$55.99</div>
                 <div className="text-white/70 text-sm">/ year</div>
                 <div className="text-white/60 text-xs mt-1">($4.67 / month)</div>
-                <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full mt-2 inline-block">
+                <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-[7px] mt-2 inline-block">
                   -25%
                 </div>
               </div>
