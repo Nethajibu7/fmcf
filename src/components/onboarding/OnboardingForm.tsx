@@ -114,7 +114,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
                   peer-placeholder-shown:top-5 peer-placeholder-shown:text-base
                   peer-focus:top-2 peer-focus:text-sm peer-focus:text-blue-500 flex items-center gap-2"
               >
-                <Globe className="w-4 h-4" />
+                <div className="w-4 h-4" />
                 Phone Number *
               </label>
             </div>
