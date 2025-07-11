@@ -1,7 +1,6 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 
 interface FormData {
   fullName: string;
@@ -25,35 +24,28 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
   onConfirmDetails,
   isSubmitting = false,
 }) => {
-  const countryCodes = [
-    { code: '+1', country: 'US', flag: '🇺🇸' },
-    { code: '+91', country: 'IN', flag: '🇮🇳' },
-    { code: '+44', country: 'GB', flag: '🇬🇧' },
-    { code: '+81', country: 'JP', flag: '🇯🇵' },
-    { code: '+61', country: 'AU', flag: '🇦🇺' },
-    { code: '+86', country: 'CN', flag: '🇨🇳' },
-    { code: '+49', country: 'DE', flag: '🇩🇪' },
-    { code: '+33', country: 'FR', flag: '🇫🇷' },
-    { code: '+7', country: 'RU', flag: '🇷🇺' },
-    { code: '+971', country: 'AE', flag: '🇦🇪' },
-    { code: '+92', country: 'PK', flag: '🇵🇰' },
-    { code: '+880', country: 'BD', flag: '🇧🇩' },
-    { code: '+34', country: 'ES', flag: '🇪🇸' },
-    { code: '+351', country: 'PT', flag: '🇵🇹' },
-    { code: '+47', country: 'NO', flag: '🇳🇴' },
-    { code: '+46', country: 'SE', flag: '🇸🇪' },
-    { code: '+41', country: 'CH', flag: '🇨🇭' },
-    { code: '+31', country: 'NL', flag: '🇳🇱' },
-    { code: '+48', country: 'PL', flag: '🇵🇱' },
-    { code: '+90', country: 'TR', flag: '🇹🇷' },
-    { code: '+234', country: 'NG', flag: '🇳🇬' },
-    { code: '+27', country: 'ZA', flag: '🇿🇦' },
-    { code: '+998', country: 'UZ', flag: '🇺🇿' },
-    { code: '+964', country: 'IQ', flag: '🇮🇶' },
-    { code: '+20', country: 'EG', flag: '🇪🇬' },
-    { code: '+66', country: 'TH', flag: '🇹🇭' },
-    { code: '+63', country: 'PH', flag: '🇵🇭' },
-  ];
+const countryCodes = [
+  { code: '+1', country: 'United States', flag: '🇺🇸' },
+  { code: '+91', country: 'India', flag: '🇮🇳' },
+  { code: '+86', country: 'China', flag: '🇨🇳' },
+  { code: '+62', country: 'Indonesia', flag: '🇮🇩' },
+  { code: '+55', country: 'Brazil', flag: '🇧🇷' },
+  { code: '+92', country: 'Pakistan', flag: '🇵🇰' },
+  { code: '+880', country: 'Bangladesh', flag: '🇧🇩' },
+  { code: '+234', country: 'Nigeria', flag: '🇳🇬' },
+  { code: '+7', country: 'Russia', flag: '🇷🇺' },
+  { code: '+81', country: 'Japan', flag: '🇯🇵' },
+  { code: '+44', country: 'United Kingdom', flag: '🇬🇧' },
+  { code: '+33', country: 'France', flag: '🇫🇷' },
+  { code: '+49', country: 'Germany', flag: '🇩🇪' },
+  { code: '+39', country: 'Italy', flag: '🇮🇹' },
+  { code: '+82', country: 'South Korea', flag: '🇰🇷' },
+  { code: '+63', country: 'Philippines', flag: '🇵🇭' },
+  { code: '+20', country: 'Egypt', flag: '🇪🇬' },
+  { code: '+34', country: 'Spain', flag: '🇪🇸' },
+  { code: '+90', country: 'Turkey', flag: '🇹🇷' },
+  { code: '+27', country: 'South Africa', flag: '🇿🇦' }
+];
 
   const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const isValidPhoneNumber = (phone: string) => /^\+?[\d\s\-\(\)]{10,}$/.test(phone.replace(/\s/g, ''));
@@ -66,7 +58,6 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
 
   const getFieldError = (field: keyof FormData) => {
     if (!formData[field]) return null;
-
     switch (field) {
       case 'fullName':
         return formData.fullName.trim().length < 2 ? 'Full name must be at least 2 characters' : null;
@@ -91,7 +82,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
           onChange={onInputChange}
           disabled={isSubmitting}
           placeholder="Full Name"
-          className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm transition-all focus:outline-none focus:ring-1 ${
+          className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm focus:outline-none focus:ring-1 ${
             getFieldError('fullName')
               ? 'border-red-300 focus:border-red-500 focus:ring-red-500'
               : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
@@ -99,7 +90,9 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
         />
         <label
           htmlFor="fullName"
-          className="absolute left-4 top-4 text-gray-400 text-base transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
+          className="absolute left-4 top-4 text-gray-400 text-base transition-all duration-200 ease-in-out 
+            peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
+            peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
         >
           Full Name *
         </label>
@@ -118,7 +111,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
           onChange={onInputChange}
           disabled={isSubmitting}
           placeholder="Email"
-          className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm transition-all focus:outline-none focus:ring-1 ${
+          className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm focus:outline-none focus:ring-1 ${
             getFieldError('email')
               ? 'border-red-300 focus:border-red-500 focus:ring-red-500'
               : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
@@ -126,7 +119,9 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
         />
         <label
           htmlFor="email"
-          className="absolute left-4 top-4 text-gray-400 text-base transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
+          className="absolute left-4 top-4 text-gray-400 text-base transition-all duration-200 ease-in-out 
+            peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
+            peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
         >
           Email *
         </label>
@@ -190,7 +185,9 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
             />
             <label
               htmlFor="phoneNumber"
-              className="absolute left-4 top-4 text-gray-400 text-base transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
+              className="absolute left-4 top-4 text-gray-400 text-base transition-all duration-200 ease-in-out 
+                peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
+                peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
             >
               Phone Number *
             </label>
@@ -201,7 +198,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
         )}
       </div>
 
-      {/* Confirm Button */}
+      {/* Submit Button */}
       <Button
         onClick={onConfirmDetails}
         disabled={isSubmitting || !isFormValid()}
