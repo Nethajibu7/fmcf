@@ -39,23 +39,26 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [actualUserName, setActualUserName] = useState<string>(userName || 'Founder');
+  const [creatorName, setCreatorName] = useState<string>('Founder');
 
-  // Fetch the actual user name from Supabase
+  // Fetch the creator's name from Supabase
   useEffect(() => {
-    const fetchUserName = async () => {
-      if (!user) return;
+    const fetchCreatorName = async () => {
+      if (!userId) {
+        setCreatorName('Founder');
+        return;
+      }
 
       try {
         // First try to get name from onboarding_data table
         const { data: onboardingData, error: onboardingError } = await supabase
           .from('onboarding_data')
           .select('full_name')
-          .eq('user_id', user.id)
+          .eq('user_id', userId)
           .single();
 
         if (onboardingData?.full_name) {
-          setActualUserName(onboardingData.full_name);
+          setCreatorName(onboardingData.full_name);
           return;
         }
 
@@ -63,22 +66,22 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         const { data: profileData, error: profileError } = await supabase
           .from('profiles')
           .select('full_name')
-          .eq('id', user.id)
+          .eq('id', userId)
           .single();
 
         if (profileData?.full_name) {
-          setActualUserName(profileData.full_name);
+          setCreatorName(profileData.full_name);
         } else {
-          setActualUserName('Founder');
+          setCreatorName('Founder');
         }
       } catch (error) {
-        console.error('Error fetching user name:', error);
-        setActualUserName('Founder');
+        console.error('Error fetching creator name:', error);
+        setCreatorName('Founder');
       }
     };
 
-    fetchUserName();
-  }, [user]);
+    fetchCreatorName();
+  }, [userId]);
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
@@ -137,7 +140,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
       toast({
         title: 'Connection Request Sent! 🤝',
-        description: `Your connection request has been sent to ${actualUserName}.`,
+        description: `Your connection request has been sent to ${creatorName}.`,
         variant: 'default',
       });
     } catch (error) {
@@ -165,7 +168,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         {/* User Name */}
         <div className="mb-6">
           <h3 className="text-2xl font-bold text-white opacity-90">
-            {actualUserName}
+            {creatorName}
           </h3>
         </div>
 
