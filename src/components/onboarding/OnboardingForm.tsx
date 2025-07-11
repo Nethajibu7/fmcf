@@ -125,24 +125,32 @@ const countryCodes = [
     </div>
 
     {/* Email */}
-    <div>
-      <Input
-        name="email"
-        type="email"
-        placeholder="Email *"
-        value={formData.email}
-        onChange={onInputChange}
-        disabled={isSubmitting}
-        className={`w-full h-14 px-4 border rounded-lg focus:ring-1 focus-visible:ring-0 text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
-          getFieldError('email') 
-            ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
-            : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
-        }`}
-      />
-      {getFieldError('email') && (
-        <p className="text-red-500 text-sm mt-1">{getFieldError('email')}</p>
-      )}
-    </div>
+<div className="relative w-full">
+  <input
+    id="email"
+    name="email"
+    type="email"
+    value={formData.email}
+    onChange={onInputChange}
+    disabled={isSubmitting}
+    className={`peer w-full h-14 px-4 pt-6 pb-2 border rounded-lg text-base placeholder-transparent bg-white shadow-sm transition-all focus:outline-none focus:ring-1 ${
+      getFieldError('email')
+        ? 'border-red-300 focus:border-red-500 focus:ring-red-500'
+        : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
+    }`}
+    placeholder="Email"
+  />
+  <label
+    htmlFor="email"
+    className="absolute left-4 top-4 text-gray-400 text-base transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:top-1 peer-focus:text-sm peer-focus:text-blue-500"
+  >
+    Email *
+  </label>
+  {getFieldError('email') && (
+    <p className="text-red-500 text-sm mt-1">{getFieldError('email')}</p>
+  )}
+</div>
+
 
     {/* Phone Number Section */}
     <div>
