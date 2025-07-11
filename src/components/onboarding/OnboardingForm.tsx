@@ -112,7 +112,7 @@ const countryCodes = [
             value={formData.fullName}
             onChange={onInputChange}
             disabled={isSubmitting}
-            className={`w-full h-14 px-4 border rounded-lg focus:ring-1 text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
+            className={`w-full h-14 px-4 border rounded-lg text-base placeholder:text-gray-400 bg-white shadow-sm transition-colors ${
               getFieldError('fullName') 
                 ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
                 : 'border-blue-200 focus:border-blue-500 focus:ring-blue-500'
