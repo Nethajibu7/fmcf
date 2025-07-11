@@ -126,6 +126,7 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
           </p>
         </div>
       )}
+    </div>
   );
 };
 
