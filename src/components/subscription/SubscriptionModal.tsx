@@ -41,7 +41,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           <X className="w-4 h-4 text-white" />
         </button>
 
-        <div className="relative z-10 p-6 text-center text-white ">
+        <div className="relative z-10 p-6 text-left text-white ">
           {/* Header */}
           <DialogHeader className="space-y-4 mb-6">
           <div className="inline-block justify-center">
