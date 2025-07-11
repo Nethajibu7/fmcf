@@ -96,8 +96,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               >
 
                 <div className="text-yellow-200 font-semibold text-sm mb-2">GOLD</div>
-                <div className="text-white font-bold text-lg">$55.99</div>
-                <div className="text-white/70 text-sm">/ year</div>
+                <div className="flex items-center space-x-1 text-white">
+                  <span className="font-bold text-lg">$55.99</span>
+                  <span className="text-white/70 text-sm">/ year</span>
+                </div>
                 <div className="text-white/60 text-xs mt-1">($4.67 / month)</div>
                 <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-[7px] mt-2 inline-block">
                   -25%
