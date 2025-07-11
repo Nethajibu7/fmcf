@@ -3,7 +3,6 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ChevronDown } from 'lucide-react';
 
 interface FormData {
   fullName: string;
@@ -27,42 +26,43 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
   onConfirmDetails,
   isSubmitting = false
 }) => {
-  // Country codes data
-const countryCodes = [
-  { code: '+1', country: 'US', flag: '🇺🇸' },
-  { code: '+1', country: 'CA', flag: '🇨🇦' },
-  { code: '+44', country: 'GB', flag: '🇬🇧' },
-  { code: '+91', country: 'IN', flag: '🇮🇳' },
-  { code: '+81', country: 'JP', flag: '🇯🇵' },
-  { code: '+61', country: 'AU', flag: '🇦🇺' },
-  { code: '+86', country: 'CN', flag: '🇨🇳' },
-  { code: '+49', country: 'DE', flag: '🇩🇪' },
-  { code: '+33', country: 'FR', flag: '🇫🇷' },
-  { code: '+39', country: 'IT', flag: '🇮🇹' },
-  { code: '+7', country: 'RU', flag: '🇷🇺' },
-  { code: '+82', country: 'KR', flag: '🇰🇷' },
-  { code: '+971', country: 'AE', flag: '🇦🇪' },
-  { code: '+966', country: 'SA', flag: '🇸🇦' },
-  { code: '+92', country: 'PK', flag: '🇵🇰' },
-  { code: '+880', country: 'BD', flag: '🇧🇩' },
-  { code: '+34', country: 'ES', flag: '🇪🇸' },
-  { code: '+351', country: 'PT', flag: '🇵🇹' },
-  { code: '+47', country: 'NO', flag: '🇳🇴' },
-  { code: '+46', country: 'SE', flag: '🇸🇪' },
-  { code: '+41', country: 'CH', flag: '🇨🇭' },
-  { code: '+31', country: 'NL', flag: '🇳🇱' },
-  { code: '+48', country: 'PL', flag: '🇵🇱' },
-  { code: '+90', country: 'TR', flag: '🇹🇷' },
-  { code: '+234', country: 'NG', flag: '🇳🇬' },
-  { code: '+27', country: 'ZA', flag: '🇿🇦' },
-  { code: '+998', country: 'UZ', flag: '🇺🇿' },
-  { code: '+964', country: 'IQ', flag: '🇮🇶' },
-  { code: '+20', country: 'EG', flag: '🇪🇬' },
-  { code: '+66', country: 'TH', flag: '🇹🇭' },
-  { code: '+63', country: 'PH', flag: '🇵🇭' },
-  // ... add more as needed
-];
+  // Enhanced country codes data with better organization
+  const countryCodes = [
+    { code: '+1', country: 'United States', countryCode: 'US', flag: '🇺🇸' },
+    { code: '+1', country: 'Canada', countryCode: 'CA', flag: '🇨🇦' },
+    { code: '+44', country: 'United Kingdom', countryCode: 'GB', flag: '🇬🇧' },
+    { code: '+91', country: 'India', countryCode: 'IN', flag: '🇮🇳' },
+    { code: '+81', country: 'Japan', countryCode: 'JP', flag: '🇯🇵' },
+    { code: '+61', country: 'Australia', countryCode: 'AU', flag: '🇦🇺' },
+    { code: '+86', country: 'China', countryCode: 'CN', flag: '🇨🇳' },
+    { code: '+49', country: 'Germany', countryCode: 'DE', flag: '🇩🇪' },
+    { code: '+33', country: 'France', countryCode: 'FR', flag: '🇫🇷' },
+    { code: '+39', country: 'Italy', countryCode: 'IT', flag: '🇮🇹' },
+    { code: '+7', country: 'Russia', countryCode: 'RU', flag: '🇷🇺' },
+    { code: '+82', country: 'South Korea', countryCode: 'KR', flag: '🇰🇷' },
+    { code: '+971', country: 'UAE', countryCode: 'AE', flag: '🇦🇪' },
+    { code: '+966', country: 'Saudi Arabia', countryCode: 'SA', flag: '🇸🇦' },
+    { code: '+92', country: 'Pakistan', countryCode: 'PK', flag: '🇵🇰' },
+    { code: '+880', country: 'Bangladesh', countryCode: 'BD', flag: '🇧🇩' },
+    { code: '+34', country: 'Spain', countryCode: 'ES', flag: '🇪🇸' },
+    { code: '+351', country: 'Portugal', countryCode: 'PT', flag: '🇵🇹' },
+    { code: '+47', country: 'Norway', countryCode: 'NO', flag: '🇳🇴' },
+    { code: '+46', country: 'Sweden', countryCode: 'SE', flag: '🇸🇪' },
+    { code: '+41', country: 'Switzerland', countryCode: 'CH', flag: '🇨🇭' },
+    { code: '+31', country: 'Netherlands', countryCode: 'NL', flag: '🇳🇱' },
+    { code: '+48', country: 'Poland', countryCode: 'PL', flag: '🇵🇱' },
+    { code: '+90', country: 'Turkey', countryCode: 'TR', flag: '🇹🇷' },
+    { code: '+234', country: 'Nigeria', countryCode: 'NG', flag: '🇳🇬' },
+    { code: '+27', country: 'South Africa', countryCode: 'ZA', flag: '🇿🇦' },
+    { code: '+998', country: 'Uzbekistan', countryCode: 'UZ', flag: '🇺🇿' },
+    { code: '+964', country: 'Iraq', countryCode: 'IQ', flag: '🇮🇶' },
+    { code: '+20', country: 'Egypt', countryCode: 'EG', flag: '🇪🇬' },
+    { code: '+66', country: 'Thailand', countryCode: 'TH', flag: '🇹🇭' },
+    { code: '+63', country: 'Philippines', countryCode: 'PH', flag: '🇵🇭' },
+  ];
 
+  // Get selected country data
+  const selectedCountry = countryCodes.find(c => c.code === (formData.countryCode || '+1'));
 
   // Validation functions
   const isValidEmail = (email: string) => {
@@ -71,7 +71,6 @@ const countryCodes = [
   };
 
   const isValidPhoneNumber = (phone: string) => {
-    // Allow various phone number formats (at least 10 digits)
     const phoneRegex = /^\+?[\d\s\-\(\)]{10,}$/;
     return phoneRegex.test(phone.replace(/\s/g, ''));
   };
@@ -142,40 +141,49 @@ const countryCodes = [
           )}
         </div>
         
-        {/* Phone Number Section */}
+        {/* Enhanced Phone Number Section */}
         <div>
-          <div className="text-sm font-medium text-gray-700 mb-2"></div>
-          <div className={`flex border rounded-lg shadow-sm bg-white transition-colors ${
+          <div className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+            <span>🌍</span>
+            <span>Phone Number</span>
+          </div>
+          <div className={`flex border rounded-lg shadow-sm bg-white transition-colors overflow-hidden ${
             getFieldError('phoneNumber') 
               ? 'border-red-300 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500' 
               : 'border-blue-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500'
           }`}>
-            {/* Country Code Selector */}
-            <div className="flex-shrink-0">
+            {/* Enhanced Country Code Selector */}
+            <div className="flex-shrink-0 border-r border-gray-200">
               <Select 
                 value={formData.countryCode || '+1'} 
                 onValueChange={(value) => onSelectChange('countryCode', value)}
                 disabled={isSubmitting}
               >
-                <SelectTrigger className="h-14 w-20 border-0 rounded-l-lg rounded-r-none bg-gray-50 hover:bg-gray-100 focus:ring-1 focus:ring-offset-0 border-r border-gray-200">
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">
-                      {countryCodes.find(c => c.code === (formData.countryCode || '+1'))?.flag || '🇺🇸'}
+                <SelectTrigger className="h-14 w-32 border-0 rounded-none bg-gradient-to-r from-gray-50 to-gray-100 hover:from-gray-100 hover:to-gray-200 focus:ring-0 focus:ring-offset-0 transition-all duration-200">
+                  <div className="flex items-center gap-2 px-1">
+                    <span className="text-xl filter drop-shadow-sm">
+                      {selectedCountry?.flag || '🇺🇸'}
                     </span>
-                    {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
+                    <span className="text-sm font-semibold text-gray-700">
+                      {selectedCountry?.code || '+1'}
+                    </span>
                   </div>
                 </SelectTrigger>
-                <SelectContent className="bg-white border border-gray-200 shadow-lg">
-                  {countryCodes.map((country) => (
+                <SelectContent className="bg-white/95 backdrop-blur-sm border border-gray-200 shadow-xl rounded-lg max-h-60 overflow-y-auto">
+                  {countryCodes.map((country, index) => (
                     <SelectItem 
-                      key={`${country.code}-${country.country}`} 
+                      key={`${country.code}-${country.countryCode}-${index}`} 
                       value={country.code}
-                      className="hover:bg-gray-50 cursor-pointer"
+                      className="hover:bg-blue-50 cursor-pointer transition-colors duration-150 px-3 py-2"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="text-lg">{country.flag}</span>
-                        <span className="text-sm font-medium">{country.code}</span>
-                        <span className="text-xs text-gray-500">{country.country}</span>
+                      <div className="flex items-center gap-3 w-full">
+                        <span className="text-xl filter drop-shadow-sm">{country.flag}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-semibold text-gray-800">{country.code}</span>
+                            <span className="text-xs text-gray-500 truncate">{country.country}</span>
+                          </div>
+                        </div>
                       </div>
                     </SelectItem>
                   ))}
@@ -187,11 +195,11 @@ const countryCodes = [
             <Input
               name="phoneNumber"
               type="tel"
-              placeholder="Phone Number"
+              placeholder="Phone Number *"
               value={formData.phoneNumber}
               onChange={onInputChange}
               disabled={isSubmitting}
-              className="flex-1 h-14 border-0 rounded-l-none rounded-r-lg focus:ring-1 focus:ring-offset-0 text-base placeholder:text-gray-400"
+              className="flex-1 h-14 border-0 rounded-none focus:ring-0 focus:ring-offset-0 text-base placeholder:text-gray-400 px-4"
             />
           </div>
           {getFieldError('phoneNumber') && (
@@ -206,7 +214,7 @@ const countryCodes = [
         disabled={isSubmitting || !isFormValid()}
         className={`w-full h-14 font-semibold text-lg rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl disabled:cursor-not-allowed ${
           isFormValid() && !isSubmitting
-            ? 'bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50'
+            ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white disabled:opacity-50'
             : 'bg-gray-300 text-gray-500 cursor-not-allowed'
         }`}
       >
