@@ -1,57 +1,59 @@
 
 import React from 'react';
-import { Search, Bell, MessageCircle } from 'lucide-react';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { Search, Filter, Users } from 'lucide-react';
 
 interface ConnectionsHeaderProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
+  searchTerm: string;
+  setSearchTerm: (term: string) => void;
+  selectedFilter: string;
+  setSelectedFilter: (filter: string) => void;
 }
 
 export const ConnectionsHeader: React.FC<ConnectionsHeaderProps> = ({
-  searchQuery,
-  onSearchChange
+  searchTerm,
+  setSearchTerm,
+  selectedFilter,
+  setSelectedFilter,
 }) => {
   return (
-    <header className="bg-white border-b border-gray-200 px-6 py-4">
+    <div className="flex flex-col gap-6 mb-8">
       <div className="flex items-center justify-between">
-        <div className="flex-1 max-w-md">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <Input
-              type="text"
-              placeholder="Search Connections"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="pl-10 bg-gray-50 border-gray-200"
-            />
+        <div className="flex items-center gap-3">
+          <Users className="w-8 h-8 text-blue-600" />
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Connections</h1>
+            <p className="text-gray-600">Manage your professional network</p>
           </div>
         </div>
-        
-        <div className="flex items-center space-x-4 ml-6">
-          <Button variant="ghost" size="icon" className="relative">
-            <MessageCircle className="h-5 w-5 text-gray-600" />
-            <span className="absolute -top-1 -right-1 h-4 w-4 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center">
-              3
-            </span>
-          </Button>
-          
-          <Button variant="ghost" size="icon" className="relative">
-            <Bell className="h-5 w-5 text-gray-600" />
-            <span className="absolute -top-1 -right-1 h-4 w-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-              6
-            </span>
-          </Button>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-4">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <input
+            type="text"
+            placeholder="Search connections..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Filter className="w-4 h-4 text-gray-400" />
+          <select
+            value={selectedFilter}
+            onChange={(e) => setSelectedFilter(e.target.value)}
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          >
+            <option value="all">All Connections</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Connected</option>
+            <option value="sent">Sent Requests</option>
+          </select>
         </div>
       </div>
-      
-      <div className="mt-4">
-          <h2 className="text-xl font-semibold text-gray-900">
-              Hello, {loading ? '...' : displayName}
-            </h2>
-        <p className="text-gray-600 mt-1">Connections create opportunities.</p>
-      </div>
-    </header>
+    </div>
   );
 };
