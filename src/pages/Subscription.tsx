@@ -130,7 +130,11 @@ const Subscription: React.FC = () => {
               <div className="bg-gray-800 text-white rounded-2xl p-8 shadow-lg">
                 <div className="mb-6">
                   <div className="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center mb-4">
-                    <span className="text-white font-bold text-xl">FMC</span>
+                      <img 
+                    src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
+                    alt="Gold logo" 
+                    className="w-8 h-8 mx-auto"
+                  />
                   </div>
                   <h3 className="text-2xl font-bold mb-2">Silver</h3>
                   <p className="text-gray-300 mb-6">Start building your venture network today</p>
@@ -171,9 +175,13 @@ const Subscription: React.FC = () => {
                 </Badge>
                 
                 <div className="mb-6">
-                  <div className="w-12 h-12 bg-yellow-800 rounded-lg flex items-center justify-center mb-4">
-                    <span className="text-yellow-100 font-bold text-xl">FMC</span>
-                  </div>
+                <div className="w-12 h-12 bg-yellow-800 rounded-lg flex items-center justify-center mb-4">
+                  <img 
+                    src="/lovable-uploads/f90dce80-ee57-4e5d-a3aa-c15fa0aed237.png" 
+                    alt="Silver logo" 
+                    className="w-8 h-8"
+                  />
+                </div>
                   <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
                   <p className="text-yellow-800 mb-6">Scale your connections and grow faster</p>
                   
