@@ -61,7 +61,9 @@ const AnimatedTextField: React.FC<AnimatedTextFieldProps> = ({
             "focus:outline-none focus:ring-0",
             "placeholder-transparent",
             // Default state
-            "border-gray-200 shadow-sm",
+            // "border-gray-200 shadow-sm",
+            // Focus state
+            "focus:border-blue-400 focus:shadow-lg focus:bg-white",
             // Hover state
             "hover:border-gray-300 hover:shadow-md",
             // Error state
