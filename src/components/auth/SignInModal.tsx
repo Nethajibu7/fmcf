@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import {
@@ -46,13 +45,14 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       if (result.error) {
         console.error('Sign-in error:', result.error);
         toast({
-          title: "Sign-in Error",
+          title: "Sign-in Issue",
           description: result.error.message || "Failed to sign in. Please check your credentials.",
           variant: "destructive",
+          duration: 8000, // Longer duration for detailed messages
         });
       } else {
         toast({
-          title: "Welcome back!",
+          title: "Welcome back! 🎉",
           description: "You have been signed in successfully.",
         });
         onClose();
@@ -183,6 +183,13 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
         </form>
+
+        {/* Help Text */}
+        <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+          <p className="text-sm text-blue-800">
+            💡 <strong>Can't sign in?</strong> Check your email for a confirmation link if you just signed up!
+          </p>
+        </div>
 
         {/* Switch to Sign Up */}
         <div className="mt-6 text-center">

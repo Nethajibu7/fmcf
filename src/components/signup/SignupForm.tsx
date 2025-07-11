@@ -36,7 +36,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validation
+    // Enhanced validation
     if (!formData.name.trim()) {
       toast({
         title: "Missing Information",
@@ -100,23 +100,24 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
         
         if (error.needsConfirmation) {
           toast({
-            title: "Check Your Email",
+            title: "Account Created! 🎉",
             description: error.message,
-            duration: 6000,
+            duration: 10000, // Longer duration for important info
           });
           onSubmitSuccess();
           setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
         } else {
           toast({
-            title: "Signup Error",
+            title: "Signup Issue",
             description: error.message || "Failed to create account. Please try again.",
             variant: "destructive",
+            duration: 8000,
           });
         }
       } else {
         toast({
-          title: "Success!",
-          description: "Account created successfully. You can now sign in.",
+          title: "Welcome! 🎉",
+          description: "Account created successfully. Redirecting you now...",
         });
         onSubmitSuccess();
         setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
@@ -205,6 +206,19 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           {loading ? 'Creating Account...' : 'Create Account'}
         </Button>
       </form>
+
+      {/* Enhanced Help Section */}
+      <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-100">
+        <div className="flex items-start space-x-3">
+          <div className="text-blue-600 text-lg">📧</div>
+          <div>
+            <h4 className="text-sm font-semibold text-blue-900">What happens next?</h4>
+            <p className="text-xs text-blue-800 mt-1">
+              You'll receive a confirmation email. Click the link to activate your account, then you can sign in!
+            </p>
+          </div>
+        </div>
+      </div>
 
       <div className="flex items-center justify-between mt-6">
         <div className="flex items-center space-x-2">

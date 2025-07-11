@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
@@ -64,15 +63,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     });
 
-    // Check if user needs email confirmation
-    if (!error && data.user && !data.session) {
-      console.log('User created but needs email confirmation');
-      return { 
-        error: { 
-          message: 'Please check your email and click the confirmation link before signing in.',
-          needsConfirmation: true 
-        } 
-      };
+    console.log('SignUp response:', { data, error });
+
+    // Enhanced handling for different signup scenarios
+    if (!error && data.user) {
+      if (!data.session && data.user.email_confirmed_at === null) {
+        // User created but needs email confirmation
+        console.log('User created - email confirmation required');
+        return { 
+          error: { 
+            message: '🎉 Account created! Please check your email and click the confirmation link to complete your registration.',
+            needsConfirmation: true 
+          } 
+        };
+      } else if (data.session) {
+        // User created and automatically signed in (email confirmation disabled)
+        console.log('User created and automatically signed in');
+        return { error: null };
+      }
+    }
+
+    // Handle specific error cases
+    if (error) {
+      console.error('SignUp error:', error);
+      if (error.message?.includes('already registered')) {
+        return {
+          error: {
+            message: 'This email is already registered. Please try signing in instead, or use a different email address.'
+          }
+        };
+      }
     }
 
     return { error };
@@ -86,15 +106,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       password,
     });
 
+    console.log('SignIn response:', { data, error });
+
     if (error) {
       console.error('Sign in error:', error);
       
-      // Provide more helpful error messages
+      // Enhanced error handling with more specific messages
       if (error.message === 'Invalid login credentials') {
         return { 
           error: { 
-            message: 'Invalid email or password. Please check your credentials or confirm your email if you haven\'t already.' 
+            message: '🔐 Unable to sign in. This could be because:\n\n• Your email hasn\'t been confirmed yet (check your inbox!)\n• The email or password is incorrect\n• The account doesn\'t exist\n\nTry checking your email for a confirmation link, or contact support if you need help.' 
           } 
+        };
+      } else if (error.message?.includes('Email not confirmed')) {
+        return {
+          error: {
+            message: '📧 Please check your email and click the confirmation link before signing in.'
+          }
         };
       }
     }
