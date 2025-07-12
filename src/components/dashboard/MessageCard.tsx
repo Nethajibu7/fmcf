@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -104,7 +103,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const fetchLikes = async (confessionIds: string[]) => {
     try {
       const { data, error } = await supabase
-        .from('confession_likes' as any)
+        .from('confession_likes')
         .select('*')
         .in('confession_id', confessionIds);
 
@@ -114,11 +113,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       }
 
       const likesMap: { [key: string]: Like[] } = {};
-      data?.forEach((like: any) => {
+      data?.forEach((like) => {
         if (!likesMap[like.confession_id]) {
           likesMap[like.confession_id] = [];
         }
-        likesMap[like.confession_id].push(like as Like);
+        likesMap[like.confession_id].push(like);
       });
 
       setLikes(likesMap);
@@ -130,7 +129,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const fetchComments = async (confessionIds: string[]) => {
     try {
       const { data, error } = await supabase
-        .from('confession_comments' as any)
+        .from('confession_comments')
         .select('*')
         .in('confession_id', confessionIds)
         .order('created_at', { ascending: true });
@@ -141,11 +140,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       }
 
       const commentsMap: { [key: string]: Comment[] } = {};
-      data?.forEach((comment: any) => {
+      data?.forEach((comment) => {
         if (!commentsMap[comment.confession_id]) {
           commentsMap[comment.confession_id] = [];
         }
-        commentsMap[comment.confession_id].push(comment as Comment);
+        commentsMap[comment.confession_id].push(comment);
       });
 
       setComments(commentsMap);
@@ -193,7 +192,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     if (existingLike) {
       // Unlike
       const { error } = await supabase
-        .from('confession_likes' as any)
+        .from('confession_likes')
         .delete()
         .eq('id', existingLike.id);
 
@@ -209,7 +208,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     } else {
       // Like
       const { data, error } = await supabase
-        .from('confession_likes' as any)
+        .from('confession_likes')
         .insert({
           user_id: user.id,
           confession_id: confessionId
@@ -222,33 +221,35 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         return;
       }
 
-      setLikes(prev => ({
-        ...prev,
-        [confessionId]: [...(prev[confessionId] || []), data as Like]
-      }));
+      if (data) {
+        setLikes(prev => ({
+          ...prev,
+          [confessionId]: [...(prev[confessionId] || []), data]
+        }));
 
-      // Trigger heart animation
-      setLikeAnimation(prev => ({ ...prev, [confessionId]: true }));
-      setTimeout(() => {
-        setLikeAnimation(prev => ({ ...prev, [confessionId]: false }));
-      }, 1000);
+        // Trigger heart animation
+        setLikeAnimation(prev => ({ ...prev, [confessionId]: true }));
+        setTimeout(() => {
+          setLikeAnimation(prev => ({ ...prev, [confessionId]: false }));
+        }, 1000);
 
-      // Send notification to author if it's not the current user
-      if (authorId !== user.id) {
-        await supabase
-          .from('notifications')
-          .insert({
-            user_id: authorId,
-            type: 'like',
-            title: 'New Like 💕',
-            message: `${userNames[user.id] || 'Someone'} liked your post`,
-            related_user_id: user.id
+        // Send notification to author if it's not the current user
+        if (authorId !== user.id) {
+          await supabase
+            .from('notifications')
+            .insert({
+              user_id: authorId,
+              type: 'like',
+              title: 'New Like 💕',
+              message: `${userNames[user.id] || 'Someone'} liked your post`,
+              related_user_id: user.id
+            });
+
+          toast({
+            title: 'Like sent! 💕',
+            description: 'The author has been notified',
           });
-
-        toast({
-          title: 'Like sent! 💕',
-          description: 'The author has been notified',
-        });
+        }
       }
     }
   };
@@ -257,7 +258,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     if (!user || !newComment[confessionId]?.trim()) return;
 
     const { data, error } = await supabase
-      .from('confession_comments' as any)
+      .from('confession_comments')
       .insert({
         user_id: user.id,
         confession_id: confessionId,
@@ -271,17 +272,19 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       return;
     }
 
-    setComments(prev => ({
-      ...prev,
-      [confessionId]: [...(prev[confessionId] || []), data as Comment]
-    }));
+    if (data) {
+      setComments(prev => ({
+        ...prev,
+        [confessionId]: [...(prev[confessionId] || []), data]
+      }));
 
-    setNewComment(prev => ({ ...prev, [confessionId]: '' }));
+      setNewComment(prev => ({ ...prev, [confessionId]: '' }));
 
-    toast({
-      title: 'Comment posted! 💬',
-      description: 'Your comment has been added',
-    });
+      toast({
+        title: 'Comment posted! 💬',
+        description: 'Your comment has been added',
+      });
+    }
   };
 
   const handleConnect = async (userId: string) => {
