@@ -55,7 +55,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
   const sendHeartfeltNotification = async (
     recipientId: string, 
-    type: 'hug' | 'comment' | 'mention',
+    type: 'hug' | 'comment' | 'mention' | 'hug_on_your_liked_post',
     senderName: string,
     additionalInfo?: string
   ) => {
@@ -76,6 +76,10 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       case 'mention':
         title = 'You were mentioned in a comment 📢';
         message = `${senderName} mentioned you in a comment!`;
+        break;
+      case 'hug_on_your_liked_post':
+        title = 'New hug on a post you liked! 🥰';
+        message = `${senderName} liked your post!`;
         break;
     }
 
@@ -276,12 +280,26 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
           setLikeAnimation(prev => ({ ...prev, [confessionId]: false }));
         }, 1000);
 
-        // Send heartfelt notification
+        // Send heartfelt notification to post author
         await sendHeartfeltNotification(
           authorId, 
           'hug', 
           userNames[user.id] || 'Someone'
         );
+
+        // Send notifications to all existing huggers about the new hug
+        const existingHuggers = likes[confessionId] || [];
+        const senderName = userNames[user.id] || 'Someone';
+        
+        for (const hugger of existingHuggers) {
+          if (hugger.user_id !== user.id && hugger.user_id !== authorId) {
+            await sendHeartfeltNotification(
+              hugger.user_id,
+              'hug_on_your_liked_post',
+              senderName
+            );
+          }
+        }
 
         toast({
           title: 'Hug sent! 💞',
