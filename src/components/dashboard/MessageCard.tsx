@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { MessageCircle, Heart, Reply, Lightbulb } from 'lucide-react';
+import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -530,7 +530,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       onClick={() => toggleComments(confession.id)}
                       className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105"
                     >
-                      <Reply className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4" />
                       <span>Comment ({confessionComments.length})</span>
                     </button>
 
@@ -538,7 +538,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       onClick={() => handleConnect(confession.user_id)}
                       className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-all duration-200 hover:scale-105"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <Handshake className="h-4 w-4" />
                       <span>Connect</span>
                     </button>
 
