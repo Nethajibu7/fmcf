@@ -159,11 +159,11 @@ const VenturesDashboard: React.FC = () => {
         <div className="grid grid-cols-3 gap-6">
           {/* Create New Venture Card */}
           <Card 
-            className="bg-blue-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200 hover:border-blue-300"
+            className="bg-blue-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200 "
             onClick={handleCreateVenture}
           >
             <CardContent className="p-0">
-              <div className="h-32 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 rounded-t-2xl group-hover:from-blue-100 group-hover:to-indigo-100 transition-all duration-300">
+              <div className="h-32 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 rounded-t-2xl group-hover:from-blue-100 transition-all duration-300">
                 <div className="text-center">
                   <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
                     <Plus className="h-6 w-6 text-white" />
