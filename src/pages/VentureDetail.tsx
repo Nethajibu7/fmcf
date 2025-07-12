@@ -126,26 +126,6 @@ const VentureDetail: React.FC = () => {
           <DashboardSidebar />
         </div>
       </div>
-
-      {/* Main Content */}
-      <div className="flex-1 lg:ml-64">
-        {/* Back button overlay */}
-        <div className="absolute top-6 left-6 z-30 lg:left-70">
-          <Button
-            onClick={() => navigate('/ventures')}
-            variant="ghost"
-            className="text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back
-          </Button>
-        </div>
-
-        <InteractiveVentureCard 
-          venture={ventureData} 
-          onSave={handleSaveVenture}
-        />
-      </div>
     </div>
   );
 };
