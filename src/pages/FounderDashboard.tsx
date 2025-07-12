@@ -45,6 +45,7 @@ interface WeatherUpdate {
   caption: string;
   weather_status: 'sunny' | 'cloudy' | 'stormy';
   created_at: string;
+  user_id: string;
 }
 
 interface SearchResult {
@@ -110,7 +111,8 @@ const FounderDashboard: React.FC = () => {
       console.log('Fetched weather updates (including connected users):', data?.length || 0);
       const typedWeatherUpdates: WeatherUpdate[] = (data || []).map(update => ({
         ...update,
-        weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy'
+        weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy',
+        user_id: update.user_id
       }));
 
       setWeatherUpdates(typedWeatherUpdates);
@@ -119,13 +121,11 @@ const FounderDashboard: React.FC = () => {
     }
   };
 
-  // Setup real-time updates
   useRealtimeUpdates({
     onPitchdeckUpdate: fetchPitchdeckSlides,
     onConfessionUpdate: () => setConfessionRefreshTrigger(prev => prev + 1),
     onWeatherUpdate: fetchWeatherUpdates,
     onConnectionUpdate: () => {
-      // Refresh all data when connections change
       fetchPitchdeckSlides();
       fetchWeatherUpdates();
       setConfessionRefreshTrigger(prev => prev + 1);
@@ -208,7 +208,6 @@ const FounderDashboard: React.FC = () => {
   return (
     <FounderLayout>
       <div className="p-6">
-        {/* Search Results Section */}
         {showSearchResults && (
           <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
@@ -243,9 +242,7 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* Four Action Cards Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 animate-fade-in">
-          {/* Create New Venture Card */}
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
             onClick={() => setCreateVentureModalOpen(true)}
@@ -263,7 +260,6 @@ const FounderDashboard: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Post Weather Report Card */}
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
             onClick={() => setWeatherUpdateModalOpen(true)}
@@ -279,7 +275,6 @@ const FounderDashboard: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Share Venture Confession Card */}
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
             onClick={() => setConfessionModalOpen(true)}
@@ -295,7 +290,6 @@ const FounderDashboard: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Filter Card */}
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
             onClick={() => setShowFilterPanel(!showFilterPanel)}
@@ -312,14 +306,12 @@ const FounderDashboard: React.FC = () => {
           </Card>
         </div>
 
-        {/* Filter Panel */}
         {showFilterPanel && (
           <div className="mb-8 animate-fade-in">
             <FilterSection />
           </div>
         )}
 
-        {/* PitchdeckVentureCard Section */}
         {pitchdeckSlides.length > 0 && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
@@ -346,13 +338,11 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* MessageCard Section */}
         <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
           <MessageCard refreshTrigger={confessionRefreshTrigger} />
         </div>
 
-        {/* ModernWeatherCard Section */}
         {weatherUpdates.length > 0 && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
@@ -390,7 +380,7 @@ const FounderDashboard: React.FC = () => {
                       windSpeed={Math.floor(Math.random() * 15) + 5}
                       weatherIcon={getWeatherIcon(update.weather_status)}
                       weatherStatus={update.weather_status}
-                      userId={user?.id}
+                      userId={update.user_id}
                       onCelebrate={() => console.log('Celebrating weather update...')}
                       onConnect={() => console.log('Connecting with user...')}
                     />
@@ -402,7 +392,6 @@ const FounderDashboard: React.FC = () => {
         )}
       </div>
 
-      {/* Modals */}
       <CreateVentureModal 
         open={createVentureModalOpen} 
         onOpenChange={setCreateVentureModalOpen} 
