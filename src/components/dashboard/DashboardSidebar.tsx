@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -202,21 +203,28 @@ export const DashboardSidebar: React.FC = () => {
           </Button>
         </nav>
 
-        {/* Progress Section */}
-        <div className="mt-8 p-4 border border-gray-200 rounded-lg">
-          <div className="text-center mb-4">
-            <div className="text-lg font-semibold">Connected Founder 0/3</div>
-          </div>
-          <div className="space-y-3">
-            <div>
-              <div className="flex justify-between text-sm text-gray-600 mb-1">
-                <span>Ventures Matched</span>
-                <span>0/25</span>
+        {/* New Progress Section Design */}
+        <div className="mt-8 space-y-3">
+          {/* Connected Founder - Light Style */}
+          <div className="px-4 py-3 border border-gray-300 rounded-xl bg-transparent hover:bg-gray-50 transition-colors cursor-pointer">
+            <div className="text-center">
+              <div className="text-sm font-medium text-gray-900">
+                Connected Founder 0/10
               </div>
-              <Progress value={0} className="h-2" />
             </div>
           </div>
-          <p className="text-xs text-gray-500 mt-3 text-center">
+          
+          {/* Ventures Matched - Bold Style */}
+          <div className="px-4 py-3 bg-black rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">
+            <div className="text-center">
+              <div className="text-sm font-medium text-white">
+                Ventures Matched 0/25
+              </div>
+            </div>
+          </div>
+          
+          {/* Upgrade Message */}
+          <p className="text-xs text-gray-500 text-center italic px-2">
             Upgrade your plan for more founders/ventures
           </p>
         </div>
