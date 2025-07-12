@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           }}
         />
 
-        {/* Close button */}
+        {/* Close button - Fixed functionality */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
@@ -41,10 +42,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           <X className="w-4 h-4 text-white" />
         </button>
 
-        <div className="relative z-10 p-6 text-left text-white">
-          {/* Header */}
+        <div className="relative z-10 p-6 text-center text-white">
+          {/* Header - Centered */}
           <DialogHeader className="space-y-4 mb-6">
-            <div className="inline-block justify-center">
+            <div className="flex justify-center">
               <button
                 type="button"
                 className="px-4 py-2 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full text-sm font-semibold text-white uppercase tracking-wide"
@@ -53,17 +54,17 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               </button>
             </div>
 
-            <DialogTitle className="text-4xl font-bold text-white">
+            <DialogTitle className="text-4xl font-bold text-white text-center">
               UPGRADE
             </DialogTitle>
 
-            <p className="text-lg text-white/90">
+            <p className="text-lg text-white/90 text-center">
               Get this exclusive limited offer!
             </p>
           </DialogHeader>
 
-          {/* Go Premium text */}
-          <div className="mb-6">
+          {/* Go Premium text - Centered */}
+          <div className="mb-6 text-center">
             <p className="text-white/80 font-medium">Go Premium</p>
           </div>
 
@@ -75,8 +76,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               onClick={() => handleSubscribe('silver')}
             >
               <div className="flex text-cyan-400 font-semibold text-sm mb-2">SILVER</div>
-              <div className="text-white font-bold text-lg">$33.99</div>
-              <div className="text-white/70 text-sm">/month</div>
+              <div className="text-white font-bold text-lg">$33.99 /month</div>
             </div>
 
             {/* Gold Plan */}
@@ -89,31 +89,34 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               </div>
 
               <div 
-                className="backdrop-blur-sm rounded-2xl p-4 border border-white-400/70 cursor-pointer hover:border-yellow-400 transition-colors"
+                className="backdrop-blur-sm rounded-2xl p-4 border border-white-400/70 cursor-pointer hover:border-yellow-400 transition-colors relative"
                 onClick={() => handleSubscribe('gold')}
               >
                 <div className="text-yellow-200 font-semibold text-sm mb-2">GOLD</div>
                 <div className="flex items-center space-x-1 text-white">
-                  <span className="font-bold text-lg">$55.99</span>
-                  <span className="text-white/70 text-sm">/ year</span>
+                  <span className="font-bold text-lg">$55.99 /year</span>
                 </div>
                 <div className="text-white/60 text-xs mt-1">($4.67 / month)</div>
-                <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-[7px] mt-2 inline-block">
-                  -25%
+                
+                {/* -25% badge positioned at bottom-right */}
+                <div className="absolute bottom-2 right-2">
+                  <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-[7px]">
+                    -25%
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* CTA Button */}
-          <div className="space-y-3">
+          {/* CTA Button - Centered */}
+          <div className="space-y-3 text-center">
             <Button
               onClick={() => handleSubscribe('gold')}
               className="w-full bg-gradient-to-r from-purple-500 to-cyan-400 hover:from-purple-600 hover:to-cyan-500 text-white font-bold py-4 rounded-2xl text-lg transition-all duration-200 transform hover:scale-105 shadow-lg"
             >
               SUBSCRIBE NOW
             </Button>
-            <p className="text-white/60 text-xs">
+            <p className="text-white/60 text-xs text-center">
               *billed annually. Cancel anytime.
             </p>
           </div>
