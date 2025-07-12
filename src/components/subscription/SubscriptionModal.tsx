@@ -56,6 +56,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             <DialogTitle className="text-4xl font-bold text-white">
               UPGRADE
             </DialogTitle>
+
             <p className="text-lg text-white/90">
               Get this exclusive limited offer!
             </p>
