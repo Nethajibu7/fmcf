@@ -1,6 +1,5 @@
 
 import React from 'react';
-import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -39,15 +38,6 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/2028b4762eaf8796df0df864b7396b177aa3371a?placeholderIfAbsent=true')"
           }}
         />
-
-        {/* Close button - Fixed functionality */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
-          aria-label="Close modal"
-        >
-          <X className="w-4 h-4 text-white" />
-        </button>
 
         <div className="relative z-10 p-6 text-center text-white">
           {/* Header - Centered */}
@@ -103,7 +93,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 <div className="flex items-center space-x-1 text-white">
                   <span className="font-bold text-lg">$55.99 /year</span>
                 </div>
-                <div className="text-white/60 text-xs mt-1 text-left">($4.67 / month)</div>
+                <div className="text-white/60 text-xs mt-1">($4.67 / month)</div>
                 
                 {/* -25% badge positioned at bottom-right */}
                 <div className="absolute bottom-2 right-2">
