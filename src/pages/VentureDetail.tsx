@@ -126,6 +126,14 @@ const VentureDetail: React.FC = () => {
           <DashboardSidebar />
         </div>
       </div>
+
+      {/* Main Content */}
+      <div className="flex-1 lg:ml-64">
+        <InteractiveVentureCard 
+          venture={ventureData} 
+          onSave={handleSaveVenture}
+        />
+      </div>
     </div>
   );
 };
