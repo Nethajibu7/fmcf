@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -44,7 +43,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
   const [isSearching, setIsSearching] = useState(false);
 
   // Fetch unread notifications count
-  const { data: unreadCount = 0 } = useQuery({
+  const { data: unreadCount = 0, refetch: refetchNotifications } = useQuery({
     queryKey: ['unread-notifications', user?.id],
     queryFn: async () => {
       if (!user) return 0;
@@ -63,58 +62,79 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
       return data?.length || 0;
     },
     enabled: !!user,
-    refetchInterval: 30000, // Refetch every 30 seconds
+    refetchInterval: 30000,
   });
 
-  useEffect(() => {
-    const fetchUserName = async () => {
-      if (!user) {
+  const fetchUserName = async () => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // First try to get the name from profiles table (most up-to-date)
+      const { data: profileData, error: profileError } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .single();
+
+      if (profileData?.full_name) {
+        setFullName(profileData.full_name);
         setLoading(false);
         return;
       }
 
-      try {
-        // First try to get the name from onboarding_data table
-        const { data: onboardingData, error: onboardingError } = await supabase
-          .from('onboarding_data')
-          .select('full_name')
-          .eq('user_id', user.id)
-          .single();
+      // Fallback to onboarding_data table
+      const { data: onboardingData, error: onboardingError } = await supabase
+        .from('onboarding_data')
+        .select('full_name')
+        .eq('user_id', user.id)
+        .single();
 
-        if (onboardingError && onboardingError.code !== 'PGRST116') {
-          console.error('Error fetching onboarding data:', onboardingError);
-        }
-
-        if (onboardingData?.full_name) {
-          setFullName(onboardingData.full_name);
-        } else {
-          // Fallback to profiles table or user metadata
-          const { data: profileData, error: profileError } = await supabase
-            .from('profiles')
-            .select('full_name')
-            .eq('id', user.id)
-            .single();
-
-          if (profileError && profileError.code !== 'PGRST116') {
-            console.error('Error fetching profile data:', profileError);
-          }
-
-          if (profileData?.full_name) {
-            setFullName(profileData.full_name);
-          } else if (user.user_metadata?.full_name) {
-            setFullName(user.user_metadata.full_name);
-          } else if (user.user_metadata?.name) {
-            setFullName(user.user_metadata.name);
-          }
-        }
-      } catch (error) {
-        console.error('Error fetching user name:', error);
-      } finally {
-        setLoading(false);
+      if (onboardingData?.full_name) {
+        setFullName(onboardingData.full_name);
+      } else if (user.user_metadata?.full_name) {
+        setFullName(user.user_metadata.full_name);
+      } else if (user.user_metadata?.name) {
+        setFullName(user.user_metadata.name);
       }
-    };
+    } catch (error) {
+      console.error('Error fetching user name:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  useEffect(() => {
     fetchUserName();
+  }, [user]);
+
+  // Set up real-time subscription for profile updates
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel('profile-updates')
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'profiles',
+          filter: `id=eq.${user.id}`
+        },
+        (payload) => {
+          if (payload.new.full_name) {
+            setFullName(payload.new.full_name);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [user]);
 
   // Set up real-time subscription for new notifications
@@ -136,6 +156,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
             title: "New Notification",
             description: payload.new.message,
           });
+          refetchNotifications();
         }
       )
       .subscribe();
@@ -143,7 +164,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user, toast]);
+  }, [user, toast, refetchNotifications]);
 
   const performSearch = async (query: string) => {
     if (!query.trim()) {
@@ -240,7 +261,6 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
 
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
-    // Debounced search for real-time results
     const timeoutId = setTimeout(() => {
       if (value.length > 2) {
         performSearch(value);
@@ -257,7 +277,6 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
     const existingChat = activeChats.find(chat => chat.userId === userId);
     
     if (existingChat) {
-      // If chat exists but is minimized, restore it
       if (existingChat.isMinimized) {
         setActiveChats(prev => 
           prev.map(chat => 
@@ -268,7 +287,6 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
         );
       }
     } else {
-      // Create new chat
       setActiveChats(prev => [...prev, {
         userId,
         userName,
@@ -292,14 +310,12 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
     );
   };
 
-  // Use prop userName first, then fetched fullName, then fallback
   const displayName = userName || fullName || 'Hey there!';
 
   return (
     <>
       <header className="bg-[#F7F5F6] border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
-          {/* Enhanced Search */}
           <div className="relative">
             <form onSubmit={handleSearchSubmit} className="bg-white border-blue-50 border flex items-stretch gap-7 text-base text-gray-600 font-normal px-[30px] py-[18px] rounded-[100px] border-solid max-md:px-5">
               <Search className="h-5 w-5 text-purple-600" />
@@ -319,7 +335,6 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
               )}
             </form>
 
-            {/* Search Results Dropdown */}
             {searchResults.length > 0 && (
               <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
                 {searchResults.map((result) => (
@@ -347,17 +362,15 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
             )}
           </div>
 
-          {/* Welcome Message */}
           <div className="flex-1 text-center">
             <h2 className="text-xl font-semibold text-gray-900">
               Hello, {loading ? '...' : displayName}
             </h2>
             <p className="text-sm text-gray-600">
-              Welcome back and let’s create something today
+              Welcome back and let's create something today
             </p>
           </div>
 
-          {/* Enhanced Actions */}
           <div className="flex items-center space-x-4">
             <MessageNotificationDropdown onOpenChat={handleOpenChat} />
             <NotificationDropdown unreadCount={unreadCount} />
@@ -365,7 +378,6 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
         </div>
       </header>
 
-      {/* Chat Windows */}
       {activeChats.map((chat, index) => (
         <div
           key={chat.userId}

@@ -49,45 +49,76 @@ export const FounderDashboardHeader: React.FC<FounderDashboardHeaderProps> = ({
     refetchInterval: 30000,
   });
 
-  useEffect(() => {
-    const fetchUserName = async () => {
-      if (!user) {
+  const fetchUserName = async () => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // First try to get the name from profiles table (most up-to-date)
+      const { data: profileData, error: profileError } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .single();
+
+      if (profileData?.full_name) {
+        setFullName(profileData.full_name);
         setLoading(false);
         return;
       }
 
-      try {
-        const { data: onboardingData, error: onboardingError } = await supabase
-          .from('onboarding_data')
-          .select('full_name')
-          .eq('user_id', user.id)
-          .single();
+      // Fallback to onboarding_data table
+      const { data: onboardingData, error: onboardingError } = await supabase
+        .from('onboarding_data')
+        .select('full_name')
+        .eq('user_id', user.id)
+        .single();
 
-        if (onboardingData?.full_name) {
-          setFullName(onboardingData.full_name);
-        } else {
-          const { data: profileData, error: profileError } = await supabase
-            .from('profiles')
-            .select('full_name')
-            .eq('id', user.id)
-            .single();
+      if (onboardingData?.full_name) {
+        setFullName(onboardingData.full_name);
+      } else if (user.user_metadata?.full_name) {
+        setFullName(user.user_metadata.full_name);
+      } else if (user.user_metadata?.name) {
+        setFullName(user.user_metadata.name);
+      }
+    } catch (error) {
+      console.error('Error fetching user name:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-          if (profileData?.full_name) {
-            setFullName(profileData.full_name);
-          } else if (user.user_metadata?.full_name) {
-            setFullName(user.user_metadata.full_name);
-          } else if (user.user_metadata?.name) {
-            setFullName(user.user_metadata.name);
+  useEffect(() => {
+    fetchUserName();
+  }, [user]);
+
+  // Set up real-time subscription for profile updates
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel('profile-updates-founder')
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'profiles',
+          filter: `id=eq.${user.id}`
+        },
+        (payload) => {
+          if (payload.new.full_name) {
+            setFullName(payload.new.full_name);
           }
         }
-      } catch (error) {
-        console.error('Error fetching user name:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+      )
+      .subscribe();
 
-    fetchUserName();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [user]);
 
   const handleSearchChange = (value: string) => {
@@ -101,7 +132,6 @@ export const FounderDashboardHeader: React.FC<FounderDashboardHeaderProps> = ({
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4 rounded-b-2xl shadow-sm">
       <div className="flex items-center justify-between gap-6">
-        {/* Search Section */}
         <div className="flex-1 max-w-md">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -115,7 +145,6 @@ export const FounderDashboardHeader: React.FC<FounderDashboardHeaderProps> = ({
           </div>
         </div>
 
-        {/* Title Section */}
         <div className="flex-1 text-center">
           <h1 className="text-xl font-semibold text-gray-900">
             {loading ? 'Loading...' : displayTitle}
@@ -125,9 +154,7 @@ export const FounderDashboardHeader: React.FC<FounderDashboardHeaderProps> = ({
           </p>
         </div>
 
-        {/* Actions Section */}
         <div className="flex items-center space-x-3">
-          {/* Quick Action Button */}
           <Button
             variant="outline"
             size="sm"
@@ -137,13 +164,9 @@ export const FounderDashboardHeader: React.FC<FounderDashboardHeaderProps> = ({
             <span>New</span>
           </Button>
 
-          {/* Message Notifications */}
           <MessageNotificationDropdown onOpenChat={() => {}} />
-
-          {/* Bell Notifications */}
           <NotificationDropdown unreadCount={unreadCount} />
 
-          {/* User Avatar */}
           <Avatar className="h-8 w-8 border-2 border-gray-200">
             <AvatarImage src={user?.user_metadata?.avatar_url} />
             <AvatarFallback className="bg-blue-100 text-blue-600 text-sm font-medium">

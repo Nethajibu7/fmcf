@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -15,7 +16,11 @@ import {
   Plus, 
   Star, 
   MapPin, 
-  ArrowLeft
+  ArrowLeft,
+  Edit,
+  Save,
+  X,
+  PenTool
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -39,6 +44,7 @@ const ProfileSettings: React.FC = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
   const [profileData, setProfileData] = useState<ProfileData>({
     full_name: '',
     tagline: '',
@@ -70,7 +76,6 @@ const ProfileSettings: React.FC = () => {
         }
 
         if (data) {
-          // Safely parse portfolio_highlights
           let portfolioHighlights: Array<{ title: string; subtitle: string }> = [];
           if (data.portfolio_highlights) {
             try {
@@ -117,7 +122,8 @@ const ProfileSettings: React.FC = () => {
 
     setSaving(true);
     try {
-      const { error } = await supabase
+      // Update profiles table
+      const { error: profileError } = await supabase
         .from('profiles')
         .upsert({
           id: user.id,
@@ -125,11 +131,26 @@ const ProfileSettings: React.FC = () => {
           updated_at: new Date().toISOString()
         });
 
-      if (error) throw error;
+      if (profileError) throw profileError;
 
+      // Also update onboarding_data table to ensure name sync across the app
+      const { error: onboardingError } = await supabase
+        .from('onboarding_data')
+        .upsert({
+          user_id: user.id,
+          full_name: profileData.full_name,
+          email: user.email || '',
+          updated_at: new Date().toISOString()
+        });
+
+      if (onboardingError) {
+        console.log('Note: onboarding_data update failed, but profile updated successfully');
+      }
+
+      setIsEditing(false);
       toast({
         title: "Profile Updated",
-        description: "Your profile has been successfully updated.",
+        description: "Your profile has been successfully updated and will reflect across the site.",
       });
     } catch (error) {
       console.error('Error saving profile:', error);
@@ -141,6 +162,11 @@ const ProfileSettings: React.FC = () => {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    // Reset any unsaved changes if needed
   };
 
   const handleImageUploadSuccess = (newAvatarUrl: string) => {
@@ -185,7 +211,7 @@ const ProfileSettings: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-4">
@@ -198,39 +224,70 @@ const ProfileSettings: React.FC = () => {
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Dashboard</span>
             </Button>
-            <h1 className="text-2xl font-bold text-gray-900">Profile Settings</h1>
+            <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
           </div>
-          <Button onClick={handleSave} disabled={saving}>
-            {saving ? 'Saving...' : 'Save Changes'}
-          </Button>
+          
+          {!isEditing ? (
+            <Button onClick={() => setIsEditing(true)} className="flex items-center space-x-2">
+              <Edit className="w-4 h-4" />
+              <span>Edit Profile</span>
+            </Button>
+          ) : (
+            <div className="flex items-center space-x-2">
+              <Button onClick={handleSave} disabled={saving} className="flex items-center space-x-2">
+                <Save className="w-4 h-4" />
+                <span>{saving ? 'Saving...' : 'Save Changes'}</span>
+              </Button>
+              <Button variant="outline" onClick={handleCancel} className="flex items-center space-x-2">
+                <X className="w-4 h-4" />
+                <span>Cancel</span>
+              </Button>
+            </div>
+          )}
         </div>
 
         {/* Profile Header Card */}
-        <Card className="mb-6 border-0 shadow-sm">
-          <CardContent className="p-6">
-            <div className="flex items-start space-x-6">
+        <Card className="mb-6 border-0 shadow-sm bg-white">
+          <CardContent className="p-8">
+            <div className="flex items-start space-x-8">
               <ProfileImageUpload
                 currentAvatarUrl={profileData.avatar_url}
                 fullName={profileData.full_name}
                 onUploadSuccess={handleImageUploadSuccess}
               />
-              <div className="flex-1 space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-                  <Input
-                    value={profileData.full_name}
-                    onChange={(e) => setProfileData(prev => ({ ...prev, full_name: e.target.value }))}
-                    className="text-xl font-bold"
-                  />
+              <div className="flex-1 space-y-6">
+                <div className="relative">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <label className="block text-sm font-medium text-gray-700">Full Name</label>
+                    {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
+                  </div>
+                  {isEditing ? (
+                    <Input
+                      id="input-field-220"
+                      value={profileData.full_name}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, full_name: e.target.value }))}
+                      className="text-2xl font-bold border-2 border-blue-200 focus:border-blue-500"
+                    />
+                  ) : (
+                    <h2 className="text-2xl font-bold text-gray-900">{profileData.full_name || 'Your Name'}</h2>
+                  )}
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
-                  <Input
-                    value={profileData.tagline}
-                    onChange={(e) => setProfileData(prev => ({ ...prev, tagline: e.target.value }))}
-                    placeholder="Your professional tagline"
-                    className="text-gray-600"
-                  />
+                
+                <div className="relative">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <label className="block text-sm font-medium text-gray-700">Professional Tagline</label>
+                    {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
+                  </div>
+                  {isEditing ? (
+                    <Input
+                      value={profileData.tagline}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, tagline: e.target.value }))}
+                      placeholder="Your professional tagline"
+                      className="border-2 border-blue-200 focus:border-blue-500"
+                    />
+                  ) : (
+                    <p className="text-gray-600">{profileData.tagline}</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -244,15 +301,20 @@ const ProfileSettings: React.FC = () => {
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Search className="w-5 h-5 text-blue-600" />
                 <span>Looking For</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Textarea
-                value={profileData.looking_for}
-                onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
-                placeholder="Describe what you're looking for..."
-                className="min-h-[100px]"
-              />
+              {isEditing ? (
+                <Textarea
+                  value={profileData.looking_for}
+                  onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
+                  placeholder="Describe what you're looking for..."
+                  className="min-h-[100px] border-2 border-blue-200 focus:border-blue-500"
+                />
+              ) : (
+                <p className="text-gray-700">{profileData.looking_for || 'No information provided'}</p>
+              )}
             </CardContent>
           </Card>
 
@@ -262,26 +324,35 @@ const ProfileSettings: React.FC = () => {
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Globe className="w-5 h-5 text-green-600" />
                 <span>Current Venture Status</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 <div className="flex flex-wrap gap-2">
                   {profileData.venture_status.map((status, index) => (
-                    <Badge key={index} variant="secondary" className="cursor-pointer" onClick={() => removeListItem('venture_status', index)}>
-                      {status} ×
+                    <Badge 
+                      key={index} 
+                      variant="secondary" 
+                      className={`cursor-pointer ${isEditing ? 'hover:bg-red-100' : ''}`}
+                      onClick={() => isEditing && removeListItem('venture_status', index)}
+                    >
+                      {status} {isEditing && '×'}
                     </Badge>
                   ))}
                 </div>
-                <Input
-                  placeholder="Add location/status..."
-                  onKeyPress={(e) => {
-                    if (e.key === 'Enter') {
-                      addListItem('venture_status', e.currentTarget.value);
-                      e.currentTarget.value = '';
-                    }
-                  }}
-                />
+                {isEditing && (
+                  <Input
+                    placeholder="Add location/status..."
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter') {
+                        addListItem('venture_status', e.currentTarget.value);
+                        e.currentTarget.value = '';
+                      }
+                    }}
+                    className="border-2 border-blue-200 focus:border-blue-500"
+                  />
+                )}
               </div>
             </CardContent>
           </Card>
@@ -292,6 +363,7 @@ const ProfileSettings: React.FC = () => {
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Eye className="w-5 h-5 text-purple-600" />
                 <span>What I Look For</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -300,26 +372,31 @@ const ProfileSettings: React.FC = () => {
                   {profileData.what_i_look_for.map((item, index) => (
                     <li key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
                       <span className="text-sm">• {item}</span>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => removeListItem('what_i_look_for', index)}
-                        className="text-red-500 hover:text-red-700"
-                      >
-                        ×
-                      </Button>
+                      {isEditing && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => removeListItem('what_i_look_for', index)}
+                          className="text-red-500 hover:text-red-700"
+                        >
+                          ×
+                        </Button>
+                      )}
                     </li>
                   ))}
                 </ul>
-                <Input
-                  placeholder="Add what you look for..."
-                  onKeyPress={(e) => {
-                    if (e.key === 'Enter') {
-                      addListItem('what_i_look_for', e.currentTarget.value);
-                      e.currentTarget.value = '';
-                    }
-                  }}
-                />
+                {isEditing && (
+                  <Input
+                    placeholder="Add what you look for..."
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter') {
+                        addListItem('what_i_look_for', e.currentTarget.value);
+                        e.currentTarget.value = '';
+                      }
+                    }}
+                    className="border-2 border-blue-200 focus:border-blue-500"
+                  />
+                )}
               </div>
             </CardContent>
           </Card>
@@ -330,6 +407,7 @@ const ProfileSettings: React.FC = () => {
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Plus className="w-5 h-5 text-orange-600" />
                 <span>Value I Add</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -338,26 +416,31 @@ const ProfileSettings: React.FC = () => {
                   {profileData.value_i_add.map((item, index) => (
                     <li key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
                       <span className="text-sm">• {item}</span>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => removeListItem('value_i_add', index)}
-                        className="text-red-500 hover:text-red-700"
-                      >
-                        ×
-                      </Button>
+                      {isEditing && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => removeListItem('value_i_add', index)}
+                          className="text-red-500 hover:text-red-700"
+                        >
+                          ×
+                        </Button>
+                      )}
                     </li>
                   ))}
                 </ul>
-                <Input
-                  placeholder="Add value you provide..."
-                  onKeyPress={(e) => {
-                    if (e.key === 'Enter') {
-                      addListItem('value_i_add', e.currentTarget.value);
-                      e.currentTarget.value = '';
-                    }
-                  }}
-                />
+                {isEditing && (
+                  <Input
+                    placeholder="Add value you provide..."
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter') {
+                        addListItem('value_i_add', e.currentTarget.value);
+                        e.currentTarget.value = '';
+                      }
+                    }}
+                    className="border-2 border-blue-200 focus:border-blue-500"
+                  />
+                )}
               </div>
             </CardContent>
           </Card>
@@ -371,6 +454,7 @@ const ProfileSettings: React.FC = () => {
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Star className="w-5 h-5 text-yellow-600" />
                 <span>Portfolio Highlights</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -383,46 +467,54 @@ const ProfileSettings: React.FC = () => {
                           <h4 className="font-semibold text-gray-900">{item.title}</h4>
                           <p className="text-sm text-gray-600">{item.subtitle}</p>
                         </div>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setProfileData(prev => ({
-                            ...prev,
-                            portfolio_highlights: prev.portfolio_highlights.filter((_, i) => i !== index)
-                          }))}
-                          className="text-red-500 hover:text-red-700"
-                        >
-                          ×
-                        </Button>
+                        {isEditing && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setProfileData(prev => ({
+                              ...prev,
+                              portfolio_highlights: prev.portfolio_highlights.filter((_, i) => i !== index)
+                            }))}
+                            className="text-red-500 hover:text-red-700"
+                          >
+                            ×
+                          </Button>
+                        )}
                       </div>
                     </div>
                   ))}
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Input
-                    placeholder="Company/Project name"
-                    id="portfolio-title"
-                  />
-                  <Input
-                    placeholder="Description"
-                    id="portfolio-subtitle"
-                  />
-                </div>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    const title = (document.getElementById('portfolio-title') as HTMLInputElement)?.value;
-                    const subtitle = (document.getElementById('portfolio-subtitle') as HTMLInputElement)?.value;
-                    if (title) {
-                      addPortfolioItem(title, subtitle);
-                      (document.getElementById('portfolio-title') as HTMLInputElement).value = '';
-                      (document.getElementById('portfolio-subtitle') as HTMLInputElement).value = '';
-                    }
-                  }}
-                  className="w-full"
-                >
-                  Add Portfolio Item
-                </Button>
+                {isEditing && (
+                  <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Input
+                        placeholder="Company/Project name"
+                        id="portfolio-title"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                      <Input
+                        placeholder="Description"
+                        id="portfolio-subtitle"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const title = (document.getElementById('portfolio-title') as HTMLInputElement)?.value;
+                        const subtitle = (document.getElementById('portfolio-subtitle') as HTMLInputElement)?.value;
+                        if (title) {
+                          addPortfolioItem(title, subtitle);
+                          (document.getElementById('portfolio-title') as HTMLInputElement).value = '';
+                          (document.getElementById('portfolio-subtitle') as HTMLInputElement).value = '';
+                        }
+                      }}
+                      className="w-full"
+                    >
+                      Add Portfolio Item
+                    </Button>
+                  </>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -432,14 +524,22 @@ const ProfileSettings: React.FC = () => {
             {/* Equity Expectations */}
             <Card className="border-0 shadow-sm">
               <CardHeader className="pb-4">
-                <CardTitle className="text-lg">Equity Expectations</CardTitle>
+                <CardTitle className="flex items-center space-x-2 text-lg">
+                  <span>Equity Expectations</span>
+                  {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <Input
-                  value={profileData.equity_expectations}
-                  onChange={(e) => setProfileData(prev => ({ ...prev, equity_expectations: e.target.value }))}
-                  placeholder="e.g., Open, based on stage and responsibilities"
-                />
+                {isEditing ? (
+                  <Input
+                    value={profileData.equity_expectations}
+                    onChange={(e) => setProfileData(prev => ({ ...prev, equity_expectations: e.target.value }))}
+                    placeholder="e.g., Open, based on stage and responsibilities"
+                    className="border-2 border-blue-200 focus:border-blue-500"
+                  />
+                ) : (
+                  <p className="text-gray-700">{profileData.equity_expectations || 'No information provided'}</p>
+                )}
               </CardContent>
             </Card>
 
@@ -449,25 +549,36 @@ const ProfileSettings: React.FC = () => {
                 <CardTitle className="flex items-center space-x-2 text-lg">
                   <MapPin className="w-5 h-5 text-red-600" />
                   <span>Location Flexibility</span>
+                  {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Based in</label>
-                    <Input
-                      value={profileData.location_city}
-                      onChange={(e) => setProfileData(prev => ({ ...prev, location_city: e.target.value }))}
-                      placeholder="e.g., Austin, TX"
-                    />
+                    {isEditing ? (
+                      <Input
+                        value={profileData.location_city}
+                        onChange={(e) => setProfileData(prev => ({ ...prev, location_city: e.target.value }))}
+                        placeholder="e.g., Austin, TX"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                    ) : (
+                      <p className="text-gray-700">{profileData.location_city || 'Not specified'}</p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Remote Work</label>
-                    <Input
-                      value={profileData.remote_preference}
-                      onChange={(e) => setProfileData(prev => ({ ...prev, remote_preference: e.target.value }))}
-                      placeholder="e.g., Open to remote or hybrid teams"
-                    />
+                    {isEditing ? (
+                      <Input
+                        value={profileData.remote_preference}
+                        onChange={(e) => setProfileData(prev => ({ ...prev, remote_preference: e.target.value }))}
+                        placeholder="e.g., Open to remote or hybrid teams"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                    ) : (
+                      <p className="text-gray-700">{profileData.remote_preference || 'Not specified'}</p>
+                    )}
                   </div>
                 </div>
               </CardContent>
