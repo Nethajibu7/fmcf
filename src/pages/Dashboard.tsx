@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -25,6 +26,7 @@ const Dashboard: React.FC = () => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [profileProgress, setProfileProgress] = useState(65);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -56,6 +58,8 @@ const Dashboard: React.FC = () => {
         console.error('Error:', error);
       } finally {
         setLoading(false);
+        // Trigger animations after loading
+        setTimeout(() => setIsVisible(true), 100);
       }
     };
 
@@ -65,9 +69,9 @@ const Dashboard: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center animate-pulse">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading your dashboard...</p>
+          <p className="text-gray-600 animate-fade-in">Loading your dashboard...</p>
         </div>
       </div>
     );
@@ -90,44 +94,52 @@ const Dashboard: React.FC = () => {
         
         <main className="flex-1 p-6 overflow-y-auto">
           {/* Action Cards Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+          <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 transition-all duration-1000 ease-out ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}>
+            <Card className={`border-0 shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer group bg-gradient-to-br from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 rounded-2xl transform hover:scale-105 hover:-rotate-1 ${
+              isVisible ? 'animate-slide-in-left' : ''
+            }`} style={{ animationDelay: '200ms' }}>
               <CardContent className="p-6">
                 <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors">
-                    <Lightbulb className="h-6 w-6 text-blue-600" />
+                  <div className="p-3 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
+                    <Lightbulb className="h-6 w-6 text-blue-600 group-hover:text-blue-700 transition-colors duration-300" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Create a new venture</h3>
-                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
+                    <h3 className="font-semibold text-gray-900 group-hover:text-blue-800 transition-colors duration-300">Create a new venture</h3>
+                    <p className="text-sm text-gray-600 group-hover:text-blue-600 transition-colors duration-300">Launch your innovative new venture</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+            <Card className={`border-0 shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer group bg-gradient-to-br from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 rounded-2xl transform hover:scale-105 hover:rotate-1 ${
+              isVisible ? 'animate-fade-in' : ''
+            }`} style={{ animationDelay: '400ms' }}>
               <CardContent className="p-6">
                 <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-colors">
-                    <Bell className="h-6 w-6 text-purple-600" />
+                  <div className="p-3 bg-purple-100 rounded-xl group-hover:bg-purple-200 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
+                    <Bell className="h-6 w-6 text-purple-600 group-hover:text-purple-700 transition-colors duration-300 group-hover:animate-pulse" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Post venture weather update</h3>
-                    <p className="text-sm text-gray-600">Update with latest progress insights</p>
+                    <h3 className="font-semibold text-gray-900 group-hover:text-purple-800 transition-colors duration-300">Post venture weather update</h3>
+                    <p className="text-sm text-gray-600 group-hover:text-purple-600 transition-colors duration-300">Update with latest progress insights</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+            <Card className={`border-0 shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer group bg-gradient-to-br from-green-50 to-emerald-50 hover:from-green-100 hover:to-emerald-100 rounded-2xl transform hover:scale-105 hover:-rotate-1 ${
+              isVisible ? 'animate-slide-in-right' : ''
+            }`} style={{ animationDelay: '600ms' }}>
               <CardContent className="p-6">
                 <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-colors">
-                    <Users className="h-6 w-6 text-green-600" />
+                  <div className="p-3 bg-green-100 rounded-xl group-hover:bg-green-200 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
+                    <Users className="h-6 w-6 text-green-600 group-hover:text-green-700 transition-colors duration-300" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Share venture confession</h3>
-                    <p className="text-sm text-gray-600">Reveal honest venture reflections</p>
+                    <h3 className="font-semibold text-gray-900 group-hover:text-green-800 transition-colors duration-300">Share venture confession</h3>
+                    <p className="text-sm text-gray-600 group-hover:text-green-600 transition-colors duration-300">Reveal honest venture reflections</p>
                   </div>
                 </div>
               </CardContent>
@@ -135,12 +147,14 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* Profile Completion Card */}
-          <Card className="border-0 shadow-sm mb-8">
+          <Card className={`border-0 shadow-sm hover:shadow-lg mb-8 rounded-2xl overflow-hidden bg-gradient-to-r from-white to-blue-50 transition-all duration-700 hover:scale-[1.02] ${
+            isVisible ? 'animate-slide-up opacity-100' : 'opacity-0 translate-y-8'
+          }`} style={{ animationDelay: '800ms' }}>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div className="relative">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center animate-pulse">
                       <span className="text-white font-semibold text-lg">
                         {Math.round(profileProgress)}%
                       </span>
@@ -170,7 +184,8 @@ const Dashboard: React.FC = () => {
                       fill="none"
                       strokeDasharray={`${profileProgress * 2.83} 283`}
                       strokeLinecap="round"
-                      className="transition-all duration-1000 ease-out"
+                      className="transition-all duration-2000 ease-out animate-[spin_3s_ease-in-out_infinite]"
+                      style={{ animationDirection: 'reverse' }}
                     />
                     <defs>
                       <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -185,13 +200,15 @@ const Dashboard: React.FC = () => {
           </Card>
 
           {/* Filter Section */}
-          <div className="flex items-center justify-between mb-6">
+          <div className={`flex items-center justify-between mb-6 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+          }`} style={{ animationDelay: '1000ms' }}>
             <div className="flex items-center space-x-4">
-              <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                <Filter className="h-4 w-4" />
-                <span>FILTER</span>
+              <Button variant="outline" size="sm" className="flex items-center space-x-2 hover:shadow-lg transition-all duration-300 hover:scale-105 rounded-full border-2 hover:border-blue-300">
+                <Filter className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
+                <span className="font-medium">FILTER</span>
               </Button>
-              <select className="text-sm border border-gray-300 rounded-md px-3 py-2 bg-white">
+              <select className="text-sm border border-gray-300 rounded-xl px-4 py-2 bg-white hover:shadow-md transition-all duration-300 focus:ring-2 focus:ring-blue-200 focus:border-blue-400">
                 <option>Most Recent</option>
                 <option>Most Popular</option>
                 <option>Most Relevant</option>
@@ -200,16 +217,26 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* Content Cards */}
-          <div className="space-y-6">
-            <NotificationCard />
-            <MessageCard />
-            <VentureCard />
+          <div className={`space-y-6 transition-all duration-1000 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`} style={{ animationDelay: '1200ms' }}>
+            <div className="animate-slide-in-left" style={{ animationDelay: '1400ms' }}>
+              <NotificationCard />
+            </div>
+            <div className="animate-slide-in-right" style={{ animationDelay: '1600ms' }}>
+              <MessageCard />
+            </div>
+            <div className="animate-slide-in-left" style={{ animationDelay: '1800ms' }}>
+              <VentureCard />
+            </div>
           </div>
         </main>
 
         {/* Right Sidebar with #F7F5F6 Background */}
         <div className="hidden lg:block">
-          <div className="fixed top-0 right-0 h-full w-80 bg-[#F7F5F6] border-l border-gray-200 shadow-sm z-20">
+          <div className={`fixed top-0 right-0 h-full w-80 bg-[#F7F5F6] border-l border-gray-200 shadow-sm z-20 transition-all duration-1000 ${
+            isVisible ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
+          }`} style={{ animationDelay: '2000ms' }}>
             <div className="pt-16">
               <FilterPanel />
             </div>
