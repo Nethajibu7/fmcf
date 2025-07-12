@@ -291,7 +291,7 @@ const FounderDashboard: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card 
+          {/* <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
             onClick={() => setShowFilterPanel(!showFilterPanel)}
           >
@@ -304,7 +304,7 @@ const FounderDashboard: React.FC = () => {
               </div>
               <p className="text-xs text-gray-600">Refine your view</p>
             </CardContent>
-          </Card>
+          </Card> */}
         </div>
 
         {/* Filter Section - Full Width Below Action Cards */}
