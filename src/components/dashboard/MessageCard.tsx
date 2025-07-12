@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -103,7 +104,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const fetchLikes = async (confessionIds: string[]) => {
     try {
       const { data, error } = await supabase
-        .from('confession_likes')
+        .from('confession_likes' as any)
         .select('*')
         .in('confession_id', confessionIds);
 
@@ -113,11 +114,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       }
 
       const likesMap: { [key: string]: Like[] } = {};
-      data?.forEach(like => {
+      data?.forEach((like: any) => {
         if (!likesMap[like.confession_id]) {
           likesMap[like.confession_id] = [];
         }
-        likesMap[like.confession_id].push(like);
+        likesMap[like.confession_id].push(like as Like);
       });
 
       setLikes(likesMap);
@@ -129,7 +130,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const fetchComments = async (confessionIds: string[]) => {
     try {
       const { data, error } = await supabase
-        .from('confession_comments')
+        .from('confession_comments' as any)
         .select('*')
         .in('confession_id', confessionIds)
         .order('created_at', { ascending: true });
@@ -140,11 +141,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       }
 
       const commentsMap: { [key: string]: Comment[] } = {};
-      data?.forEach(comment => {
+      data?.forEach((comment: any) => {
         if (!commentsMap[comment.confession_id]) {
           commentsMap[comment.confession_id] = [];
         }
-        commentsMap[comment.confession_id].push(comment);
+        commentsMap[comment.confession_id].push(comment as Comment);
       });
 
       setComments(commentsMap);
@@ -192,7 +193,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     if (existingLike) {
       // Unlike
       const { error } = await supabase
-        .from('confession_likes')
+        .from('confession_likes' as any)
         .delete()
         .eq('id', existingLike.id);
 
@@ -208,7 +209,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     } else {
       // Like
       const { data, error } = await supabase
-        .from('confession_likes')
+        .from('confession_likes' as any)
         .insert({
           user_id: user.id,
           confession_id: confessionId
@@ -223,7 +224,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
       setLikes(prev => ({
         ...prev,
-        [confessionId]: [...(prev[confessionId] || []), data]
+        [confessionId]: [...(prev[confessionId] || []), data as Like]
       }));
 
       // Trigger heart animation
@@ -256,7 +257,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     if (!user || !newComment[confessionId]?.trim()) return;
 
     const { data, error } = await supabase
-      .from('confession_comments')
+      .from('confession_comments' as any)
       .insert({
         user_id: user.id,
         confession_id: confessionId,
@@ -272,7 +273,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
     setComments(prev => ({
       ...prev,
-      [confessionId]: [...(prev[confessionId] || []), data]
+      [confessionId]: [...(prev[confessionId] || []), data as Comment]
     }));
 
     setNewComment(prev => ({ ...prev, [confessionId]: '' }));
