@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -31,6 +32,15 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-md p-0 bg-gradient-to-b from-blue-400 via-blue-500 to-blue-600 border-none overflow-hidden">
+        {/* Custom Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-50 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50"
+          aria-label="Close modal"
+        >
+          <X className="w-4 h-4 text-gray-700 hover:text-gray-900 transition-colors" />
+        </button>
+
         {/* Background overlay */}
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30"
