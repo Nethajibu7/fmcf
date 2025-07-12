@@ -23,7 +23,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md p-0 bg-gradient-to-b from-blue-400 via-blue-500 to-blue-600 border-none overflow-hidden">
         {/* Background overlay */}
         <div 
