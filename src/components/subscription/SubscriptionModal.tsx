@@ -23,8 +23,14 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     // TODO: Implement subscription logic
   };
 
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      onClose();
+    }
+  };
+
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-md p-0 bg-gradient-to-b from-blue-400 via-blue-500 to-blue-600 border-none overflow-hidden">
         {/* Background overlay */}
         <div 
@@ -38,6 +44,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          aria-label="Close modal"
         >
           <X className="w-4 h-4 text-white" />
         </button>
