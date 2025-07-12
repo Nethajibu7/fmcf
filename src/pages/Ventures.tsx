@@ -57,6 +57,11 @@ const Ventures: React.FC = () => {
     navigate(`/ventures/${ventureId}`);
   };
 
+  const handleBackToVentures = () => {
+    // This could navigate to a different page or just stay on ventures page
+    console.log('Back button clicked');
+  };
+
   // Sample venture data for the banner (using first venture or default)
   const bannerVenture = ventures.length > 0 ? {
     ...ventures[0],
@@ -100,7 +105,10 @@ const Ventures: React.FC = () => {
           <div className="mx-6 mt-6">
             <VentureBanner 
               venture={bannerVenture}
-              onEditClick={() => handleEditVenture(bannerVenture.id)}
+              isEditMode={false}
+              onEdit={() => handleEditVenture(bannerVenture.id)}
+              onBack={handleBackToVentures}
+              onInputChange={() => {}} // Empty function since we're not in edit mode
             />
           </div>
         </div>
