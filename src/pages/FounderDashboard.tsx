@@ -242,7 +242,8 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 animate-fade-in">
+        {/* Main Action Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-fade-in">
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
             onClick={() => setCreateVentureModalOpen(true)}
@@ -306,11 +307,10 @@ const FounderDashboard: React.FC = () => {
           </Card>
         </div>
 
-        {showFilterPanel && (
-          <div className="mb-8 animate-fade-in">
-            <FilterSection />
-          </div>
-        )}
+        {/* Filter Section - Full Width Below Action Cards */}
+        <div className="mb-8 animate-fade-in">
+          <FilterSection />
+        </div>
 
         {pitchdeckSlides.length > 0 && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>

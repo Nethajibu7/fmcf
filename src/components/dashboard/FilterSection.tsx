@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Filter, ChevronDown, X } from 'lucide-react';
+import { Filter, ChevronDown, X, Clock } from 'lucide-react';
 
 interface FilterOption {
   id: string;
@@ -21,9 +21,9 @@ export const FilterSection: React.FC = () => {
   const [sortBy, setSortBy] = useState('Most Recent');
   const [filters, setFilters] = useState<FilterOption[]>([
     { id: 'ventures', label: 'Ventures', checked: false },
-    { id: 'weather-updates', label: 'Venture weather updates', checked: false },
-    { id: 'pitch-decks', label: 'Pitch deck slides', checked: false },
-    { id: 'confessions', label: 'Venture confession', checked: false }
+    { id: 'weather-updates', label: 'Progress Updates', checked: false },
+    { id: 'confessions', label: 'Confessions', checked: false },
+    { id: 'pitch-decks', label: 'Pitch deck slides', checked: false }
   ]);
   
   const [activeTags, setActiveTags] = useState<FilterTag[]>([]);
@@ -65,35 +65,31 @@ export const FilterSection: React.FC = () => {
   ];
 
   return (
-      <div className="w-full ml-auto mb-8" style={{ maxWidth: '23rem' }}>
-      {/* Main Filter Bar */}
-      <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
+    <div className="w-full">
+      {/* Main Horizontal Filter Bar - Pill Style */}
+      <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
         <CardContent className="p-6">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-            {/* Filter Header */}
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
-                <div className="p-2 bg-gray-50 rounded-xl">
-                  <Filter className="h-4 w-4 text-gray-600" />
-                </div>
-                {/* <span className="font-semibold text-gray-900 text-sm tracking-wide uppercase"></span> */}
-              </div>
-              
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl"
+          {/* Filter Pills Layout */}
+          <div className="flex flex-wrap items-center gap-3">
+            {filters.map((filter) => (
+              <button
+                key={filter.id}
+                onClick={() => handleFilterChange(filter.id)}
+                className={`flex items-center space-x-2 px-4 py-2 rounded-full border transition-all duration-200 ${
+                  filter.checked 
+                    ? 'bg-blue-50 border-blue-200 text-blue-700' 
+                    : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100 hover:border-gray-300'
+                }`}
               >
-                FILTERS
-                <ChevronDown className={`h-4 w-4 ml-1 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
-              </Button>
-            </div>
-
-            {/* Sort and Actions */}
-            <div className="flex items-center space-x-4">
+                <Clock className="h-4 w-4" />
+                <span className="text-sm font-medium">{filter.label}</span>
+              </button>
+            ))}
+            
+            {/* Sort Dropdown */}
+            <div className="ml-auto flex items-center space-x-3">
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40 bg-white border-gray-200 rounded-xl text-sm">
+                <SelectTrigger className="w-40 bg-white border-gray-200 rounded-full text-sm h-10">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent className="bg-white border-gray-200 rounded-xl shadow-lg">
@@ -103,6 +99,17 @@ export const FilterSection: React.FC = () => {
                   <SelectItem value="Alphabetical">Alphabetical</SelectItem>
                 </SelectContent>
               </Select>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-full px-4 py-2"
+              >
+                <Filter className="h-4 w-4 mr-2" />
+                Advanced
+                <ChevronDown className={`h-4 w-4 ml-1 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
+              </Button>
             </div>
           </div>
 
