@@ -528,7 +528,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
                     <button 
                       onClick={() => toggleComments(confession.id)}
-                      className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition-all duration-200 hover:scale-105"
+                      className="flex items-center space-x-2 px-4 py-2 border border-[#6634F2] text-gray-700 rounded-full hover:bg-gray-50 transition-all duration-200 hover:scale-105"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Comment ({confessionComments.length})</span>
@@ -536,13 +536,13 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
                     <button 
                       onClick={() => handleConnect(confession.user_id)}
-                      className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition-all duration-200 hover:scale-105"
+                      className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 border border-[#3467F1] rounded-full hover:bg-blue-100 transition-all duration-200 hover:scale-105"
                     >
                       <Handshake className="h-4 w-4" />
                       <span>Connect</span>
                     </button>
 
-                    <button className="flex items-center space-x-2 px-5 py-2 bg-[#00C7BE1A] border-[#00C7BE1A] text-block-600 rounded-full hover:bg-yellow-100 transition-all duration-300 hover:scale-105 shadow-sm">
+                    <button className="flex items-center space-x-2 px-5 py-2 bg-[#00C7BE1A] border border-[#00C7BE1A] text-block-600 rounded-full hover:bg-yellow-100 transition-all duration-300 hover:scale-105 shadow-sm">
                     <Lightbulb className="h-4 w-4" />
                     <span className="font-medium">Revive This Idea</span>
                   </button>
