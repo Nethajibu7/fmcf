@@ -513,10 +513,10 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                   />
 
                   {/* Button Row */}
-                  <div className="flex items-center flex-wrap gap-2 mb-4">
+                  <div className="flex items-center flex-wrap gap-2 mb-4 ">
                     <button 
                       onClick={() => handleLike(confession.id, confession.user_id)}
-                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 hover:scale-105 ${
+                      className={`flex rounded-full items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 hover:scale-105 ${
                         isLiked 
                           ? 'bg-red-50 text-red-600 border border-red-200 shadow-sm' 
                           : 'bg-pink-50 text-pink-600 hover:bg-pink-100 border border-pink-200'
@@ -528,7 +528,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
                     <button 
                       onClick={() => toggleComments(confession.id)}
-                      className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105"
+                      className="flex rounded-full items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Comment ({confessionComments.length})</span>
@@ -536,13 +536,13 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
                     <button 
                       onClick={() => handleConnect(confession.user_id)}
-                      className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-all duration-200 hover:scale-105"
+                      className="flex rounded-full items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-all duration-200 hover:scale-105"
                     >
                       <Handshake className="h-4 w-4" />
                       <span>Connect</span>
                     </button>
 
-                    <button className="flex items-center space-x-2 px-4 py-2 bg-yellow-50 text-yellow-600 rounded-lg hover:bg-yellow-100 transition-all duration-200 hover:scale-105">
+                    <button className="flex items-center rounded-full space-x-2 px-4 py-2 bg-yellow-50 text-yellow-600 rounded-lg hover:bg-yellow-100 transition-all duration-200 hover:scale-105">
                       <Lightbulb className="h-4 w-4" />
                       <span>Revive This Idea</span>
                     </button>
