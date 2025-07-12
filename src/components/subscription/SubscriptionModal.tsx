@@ -103,7 +103,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 <div className="flex items-center space-x-1 text-white">
                   <span className="font-bold text-lg">$55.99 /year</span>
                 </div>
-                <div className="text-white/60 text-xs mt-1">($4.67 / month)</div>
+                <div className="text-white/60 text-xs mt-1 text-left">($4.67 / month)</div>
                 
                 {/* -25% badge positioned at bottom-right */}
                 <div className="absolute bottom-2 right-2">
