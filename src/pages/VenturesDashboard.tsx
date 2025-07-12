@@ -172,14 +172,14 @@ const VenturesDashboard: React.FC = () => {
                 </div>
               </div>
               
-              <div className="p-6">
+              {/* <div className="p-6">
                 <div className="flex items-center justify-center">
                   <div className="flex items-center space-x-2 text-gray-500 group-hover:text-blue-600 transition-colors duration-300">
                     <Lightbulb className="h-4 w-4" />
                     <span className="text-sm">Launch your innovative idea</span>
                   </div>
                 </div>
-              </div>
+              </div> */}
             </CardContent>
           </Card>
 
