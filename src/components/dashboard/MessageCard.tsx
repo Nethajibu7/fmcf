@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { MessageCircle, Heart, Reply, Lightbulb, Send, Smile } from 'lucide-react';
+import { MessageCircle, Heart, Reply, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
+import { HugDisplay } from './HugDisplay';
+import { CommentInput } from './CommentInput';
+import { CommentsList } from './CommentsList';
 
 interface Confession {
   id: string;
@@ -50,6 +52,47 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [newComment, setNewComment] = useState<{ [key: string]: string }>({});
   const [likes, setLikes] = useState<{ [key: string]: Like[] }>({});
   const [likeAnimation, setLikeAnimation] = useState<{ [key: string]: boolean }>({});
+
+  const sendHeartfeltNotification = async (
+    recipientId: string, 
+    type: 'hug' | 'comment' | 'mention',
+    senderName: string,
+    additionalInfo?: string
+  ) => {
+    if (recipientId === user?.id) return; // Don't notify self
+
+    let title = '';
+    let message = '';
+
+    switch (type) {
+      case 'hug':
+        title = 'Someone just hugged your post 💞';
+        message = `${senderName} sent you a hug! You've made their day!`;
+        break;
+      case 'comment':
+        title = 'New comment on your message 💬';
+        message = `${senderName} left a comment — someone's thinking about you!`;
+        break;
+      case 'mention':
+        title = 'You were mentioned in a comment 📢';
+        message = `${senderName} mentioned you in a comment!`;
+        break;
+    }
+
+    try {
+      await supabase
+        .from('notifications')
+        .insert({
+          user_id: recipientId,
+          type: type,
+          title: title,
+          message: message,
+          related_user_id: user?.id
+        });
+    } catch (error) {
+      console.error('Error sending notification:', error);
+    }
+  };
 
   const fetchUserNames = async (userIds: string[]) => {
     try {
@@ -233,36 +276,30 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
           setLikeAnimation(prev => ({ ...prev, [confessionId]: false }));
         }, 1000);
 
-        // Send notification to author if it's not the current user
-        if (authorId !== user.id) {
-          await supabase
-            .from('notifications')
-            .insert({
-              user_id: authorId,
-              type: 'like',
-              title: 'New Like 💕',
-              message: `${userNames[user.id] || 'Someone'} liked your post`,
-              related_user_id: user.id
-            });
+        // Send heartfelt notification
+        await sendHeartfeltNotification(
+          authorId, 
+          'hug', 
+          userNames[user.id] || 'Someone'
+        );
 
-          toast({
-            title: 'Like sent! 💕',
-            description: 'The author has been notified',
-          });
-        }
+        toast({
+          title: 'Hug sent! 💞',
+          description: 'Your love has been delivered!',
+        });
       }
     }
   };
 
-  const handleComment = async (confessionId: string) => {
-    if (!user || !newComment[confessionId]?.trim()) return;
+  const handleComment = async (confessionId: string, commentText: string, mentionedUsers: string[]) => {
+    if (!user || !commentText.trim()) return;
 
     const { data, error } = await supabase
       .from('confession_comments')
       .insert({
         user_id: user.id,
         confession_id: confessionId,
-        message: newComment[confessionId].trim()
+        message: commentText.trim()
       })
       .select()
       .single();
@@ -278,11 +315,36 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         [confessionId]: [...(prev[confessionId] || []), data]
       }));
 
-      setNewComment(prev => ({ ...prev, [confessionId]: '' }));
+      // Find the confession author
+      const confession = confessions.find(c => c.id === confessionId);
+      if (confession?.user_id) {
+        // Notify post owner
+        await sendHeartfeltNotification(
+          confession.user_id,
+          'comment',
+          userNames[user.id] || 'Someone'
+        );
+      }
+
+      // Notify mentioned users
+      for (const mentionedUsername of mentionedUsers) {
+        // Find user ID by username (simplified - in a real app you'd have a proper user lookup)
+        const mentionedUserId = Object.keys(userNames).find(
+          userId => userNames[userId].toLowerCase().includes(mentionedUsername.toLowerCase())
+        );
+        
+        if (mentionedUserId) {
+          await sendHeartfeltNotification(
+            mentionedUserId,
+            'mention',
+            userNames[user.id] || 'Someone'
+          );
+        }
+      }
 
       toast({
         title: 'Comment posted! 💬',
-        description: 'Your comment has been added',
+        description: 'Your thoughts have been shared!',
       });
     }
   };
@@ -376,6 +438,12 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         const confessionComments = comments[confession.id] || [];
         const isLiked = confessionLikes.some(like => like.user_id === user?.id);
         
+        // Create hugged by users array for display
+        const huggedByUsers = confessionLikes.map(like => ({
+          user_id: like.user_id,
+          userName: userNames[like.user_id] || 'Anonymous'
+        }));
+        
         return (
           <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
             {likeAnimation[confession.id] && (
@@ -420,31 +488,29 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                     </div>
                   )}
 
-                  {/* Like Count Display */}
-                  {confessionLikes.length > 0 && (
-                    <div className="flex items-center space-x-1 mb-3 text-sm text-gray-600">
-                      <Heart className="h-4 w-4 text-red-500" fill="currentColor" />
-                      <span>{confessionLikes.length} {confessionLikes.length === 1 ? 'like' : 'likes'}</span>
-                    </div>
-                  )}
+                  {/* Enhanced Hug Display */}
+                  <HugDisplay 
+                    hugCount={confessionLikes.length}
+                    huggedByUsers={huggedByUsers}
+                  />
 
                   {/* Button Row */}
                   <div className="flex items-center flex-wrap gap-2 mb-4">
                     <button 
                       onClick={() => handleLike(confession.id, confession.user_id)}
-                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 hover:scale-105 ${
                         isLiked 
-                          ? 'bg-red-50 text-red-600 border border-red-200' 
-                          : 'bg-pink-50 text-pink-600 hover:bg-pink-100'
+                          ? 'bg-red-50 text-red-600 border border-red-200 shadow-sm' 
+                          : 'bg-pink-50 text-pink-600 hover:bg-pink-100 border border-pink-200'
                       }`}
                     >
-                      <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-                      <span>Send Hug</span>
+                      <Heart className={`h-4 w-4 ${isLiked ? 'fill-current animate-pulse' : ''}`} />
+                      <span className="font-medium">Send Hug</span>
                     </button>
 
                     <button 
                       onClick={() => toggleComments(confession.id)}
-                      className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                      className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105"
                     >
                       <Reply className="h-4 w-4" />
                       <span>Comment ({confessionComments.length})</span>
@@ -452,74 +518,35 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
                     <button 
                       onClick={() => handleConnect(confession.user_id)}
-                      className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors"
+                      className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-all duration-200 hover:scale-105"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Connect</span>
                     </button>
 
-                    <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors">
+                    <button className="flex items-center space-x-2 px-4 py-2 bg-yellow-50 text-yellow-600 rounded-lg hover:bg-yellow-100 transition-all duration-200 hover:scale-105">
                       <Lightbulb className="h-4 w-4" />
                       <span>Revive This Idea</span>
                     </button>
                   </div>
 
-                  {/* Comments Section */}
+                  {/* Enhanced Comments Section */}
                   {showComments[confession.id] && (
-                    <div className="border-t pt-4 space-y-3">
-                      {/* Comment Input */}
-                      <div className="flex space-x-3">
-                        <Avatar className="h-8 w-8">
-                          <AvatarFallback className="bg-gradient-to-r from-green-500 to-blue-600 text-white text-xs">
-                            {(userNames[user?.id || ''] || 'YU').substring(0, 2).toUpperCase()}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1 flex space-x-2">
-                          <Textarea
-                            placeholder="Write a comment... Use #tags for topics 🚀"
-                            value={newComment[confession.id] || ''}
-                            onChange={(e) => setNewComment(prev => ({ ...prev, [confession.id]: e.target.value }))}
-                            className="min-h-[60px] resize-none border-gray-200 focus:border-blue-300 rounded-lg"
-                          />
-                          <div className="flex flex-col space-y-2">
-                            <Button
-                              size="sm"
-                              onClick={() => handleComment(confession.id)}
-                              disabled={!newComment[confession.id]?.trim()}
-                              className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg"
-                            >
-                              <Send className="h-4 w-4" />
-                            </Button>
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-gray-700">
-                              <Smile className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
+                    <div className="border-t pt-4 space-y-4">
+                      {/* Enhanced Comment Input */}
+                      <CommentInput
+                        currentUserName={userNames[user?.id || ''] || 'You'}
+                        currentUserId={user?.id || ''}
+                        onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
+                      />
 
-                      {/* Comments List */}
-                      {confessionComments.map((comment) => (
-                        <div key={comment.id} className="flex space-x-3">
-                          <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-gradient-to-r from-purple-500 to-pink-600 text-white text-xs">
-                              {(userNames[comment.user_id] || 'AF').substring(0, 2).toUpperCase()}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1">
-                            <div className="bg-gray-50 rounded-lg p-3">
-                              <div className="flex items-center space-x-2 mb-1">
-                                <span className="font-medium text-sm text-gray-900">
-                                  {userNames[comment.user_id] || 'Anonymous'}
-                                </span>
-                                <span className="text-xs text-gray-500">
-                                  {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
-                                </span>
-                              </div>
-                              <p className="text-sm text-gray-800">{comment.message}</p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
+                      {/* Enhanced Comments List */}
+                      {confessionComments.length > 0 && (
+                        <CommentsList
+                          comments={confessionComments}
+                          userNames={userNames}
+                        />
+                      )}
                     </div>
                   )}
                 </div>
