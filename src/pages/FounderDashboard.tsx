@@ -72,6 +72,7 @@ const FounderDashboard: React.FC = () => {
   const [showFilterPanel, setShowFilterPanel] = useState(false);
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -189,6 +190,14 @@ const FounderDashboard: React.FC = () => {
     setSearchResults(results);
     setShowSearchResults(results.length > 0);
   };
+
+  const handleFilterChange = (filters: string[]) => {
+    setActiveFilters(filters);
+  };
+
+  const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
+  const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
+  const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
   if (loading) {
     return (
@@ -309,10 +318,10 @@ const FounderDashboard: React.FC = () => {
 
         {/* Filter Section - Full Width Below Action Cards */}
         <div className="mb-8 animate-fade-in">
-          <FilterSection />
+          <FilterSection onFilterChange={handleFilterChange} />
         </div>
 
-        {pitchdeckSlides.length > 0 && (
+        {shouldShowVentures && pitchdeckSlides.length > 0 && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Your Network's Ventures ({pitchdeckSlides.length})
@@ -338,12 +347,14 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
-          <MessageCard refreshTrigger={confessionRefreshTrigger} />
-        </div>
+        {shouldShowConfessions && (
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
+            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+          </div>
+        )}
 
-        {weatherUpdates.length > 0 && (
+        {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Network Weather Updates ({weatherUpdates.length})

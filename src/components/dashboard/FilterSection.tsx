@@ -17,26 +17,37 @@ interface FilterTag {
   type: 'venture' | 'status' | 'date';
 }
 
-export const FilterSection: React.FC = () => {
+interface FilterSectionProps {
+  onFilterChange?: (activeFilters: string[]) => void;
+}
+
+export const FilterSection: React.FC<FilterSectionProps> = ({ onFilterChange }) => {
   const [sortBy, setSortBy] = useState('Most Recent');
   const [filters, setFilters] = useState<FilterOption[]>([
     { id: 'ventures', label: 'Ventures', checked: false },
-    { id: 'weather-updates', label: 'Progress Updates', checked: false },
     { id: 'confessions', label: 'Confessions', checked: false },
-    { id: 'pitch-decks', label: 'Pitch deck slides', checked: false }
+    { id: 'pitch-decks', label: 'Pitch deck slides', checked: false },
+    { id: 'weather-updates', label: 'Progress Updates', checked: false }
   ]);
   
   const [activeTags, setActiveTags] = useState<FilterTag[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
   const handleFilterChange = (filterId: string) => {
-    setFilters(prev => 
-      prev.map(filter => 
-        filter.id === filterId 
-          ? { ...filter, checked: !filter.checked }
-          : filter
-      )
+    const updatedFilters = filters.map(filter => 
+      filter.id === filterId 
+        ? { ...filter, checked: !filter.checked }
+        : filter
     );
+    
+    setFilters(updatedFilters);
+    
+    // Get active filter IDs and notify parent
+    const activeFilterIds = updatedFilters
+      .filter(filter => filter.checked)
+      .map(filter => filter.id);
+    
+    onFilterChange?.(activeFilterIds);
   };
 
   const addFilterTag = (tag: FilterTag) => {
@@ -53,6 +64,7 @@ export const FilterSection: React.FC = () => {
     setFilters(prev => prev.map(f => ({ ...f, checked: false })));
     setActiveTags([]);
     setSortBy('Most Recent');
+    onFilterChange?.([]);
   };
 
   const presetTags: FilterTag[] = [
@@ -99,8 +111,6 @@ export const FilterSection: React.FC = () => {
                   <SelectItem value="Alphabetical">Alphabetical</SelectItem>
                 </SelectContent>
               </Select>
-
-          
             </div>
           </div>
 
@@ -121,6 +131,14 @@ export const FilterSection: React.FC = () => {
                   </button>
                 </div>
               ))}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={clearAllFilters}
+                className="text-xs text-gray-500 hover:text-gray-700"
+              >
+                Clear All
+              </Button>
             </div>
           )}
         </CardContent>
