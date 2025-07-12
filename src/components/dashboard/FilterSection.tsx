@@ -100,16 +100,7 @@ export const FilterSection: React.FC = () => {
                 </SelectContent>
               </Select>
 
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-full px-4 py-2"
-              >
-                <Filter className="h-4 w-4 mr-2" />
-                Advanced
-                <ChevronDown className={`h-4 w-4 ml-1 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
-              </Button>
+          
             </div>
           </div>
 
