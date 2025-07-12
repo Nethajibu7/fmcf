@@ -23,16 +23,16 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent className="max-w-md p-0 bg-gradient-to-b from-blue-400 via-blue-500 to-blue-600 border-none overflow-hidden">
-        {/* Background overlay with same image as CTA section */}
+        {/* Background overlay */}
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{
             backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/2028b4762eaf8796df0df864b7396b177aa3371a?placeholderIfAbsent=true')"
           }}
         />
-        
+
         {/* Close button */}
         <button
           onClick={onClose}
@@ -41,23 +41,21 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           <X className="w-4 h-4 text-white" />
         </button>
 
-        <div className="relative z-10 p-6 text-left text-white ">
+        <div className="relative z-10 p-6 text-left text-white">
           {/* Header */}
           <DialogHeader className="space-y-4 mb-6">
-          <div className="inline-block justify-center">
-            <button
-              type="button"
-              className="px-4 py-2 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full text-sm font-semibold text-white uppercase tracking-wide"
-            >
-              Unlock Potential
-            </button>
-          </div>
+            <div className="inline-block justify-center">
+              <button
+                type="button"
+                className="px-4 py-2 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full text-sm font-semibold text-white uppercase tracking-wide"
+              >
+                Unlock Potential
+              </button>
+            </div>
 
-            
             <DialogTitle className="text-4xl font-bold text-white">
               UPGRADE
             </DialogTitle>
-            
             <p className="text-lg text-white/90">
               Get this exclusive limited offer!
             </p>
@@ -80,7 +78,6 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               <div className="text-white/70 text-sm">/month</div>
             </div>
 
-
             {/* Gold Plan */}
             <div className="relative">
               {/* Best Value Badge */}
@@ -89,12 +86,11 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   BEST VALUE
                 </span>
               </div>
-              
+
               <div 
                 className="backdrop-blur-sm rounded-2xl p-4 border border-white-400/70 cursor-pointer hover:border-yellow-400 transition-colors"
                 onClick={() => handleSubscribe('gold')}
               >
-
                 <div className="text-yellow-200 font-semibold text-sm mb-2">GOLD</div>
                 <div className="flex items-center space-x-1 text-white">
                   <span className="font-bold text-lg">$55.99</span>
@@ -116,7 +112,6 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             >
               SUBSCRIBE NOW
             </Button>
-            
             <p className="text-white/60 text-xs">
               *billed annually. Cancel anytime.
             </p>
