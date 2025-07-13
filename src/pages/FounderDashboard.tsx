@@ -376,37 +376,45 @@ const FounderDashboard: React.FC = () => {
             
             {/* Carousel Container */}
             <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 shadow-xl overflow-hidden">
-              <Carousel 
-                className="w-full"
-                setApi={setCarouselApi}
-                opts={{
-                  align: "start",
-                  loop: false,
-                }}
-              >
-                <CarouselContent className="-ml-4">
-                  {pitchdeckSlides.map((slide, index) => (
-                    <CarouselItem key={slide.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                      <div className="scale-105 hover:scale-100 transition-all duration-300 animate-slide-in-left"
-          style={{ animationDelay: `${index * 100}ms` }}
+      <Carousel 
+  className="w-full"
+  setApi={setCarouselApi}
+  opts={{
+    align: "start",
+    loop: false,
+  }}
+>
+  <CarouselContent className="-ml-4">
+    {pitchdeckSlides.map((slide, index) => (
+      <CarouselItem
+        key={slide.id}
+        className="pl-4 md:basis-1/2 lg:basis-1/3"
+      >
+        <div
+          className="scale-105 hover:scale-100 transition-all duration-300 animate-slide-in-left"
+          style={{
+            animationDelay: `${index * 100}ms`,
+            transform: 'translate3d(15px, 15px, 15px) scale(1.05)',
+          }}
         >
-                        <PitchdeckVentureCard
-                          id={slide.id}
-                          ventureName={slide.venture_name}
-                          logoUrl={slide.logo_url}
-                          category={slide.category}
-                          description={slide.description}
-                          marketShare={slide.market_share}
-                          stage={slide.stage}
-                          ask={slide.ask}
-                          backgroundColor={slide.background_color}
-                          createdAt={slide.created_at}
-                        />
-                      </div>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-              </Carousel>
+          <PitchdeckVentureCard
+            id={slide.id}
+            ventureName={slide.venture_name}
+            logoUrl={slide.logo_url}
+            category={slide.category}
+            description={slide.description}
+            marketShare={slide.market_share}
+            stage={slide.stage}
+            ask={slide.ask}
+            backgroundColor={slide.background_color}
+            createdAt={slide.created_at}
+          />
+        </div>
+      </CarouselItem>
+    ))}
+  </CarouselContent>
+</Carousel>
+
               
               {/* Document Navigation Dots */}
               <div className="flex justify-center mt-6 space-x-3">
