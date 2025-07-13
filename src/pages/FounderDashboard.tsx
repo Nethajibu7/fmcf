@@ -210,7 +210,7 @@ const FounderDashboard: React.FC = () => {
   const supportingDocuments = [
     {
       id: 1,
-      title: "Business Plans",
+      title: "",
       type: "PDF",
       thumbnail: "/api/placeholder/120/80",
       color: "from-blue-400 to-blue-600",
@@ -218,7 +218,7 @@ const FounderDashboard: React.FC = () => {
     },
     {
       id: 2,
-      title: "Financial Models",
+      title: "",
       type: "XLSX",
       thumbnail: "/api/placeholder/120/80",
       color: "from-green-400 to-green-600",
@@ -226,7 +226,7 @@ const FounderDashboard: React.FC = () => {
     },
     {
       id: 3,
-      title: "Market Research",
+      title: "",
       type: "DOC",
       thumbnail: "/api/placeholder/120/80",
       color: "from-purple-400 to-purple-600",
