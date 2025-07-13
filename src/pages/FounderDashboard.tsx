@@ -22,8 +22,7 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
+  CarouselApi,
 } from "@/components/ui/carousel"
 
 interface UserProfile {
@@ -80,7 +79,8 @@ const FounderDashboard: React.FC = () => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [currentSlideGroup, setCurrentSlideGroup] = useState(0);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -210,26 +210,53 @@ const FounderDashboard: React.FC = () => {
   const supportingDocuments = [
     {
       id: 1,
-      title: "Business Plan",
+      title: "Business Plans",
       type: "PDF",
       thumbnail: "/api/placeholder/120/80",
-      color: "from-blue-400 to-blue-600"
+      color: "from-blue-400 to-blue-600",
+      description: "Strategic roadmaps"
     },
     {
       id: 2,
-      title: "Financial Model",
+      title: "Financial Models",
       type: "XLSX",
       thumbnail: "/api/placeholder/120/80",
-      color: "from-green-400 to-green-600"
+      color: "from-green-400 to-green-600",
+      description: "Revenue projections"
     },
     {
       id: 3,
       title: "Market Research",
       type: "DOC",
       thumbnail: "/api/placeholder/120/80",
-      color: "from-purple-400 to-purple-600"
+      color: "from-purple-400 to-purple-600",
+      description: "Industry insights"
     }
   ];
+
+  const handleDocumentClick = (docIndex: number) => {
+    if (carouselApi) {
+      const targetSlideGroup = docIndex;
+      const slidesPerGroup = 3;
+      const targetSlide = targetSlideGroup * slidesPerGroup;
+      
+      carouselApi.scrollTo(targetSlide);
+      setCurrentSlideGroup(targetSlideGroup);
+    }
+  };
+
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const onSelect = () => {
+      const current = carouselApi.selectedScrollSnap();
+      const newSlideGroup = Math.floor(current / 3);
+      setCurrentSlideGroup(newSlideGroup);
+    };
+
+    carouselApi.on("select", onSelect);
+    return () => carouselApi.off("select", onSelect);
+  }, [carouselApi]);
 
   if (loading) {
     return (
@@ -345,8 +372,15 @@ const FounderDashboard: React.FC = () => {
             </h2>
             
             {/* Carousel Container */}
-            <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 shadow-xl">
-              <Carousel className="w-full">
+            <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 shadow-xl overflow-hidden">
+              <Carousel 
+                className="w-full"
+                setApi={setCarouselApi}
+                opts={{
+                  align: "start",
+                  loop: false,
+                }}
+              >
                 <CarouselContent className="-ml-4">
                   {pitchdeckSlides.map((slide, index) => (
                     <CarouselItem key={slide.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
@@ -367,36 +401,20 @@ const FounderDashboard: React.FC = () => {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                
-                {/* Custom Navigation Arrows */}
-                <CarouselPrevious className="absolute -left-6 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm border-2 border-gray-200 hover:bg-white hover:border-blue-300 hover:shadow-lg transition-all duration-300 w-12 h-12 rounded-full" />
-                <CarouselNext className="absolute -right-6 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm border-2 border-gray-200 hover:bg-white hover:border-blue-300 hover:shadow-lg transition-all duration-300 w-12 h-12 rounded-full" />
               </Carousel>
-              
-              {/* Dot Indicators */}
-              <div className="flex justify-center mt-6 space-x-2">
-                {Array.from({ length: Math.ceil(pitchdeckSlides.length / 3) }).map((_, index) => (
-                  <button
-                    key={index}
-                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                      index === currentSlide 
-                        ? 'bg-blue-500 w-8' 
-                        : 'bg-gray-300 hover:bg-gray-400'
-                    }`}
-                    onClick={() => setCurrentSlide(index)}
-                  />
-                ))}
-              </div>
             </div>
 
-            {/* Supporting Documents Section */}
+            {/* Interactive Document Navigation Cards */}
             <div className="mt-8">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Supporting Documents</h3>
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">Navigate by Category</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {supportingDocuments.map((doc, index) => (
                   <div
                     key={doc.id}
-                    className="group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden animate-bounce-in cursor-pointer"
+                    onClick={() => handleDocumentClick(index)}
+                    className={`group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden animate-bounce-in cursor-pointer transform hover:scale-105 ${
+                      currentSlideGroup === index ? 'ring-2 ring-blue-500 shadow-blue-200' : ''
+                    }`}
                     style={{ animationDelay: `${index * 150}ms` }}
                   >
                     <div className={`h-20 bg-gradient-to-r ${doc.color} relative overflow-hidden`}>
@@ -404,14 +422,35 @@ const FounderDashboard: React.FC = () => {
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="text-white font-bold text-lg">{doc.type}</span>
                       </div>
+                      {currentSlideGroup === index && (
+                        <div className="absolute top-2 right-2 w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                      )}
                     </div>
                     <div className="p-4">
                       <h4 className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors">
                         {doc.title}
                       </h4>
-                      <p className="text-sm text-gray-500 mt-1">{doc.type} Document</p>
+                      <p className="text-sm text-gray-500 mt-1">{doc.description}</p>
+                      <div className="mt-2 text-xs text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                        Click to view ventures →
+                      </div>
                     </div>
                   </div>
+                ))}
+              </div>
+              
+              {/* Active Indicator */}
+              <div className="flex justify-center mt-6 space-x-2">
+                {supportingDocuments.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleDocumentClick(index)}
+                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      index === currentSlideGroup 
+                        ? 'bg-blue-500 w-8' 
+                        : 'bg-gray-300 hover:bg-gray-400'
+                    }`}
+                  />
                 ))}
               </div>
             </div>
