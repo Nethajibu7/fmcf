@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -207,44 +208,6 @@ const FounderDashboard: React.FC = () => {
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
-  const supportingDocuments = [
-    {
-      id: 1,
-      title: "Business Plans",
-      type: "PDF",
-      thumbnail: "/api/placeholder/120/80",
-      color: "from-blue-400 to-blue-600",
-      description: "Strategic roadmaps"
-    },
-    {
-      id: 2,
-      title: "Financial Models",
-      type: "XLSX",
-      thumbnail: "/api/placeholder/120/80",
-      color: "from-green-400 to-green-600",
-      description: "Revenue projections"
-    },
-    {
-      id: 3,
-      title: "Market Research",
-      type: "DOC",
-      thumbnail: "/api/placeholder/120/80",
-      color: "from-purple-400 to-purple-600",
-      description: "Industry insights"
-    }
-  ];
-
-  const handleDocumentClick = (docIndex: number) => {
-    if (carouselApi) {
-      const targetSlideGroup = docIndex;
-      const slidesPerGroup = 3;
-      const targetSlide = targetSlideGroup * slidesPerGroup;
-      
-      carouselApi.scrollTo(targetSlide);
-      setCurrentSlideGroup(targetSlideGroup);
-    }
-  };
-
   useEffect(() => {
     if (!carouselApi) return;
 
@@ -405,22 +368,6 @@ const FounderDashboard: React.FC = () => {
                   ))}
                 </CarouselContent>
               </Carousel>
-            </div>
-              
-              {/* Active Indicator */}
-              <div className="flex justify-center mt-6 space-x-2">
-                {supportingDocuments.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleDocumentClick(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                      index === currentSlideGroup 
-                        ? 'bg-blue-500 w-8' 
-                        : 'bg-gray-300 hover:bg-gray-400'
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
           </div>
         )}
