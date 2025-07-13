@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus, CloudSun, LayoutDashboard } from 'lucide-react';
+import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus, CloudSun, LayoutDashboard, ChevronLeft, ChevronRight } from 'lucide-react';
 import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
@@ -18,6 +18,13 @@ import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 interface UserProfile {
   full_name: string;
@@ -73,6 +80,7 @@ const FounderDashboard: React.FC = () => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -199,6 +207,30 @@ const FounderDashboard: React.FC = () => {
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
+  const supportingDocuments = [
+    {
+      id: 1,
+      title: "Business Plan",
+      type: "PDF",
+      thumbnail: "/api/placeholder/120/80",
+      color: "from-blue-400 to-blue-600"
+    },
+    {
+      id: 2,
+      title: "Financial Model",
+      type: "XLSX",
+      thumbnail: "/api/placeholder/120/80",
+      color: "from-green-400 to-green-600"
+    },
+    {
+      id: 3,
+      title: "Market Research",
+      type: "DOC",
+      thumbnail: "/api/placeholder/120/80",
+      color: "from-purple-400 to-purple-600"
+    }
+  ];
+
   if (loading) {
     return (
       <FounderLayout>
@@ -299,21 +331,6 @@ const FounderDashboard: React.FC = () => {
               <p className="text-xs text-gray-600">Honest reflections</p>
             </CardContent>
           </Card>
-
-          {/* <Card 
-            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
-            onClick={() => setShowFilterPanel(!showFilterPanel)}
-          >
-            <CardContent className="p-6 flex flex-col justify-center h-full">
-              <div className="flex items-center space-x-3 mb-2">
-                <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
-                  <Filter className="h-5 w-5 text-white" />
-                </div>
-                <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
-              </div>
-              <p className="text-xs text-gray-600">Refine your view</p>
-            </CardContent>
-          </Card> */}
         </div>
 
         {/* Filter Section - Full Width Below Action Cards */}
@@ -326,23 +343,77 @@ const FounderDashboard: React.FC = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Your Network's Ventures ({pitchdeckSlides.length})
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {pitchdeckSlides.map((slide, index) => (
-                <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                  <PitchdeckVentureCard
-                    id={slide.id}
-                    ventureName={slide.venture_name}
-                    logoUrl={slide.logo_url}
-                    category={slide.category}
-                    description={slide.description}
-                    marketShare={slide.market_share}
-                    stage={slide.stage}
-                    ask={slide.ask}
-                    backgroundColor={slide.background_color}
-                    createdAt={slide.created_at}
+            
+            {/* Carousel Container */}
+            <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 shadow-xl">
+              <Carousel className="w-full">
+                <CarouselContent className="-ml-4">
+                  {pitchdeckSlides.map((slide, index) => (
+                    <CarouselItem key={slide.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                      <div className="animate-slide-in-left hover:scale-105 transition-all duration-300" style={{ animationDelay: `${index * 100}ms` }}>
+                        <PitchdeckVentureCard
+                          id={slide.id}
+                          ventureName={slide.venture_name}
+                          logoUrl={slide.logo_url}
+                          category={slide.category}
+                          description={slide.description}
+                          marketShare={slide.market_share}
+                          stage={slide.stage}
+                          ask={slide.ask}
+                          backgroundColor={slide.background_color}
+                          createdAt={slide.created_at}
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                
+                {/* Custom Navigation Arrows */}
+                <CarouselPrevious className="absolute -left-6 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm border-2 border-gray-200 hover:bg-white hover:border-blue-300 hover:shadow-lg transition-all duration-300 w-12 h-12 rounded-full" />
+                <CarouselNext className="absolute -right-6 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm border-2 border-gray-200 hover:bg-white hover:border-blue-300 hover:shadow-lg transition-all duration-300 w-12 h-12 rounded-full" />
+              </Carousel>
+              
+              {/* Dot Indicators */}
+              <div className="flex justify-center mt-6 space-x-2">
+                {Array.from({ length: Math.ceil(pitchdeckSlides.length / 3) }).map((_, index) => (
+                  <button
+                    key={index}
+                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      index === currentSlide 
+                        ? 'bg-blue-500 w-8' 
+                        : 'bg-gray-300 hover:bg-gray-400'
+                    }`}
+                    onClick={() => setCurrentSlide(index)}
                   />
-                </div>
-              ))}
+                ))}
+              </div>
+            </div>
+
+            {/* Supporting Documents Section */}
+            <div className="mt-8">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">Supporting Documents</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {supportingDocuments.map((doc, index) => (
+                  <div
+                    key={doc.id}
+                    className="group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden animate-bounce-in cursor-pointer"
+                    style={{ animationDelay: `${index * 150}ms` }}
+                  >
+                    <div className={`h-20 bg-gradient-to-r ${doc.color} relative overflow-hidden`}>
+                      <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-white font-bold text-lg">{doc.type}</span>
+                      </div>
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors">
+                        {doc.title}
+                      </h4>
+                      <p className="text-sm text-gray-500 mt-1">{doc.type} Document</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
