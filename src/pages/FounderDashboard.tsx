@@ -406,13 +406,6 @@ const FounderDashboard: React.FC = () => {
                 </CarouselContent>
               </Carousel>
             </div>
-
-            {/* Interactive Document Navigation Cards */}
-            <div className="mt-8">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Navigate by Category</h3>
-                  </div>
-                ))}
-              </div>
               
               {/* Active Indicator */}
               <div className="flex justify-center mt-6 space-x-2">
