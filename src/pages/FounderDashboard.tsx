@@ -255,7 +255,10 @@ const FounderDashboard: React.FC = () => {
     };
 
     carouselApi.on("select", onSelect);
-    return () => carouselApi.off("select", onSelect);
+    
+    return () => {
+      carouselApi.off("select", onSelect);
+    };
   }, [carouselApi]);
 
   if (loading) {
