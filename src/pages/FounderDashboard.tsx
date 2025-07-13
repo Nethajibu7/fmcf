@@ -410,34 +410,6 @@ const FounderDashboard: React.FC = () => {
             {/* Interactive Document Navigation Cards */}
             <div className="mt-8">
               <h3 className="text-lg font-semibold text-gray-800 mb-4">Navigate by Category</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {supportingDocuments.map((doc, index) => (
-                  <div
-                    key={doc.id}
-                    onClick={() => handleDocumentClick(index)}
-                    className={`group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden animate-bounce-in cursor-pointer transform hover:scale-105 ${
-                      currentSlideGroup === index ? 'ring-2 ring-blue-500 shadow-blue-200' : ''
-                    }`}
-                    style={{ animationDelay: `${index * 150}ms` }}
-                  >
-                    <div className={`h-20 bg-gradient-to-r ${doc.color} relative overflow-hidden`}>
-                      <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-white font-bold text-lg">{doc.type}</span>
-                      </div>
-                      {currentSlideGroup === index && (
-                        <div className="absolute top-2 right-2 w-3 h-3 bg-white rounded-full animate-pulse"></div>
-                      )}
-                    </div>
-                    <div className="p-4">
-                      <h4 className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors">
-                        {doc.title}
-                      </h4>
-                      <p className="text-sm text-gray-500 mt-1">{doc.description}</p>
-                      <div className="mt-2 text-xs text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                        Click to view ventures →
-                      </div>
-                    </div>
                   </div>
                 ))}
               </div>
