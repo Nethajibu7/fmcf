@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus, CloudSun, LayoutDashboard, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus, CloudSun, LayoutDashboard } from 'lucide-react';
 import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
@@ -18,12 +18,6 @@ import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselApi,
-} from "@/components/ui/carousel"
 
 interface UserProfile {
   full_name: string;
@@ -79,8 +73,6 @@ const FounderDashboard: React.FC = () => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
-  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
-  const [currentSlideGroup, setCurrentSlideGroup] = useState(0);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -207,60 +199,6 @@ const FounderDashboard: React.FC = () => {
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
-  const supportingDocuments = [
-    {
-      id: 1,
-      title: "",
-      type: "PDF",
-      thumbnail: "/api/placeholder/120/80",
-      color: "from-blue-400 to-blue-600",
-      description: "Strategic roadmaps"
-    },
-    {
-      id: 2,
-      title: "",
-      type: "XLSX",
-      thumbnail: "/api/placeholder/120/80",
-      color: "from-green-400 to-green-600",
-      description: "Revenue projections"
-    },
-    {
-      id: 3,
-      title: "",
-      type: "DOC",
-      thumbnail: "/api/placeholder/120/80",
-      color: "from-purple-400 to-purple-600",
-      description: "Industry insights"
-    }
-  ];
-
-  const handleDocumentClick = (docIndex: number) => {
-    if (carouselApi) {
-      const targetSlideGroup = docIndex;
-      const slidesPerGroup = 3;
-      const targetSlide = targetSlideGroup * slidesPerGroup;
-      
-      carouselApi.scrollTo(targetSlide);
-      setCurrentSlideGroup(targetSlideGroup);
-    }
-  };
-
-  useEffect(() => {
-    if (!carouselApi) return;
-
-    const onSelect = () => {
-      const current = carouselApi.selectedScrollSnap();
-      const newSlideGroup = Math.floor(current / 3);
-      setCurrentSlideGroup(newSlideGroup);
-    };
-
-    carouselApi.on("select", onSelect);
-    
-    return () => {
-      carouselApi.off("select", onSelect);
-    };
-  }, [carouselApi]);
-
   if (loading) {
     return (
       <FounderLayout>
@@ -361,6 +299,21 @@ const FounderDashboard: React.FC = () => {
               <p className="text-xs text-gray-600">Honest reflections</p>
             </CardContent>
           </Card>
+
+          {/* <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setShowFilterPanel(!showFilterPanel)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
+                  <Filter className="h-5 w-5 text-white" />
+                </div>
+                <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
+              </div>
+              <p className="text-xs text-gray-600">Refine your view</p>
+            </CardContent>
+          </Card> */}
         </div>
 
         {/* Filter Section - Full Width Below Action Cards */}
@@ -373,74 +326,23 @@ const FounderDashboard: React.FC = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Your Network's Ventures ({pitchdeckSlides.length})
             </h2>
-            
-            {/* Carousel Container */}
-            <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 shadow-xl overflow-hidden">
-      <Carousel 
-  className="w-full"
-  setApi={setCarouselApi}
-  opts={{
-    align: "start",
-    loop: false,
-  }}
->
-  <CarouselContent className="-ml-4">
-    {pitchdeckSlides.map((slide, index) => (
-      <CarouselItem
-        key={slide.id}
-        className="pl-4 md:basis-1/2 lg:basis-1/3"
-      >
-        <div
-          className="scale-105 hover:scale-100 transition-all duration-300 animate-slide-in-left"
-          style={{
-            animationDelay: `${index * 100}ms`,
-            transform: 'translate3d(15px, 15px, 15px) scale(1.05)',
-          }}
-        >
-          <PitchdeckVentureCard
-            id={slide.id}
-            ventureName={slide.venture_name}
-            logoUrl={slide.logo_url}
-            category={slide.category}
-            description={slide.description}
-            marketShare={slide.market_share}
-            stage={slide.stage}
-            ask={slide.ask}
-            backgroundColor={slide.background_color}
-            createdAt={slide.created_at}
-          />
-        </div>
-      </CarouselItem>
-    ))}
-  </CarouselContent>
-</Carousel>
-
-              
-              {/* Document Navigation Dots */}
-              <div className="flex justify-center mt-6 space-x-3">
-                {supportingDocuments.map((doc, index) => (
-                  <button
-                    key={doc.id}
-                    onClick={() => handleDocumentClick(index)}
-                    className={`group relative flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-500 transform hover:scale-105 ${
-                      index === currentSlideGroup 
-                        ? 'bg-blue-500 text-white shadow-lg' 
-                        : 'bg-white/80 text-gray-600 hover:bg-white hover:shadow-md'
-                    }`}
-                    title={`Click to view ${doc.title}`}
-                  >
-                    <div className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                      index === currentSlideGroup ? 'bg-white' : 'bg-blue-400'
-                    }`} />
-                    <span className="text-sm font-medium">{doc.title}</span>
-                    
-                    {/* Hover tooltip */}
-                    <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-                      Click to tag @{doc.title}
-                    </div>
-                  </button>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {pitchdeckSlides.map((slide, index) => (
+                <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                  <PitchdeckVentureCard
+                    id={slide.id}
+                    ventureName={slide.venture_name}
+                    logoUrl={slide.logo_url}
+                    category={slide.category}
+                    description={slide.description}
+                    marketShare={slide.market_share}
+                    stage={slide.stage}
+                    ask={slide.ask}
+                    backgroundColor={slide.background_color}
+                    createdAt={slide.created_at}
+                  />
+                </div>
+              ))}
             </div>
           </div>
         )}

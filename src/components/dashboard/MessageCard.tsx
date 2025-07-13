@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -9,7 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
 import { HugDisplay } from './HugDisplay';
-import { SmartTaggingInput } from './SmartTaggingInput';
+import { CommentInput } from './CommentInput';
 import { CommentsList } from './CommentsList';
 
 interface Confession {
@@ -552,8 +551,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                   {/* Enhanced Comments Section */}
                   {showComments[confession.id] && (
                     <div className="border-t pt-4 space-y-4">
-                      {/* Enhanced Smart Tagging Comment Input */}
-                      <SmartTaggingInput
+                      {/* Enhanced Comment Input */}
+                      <CommentInput
                         currentUserName={userNames[user?.id || ''] || 'You'}
                         currentUserId={user?.id || ''}
                         onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
