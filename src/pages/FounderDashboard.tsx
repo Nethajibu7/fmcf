@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -208,6 +207,44 @@ const FounderDashboard: React.FC = () => {
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
+  const supportingDocuments = [
+    {
+      id: 1,
+      title: "Business Plans",
+      type: "PDF",
+      thumbnail: "/api/placeholder/120/80",
+      color: "from-blue-400 to-blue-600",
+      description: "Strategic roadmaps"
+    },
+    {
+      id: 2,
+      title: "Financial Models",
+      type: "XLSX",
+      thumbnail: "/api/placeholder/120/80",
+      color: "from-green-400 to-green-600",
+      description: "Revenue projections"
+    },
+    {
+      id: 3,
+      title: "Market Research",
+      type: "DOC",
+      thumbnail: "/api/placeholder/120/80",
+      color: "from-purple-400 to-purple-600",
+      description: "Industry insights"
+    }
+  ];
+
+  const handleDocumentClick = (docIndex: number) => {
+    if (carouselApi) {
+      const targetSlideGroup = docIndex;
+      const slidesPerGroup = 3;
+      const targetSlide = targetSlideGroup * slidesPerGroup;
+      
+      carouselApi.scrollTo(targetSlide);
+      setCurrentSlideGroup(targetSlideGroup);
+    }
+  };
+
   useEffect(() => {
     if (!carouselApi) return;
 
@@ -368,6 +405,32 @@ const FounderDashboard: React.FC = () => {
                   ))}
                 </CarouselContent>
               </Carousel>
+              
+              {/* Document Navigation Dots */}
+              <div className="flex justify-center mt-6 space-x-3">
+                {supportingDocuments.map((doc, index) => (
+                  <button
+                    key={doc.id}
+                    onClick={() => handleDocumentClick(index)}
+                    className={`group relative flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-500 transform hover:scale-105 ${
+                      index === currentSlideGroup 
+                        ? 'bg-blue-500 text-white shadow-lg' 
+                        : 'bg-white/80 text-gray-600 hover:bg-white hover:shadow-md'
+                    }`}
+                    title={`Click to view ${doc.title}`}
+                  >
+                    <div className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      index === currentSlideGroup ? 'bg-white' : 'bg-blue-400'
+                    }`} />
+                    <span className="text-sm font-medium">{doc.title}</span>
+                    
+                    {/* Hover tooltip */}
+                    <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+                      Click to tag @{doc.title}
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
