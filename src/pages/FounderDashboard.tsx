@@ -387,8 +387,9 @@ const FounderDashboard: React.FC = () => {
                 <CarouselContent className="-ml-4">
                   {pitchdeckSlides.map((slide, index) => (
                     <CarouselItem key={slide.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                      <div className="transform hover:scale-[1.05] hover:shadow-xl transition-transform duration-300 ease-in-out"
-          style={{ animationDelay: `${index * 100}ms` }}>
+                      <div className="scale-105 hover:scale-100 transition-all duration-300 animate-slide-in-left"
+          style={{ animationDelay: `${index * 100}ms` }}
+        >
                         <PitchdeckVentureCard
                           id={slide.id}
                           ventureName={slide.venture_name}
