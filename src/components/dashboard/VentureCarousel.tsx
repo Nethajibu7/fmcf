@@ -29,7 +29,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
   const totalSlides = Math.ceil(slides.length / itemsPerSlide);
   
   // Generate document names for navigation
-  const documentNames = ['Pitch Deck', 'Business Plan', 'Financial Model'];
+  const documentNames = [''];
   
   const handleDocumentClick = (slideIndex: number) => {
     setCurrentSlide(slideIndex);
