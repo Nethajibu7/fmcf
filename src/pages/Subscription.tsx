@@ -151,91 +151,117 @@ const Subscription: React.FC = () => {
             {/* Subscription Plans */}
             <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {/* Silver Plan */}
-              <div className="bg-[#52525B] text-white rounded-2xl p-8 shadow-lg">
-                <div className="mb-6">
-                  <div className="w-16 h-12 rounded-lg flex items-center justify-center mb-4">
-                      <img 
-                    src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
-                    alt="Gold logo" 
-                    className="w-12 h-6 mx-auto"
-                  />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2">Silver</h3>
-                  <p className="text-gray-300 mb-6">Start building your venture network today</p>
-                  
+              <div className="relative bg-[#52525B] text-white rounded-2xl p-8 shadow-lg overflow-hidden">
+                {/* Background Image */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+                  style={{
+                    backgroundImage: `url('/lovable-uploads/8dc5dea2-7dc7-44b6-852b-d92bf64034c8.png')`
+                  }}
+                />
+                {/* Semi-transparent overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40" />
+                
+                {/* Content */}
+                <div className="relative z-10">
                   <div className="mb-6">
-                    <span className="text-4xl font-bold">
-                      ${billingCycle === 'monthly' ? '34' : '340'}
-                    </span>
-                    <span className="text-gray-300 ml-2">
-                      per {billingCycle === 'monthly' ? 'month' : 'year'}
-                    </span>
+                    <div className="w-16 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <img 
+                      src="/lovable-uploads/31079f5e-2f59-4f91-b6fd-d4f03c26fcea.png" 
+                      alt="Gold logo" 
+                      className="w-12 h-6 mx-auto"
+                    />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">Silver</h3>
+                    <p className="text-gray-300 mb-6">Start building your venture network today</p>
+                    
+                    <div className="mb-6">
+                      <span className="text-4xl font-bold">
+                        ${billingCycle === 'monthly' ? '34' : '340'}
+                      </span>
+                      <span className="text-gray-300 ml-2">
+                        per {billingCycle === 'monthly' ? 'month' : 'year'}
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="border-t border-gray-700 pt-6 mb-8">
-                  <div className="space-y-4">
-                    {silverFeatures.map((feature, index) => (
-                      <div key={index} className="flex items-center space-x-3">
-                        <TicketCheck className="w-5 h-5 text-white-900 flex-shrink-0" />
-                        <span className="text-gray-200">{feature}</span>
-                      </div>
-                    ))}
+                  <div className="border-t border-gray-700 pt-6 mb-8">
+                    <div className="space-y-4">
+                      {silverFeatures.map((feature, index) => (
+                        <div key={index} className="flex items-center space-x-3">
+                          <TicketCheck className="w-5 h-5 text-white-900 flex-shrink-0" />
+                          <span className="text-gray-200">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                <Button
-                  onClick={() => handleGetStarted('Silver')}
-                  className="w-full bg-gray-600 hover:bg-gray-500 text-white font-semibold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"
-                >
-                  Get Started
-                </Button>
+                  <Button
+                    onClick={() => handleGetStarted('Silver')}
+                    className="w-full bg-gray-600 hover:bg-gray-500 text-white font-semibold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"
+                  >
+                    Get Started
+                  </Button>
+                </div>
               </div>
 
               {/* Gold Plan */}
-              <div className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-gray-900 rounded-2xl p-8 shadow-lg relative">
-                <Badge className="absolute top-4 right-4 bg-yellow-800 text-yellow-100 hover:bg-yellow-800">
+              <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-gray-900 rounded-2xl p-8 shadow-lg overflow-hidden">
+                {/* Background Image */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15"
+                  style={{
+                    backgroundImage: `url('/lovable-uploads/8dc5dea2-7dc7-44b6-852b-d92bf64034c8.png')`
+                  }}
+                />
+                {/* Semi-transparent overlay for better text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 via-transparent to-yellow-600/20" />
+                
+                <Badge className="absolute top-4 right-4 bg-yellow-800 text-yellow-100 hover:bg-yellow-800 z-20">
                   Best value
                 </Badge>
                 
-                <div className="mb-6">
-                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                  <img 
-                    src="/lovable-uploads/f90dce80-ee57-4e5d-a3aa-c15fa0aed237.png" 
-                    alt="Silver logo" 
-                    className="w-16 h-6"
-                  />
-                </div>
-                  <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
-                  <p className="text-yellow-800 mb-6">Scale your connections and grow faster</p>
-                  
+                {/* Content */}
+                <div className="relative z-10">
                   <div className="mb-6">
-                    <span className="text-4xl font-bold text-yellow-900">
-                      ${billingCycle === 'monthly' ? '56' : '560'}
-                    </span>
-                    <span className="text-yellow-800 ml-2">
-                      per {billingCycle === 'monthly' ? 'month' : 'year'}
-                    </span>
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <img 
+                      src="/lovable-uploads/f90dce80-ee57-4e5d-a3aa-c15fa0aed237.png" 
+                      alt="Silver logo" 
+                      className="w-16 h-6"
+                    />
                   </div>
-                </div>
-
-                <div className="border-t border-yellow-700 pt-6 mb-8">
-                  <div className="space-y-4">
-                    {goldFeatures.map((feature, index) => (
-                      <div key={index} className="flex items-center space-x-3">
-                        <TicketCheck className="w-5 h-5 text-block-900 flex-shrink-0" />
-                        <span className="text-yellow-900">{feature}</span>
-                      </div>
-                    ))}
+                    <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
+                    <p className="text-yellow-800 mb-6">Scale your connections and grow faster</p>
+                    
+                    <div className="mb-6">
+                      <span className="text-4xl font-bold text-yellow-900">
+                        ${billingCycle === 'monthly' ? '56' : '560'}
+                      </span>
+                      <span className="text-yellow-800 ml-2">
+                        per {billingCycle === 'monthly' ? 'month' : 'year'}
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <Button
-                  onClick={() => handleGetStarted('Gold')}
-                  className="w-full bg-yellow-800 hover:bg-yellow-900 text-yellow-100 font-semibold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"
-                >
-                  Get Started
-                </Button>
+                  <div className="border-t border-yellow-700 pt-6 mb-8">
+                    <div className="space-y-4">
+                      {goldFeatures.map((feature, index) => (
+                        <div key={index} className="flex items-center space-x-3">
+                          <TicketCheck className="w-5 h-5 text-block-900 flex-shrink-0" />
+                          <span className="text-yellow-900">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={() => handleGetStarted('Gold')}
+                    className="w-full bg-yellow-800 hover:bg-yellow-900 text-yellow-100 font-semibold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"
+                  >
+                    Get Started
+                  </Button>
+                </div>
               </div>
             </div>
 
