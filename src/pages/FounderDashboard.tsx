@@ -16,6 +16,7 @@ import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
+import { FloatingDashboardPopup } from '@/components/dashboard/FloatingDashboardPopup';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
@@ -74,6 +75,7 @@ const FounderDashboard: React.FC = () => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [showFloatingPopup, setShowFloatingPopup] = useState(false);
 
   const fetchPitchdeckSlides = async () => {
     if (!user) return;
@@ -196,6 +198,33 @@ const FounderDashboard: React.FC = () => {
     setActiveFilters(filters);
   };
 
+  // Popup handlers
+  const handleShowPopup = () => {
+    setShowFloatingPopup(true);
+  };
+
+  const handleClosePopup = () => {
+    setShowFloatingPopup(false);
+  };
+
+  const handleConnect = () => {
+    console.log("Connecting with founder...");
+    // Add connection logic here
+    setShowFloatingPopup(false);
+  };
+
+  const handleLike = () => {
+    console.log("Liked the venture!");
+  };
+
+  const handleShare = () => {
+    console.log("Sharing venture...");
+  };
+
+  const handleBookmark = () => {
+    console.log("Bookmarked venture!");
+  };
+
   const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
@@ -298,6 +327,22 @@ const FounderDashboard: React.FC = () => {
                 <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
               </div>
               <p className="text-xs text-gray-600">Honest reflections</p>
+            </CardContent>
+          </Card>
+
+          {/* Demo Popup Button */}
+          <Card 
+            className="bg-gradient-to-br from-blue-500 to-purple-600 border-0 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={handleShowPopup}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 bg-white/20 rounded-xl group-hover:bg-white/30 transition-colors">
+                  <Heart className="h-5 w-5 text-white" />
+                </div>
+                <h3 className="font-semibold text-white text-sm">Featured Venture</h3>
+              </div>
+              <p className="text-xs text-white/80">Discover amazing startup</p>
             </CardContent>
           </Card>
 
@@ -417,6 +462,16 @@ const FounderDashboard: React.FC = () => {
         open={confessionModalOpen}
         onOpenChange={setConfessionModalOpen}
         onConfessionSubmitted={handleConfessionSubmitted}
+      />
+
+      {/* Floating Dashboard Popup - Independent of cards */}
+      <FloatingDashboardPopup
+        isOpen={showFloatingPopup}
+        onClose={handleClosePopup}
+        onConnect={handleConnect}
+        onLike={handleLike}
+        onShare={handleShare}
+        onBookmark={handleBookmark}
       />
     </FounderLayout>
   );
