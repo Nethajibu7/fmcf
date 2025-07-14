@@ -143,7 +143,7 @@ const Subscription: React.FC = () => {
                 <div className="grid gap-4">
                   {currentPlanFeatures.map((feature, index) => (
                     <div key={index} className="flex items-center space-x-3">
-                      <TicketCheck className="w-5 h-5 text-green-500" />
+                      <TicketCheck className="w-5 h-5 text-block-900" />
                       <span className="text-gray-700">{feature}</span>
                     </div>
                   ))}
@@ -180,7 +180,7 @@ const Subscription: React.FC = () => {
                   <div className="space-y-4">
                     {silverFeatures.map((feature, index) => (
                       <div key={index} className="flex items-center space-x-3">
-                        <TicketCheck className="w-5 h-5 text-green-400 flex-shrink-0" />
+                        <TicketCheck className="w-5 h-5 text-white-900 flex-shrink-0" />
                         <span className="text-gray-200">{feature}</span>
                       </div>
                     ))}
@@ -226,7 +226,7 @@ const Subscription: React.FC = () => {
                   <div className="space-y-4">
                     {goldFeatures.map((feature, index) => (
                       <div key={index} className="flex items-center space-x-3">
-                        <TicketCheck className="w-5 h-5 text-yellow-900 flex-shrink-0" />
+                        <TicketCheck className="w-5 h-5 text-block-900 flex-shrink-0" />
                         <span className="text-yellow-900">{feature}</span>
                       </div>
                     ))}
