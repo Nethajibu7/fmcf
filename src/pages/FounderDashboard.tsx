@@ -9,6 +9,7 @@ import { NotificationCard } from '@/components/dashboard/NotificationCard';
 import { MessageCard } from '@/components/dashboard/MessageCard';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { PitchdeckVentureCard } from '@/components/dashboard/PitchdeckVentureCard';
+import { VentureCarousel } from '@/components/dashboard/VentureCarousel';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConfessionModal } from '@/components/dashboard/ConfessionModal';
 import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
@@ -326,23 +327,19 @@ const FounderDashboard: React.FC = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Your Network's Ventures ({pitchdeckSlides.length})
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {pitchdeckSlides.map((slide, index) => (
-                <div key={slide.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                  <PitchdeckVentureCard
-                    id={slide.id}
-                    ventureName={slide.venture_name}
-                    logoUrl={slide.logo_url}
-                    category={slide.category}
-                    description={slide.description}
-                    marketShare={slide.market_share}
-                    stage={slide.stage}
-                    ask={slide.ask}
-                    backgroundColor={slide.background_color}
-                    createdAt={slide.created_at}
-                  />
-                </div>
-              ))}
+            
+            {/* Venture Cards Carousel Container */}
+            <div className="relative">
+              {/* Cards Container with Sliding Animation */}
+              <div 
+                className="overflow-hidden rounded-2xl"
+                style={{ height: 'auto' }}
+              >
+                <VentureCarousel 
+                  slides={pitchdeckSlides}
+                  itemsPerSlide={3}
+                />
+              </div>
             </div>
           </div>
         )}
