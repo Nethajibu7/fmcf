@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -8,6 +8,7 @@ import {
   Briefcase,
   Proportions,
 } from 'lucide-react';
+import { VentureCardPopup } from './VentureCardPopup';
 
 interface PitchdeckVentureCardProps {
   id: string;
@@ -23,6 +24,7 @@ interface PitchdeckVentureCardProps {
 }
 
 export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
+  id,
   ventureName,
   logoUrl,
   category,
@@ -31,12 +33,30 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   stage,
   ask,
   backgroundColor,
+  createdAt,
 }) => {
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  const handleCardClick = () => {
+    setIsPopupOpen(true);
+  };
+
+  const handleClosePopup = () => {
+    setIsPopupOpen(false);
+  };
+
+  const handleConnect = () => {
+    console.log('Connect clicked for venture:', ventureName);
+    // Add your connect logic here
+  };
+
   return (
-    <Card
-      className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-3xl overflow-hidden group cursor-pointer max-w-sm"
-      style={{ backgroundColor }}
-    >
+    <>
+      <Card
+        className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-3xl overflow-hidden group cursor-pointer max-w-sm"
+        style={{ backgroundColor }}
+        onClick={handleCardClick}
+      >
       <CardContent className="p-3">
         {/* Image Section */}
         <div className="w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px]">
@@ -122,5 +142,22 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         </div>
       </CardContent>
     </Card>
+
+    <VentureCardPopup
+      id={id}
+      ventureName={ventureName}
+      logoUrl={logoUrl}
+      category={category}
+      description={description}
+      marketShare={marketShare}
+      stage={stage}
+      ask={ask}
+      backgroundColor={backgroundColor}
+      createdAt={createdAt}
+      isOpen={isPopupOpen}
+      onClose={handleClosePopup}
+      onConnect={handleConnect}
+    />
+  </>
   );
 };
