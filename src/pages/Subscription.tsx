@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Check } from 'lucide-react';
+import { TicketCheck } from 'lucide-react';
 import { SubscriptionModal } from '@/components/subscription/SubscriptionModal';
 
 const Subscription: React.FC = () => {
@@ -226,7 +226,7 @@ const Subscription: React.FC = () => {
                   <div className="space-y-4">
                     {goldFeatures.map((feature, index) => (
                       <div key={index} className="flex items-center space-x-3">
-                        <Check className="w-5 h-5 text-yellow-900 flex-shrink-0" />
+                        <TicketCheck className="w-5 h-5 text-yellow-900 flex-shrink-0" />
                         <span className="text-yellow-900">{feature}</span>
                       </div>
                     ))}
