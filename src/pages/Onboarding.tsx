@@ -133,20 +133,23 @@ const Onboarding: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Update the user's profile in Supabase profiles table
-      const { error: profileError } = await supabase
-        .from('profiles')
+      // Save initial onboarding data (will be completed later with role and questionnaire)
+      const { error: onboardingError } = await supabase
+        .from('onboarding_data')
         .upsert({
-          id: user.id,
+          user_id: user.id,
           full_name: formData.fullName.trim(),
           email: formData.email,
+          phone_number: formData.phoneNumber,
+          country_code: formData.countryCode,
+          updated_at: new Date().toISOString()
         });
 
-      if (profileError) {
-        console.error('Error updating profile:', profileError);
+      if (onboardingError) {
+        console.error('Error saving onboarding data:', onboardingError);
         toast({
-          title: "Profile Update Error",
-          description: "There was an issue updating your profile. Please try again.",
+          title: "Onboarding Save Error",
+          description: "There was an issue saving your information. Please try again.",
           variant: "destructive",
         });
         return;

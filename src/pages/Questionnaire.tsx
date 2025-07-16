@@ -217,15 +217,20 @@ const Questionnaire: React.FC = () => {
     try {
       if (!user) throw new Error('No user found');
 
-      const { error } = await supabase
+      // First, save or update the complete onboarding data including role
+      const { error: onboardingError } = await supabase
         .from('onboarding_data')
-        .update({
+        .upsert({
+          user_id: user.id,
+          full_name: onboardingData?.fullName || '',
+          email: onboardingData?.email || user.email || '',
+          phone_number: onboardingData?.phoneNumber || '',
+          role: selectedRole,
           questionnaire_answers: answers,
           updated_at: new Date().toISOString()
-        })
-        .eq('user_id', user.id);
+        });
 
-      if (error) throw error;
+      if (onboardingError) throw onboardingError;
 
       // Show success animation
       setShowSuccess(true);

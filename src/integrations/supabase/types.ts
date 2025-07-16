@@ -173,6 +173,7 @@ export type Database = {
       }
       onboarding_data: {
         Row: {
+          country_code: string | null
           created_at: string
           email: string
           full_name: string
@@ -184,6 +185,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          country_code?: string | null
           created_at?: string
           email: string
           full_name: string
@@ -195,6 +197,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          country_code?: string | null
           created_at?: string
           email?: string
           full_name?: string
