@@ -216,81 +216,112 @@ const ProfileSettings: React.FC = () => {
     <FounderLayout>
       {/* Background Image Header */}
       <div 
-        className="w-full h-48 bg-cover bg-center relative"
+        className="w-full h-64 bg-cover bg-center relative"
         style={{ 
-          backgroundImage: 'url(/lovable-uploads/f87358d0-963f-4996-b807-49d84a3a1f91.png)',
+          backgroundImage: 'url(/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary/5"></div>
+        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div className="absolute bottom-6 left-6 text-white">
+          <h1 className="text-3xl font-bold">Profile Settings</h1>
+          <p className="text-lg opacity-90">Manage your profile information</p>
+        </div>
       </div>
 
       {/* Content Container */}
-      <div className="max-w-4xl mx-auto px-6 -mt-12 relative z-10">
-        
-        {/* Main Profile Card */}
-        <Card className="mb-6 shadow-lg border border-border bg-card">
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center space-x-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/founder/dashboard')}
+              className="flex items-center space-x-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back</span>
+            </Button>
+            <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
+          </div>
+          
+          {!isEditing ? (
+            <Button onClick={() => setIsEditing(true)} className="flex items-center space-x-2">
+              <Edit className="w-4 h-4" />
+              <span>Edit Profile</span>
+            </Button>
+          ) : (
+            <div className="flex items-center space-x-2">
+              <Button onClick={handleSave} disabled={saving} className="flex items-center space-x-2">
+                <Save className="w-4 h-4" />
+                <span>{saving ? 'Saving...' : 'Save Changes'}</span>
+              </Button>
+              <Button variant="outline" onClick={handleCancel} className="flex items-center space-x-2">
+                <X className="w-4 h-4" />
+                <span>Cancel</span>
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {/* Profile Header Card */}
+        <Card className="mb-6 border-0 shadow-sm bg-white">
           <CardContent className="p-8">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex items-center space-x-4">
-                <ProfileImageUpload
-                  currentAvatarUrl={profileData.avatar_url}
-                  fullName={profileData.full_name}
-                  onUploadSuccess={handleImageUploadSuccess}
-                />
-                <div>
-                  <div className="text-sm text-primary font-medium mb-1">My Profile</div>
+            <div className="flex items-start space-x-8">
+              <ProfileImageUpload
+                currentAvatarUrl={profileData.avatar_url}
+                fullName={profileData.full_name}
+                onUploadSuccess={handleImageUploadSuccess}
+              />
+              <div className="flex-1 space-y-6">
+                <div className="relative">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <label className="block text-sm font-medium text-gray-700">Full Name</label>
+                    {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
+                  </div>
                   {isEditing ? (
                     <Input
+                      id="input-field-220"
                       value={profileData.full_name}
                       onChange={(e) => setProfileData(prev => ({ ...prev, full_name: e.target.value }))}
-                      className="text-2xl font-bold bg-transparent border-0 p-0 h-auto"
+                      className="text-2xl font-bold border-2 border-blue-200 focus:border-blue-500"
                     />
                   ) : (
-                    <h1 className="text-2xl font-bold text-foreground">{profileData.full_name || 'Your Name'}</h1>
+                    <h2 className="text-2xl font-bold text-gray-900">{profileData.full_name || 'Your Name'}</h2>
                   )}
+                </div>
+                
+                <div className="relative">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <label className="block text-sm font-medium text-gray-700">Professional Tagline</label>
+                    {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
+                  </div>
                   {isEditing ? (
                     <Input
                       value={profileData.tagline}
                       onChange={(e) => setProfileData(prev => ({ ...prev, tagline: e.target.value }))}
                       placeholder="Your professional tagline"
-                      className="text-muted-foreground bg-transparent border-0 p-0 h-auto mt-1"
+                      className="border-2 border-blue-200 focus:border-blue-500"
                     />
                   ) : (
-                    <p className="text-muted-foreground">{profileData.tagline || 'Your professional tagline'}</p>
+                    <p className="text-gray-600">{profileData.tagline}</p>
                   )}
                 </div>
               </div>
-              
-              {!isEditing ? (
-                <Button onClick={() => setIsEditing(true)} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                  <Edit className="w-4 h-4 mr-2" />
-                  Edit Profile
-                </Button>
-              ) : (
-                <div className="flex items-center space-x-2">
-                  <Button onClick={handleSave} disabled={saving} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    <Save className="w-4 h-4 mr-2" />
-                    {saving ? 'Saving...' : 'Save Changes'}
-                  </Button>
-                  <Button variant="outline" onClick={handleCancel}>
-                    <X className="w-4 h-4 mr-2" />
-                    Cancel
-                  </Button>
-                </div>
-              )}
             </div>
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Looking For */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Search className="w-4 h-4 text-primary" />
-                <span>Looking for</span>
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Search className="w-5 h-5 text-blue-600" />
+                <span>Looking For</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -298,40 +329,39 @@ const ProfileSettings: React.FC = () => {
                 <Textarea
                   value={profileData.looking_for}
                   onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
-                  placeholder="Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience."
-                  className="min-h-[80px] text-sm resize-none"
+                  placeholder="Describe what you're looking for..."
+                  className="min-h-[100px] border-2 border-blue-200 focus:border-blue-500"
                 />
               ) : (
-                <p className="text-sm text-foreground leading-relaxed">
-                  {profileData.looking_for || 'Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience.'}
-                </p>
+                <p className="text-gray-700">{profileData.looking_for || 'No information provided'}</p>
               )}
             </CardContent>
           </Card>
 
           {/* Current Venture Status */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Globe className="w-4 h-4 text-primary" />
-                <span>Current venture status</span>
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Globe className="w-5 h-5 text-green-600" />
+                <span>Current Venture Status</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    {profileData.venture_status.map((status, index) => (
-                      <Badge 
-                        key={index} 
-                        variant="secondary" 
-                        className="cursor-pointer hover:bg-destructive/10"
-                        onClick={() => removeListItem('venture_status', index)}
-                      >
-                        {status} ×
-                      </Badge>
-                    ))}
-                  </div>
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  {profileData.venture_status.map((status, index) => (
+                    <Badge 
+                      key={index} 
+                      variant="secondary" 
+                      className={`cursor-pointer ${isEditing ? 'hover:bg-red-100' : ''}`}
+                      onClick={() => isEditing && removeListItem('venture_status', index)}
+                    >
+                      {status} {isEditing && '×'}
+                    </Badge>
+                  ))}
+                </div>
+                {isEditing && (
                   <Input
                     placeholder="Add location/status..."
                     onKeyPress={(e) => {
@@ -340,42 +370,42 @@ const ProfileSettings: React.FC = () => {
                         e.currentTarget.value = '';
                       }
                     }}
+                    className="border-2 border-blue-200 focus:border-blue-500"
                   />
-                </div>
-              ) : (
-                <p className="text-sm text-foreground leading-relaxed">
-                  {profileData.venture_status.join(', ') || 'North America, Europe'}
-                </p>
-              )}
+                )}
+              </div>
             </CardContent>
           </Card>
 
           {/* What I Look For */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Eye className="w-4 h-4 text-primary" />
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Eye className="w-5 h-5 text-purple-600" />
                 <span>What I Look For</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <ul className="space-y-2">
-                    {profileData.what_i_look_for.map((item, index) => (
-                      <li key={index} className="flex items-center justify-between text-sm">
-                        <span>• {item}</span>
+              <div className="space-y-3">
+                <ul className="space-y-2">
+                  {profileData.what_i_look_for.map((item, index) => (
+                    <li key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span className="text-sm">• {item}</span>
+                      {isEditing && (
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => removeListItem('what_i_look_for', index)}
-                          className="text-destructive hover:text-destructive/80 h-auto p-1"
+                          className="text-red-500 hover:text-red-700"
                         >
                           ×
                         </Button>
-                      </li>
-                    ))}
-                  </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                {isEditing && (
                   <Input
                     placeholder="Add what you look for..."
                     onKeyPress={(e) => {
@@ -384,50 +414,42 @@ const ProfileSettings: React.FC = () => {
                         e.currentTarget.value = '';
                       }
                     }}
+                    className="border-2 border-blue-200 focus:border-blue-500"
                   />
-                </div>
-              ) : (
-                <ul className="space-y-1 text-sm text-foreground">
-                  {profileData.what_i_look_for.length > 0 ? profileData.what_i_look_for.map((item, index) => (
-                    <li key={index}>• {item}</li>
-                  )) : (
-                    <>
-                      <li>• Strong technical co-founder(s) with domain expertise</li>
-                      <li>• Early customer traction or a compelling MVP</li>
-                      <li>• Clear path to $100M+ market opportunity</li>
-                    </>
-                  )}
-                </ul>
-              )}
+                )}
+              </div>
             </CardContent>
           </Card>
 
           {/* Value I Add */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Plus className="w-4 h-4 text-primary" />
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Plus className="w-5 h-5 text-orange-600" />
                 <span>Value I Add</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <ul className="space-y-2">
-                    {profileData.value_i_add.map((item, index) => (
-                      <li key={index} className="flex items-center justify-between text-sm">
-                        <span>• {item}</span>
+              <div className="space-y-3">
+                <ul className="space-y-2">
+                  {profileData.value_i_add.map((item, index) => (
+                    <li key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span className="text-sm">• {item}</span>
+                      {isEditing && (
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => removeListItem('value_i_add', index)}
-                          className="text-destructive hover:text-destructive/80 h-auto p-1"
+                          className="text-red-500 hover:text-red-700"
                         >
                           ×
                         </Button>
-                      </li>
-                    ))}
-                  </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                {isEditing && (
                   <Input
                     placeholder="Add value you provide..."
                     onKeyPress={(e) => {
@@ -436,109 +458,95 @@ const ProfileSettings: React.FC = () => {
                         e.currentTarget.value = '';
                       }
                     }}
+                    className="border-2 border-blue-200 focus:border-blue-500"
                   />
-                </div>
-              ) : (
-                <div className="text-sm text-foreground leading-relaxed">
-                  {profileData.value_i_add.length > 0 ? (
-                    <ul className="space-y-1">
-                      {profileData.value_i_add.map((item, index) => (
-                        <li key={index}>• {item}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>10+ years scaling go-to-market at early-stage startups. Deep network in fintech and enterprise SaaS operators. Access to early hires through a curated talent bench</p>
-                  )}
-                </div>
-              )}
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Bottom section with remaining cards */}
-        <div className="mt-4 space-y-4">
+        {/* Full-width cards */}
+        <div className="mt-6 space-y-6">
           {/* Portfolio Highlights */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Star className="w-4 h-4 text-primary" />
+          <Card className="border-0 shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Star className="w-5 h-5 text-yellow-600" />
                 <span>Portfolio Highlights</span>
+                {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <div className="space-y-2">
-                    {profileData.portfolio_highlights.map((item, index) => (
-                      <div key={index} className="flex items-center justify-between text-sm">
-                        <span>• {item.title} – {item.subtitle}</span>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setProfileData(prev => ({
-                            ...prev,
-                            portfolio_highlights: prev.portfolio_highlights.filter((_, i) => i !== index)
-                          }))}
-                          className="text-destructive hover:text-destructive/80 h-auto p-1"
-                        >
-                          ×
-                        </Button>
+              <div className="space-y-4">
+                <div className="grid gap-4">
+                  {profileData.portfolio_highlights.map((item, index) => (
+                    <div key={index} className="p-4 bg-gray-50 rounded-lg">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h4 className="font-semibold text-gray-900">{item.title}</h4>
+                          <p className="text-sm text-gray-600">{item.subtitle}</p>
+                        </div>
+                        {isEditing && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setProfileData(prev => ({
+                              ...prev,
+                              portfolio_highlights: prev.portfolio_highlights.filter((_, i) => i !== index)
+                            }))}
+                            className="text-red-500 hover:text-red-700"
+                          >
+                            ×
+                          </Button>
+                        )}
                       </div>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    <Input
-                      placeholder="Company/Project name"
-                      id="portfolio-title"
-                      className="text-sm"
-                    />
-                    <Input
-                      placeholder="Description"
-                      id="portfolio-subtitle"
-                      className="text-sm"
-                    />
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      const title = (document.getElementById('portfolio-title') as HTMLInputElement)?.value;
-                      const subtitle = (document.getElementById('portfolio-subtitle') as HTMLInputElement)?.value;
-                      if (title) {
-                        addPortfolioItem(title, subtitle);
-                        (document.getElementById('portfolio-title') as HTMLInputElement).value = '';
-                        (document.getElementById('portfolio-subtitle') as HTMLInputElement).value = '';
-                      }
-                    }}
-                  >
-                    Add Portfolio Item
-                  </Button>
+                    </div>
+                  ))}
                 </div>
-              ) : (
-                <ul className="space-y-1 text-sm text-foreground">
-                  {profileData.portfolio_highlights.length > 0 ? profileData.portfolio_highlights.map((item, index) => (
-                    <li key={index}>• {item.title} – {item.subtitle}</li>
-                  )) : (
-                    <>
-                      <li>• Synthex AI – AI-powered document automation (Acquired by Dropbox)</li>
-                      <li>• RelayPay – Real-time B2B payments platform</li>
-                      <li>• TaskMint – Enterprise productivity SaaS (YC W22)</li>
-                      <li>• ForgeFleet – Smart logistics and fleet management</li>
-                    </>
-                  )}
-                </ul>
-              )}
+                {isEditing && (
+                  <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Input
+                        placeholder="Company/Project name"
+                        id="portfolio-title"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                      <Input
+                        placeholder="Description"
+                        id="portfolio-subtitle"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const title = (document.getElementById('portfolio-title') as HTMLInputElement)?.value;
+                        const subtitle = (document.getElementById('portfolio-subtitle') as HTMLInputElement)?.value;
+                        if (title) {
+                          addPortfolioItem(title, subtitle);
+                          (document.getElementById('portfolio-title') as HTMLInputElement).value = '';
+                          (document.getElementById('portfolio-subtitle') as HTMLInputElement).value = '';
+                        }
+                      }}
+                      className="w-full"
+                    >
+                      Add Portfolio Item
+                    </Button>
+                  </>
+                )}
+              </div>
             </CardContent>
           </Card>
 
           {/* Bottom row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Equity Expectations */}
-            <Card className="bg-card border border-border rounded-lg shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                  <span>💎</span>
+            <Card className="border-0 shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center space-x-2 text-lg">
                   <span>Equity Expectations</span>
+                  {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -546,47 +554,53 @@ const ProfileSettings: React.FC = () => {
                   <Input
                     value={profileData.equity_expectations}
                     onChange={(e) => setProfileData(prev => ({ ...prev, equity_expectations: e.target.value }))}
-                    placeholder="Open, based on stage and responsibilities"
-                    className="text-sm"
+                    placeholder="e.g., Open, based on stage and responsibilities"
+                    className="border-2 border-blue-200 focus:border-blue-500"
                   />
                 ) : (
-                  <p className="text-sm text-foreground leading-relaxed">
-                    {profileData.equity_expectations || 'Open, based on stage and responsibilities'}
-                  </p>
+                  <p className="text-gray-700">{profileData.equity_expectations || 'No information provided'}</p>
                 )}
               </CardContent>
             </Card>
 
             {/* Location Flexibility */}
-            <Card className="bg-card border border-border rounded-lg shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                  <MapPin className="w-4 h-4 text-primary" />
+            <Card className="border-0 shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center space-x-2 text-lg">
+                  <MapPin className="w-5 h-5 text-red-600" />
                   <span>Location Flexibility</span>
+                  {isEditing && <PenTool className="w-3 h-3 text-blue-500" />}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {isEditing ? (
-                  <div className="space-y-3">
-                    <Input
-                      value={profileData.location_city}
-                      onChange={(e) => setProfileData(prev => ({ ...prev, location_city: e.target.value }))}
-                      placeholder="Based in: Austin, TX"
-                      className="text-sm"
-                    />
-                    <Input
-                      value={profileData.remote_preference}
-                      onChange={(e) => setProfileData(prev => ({ ...prev, remote_preference: e.target.value }))}
-                      placeholder="Remote Work: Open to remote or hybrid teams"
-                      className="text-sm"
-                    />
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Based in</label>
+                    {isEditing ? (
+                      <Input
+                        value={profileData.location_city}
+                        onChange={(e) => setProfileData(prev => ({ ...prev, location_city: e.target.value }))}
+                        placeholder="e.g., Austin, TX"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                    ) : (
+                      <p className="text-gray-700">{profileData.location_city || 'Not specified'}</p>
+                    )}
                   </div>
-                ) : (
-                  <div className="text-sm text-foreground space-y-1">
-                    <p><strong>Based in:</strong> {profileData.location_city || 'Austin, TX'}</p>
-                    <p><strong>Remote Work:</strong> {profileData.remote_preference || 'Open to remote or hybrid teams'}</p>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Remote Work</label>
+                    {isEditing ? (
+                      <Input
+                        value={profileData.remote_preference}
+                        onChange={(e) => setProfileData(prev => ({ ...prev, remote_preference: e.target.value }))}
+                        placeholder="e.g., Open to remote or hybrid teams"
+                        className="border-2 border-blue-200 focus:border-blue-500"
+                      />
+                    ) : (
+                      <p className="text-gray-700">{profileData.remote_preference || 'Not specified'}</p>
+                    )}
                   </div>
-                )}
+                </div>
               </CardContent>
             </Card>
           </div>
