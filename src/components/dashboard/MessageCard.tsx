@@ -52,6 +52,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [newComment, setNewComment] = useState<{ [key: string]: string }>({});
   const [likes, setLikes] = useState<{ [key: string]: Like[] }>({});
   const [likeAnimation, setLikeAnimation] = useState<{ [key: string]: boolean }>({});
+  const [connections, setConnections] = useState<string[]>([]);
 
   const sendHeartfeltNotification = async (
     recipientId: string, 
@@ -195,6 +196,31 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       });
 
       setComments(commentsMap);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  const fetchConnections = async () => {
+    if (!user) return;
+    
+    try {
+      const { data, error } = await supabase
+        .from('connections')
+        .select('requester_id, recipient_id, status')
+        .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
+        .eq('status', 'accepted');
+
+      if (error) {
+        console.error('Error fetching connections:', error);
+        return;
+      }
+
+      const connectedUserIds = data?.map(connection => 
+        connection.requester_id === user.id ? connection.recipient_id : connection.requester_id
+      ) || [];
+      
+      setConnections(connectedUserIds);
     } catch (error) {
       console.error('Error:', error);
     }
@@ -405,8 +431,9 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   };
 
   useEffect(() => {
+    fetchConnections();
     fetchConfessions();
-  }, [refreshTrigger]);
+  }, [refreshTrigger, user]);
 
   const toggleExpand = (id: string) => {
     setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -534,13 +561,16 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       <span>Comment ({confessionComments.length})</span>
                     </button>
 
-                    <button 
-                      onClick={() => handleConnect(confession.user_id)}
-                      className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 border border-[#3467F1] rounded-full hover:bg-blue-100 transition-all duration-200 hover:scale-105"
-                    >
-                      <Handshake className="h-4 w-4" />
-                      <span>Connect</span>
-                    </button>
+                    {/* Only show connect button if user is not already connected and it's not their own post */}
+                    {confession.user_id !== user?.id && !connections.includes(confession.user_id) && (
+                      <button 
+                        onClick={() => handleConnect(confession.user_id)}
+                        className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 border border-[#3467F1] rounded-full hover:bg-blue-100 transition-all duration-200 hover:scale-105"
+                      >
+                        <Handshake className="h-4 w-4" />
+                        <span>Connect</span>
+                      </button>
+                    )}
 
                     <button className="flex items-center space-x-2 px-5 py-2 bg-[rgba(0,199,190,0.1)] border border-[rgba(0, 199, 190, 1)] text-block-600 rounded-full hover:bg-yellow-100 transition-all duration-300 hover:scale-105 shadow-sm">
                     <Lightbulb className="h-4 w-4" />
