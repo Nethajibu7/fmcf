@@ -217,8 +217,7 @@ const ProfileSettings: React.FC = () => {
       <div
         className="mx-auto px-6 relative z-10"
         style={{
-          maxWidth: '75rem',
-          marginTop: '4rem',
+          maxWidth: '100%',
           backgroundImage: 'url(/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png)',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
