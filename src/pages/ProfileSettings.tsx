@@ -221,14 +221,14 @@ const ProfileSettings: React.FC = () => {
           backgroundImage: 'url(/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png)',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'center',
+          backgroundPosition: 'centre',
           borderRadius: '1rem',
           padding: '2rem'
         }}
       >
         
         {/* Main Profile Card */}
-        <Card className="mb-6 shadow-lg border border-border bg-card max-w-[70%]">
+        <Card className="mb-6 shadow-lg border border-border bg-card">
           <CardContent className="p-8">
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-center space-x-4">
@@ -308,6 +308,7 @@ const ProfileSettings: React.FC = () => {
           </Card>
 
           {/* Current Venture Status */}
+          <div className="max-w-[75%] mx-auto">
           <Card className="bg-card border border-border rounded-lg shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center space-x-2 text-base font-semibold">
@@ -590,6 +591,7 @@ const ProfileSettings: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
     </FounderLayout>
   );
 };
