@@ -10,6 +10,8 @@ import {
   Proportions,
 } from 'lucide-react';
 import { VentureCardPopup } from './VentureCardPopup';
+import { useConnectionStatus } from '@/hooks/useConnectionStatus';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface PitchdeckVentureCardProps {
   id: string;
@@ -22,6 +24,7 @@ interface PitchdeckVentureCardProps {
   ask: string;
   backgroundColor: string;
   createdAt: string;
+  userId: string;
 }
 
 export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
@@ -35,8 +38,16 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   ask,
   backgroundColor,
   createdAt,
+  userId,
 }) => {
+  const { user } = useAuth();
+  const { isConnected } = useConnectionStatus(userId);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  // Only show ventures from connected users (not own ventures)
+  if (!user || user.id === userId || (!isConnected && user.id !== userId)) {
+    return null;
+  }
 
   const handleCardClick = () => {
     setIsPopupOpen(true);
@@ -159,6 +170,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         isOpen={isPopupOpen}
         onClose={handleClosePopup}
         onConnect={handleConnect}
+        userId={userId}
       />,
       document.body
     )}

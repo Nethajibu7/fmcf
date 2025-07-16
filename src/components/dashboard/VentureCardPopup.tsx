@@ -1,5 +1,6 @@
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
+import { toast } from '@/hooks/use-toast';
 import {
   Building2,
   BarChart,
@@ -9,6 +10,9 @@ import {
   X,
   Link,
 } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { useConnectionStatus } from '@/hooks/useConnectionStatus';
+import { supabase } from '@/integrations/supabase/client';
 
 interface VentureCardPopupProps {
   id: string;
@@ -24,6 +28,7 @@ interface VentureCardPopupProps {
   isOpen: boolean;
   onClose: () => void;
   onConnect: () => void;
+  userId: string;
 }
 
 export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
@@ -37,7 +42,48 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   isOpen,
   onClose,
   onConnect,
+  userId,
 }) => {
+  const { user } = useAuth();
+  const { isConnected } = useConnectionStatus(userId);
+
+  const handleConnect = async () => {
+    if (!user || !userId) return;
+
+    try {
+      const { error } = await supabase
+        .from('connections')
+        .insert({
+          requester_id: user.id,
+          recipient_id: userId,
+          status: 'pending'
+        });
+
+      if (error) {
+        console.error('Error creating connection:', error);
+        toast({
+          title: "Connection Error",
+          description: "Failed to send connection request. Please try again.",
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Connection Request Sent!",
+          description: "Your connection request has been sent successfully.",
+        });
+        onConnect();
+        onClose();
+      }
+    } catch (error) {
+      console.error('Error creating connection:', error);
+      toast({
+        title: "Connection Error", 
+        description: "Failed to send connection request. Please try again.",
+        variant: "destructive"
+      });
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -121,12 +167,14 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <X className="h-5 w-5" />
               </button>
               
-              <button
-                onClick={onConnect}
-                className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
-              >
-                <Link className="h-5 w-5" />
-              </button>
+              {!isConnected && (
+                <button
+                  onClick={handleConnect}
+                  className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
+                >
+                  <Link className="h-5 w-5" />
+                </button>
+              )}
             </div>
           </div>
         </div>
