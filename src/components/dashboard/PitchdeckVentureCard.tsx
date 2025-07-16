@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -143,21 +144,24 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
       </CardContent>
     </Card>
 
-    <VentureCardPopup
-      id={id}
-      ventureName={ventureName}
-      logoUrl={logoUrl}
-      category={category}
-      description={description}
-      marketShare={marketShare}
-      stage={stage}
-      ask={ask}
-      backgroundColor={backgroundColor}
-      createdAt={createdAt}
-      isOpen={isPopupOpen}
-      onClose={handleClosePopup}
-      onConnect={handleConnect}
-    />
+    {isPopupOpen && createPortal(
+      <VentureCardPopup
+        id={id}
+        ventureName={ventureName}
+        logoUrl={logoUrl}
+        category={category}
+        description={description}
+        marketShare={marketShare}
+        stage={stage}
+        ask={ask}
+        backgroundColor={backgroundColor}
+        createdAt={createdAt}
+        isOpen={isPopupOpen}
+        onClose={handleClosePopup}
+        onConnect={handleConnect}
+      />,
+      document.body
+    )}
   </>
   );
 };
