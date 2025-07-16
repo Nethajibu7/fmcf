@@ -212,10 +212,9 @@ const ProfileSettings: React.FC = () => {
   }
 
   return (
-
-      {/* Content Container */}
     <FounderLayout>
-        <div
+      {/* Content Container */}
+      <div
         className="mx-auto px-6 relative z-10"
         style={{
           maxWidth: '75rem',
