@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ProfileImageUpload } from '@/components/ProfileImageUpload';
+import { FounderLayout } from '@/layouts/FounderLayout';
 import { 
   Search, 
   Globe, 
@@ -203,14 +204,33 @@ const ProfileSettings: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-      </div>
+      <FounderLayout>
+        <div className="flex items-center justify-center h-96">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        </div>
+      </FounderLayout>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <FounderLayout>
+      {/* Background Image Header */}
+      <div 
+        className="w-full h-64 bg-cover bg-center relative"
+        style={{ 
+          backgroundImage: 'url(/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}
+      >
+        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div className="absolute bottom-6 left-6 text-white">
+          <h1 className="text-3xl font-bold">Profile Settings</h1>
+          <p className="text-lg opacity-90">Manage your profile information</p>
+        </div>
+      </div>
+
+      {/* Content Container */}
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -586,7 +606,7 @@ const ProfileSettings: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </FounderLayout>
   );
 };
 
