@@ -264,10 +264,11 @@ const CoFounderDashboard: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
-                  <LayoutDashboard className="h-6 w-6 text-blue-600" />
+                  <Search className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-1">Browse Venture Opportunities</h3>
+                  <p className="text-sm text-gray-600">Explore exciting ventures to join</p>
                 </div>
               </div>
             </CardContent>
