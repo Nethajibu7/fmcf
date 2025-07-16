@@ -218,12 +218,12 @@ const ProfileSettings: React.FC = () => {
       <div 
         className="w-full h-48 bg-cover bg-center relative"
         style={{ 
-          backgroundImage: 'url(/lovable-uploads/80a308f5-cd99-4cf3-8a01-969255e98e91.png)',
+          backgroundImage: 'url(/lovable-uploads/f87358d0-963f-4996-b807-49d84a3a1f91.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
       >
-        <div className="absolute inset-0 bg-primary/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary/5"></div>
       </div>
 
       {/* Content Container */}
