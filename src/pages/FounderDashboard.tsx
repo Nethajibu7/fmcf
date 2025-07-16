@@ -39,7 +39,6 @@ interface PitchdeckSlide {
   ask: string;
   background_color: string;
   created_at: string;
-  user_id: string;
 }
 
 interface WeatherUpdate {

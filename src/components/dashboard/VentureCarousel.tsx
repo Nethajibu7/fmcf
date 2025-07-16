@@ -12,7 +12,6 @@ interface PitchdeckSlide {
   ask: string;
   background_color: string;
   created_at: string;
-  user_id: string;
 }
 
 interface VentureCarouselProps {
@@ -101,7 +100,6 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                       ask={slide.ask}
                       backgroundColor={slide.background_color}
                       createdAt={slide.created_at}
-                      userId={slide.user_id}
                     />
                   </div>
                 ))}
