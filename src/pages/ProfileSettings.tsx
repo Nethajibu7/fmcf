@@ -213,21 +213,21 @@ const ProfileSettings: React.FC = () => {
   }
 
   return (
-    <FounderLayout>
-      {/* Background Image Header */}
-      <div 
-        className="w-full h-48 bg-cover bg-center relative"
-        style={{ 
-          backgroundImage: 'url(/lovable-uploads/f87358d0-963f-4996-b807-49d84a3a1f91.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary/5"></div>
-      </div>
 
       {/* Content Container */}
-      <div className="max-w-4xl mx-auto px-6 -mt-12 relative z-10">
+        <div
+        className="mx-auto px-6 relative z-10"
+        style={{
+          maxWidth: '75rem',
+          marginTop: '4rem',
+          backgroundImage: 'url(/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png)',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center',
+          borderRadius: '1rem',
+          padding: '2rem'
+        }}
+      >
         
         {/* Main Profile Card */}
         <Card className="mb-6 shadow-lg border border-border bg-card">
