@@ -238,11 +238,11 @@ const ProfileSettings: React.FC = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate('/dashboard')}
+              onClick={() => navigate('/founder/dashboard')}
               className="flex items-center space-x-2"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Dashboard</span>
+              <span>Back</span>
             </Button>
             <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
           </div>
