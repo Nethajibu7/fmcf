@@ -45,110 +45,118 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-lg z-50 flex items-center justify-center p-4 animate-fade-in">
-      <div
-        className="bg-gradient-to-br from-blue-500 via-purple-500 to-purple-600 rounded-[24px] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.3)] max-w-sm w-full animate-scale-in transform transition-all duration-500 relative overflow-hidden"
-      >
-        {/* Logo Section - Dark overlay at top */}
-        <div className="bg-black/80 rounded-t-[24px] p-6 flex flex-col items-center justify-center h-32">
-          {logoUrl ? (
-            <img
-              src={logoUrl}
-              alt={`${ventureName} logo`}
-              className="w-16 h-16 object-contain mb-2"
-              onError={(e) => {
-                console.error('Failed to load image:', logoUrl);
-                const target = e.target as HTMLImageElement;
-                target.style.display = 'none';
-                const fallback = target.nextElementSibling as HTMLElement;
-                if (fallback) fallback.style.display = 'flex';
-              }}
-            />
-          ) : null}
-          <div
-            className="w-16 h-16 flex items-center justify-center mb-2"
-            style={{ display: logoUrl ? 'none' : 'flex' }}
-          >
-            <Building2 className="h-12 w-12 text-green-400" />
-          </div>
-          <h1 className="text-white text-xl font-bold">{ventureName}</h1>
-        </div>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
+      <div className="relative w-full max-w-md mx-auto animate-scale-in">
+        {/* Close Button - Top Right */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-black/70 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105"
+        >
+          <X className="h-5 w-5" />
+        </button>
 
-        {/* Content Section */}
-        <div className="p-6 text-white">
-          {/* Company Name and Tagline */}
-          <div className="mb-4">
-            <h2 className="text-lg font-semibold mb-1">{category}</h2>
-            {description && (
-              <p className="text-white/90 text-sm leading-relaxed mb-4">
-                {description}
-              </p>
-            )}
-          </div>
-
-          {/* Metadata Grid */}
-          <div className="grid grid-cols-3 gap-4 mb-4">
-            {/* Category */}
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-1">
-                <Briefcase className="h-4 w-4 text-white/70" />
-              </div>
-              <p className="text-xs text-white/70 mb-1">Category</p>
-              <p className="text-sm font-semibold text-white truncate">{category}</p>
-            </div>
-
-            {/* Market Share */}
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-1">
-                <BarChart className="h-4 w-4 text-white/70" />
-              </div>
-              <p className="text-xs text-white/70 mb-1">Market Share</p>
-              <p className="text-sm font-semibold text-white truncate">{marketShare}</p>
-            </div>
-
-            {/* Stage */}
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-1">
-                <Proportions className="h-4 w-4 text-white/70" />
-              </div>
-              <p className="text-xs text-white/70 mb-1">Stage</p>
-              <p className="text-sm font-semibold text-white truncate">{stage}</p>
-            </div>
-          </div>
-
-          {/* Ask Section */}
-          <div className="mb-8">
-            <div className="flex items-center space-x-2 mb-2">
-              <HandCoins className="h-4 w-4 text-white/80" />
-              <p className="text-xs text-white/70">Ask</p>
-            </div>
-            <p className="text-sm font-medium leading-relaxed">{ask}</p>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex justify-between items-center">
-            {/* Close Button */}
-            <button
-              onClick={onClose}
-              className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105"
+        {/* Main Card */}
+        <div
+          className="rounded-[32px] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.4)] w-full relative overflow-hidden"
+          style={{ backgroundColor }}
+        >
+          {/* Logo Section - Dark overlay at top */}
+          <div className="bg-black/40 backdrop-blur-sm rounded-t-[32px] p-8 flex flex-col items-center justify-center min-h-[200px]">
+            {logoUrl ? (
+              <img
+                src={logoUrl}
+                alt={`${ventureName} logo`}
+                className="w-20 h-20 object-contain mb-4 rounded-2xl"
+                onError={(e) => {
+                  console.error('Failed to load image:', logoUrl);
+                  const target = e.target as HTMLImageElement;
+                  target.style.display = 'none';
+                  const fallback = target.nextElementSibling as HTMLElement;
+                  if (fallback) fallback.style.display = 'flex';
+                }}
+              />
+            ) : null}
+            <div
+              className="w-20 h-20 flex items-center justify-center mb-4 bg-white/10 rounded-2xl"
+              style={{ display: logoUrl ? 'none' : 'flex' }}
             >
-              <X className="h-5 w-5" />
-            </button>
+              <Building2 className="h-12 w-12 text-white/80" />
+            </div>
+            <h1 className="text-white text-2xl font-bold mb-2">{ventureName}</h1>
+            <Badge 
+              className="bg-white/20 text-white border-white/30 text-sm px-3 py-1"
+            >
+              {category}
+            </Badge>
+          </div>
+
+          {/* Content Section */}
+          <div className="p-8 text-white">
+            {/* Description */}
+            {description && (
+              <div className="mb-6">
+                <p className="text-white/90 text-base leading-relaxed">
+                  {description}
+                </p>
+              </div>
+            )}
+
+            {/* Metadata Grid */}
+            <div className="grid grid-cols-3 gap-6 mb-8">
+              {/* Market Share */}
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <BarChart className="h-5 w-5 text-white/70" />
+                </div>
+                <p className="text-xs text-white/70 mb-1">Market Share</p>
+                <p className="text-base font-semibold text-white">{marketShare}</p>
+              </div>
+
+              {/* Stage */}
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <Proportions className="h-5 w-5 text-white/70" />
+                </div>
+                <p className="text-xs text-white/70 mb-1">Stage</p>
+                <p className="text-base font-semibold text-white">{stage}</p>
+              </div>
+
+              {/* Category */}
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <Briefcase className="h-5 w-5 text-white/70" />
+                </div>
+                <p className="text-xs text-white/70 mb-1">Category</p>
+                <p className="text-base font-semibold text-white truncate">{category}</p>
+              </div>
+            </div>
+
+            {/* Ask Section */}
+            <div className="mb-8">
+              <div className="flex items-center space-x-2 mb-3">
+                <HandCoins className="h-5 w-5 text-white/80" />
+                <p className="text-sm text-white/70 font-medium">Ask</p>
+              </div>
+              <p className="text-base font-medium leading-relaxed text-white/95">{ask}</p>
+            </div>
 
             {/* Connect Button */}
-            <button
-              onClick={onConnect}
-              className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 flex items-center space-x-2 text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105"
-            >
-              <div className="flex -space-x-1">
-                <Avatar className="w-6 h-6 border border-white">
-                  <AvatarFallback className="bg-blue-500 text-white text-xs">U</AvatarFallback>
-                </Avatar>
-                <Avatar className="w-6 h-6 border border-white">
-                  <AvatarFallback className="bg-purple-500 text-white text-xs">F</AvatarFallback>
-                </Avatar>
-              </div>
-            </button>
+            <div className="flex justify-center">
+              <button
+                onClick={onConnect}
+                className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-2xl px-8 py-4 flex items-center space-x-3 text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
+              >
+                <div className="flex -space-x-2">
+                  <Avatar className="w-8 h-8 border-2 border-white">
+                    <AvatarFallback className="bg-blue-500 text-white text-sm">U</AvatarFallback>
+                  </Avatar>
+                  <Avatar className="w-8 h-8 border-2 border-white">
+                    <AvatarFallback className="bg-purple-500 text-white text-sm">F</AvatarFallback>
+                  </Avatar>
+                </div>
+                <span className="font-medium">Connect</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
