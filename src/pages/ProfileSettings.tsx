@@ -228,7 +228,7 @@ const ProfileSettings: React.FC = () => {
       >
         
         {/* Main Profile Card */}
-        <Card className="mb-6 shadow-lg border border-border bg-card">
+        <Card className="mb-6 shadow-lg border border-border bg-card max-w-[70%]">
           <CardContent className="p-8">
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-center space-x-4">
