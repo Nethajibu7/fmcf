@@ -66,8 +66,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
     switch (type) {
       case 'hug':
-        title = 'Someone just hugged your post 💞';
-        message = `${senderName} sent you a hug! You've made their day!`;
+        title = 'Someone just hugged your message! 🫂✨';
+        message = `${senderName} just sent a hug to your message!`;
         break;
       case 'comment':
         title = 'New comment on your message 💬';
