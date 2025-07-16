@@ -264,6 +264,7 @@ export type Database = {
           looking_for: string | null
           portfolio_highlights: Json | null
           remote_preference: string | null
+          role: string | null
           tagline: string | null
           updated_at: string | null
           value_i_add: string[] | null
@@ -281,6 +282,7 @@ export type Database = {
           looking_for?: string | null
           portfolio_highlights?: Json | null
           remote_preference?: string | null
+          role?: string | null
           tagline?: string | null
           updated_at?: string | null
           value_i_add?: string[] | null
@@ -298,6 +300,7 @@ export type Database = {
           looking_for?: string | null
           portfolio_highlights?: Json | null
           remote_preference?: string | null
+          role?: string | null
           tagline?: string | null
           updated_at?: string | null
           value_i_add?: string[] | null
