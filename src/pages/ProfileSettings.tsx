@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -215,6 +214,7 @@ const ProfileSettings: React.FC = () => {
   return (
 
       {/* Content Container */}
+    <FounderLayout>
         <div
         className="mx-auto px-6 relative z-10"
         style={{
