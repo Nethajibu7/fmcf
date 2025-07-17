@@ -227,10 +227,10 @@ const Questionnaire: React.FC = () => {
       const tableName = roleTableMap[selectedRole as keyof typeof roleTableMap];
       if (!tableName) throw new Error('Invalid role selected');
 
-      // Prepare role-specific data
+      // Prepare role-specific data with proper validation
       const baseData = {
         user_id: user.id,
-        full_name: onboardingData?.fullName || '',
+        full_name: onboardingData?.fullName || user.user_metadata?.full_name || user.email?.split('@')[0] || '',
         email: onboardingData?.email || user.email || '',
         phone_number: onboardingData?.phoneNumber || '',
         updated_at: new Date().toISOString()
@@ -272,33 +272,80 @@ const Questionnaire: React.FC = () => {
 
       // Insert/upsert into the role-specific table using direct table names
       let roleError;
+      const completeData = { ...baseData, ...roleSpecificData };
+
       if (selectedRole === 'founder') {
-        const { error } = await supabase
+        // Check if user already exists in founders table
+        const { data: existingFounder } = await supabase
           .from('founders')
-          .upsert({
-            ...baseData,
-            ...roleSpecificData
-          });
-        roleError = error;
+          .select('id')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (existingFounder) {
+          // Update existing record
+          const { error } = await supabase
+            .from('founders')
+            .update(roleSpecificData)
+            .eq('user_id', user.id);
+          roleError = error;
+        } else {
+          // Insert new record
+          const { error } = await supabase
+            .from('founders')
+            .insert(completeData);
+          roleError = error;
+        }
       } else if (selectedRole === 'cofounder') {
-        const { error } = await supabase
+        // Check if user already exists in cofounders table
+        const { data: existingCofounder } = await supabase
           .from('cofounders')
-          .upsert({
-            ...baseData,
-            ...roleSpecificData
-          });
-        roleError = error;
+          .select('id')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (existingCofounder) {
+          // Update existing record
+          const { error } = await supabase
+            .from('cofounders')
+            .update(roleSpecificData)
+            .eq('user_id', user.id);
+          roleError = error;
+        } else {
+          // Insert new record
+          const { error } = await supabase
+            .from('cofounders')
+            .insert(completeData);
+          roleError = error;
+        }
       } else if (selectedRole === 'investor') {
-        const { error } = await supabase
+        // Check if user already exists in investors table
+        const { data: existingInvestor } = await supabase
           .from('investors')
-          .upsert({
-            ...baseData,
-            ...roleSpecificData
-          });
-        roleError = error;
+          .select('id')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (existingInvestor) {
+          // Update existing record
+          const { error } = await supabase
+            .from('investors')
+            .update(roleSpecificData)
+            .eq('user_id', user.id);
+          roleError = error;
+        } else {
+          // Insert new record
+          const { error } = await supabase
+            .from('investors')
+            .insert(completeData);
+          roleError = error;
+        }
       }
 
-      if (roleError) throw roleError;
+      if (roleError) {
+        console.error('Role-specific table error:', roleError);
+        throw roleError;
+      }
 
       // Also keep the onboarding_data table for backward compatibility and role tracking
       const { error: onboardingError } = await supabase
