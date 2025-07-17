@@ -195,9 +195,9 @@ const InvestorDashboard: React.FC = () => {
                 <div className="p-2 bg-gray-200 rounded-xl">
                   <CloudSun className="h-5 w-5 text-gray-400" />
                 </div>
-                <h3 className="font-medium text-gray-500 text-sm">Post venture weather update</h3>
+                <h3 className="font-medium text-gray-500 text-sm">Create Portfolio Updates</h3>
               </div>
-              <p className="text-xs text-gray-400">Feature not available</p>
+              <p className="text-xs text-gray-400">Keep your portfolio in check</p>
             </CardContent>
           </Card>
 
@@ -209,9 +209,9 @@ const InvestorDashboard: React.FC = () => {
                 <div className="p-2 bg-green-500 rounded-xl group-hover:bg-green-600 transition-colors">
                   <TrendingUp className="h-5 w-5 text-white" />
                 </div>
-                <h3 className="font-semibold text-gray-900 text-sm">Portfolio Updates</h3>
+                <h3 className="font-semibold text-gray-900 text-sm">Share venture confession</h3>
               </div>
-              <p className="text-xs text-gray-600">Share investment insights</p>
+              <p className="text-xs text-gray-600">Reveal honest venture reflections</p>
             </CardContent>
           </Card>
         </div>
