@@ -8,6 +8,7 @@ import { Search, TrendingUp, MessageSquare, Users, Heart, MessageCircle, Lightbu
 import { MobileInvestorDashboard } from '@/components/investor/MobileInvestorDashboard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { VentureCarousel } from '@/components/dashboard/VentureCarousel';
+import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { formatDistanceToNow } from 'date-fns';
@@ -139,6 +140,7 @@ const InvestorDashboard: React.FC = () => {
   const isMobile = useIsMobile();
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [likedConfessions, setLikedConfessions] = useState<string[]>([]);
+  const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
 
   // Use mobile layout on small screens
   if (isMobile) {
@@ -170,6 +172,7 @@ const InvestorDashboard: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setVentureSearchModalOpen(true)}
           >
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
@@ -408,6 +411,11 @@ const InvestorDashboard: React.FC = () => {
           </div>
         )}
       </div>
+
+      <VentureSearchModal
+        open={ventureSearchModalOpen}
+        onOpenChange={setVentureSearchModalOpen}
+      />
     </FounderLayout>
   );
 };
