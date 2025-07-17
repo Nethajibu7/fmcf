@@ -47,7 +47,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
         <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 rounded-[28px] shadow-[0_20px_40px_-8px_rgba(0,0,0,0.3)] overflow-hidden">
           
           {/* Logo/Image Section */}
-          <div className="bg-black/80 rounded-t-[28px] p-6 flex items-center justify-center min-h-[180px]">
+          <div className="bg-black/80 rounded-t-[28px] p-3 flex items-center justify-center min-h-[180px]">
             {logoUrl ? (
               <img
                 src={logoUrl}
