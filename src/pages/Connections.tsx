@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
-import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { ConnectionsHeader } from '@/components/connections/ConnectionsHeader';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
 import { supabase } from '@/integrations/supabase/client';
@@ -204,7 +204,7 @@ const Connections: React.FC = () => {
       <div className="min-h-screen bg-gray-50 flex">
         <DashboardSidebar />
         <div className="flex-1 flex flex-col">
-          <DashboardHeader userName="Connections" />
+        <ConnectionsHeader searchQuery={searchQuery} onSearchChange={setSearchQuery} />
           <main className="flex-1 p-8 overflow-y-auto">
             <div className="text-center py-16">
               <h3 className="text-lg font-medium text-red-600 mb-2">Error Loading Profiles</h3>
@@ -229,7 +229,7 @@ const Connections: React.FC = () => {
       <div className="min-h-screen bg-gray-50 flex">
         <DashboardSidebar />
         <div className="flex-1 flex flex-col">
-          <DashboardHeader userName="Connections" />
+          <ConnectionsHeader searchQuery={searchQuery} onSearchChange={setSearchQuery} />
           <main className="flex-1 p-8 overflow-y-auto">
             <ConnectionsFilters
               activeFilter={activeFilter}
@@ -260,12 +260,9 @@ const Connections: React.FC = () => {
       <DashboardSidebar />
       
       <div className="flex-1 flex flex-col">
-        <DashboardHeader userName="Max, Network builds net worth" />
+        <ConnectionsHeader searchQuery={searchQuery} onSearchChange={setSearchQuery} />
         
         <main className="flex-1 p-8 overflow-y-auto bg-[#F7F5F6]">
-          <div className="mb-4">
-            <p className="text-gray-600">Connections create opportunities.</p>
-          </div>
 
           <ConnectionsFilters
             activeFilter={activeFilter}
