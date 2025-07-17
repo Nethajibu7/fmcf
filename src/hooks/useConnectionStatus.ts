@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 
-export const useConnectionStatus = (userId: string) => {
+export const useConnectionStatus = (targetUserId: string) => {
+  const { user } = useAuth();
   const [isConnected, setIsConnected] = useState(false);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
 
   useEffect(() => {
     const checkConnectionStatus = async () => {
-      if (!user || !userId || user.id === userId) {
-        setIsConnected(true); // Own ventures are always "connected"
+      if (!user || !targetUserId || user.id === targetUserId) {
+        setIsConnected(user?.id === targetUserId);
         setLoading(false);
         return;
       }
@@ -19,7 +19,7 @@ export const useConnectionStatus = (userId: string) => {
         const { data, error } = await supabase
           .from('connections')
           .select('status')
-          .or(`and(requester_id.eq.${user.id},recipient_id.eq.${userId}),and(requester_id.eq.${userId},recipient_id.eq.${user.id})`)
+          .or(`and(requester_id.eq.${user.id},recipient_id.eq.${targetUserId}),and(requester_id.eq.${targetUserId},recipient_id.eq.${user.id})`)
           .eq('status', 'accepted')
           .maybeSingle();
 
@@ -38,7 +38,7 @@ export const useConnectionStatus = (userId: string) => {
     };
 
     checkConnectionStatus();
-  }, [user, userId]);
+  }, [user, targetUserId]);
 
   return { isConnected, loading };
 };
