@@ -84,22 +84,28 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
 
             {/* Metadata with Icons */}
             <div className="flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <Briefcase className="h-4 w-4 text-white/70" />
-                <span className="text-sm text-white/70">Category</span>
-                <span className="text-sm font-medium text-white">{category}</span>
+              <div className="flex items-start space-x-2">
+                <Briefcase className="h-4 w-4 text-white/70 mt-1" />
+                <div className="flex flex-col">
+                  <span className="text-sm text-white/70">Category</span>
+                  <span className="text-sm font-medium text-white">{category}</span>
+                </div>
               </div>
             
-              <div className="flex items-center space-x-2">
-                <BarChart className="h-4 w-4 text-white/70" />
-                <span className="text-sm text-white/70">Market Share</span>
-                <span className="text-sm font-medium text-white">{marketShare}</span>
+              <div className="flex items-start space-x-2">
+                <BarChart className="h-4 w-4 text-white/70 mt-1" />
+                <div className="flex flex-col">
+                  <span className="text-sm text-white/70">Market Share</span>
+                  <span className="text-sm font-medium text-white">{marketShare}</span>
+                </div>
               </div>
             
-              <div className="flex items-center space-x-2">
-                <Proportions className="h-4 w-4 text-white/70" />
-                <span className="text-sm text-white/70">Stage</span>
-                <span className="text-sm font-medium text-white">{stage}</span>
+              <div className="flex items-start space-x-2">
+                <Proportions className="h-4 w-4 text-white/70 mt-1" />
+                <div className="flex flex-col">
+                  <span className="text-sm text-white/70">Stage</span>
+                  <span className="text-sm font-medium text-white">{stage}</span>
+                </div>
               </div>
             </div>
 
