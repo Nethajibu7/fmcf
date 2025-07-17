@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -232,12 +231,7 @@ export const DashboardSidebar: React.FC = () => {
 
       {/* User Profile Section */}
       <div className="border-t border-gray-200">
-        <UserProfileDropdown
-          displayName={displayName}
-          userRole={userRole}
-          avatarUrl={userProfile?.avatar_url}
-          initials={initials}
-        />
+        <UserProfileDropdown />
       </div>
     </div>
   );
