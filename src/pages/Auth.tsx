@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,11 +19,42 @@ export const Auth: React.FC = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Redirect authenticated users to onboarding
+  // Redirect authenticated users based on their role
   useEffect(() => {
-    if (user) {
-      navigate('/onboarding');
-    }
+    const checkUserAndRedirect = async () => {
+      if (user) {
+        try {
+          // Check if user has completed onboarding
+          const { data: onboardingData } = await supabase
+            .from('onboarding_data')
+            .select('role')
+            .eq('user_id', user.id)
+            .single();
+
+          if (!onboardingData) {
+            // No onboarding data, redirect to onboarding
+            navigate('/onboarding');
+            return;
+          }
+
+          // Get user's role and redirect to appropriate dashboard
+          const { data: userRole } = await supabase
+            .rpc('get_user_role', { user_uuid: user.id });
+
+          if (userRole) {
+            navigate(`/${userRole}/dashboard`);
+          } else {
+            // No role assigned, redirect to role selection
+            navigate('/role-selection');
+          }
+        } catch (error) {
+          console.error('Error checking user role:', error);
+          navigate('/onboarding');
+        }
+      }
+    };
+
+    checkUserAndRedirect();
   }, [user, navigate]);
 
   const handleEmailAuth = async (e: React.FormEvent) => {
