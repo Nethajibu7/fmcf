@@ -1,0 +1,110 @@
+import React, { useState } from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { X, ChevronDown } from 'lucide-react';
+
+interface VentureSearchModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
+  open,
+  onOpenChange,
+}) => {
+  const [formData, setFormData] = useState({
+    category: '',
+    stage: '',
+    location: '',
+    funding: ''
+  });
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleSearch = () => {
+    console.log('Searching with filters:', formData);
+    // Add search logic here
+    onOpenChange(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-md mx-auto bg-white rounded-3xl border-0 shadow-2xl p-0 overflow-hidden">
+        {/* Header */}
+        <div className="relative px-8 pt-8 pb-6">
+          <DialogTitle className="text-2xl font-bold text-gray-900 text-left">
+            Find your venture
+          </DialogTitle>
+          <button
+            onClick={() => onOpenChange(false)}
+            className="absolute top-8 right-8 text-gray-400 hover:text-gray-600 transition-colors"
+          >
+            <X className="h-6 w-6" />
+          </button>
+        </div>
+
+        {/* Form Content */}
+        <div className="px-8 pb-8 space-y-4">
+          {/* Category Field with Dropdown Icon */}
+          <div className="relative">
+            <Select onValueChange={(value) => handleInputChange('category', value)}>
+              <SelectTrigger className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                <SelectValue placeholder="Category" />
+                <ChevronDown className="h-5 w-5 text-gray-400" />
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg">
+                <SelectItem value="technology">Technology</SelectItem>
+                <SelectItem value="healthcare">Healthcare</SelectItem>
+                <SelectItem value="finance">Finance</SelectItem>
+                <SelectItem value="education">Education</SelectItem>
+                <SelectItem value="ecommerce">E-commerce</SelectItem>
+                <SelectItem value="other">Other</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Stage Field */}
+          <Input
+            placeholder="Category"
+            value={formData.stage}
+            onChange={(e) => handleInputChange('stage', e.target.value)}
+            className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          />
+
+          {/* Location Field */}
+          <Input
+            placeholder="Category"
+            value={formData.location}
+            onChange={(e) => handleInputChange('location', e.target.value)}
+            className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          />
+
+          {/* Funding Field */}
+          <Input
+            placeholder="Category"
+            value={formData.funding}
+            onChange={(e) => handleInputChange('funding', e.target.value)}
+            className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          />
+
+          {/* Search Button */}
+          <div className="flex justify-end pt-4">
+            <Button
+              onClick={handleSearch}
+              className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold px-8 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              Search
+            </Button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};

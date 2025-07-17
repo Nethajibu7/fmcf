@@ -17,6 +17,7 @@ import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
+import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
@@ -40,6 +41,7 @@ interface PitchdeckSlide {
   ask: string;
   background_color: string;
   created_at: string;
+  user_id: string;
 }
 
 interface WeatherUpdate {
@@ -76,6 +78,7 @@ const CoFounderDashboard: React.FC = () => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
   
 
   const fetchPitchdeckSlides = async () => {
@@ -260,6 +263,7 @@ const CoFounderDashboard: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setVentureSearchModalOpen(true)}
           >
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
@@ -405,6 +409,11 @@ const CoFounderDashboard: React.FC = () => {
         open={confessionModalOpen}
         onOpenChange={setConfessionModalOpen}
         onConfessionSubmitted={handleConfessionSubmitted}
+      />
+
+      <VentureSearchModal
+        open={ventureSearchModalOpen}
+        onOpenChange={setVentureSearchModalOpen}
       />
 
     </FounderLayout>

@@ -22,6 +22,7 @@ interface PitchdeckVentureCardProps {
   ask: string;
   backgroundColor: string;
   createdAt: string;
+  userId?: string;
 }
 
 export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
@@ -35,6 +36,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   ask,
   backgroundColor,
   createdAt,
+  userId,
 }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
