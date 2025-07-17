@@ -52,7 +52,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
               <img
                 src={logoUrl}
                 alt={`${ventureName} logo`}
-                className="w-16 h-16 object-contain rounded-xl bg-white/10 p-2"
+                className="w-full h-full object-contain rounded-xl bg-white/10 p-2"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';
@@ -62,7 +62,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
               />
             ) : null}
             <div
-              className="w-16 h-16 flex items-center justify-center bg-white/10 rounded-xl"
+              className="w-full h-full flex items-center justify-center bg-white/10 rounded-xl"
               style={{ display: logoUrl ? 'none' : 'flex' }}
             >
               <Building2 className="h-8 w-8 text-white/80" />
