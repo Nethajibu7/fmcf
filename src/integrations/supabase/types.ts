@@ -14,6 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
+      cofounders: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          company_name: string | null
+          country_code: string | null
+          created_at: string
+          email: string
+          equity_expectations: string | null
+          full_name: string
+          id: string
+          industry: string | null
+          location_city: string | null
+          phone_number: string | null
+          portfolio_highlights: Json | null
+          remote_preference: string | null
+          tagline: string | null
+          updated_at: string
+          user_id: string
+          value_i_add: string[] | null
+          venture_status: string[] | null
+          what_i_look_for: string[] | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          country_code?: string | null
+          created_at?: string
+          email: string
+          equity_expectations?: string | null
+          full_name: string
+          id?: string
+          industry?: string | null
+          location_city?: string | null
+          phone_number?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+          value_i_add?: string[] | null
+          venture_status?: string[] | null
+          what_i_look_for?: string[] | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          country_code?: string | null
+          created_at?: string
+          email?: string
+          equity_expectations?: string | null
+          full_name?: string
+          id?: string
+          industry?: string | null
+          location_city?: string | null
+          phone_number?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
+          value_i_add?: string[] | null
+          venture_status?: string[] | null
+          what_i_look_for?: string[] | null
+        }
+        Relationships: []
+      }
       confession_comments: {
         Row: {
           confession_id: string
@@ -102,6 +171,138 @@ export type Database = {
           requester_id?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      founders: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          company_name: string | null
+          country_code: string | null
+          created_at: string
+          email: string
+          equity_expectations: string | null
+          full_name: string
+          id: string
+          industry: string | null
+          location_city: string | null
+          phone_number: string | null
+          portfolio_highlights: Json | null
+          remote_preference: string | null
+          tagline: string | null
+          updated_at: string
+          user_id: string
+          value_i_add: string[] | null
+          venture_status: string[] | null
+          what_i_look_for: string[] | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          country_code?: string | null
+          created_at?: string
+          email: string
+          equity_expectations?: string | null
+          full_name: string
+          id?: string
+          industry?: string | null
+          location_city?: string | null
+          phone_number?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+          value_i_add?: string[] | null
+          venture_status?: string[] | null
+          what_i_look_for?: string[] | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          country_code?: string | null
+          created_at?: string
+          email?: string
+          equity_expectations?: string | null
+          full_name?: string
+          id?: string
+          industry?: string | null
+          location_city?: string | null
+          phone_number?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
+          value_i_add?: string[] | null
+          venture_status?: string[] | null
+          what_i_look_for?: string[] | null
+        }
+        Relationships: []
+      }
+      investors: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          company_name: string | null
+          country_code: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          investment_range: string | null
+          investment_stage_preference: string[] | null
+          location_city: string | null
+          phone_number: string | null
+          portfolio_highlights: Json | null
+          remote_preference: string | null
+          sectors_of_interest: string[] | null
+          tagline: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          country_code?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          investment_range?: string | null
+          investment_stage_preference?: string[] | null
+          location_city?: string | null
+          phone_number?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          sectors_of_interest?: string[] | null
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          country_code?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          investment_range?: string | null
+          investment_stage_preference?: string[] | null
+          location_city?: string | null
+          phone_number?: string | null
+          portfolio_highlights?: Json | null
+          remote_preference?: string | null
+          sectors_of_interest?: string[] | null
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -422,7 +623,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_user_role: {
+        Args: { user_uuid: string }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

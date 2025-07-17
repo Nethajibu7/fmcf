@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import RoleProtectedRoute from "@/components/RoleProtectedRoute";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import SignIn from "./pages/SignIn";
@@ -74,7 +75,9 @@ const App = () => (
               path="/founder/dashboard" 
               element={
                 <ProtectedRoute>
-                  <FounderDashboard />
+                  <RoleProtectedRoute requiredRole="founder">
+                    <FounderDashboard />
+                  </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
             />
@@ -87,10 +90,12 @@ const App = () => (
               } 
             />
             <Route 
-              path="/co-founder/dashboard" 
+              path="/cofounder/dashboard" 
               element={
                 <ProtectedRoute>
-                  <CoFounderDashboard />
+                  <RoleProtectedRoute requiredRole="cofounder">
+                    <CoFounderDashboard />
+                  </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
             />
@@ -98,7 +103,9 @@ const App = () => (
               path="/investor/dashboard" 
               element={
                 <ProtectedRoute>
-                  <InvestorDashboard />
+                  <RoleProtectedRoute requiredRole="investor">
+                    <InvestorDashboard />
+                  </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
             />

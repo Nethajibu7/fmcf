@@ -58,7 +58,7 @@ const RoleSelection: React.FC = () => {
       bgColor: 'bg-transparent',
     },
     {
-      id: 'co-founder',
+      id: 'cofounder',
       title: 'Co-Founder',
       description: 'Join a venture you believe in',
       icon: (

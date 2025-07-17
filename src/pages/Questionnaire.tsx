@@ -115,7 +115,7 @@ const Questionnaire: React.FC = () => {
           placeholder: 'Share the obstacles you face...'
         }
       ],
-      'co-founder': [
+      'cofounder': [
         {
           id: 'role_preference',
           type: 'select',
@@ -217,7 +217,90 @@ const Questionnaire: React.FC = () => {
     try {
       if (!user) throw new Error('No user found');
 
-      // First, save or update the complete onboarding data including role
+      // Determine the correct table and data structure based on role
+      const roleTableMap = {
+        'founder': 'founders',
+        'cofounder': 'cofounders', 
+        'investor': 'investors'
+      };
+
+      const tableName = roleTableMap[selectedRole as keyof typeof roleTableMap];
+      if (!tableName) throw new Error('Invalid role selected');
+
+      // Prepare role-specific data
+      const baseData = {
+        user_id: user.id,
+        full_name: onboardingData?.fullName || '',
+        email: onboardingData?.email || user.email || '',
+        phone_number: onboardingData?.phoneNumber || '',
+        updated_at: new Date().toISOString()
+      };
+
+      // Add role-specific fields based on questionnaire answers
+      let roleSpecificData = {};
+      
+      if (selectedRole === 'founder') {
+        roleSpecificData = {
+          company_name: answers.business_idea ? String(answers.business_idea).substring(0, 100) : null,
+          industry: answers.industry as string || null,
+          tagline: answers.motivation ? String(answers.motivation).substring(0, 200) : null,
+          bio: answers.experience as string || null,
+          equity_expectations: answers.funding_stage as string || null,
+          venture_status: answers.team_needs as string[] || null,
+          value_i_add: answers.skills as string[] || null,
+          what_i_look_for: answers.team_needs as string[] || null,
+        };
+      } else if (selectedRole === 'cofounder') {
+        roleSpecificData = {
+          industry: answers.industry as string || null,
+          tagline: answers.role_preference as string || null,
+          bio: answers.value_proposition as string || null,
+          equity_expectations: answers.equity_expectations as string || null,
+          venture_status: answers.startup_stage as string[] || null,
+          value_i_add: answers.skills as string[] || null,
+          what_i_look_for: answers.startup_stage as string[] || null,
+        };
+      } else if (selectedRole === 'investor') {
+        roleSpecificData = {
+          investment_range: answers.investment_range as string || null,
+          tagline: answers.involvement_level as string || null,
+          bio: answers.portfolio_focus as string || null,
+          sectors_of_interest: answers.industry ? [answers.industry as string] : null,
+          investment_stage_preference: answers.investment_stage as string[] || null,
+        };
+      }
+
+      // Insert/upsert into the role-specific table using direct table names
+      let roleError;
+      if (selectedRole === 'founder') {
+        const { error } = await supabase
+          .from('founders')
+          .upsert({
+            ...baseData,
+            ...roleSpecificData
+          });
+        roleError = error;
+      } else if (selectedRole === 'cofounder') {
+        const { error } = await supabase
+          .from('cofounders')
+          .upsert({
+            ...baseData,
+            ...roleSpecificData
+          });
+        roleError = error;
+      } else if (selectedRole === 'investor') {
+        const { error } = await supabase
+          .from('investors')
+          .upsert({
+            ...baseData,
+            ...roleSpecificData
+          });
+        roleError = error;
+      }
+
+      if (roleError) throw roleError;
+
+      // Also keep the onboarding_data table for backward compatibility and role tracking
       const { error: onboardingError } = await supabase
         .from('onboarding_data')
         .upsert({
@@ -245,8 +328,8 @@ const Questionnaire: React.FC = () => {
         // Route based on user role
         if (selectedRole === 'founder') {
           navigate('/founder/dashboard');
-        } else if (selectedRole === 'co-founder') {
-          navigate('/co-founder/dashboard');
+        } else if (selectedRole === 'cofounder') {
+          navigate('/cofounder/dashboard');
         } else if (selectedRole === 'investor') {
           navigate('/investor/dashboard');
         } else {
