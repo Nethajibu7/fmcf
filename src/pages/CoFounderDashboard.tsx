@@ -40,6 +40,7 @@ interface PitchdeckSlide {
   ask: string;
   background_color: string;
   created_at: string;
+  user_id: string;
 }
 
 interface WeatherUpdate {
@@ -82,9 +83,34 @@ const CoFounderDashboard: React.FC = () => {
     if (!user) return;
 
     try {
+      // First get all connections for the current user
+      const { data: connections, error: connectionsError } = await supabase
+        .from('connections')
+        .select('requester_id, recipient_id')
+        .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
+        .eq('status', 'accepted');
+
+      if (connectionsError) {
+        console.error('Error fetching connections:', connectionsError);
+        return;
+      }
+
+      // Get the user IDs of connected users
+      const connectedUserIds = new Set<string>();
+      connectedUserIds.add(user.id); // Always include own ventures
+      
+      connections?.forEach(connection => {
+        if (connection.requester_id === user.id) {
+          connectedUserIds.add(connection.recipient_id);
+        } else {
+          connectedUserIds.add(connection.requester_id);
+        }
+      });
+
       const { data, error } = await supabase
         .from('pitchdeck_slides')
         .select('*')
+        .in('user_id', Array.from(connectedUserIds))
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -92,7 +118,7 @@ const CoFounderDashboard: React.FC = () => {
         return;
       }
 
-      console.log('Fetched pitchdeck slides (including connected users):', data?.length || 0);
+      console.log('Fetched pitchdeck slides (connected users only):', data?.length || 0);
       setPitchdeckSlides(data || []);
     } catch (error) {
       console.error('Error:', error);
