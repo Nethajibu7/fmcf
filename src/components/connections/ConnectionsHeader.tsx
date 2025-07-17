@@ -109,7 +109,7 @@ export const ConnectionsHeader: React.FC<ConnectionsHeaderProps> = ({
         <h2 className="text-xl font-semibold text-gray-900">
           Hello, {loading ? '...' : displayName}
         </h2>
-        
+        <p className="text-gray-600 mt-1">Connections create opportunities.</p>
       </div>
     </header>
   );
