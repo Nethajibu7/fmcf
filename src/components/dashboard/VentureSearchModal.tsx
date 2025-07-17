@@ -42,12 +42,12 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
           <DialogTitle className="text-2xl font-bold text-gray-900 text-left">
             Find your venture
           </DialogTitle>
-          <button
+          {/* <button
             onClick={() => onOpenChange(false)}
             className="absolute top-8 right-8 text-gray-400 hover:text-gray-600 transition-colors"
           >
             <X className="h-6 w-6" />
-          </button>
+          </button> */}
         </div>
 
         {/* Form Content */}
