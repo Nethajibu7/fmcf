@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { PitchdeckVentureCard } from './PitchdeckVentureCard';
 
@@ -12,6 +13,7 @@ interface PitchdeckSlide {
   ask: string;
   background_color: string;
   created_at: string;
+  user_id: string;
 }
 
 interface VentureCarouselProps {
@@ -30,13 +32,13 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
   // Calculate total number of slides (groups of 3)
   const totalSlides = Math.ceil(slides.length / itemsPerSlide);
   
-  // Auto-slide functionality
+  // Auto-slide functionality - moves one card at a time every 5 seconds
   useEffect(() => {
     if (totalSlides <= 1 || isHovered) return;
     
     intervalRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 4000); // Change slide every 4 seconds
+    }, 5000); // Auto-slide every 5 seconds
     
     return () => {
       if (intervalRef.current) {
@@ -45,7 +47,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
     };
   }, [totalSlides, isHovered]);
   
-  const handleDocumentClick = (slideIndex: number) => {
+  const handleDotClick = (slideIndex: number) => {
     setCurrentSlide(slideIndex);
   };
   
@@ -71,14 +73,14 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
         <div 
           className="flex transition-transform duration-700 ease-in-out"
           style={{ 
-            transform: `translateX(-${currentSlide * 100}%)`,
-            width: `${totalSlides * 100}%`
+            transform: `translateX(-${currentSlide * (100 / totalSlides)}%)`,
+            width: `${100 * totalSlides}%`
           }}
         >
           {Array.from({ length: totalSlides }, (_, slideIndex) => (
             <div
               key={slideIndex}
-              className="flex-shrink-0 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="flex-shrink-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-2"
               style={{ width: `${100 / totalSlides}%` }}
             >
               {slides
@@ -89,18 +91,19 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                     className="animate-fade-in" 
                     style={{ animationDelay: `${cardIndex * 100}ms` }}
                   >
-                    <PitchdeckVentureCard
-                      id={slide.id}
-                      ventureName={slide.venture_name}
-                      logoUrl={slide.logo_url}
-                      category={slide.category}
-                      description={slide.description}
-                      marketShare={slide.market_share}
-                      stage={slide.stage}
-                      ask={slide.ask}
-                      backgroundColor={slide.background_color}
-                      createdAt={slide.created_at}
-                    />
+                     <PitchdeckVentureCard
+                       id={slide.id}
+                       ventureName={slide.venture_name}
+                       logoUrl={slide.logo_url}
+                       category={slide.category}
+                       description={slide.description}
+                       marketShare={slide.market_share}
+                       stage={slide.stage}
+                       ask={slide.ask}
+                       backgroundColor={slide.background_color}
+                       createdAt={slide.created_at}
+                       userId={slide.user_id}
+                     />
                   </div>
                 ))}
             </div>
@@ -114,7 +117,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
           {Array.from({ length: totalSlides }, (_, index) => (
             <button
               key={index}
-              onClick={() => handleDocumentClick(index)}
+              onClick={() => handleDotClick(index)}
               className={`relative w-4 h-4 rounded-full transition-all duration-300 hover:scale-110 ${
                 currentSlide === index 
                   ? 'bg-blue-600 shadow-lg shadow-blue-600/30' 
