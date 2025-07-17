@@ -24,30 +24,35 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
   slides,
   itemsPerSlide = 3
 }) => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   
-  // Calculate total number of slides (groups of 3)
-  const totalSlides = Math.ceil(slides.length / itemsPerSlide);
+  // Calculate how many slides we can show at once and total cards
+  const maxIndex = Math.max(0, slides.length - itemsPerSlide);
   
-  // Auto-slide functionality
+  // Auto-slide functionality - moves one card every 5 seconds
   useEffect(() => {
-    if (totalSlides <= 1 || isHovered) return;
+    if (slides.length <= itemsPerSlide || isHovered) return;
     
     intervalRef.current = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 4000); // Change slide every 4 seconds
+      setCurrentIndex((prev) => {
+        // Move one card at a time, loop back to 0 when reaching the end
+        return prev >= maxIndex ? 0 : prev + 1;
+      });
+    }, 5000); // Auto-slide every 5 seconds
     
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
     };
-  }, [totalSlides, isHovered]);
+  }, [slides.length, itemsPerSlide, maxIndex, isHovered]);
   
-  const handleDocumentClick = (slideIndex: number) => {
-    setCurrentSlide(slideIndex);
+  const handleDotClick = (dotIndex: number) => {
+    // Each dot represents 3 cards, so multiply by itemsPerSlide
+    const targetIndex = Math.min(dotIndex * itemsPerSlide, maxIndex);
+    setCurrentIndex(targetIndex);
   };
   
   const handleMouseEnter = () => {
@@ -70,66 +75,61 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
       {/* Carousel Container */}
       <div className="relative overflow-hidden rounded-2xl">
         <div 
-          className="flex transition-transform duration-700 ease-in-out"
+          className="flex transition-transform duration-700 ease-in-out gap-6"
           style={{ 
-            transform: `translateX(-${currentSlide * 100}%)`,
-            width: `${totalSlides * 100}%`
+            transform: `translateX(-${(currentIndex * (100 / itemsPerSlide))}%)`,
           }}
         >
-          {Array.from({ length: totalSlides }, (_, slideIndex) => (
-            <div
-              key={slideIndex}
-              className="flex-shrink-0 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              style={{ width: `${100 / totalSlides}%` }}
+          {slides.map((slide, index) => (
+            <div 
+              key={slide.id} 
+              className="flex-shrink-0 animate-fade-in" 
+              style={{ 
+                width: `${100 / itemsPerSlide}%`,
+                animationDelay: `${(index % itemsPerSlide) * 100}ms` 
+              }}
             >
-              {slides
-                .slice(slideIndex * itemsPerSlide, (slideIndex + 1) * itemsPerSlide)
-                .map((slide, cardIndex) => (
-                  <div 
-                    key={slide.id} 
-                    className="animate-fade-in" 
-                    style={{ animationDelay: `${cardIndex * 100}ms` }}
-                  >
-                    <PitchdeckVentureCard
-                      id={slide.id}
-                      ventureName={slide.venture_name}
-                      logoUrl={slide.logo_url}
-                      category={slide.category}
-                      description={slide.description}
-                      marketShare={slide.market_share}
-                      stage={slide.stage}
-                      ask={slide.ask}
-                      backgroundColor={slide.background_color}
-                      createdAt={slide.created_at}
-                      userId={slide.user_id}
-                    />
-                  </div>
-                ))}
+              <PitchdeckVentureCard
+                id={slide.id}
+                ventureName={slide.venture_name}
+                logoUrl={slide.logo_url}
+                category={slide.category}
+                description={slide.description}
+                marketShare={slide.market_share}
+                stage={slide.stage}
+                ask={slide.ask}
+                backgroundColor={slide.background_color}
+                createdAt={slide.created_at}
+                userId={slide.user_id}
+              />
             </div>
           ))}
         </div>
       </div>
 
       {/* Navigation Dots */}
-      {totalSlides > 1 && (
+      {slides.length > itemsPerSlide && (
         <div className="flex justify-center mt-8 space-x-3">
-          {Array.from({ length: totalSlides }, (_, index) => (
-            <button
-              key={index}
-              onClick={() => handleDocumentClick(index)}
-              className={`relative w-4 h-4 rounded-full transition-all duration-300 hover:scale-110 ${
-                currentSlide === index 
-                  ? 'bg-blue-600 shadow-lg shadow-blue-600/30' 
-                  : 'bg-gray-300 hover:bg-gray-400'
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            >
-              {/* Active indicator ring */}
-              {currentSlide === index && (
-                <div className="absolute inset-0 rounded-full border-2 border-blue-400 animate-pulse" />
-              )}
-            </button>
-          ))}
+          {Array.from({ length: Math.ceil(slides.length / itemsPerSlide) }, (_, index) => {
+            const isActive = Math.floor(currentIndex / itemsPerSlide) === index;
+            return (
+              <button
+                key={index}
+                onClick={() => handleDotClick(index)}
+                className={`relative w-4 h-4 rounded-full transition-all duration-300 hover:scale-110 ${
+                  isActive
+                    ? 'bg-blue-600 shadow-lg shadow-blue-600/30' 
+                    : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+                aria-label={`Go to slide group ${index + 1}`}
+              >
+                {/* Active indicator ring */}
+                {isActive && (
+                  <div className="absolute inset-0 rounded-full border-2 border-blue-400 animate-pulse" />
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
