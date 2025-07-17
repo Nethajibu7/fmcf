@@ -5,10 +5,19 @@ import { InvestorHeader } from '@/components/investor/InvestorHeader';
 import { InvestorFilterSidebar } from '@/components/investor/InvestorFilterSidebar';
 import { VentureOpportunityCard } from '@/components/investor/VentureOpportunityCard';
 import { InvestorPostCard } from '@/components/investor/InvestorPostCard';
+import { MobileInvestorDashboard } from '@/components/investor/MobileInvestorDashboard';
 import { Card, CardContent } from '@/components/ui/card';
 import { Search, TrendingUp, MessageSquare, FileText } from 'lucide-react';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const InvestorDashboard: React.FC = () => {
+  const isMobile = useIsMobile();
+
+  // Use mobile layout on small screens
+  if (isMobile) {
+    return <MobileInvestorDashboard />;
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 flex">
       <InvestorSidebar />
