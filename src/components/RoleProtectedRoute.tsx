@@ -1,6 +1,7 @@
+
 import React from 'react';
 import { Navigate } from 'react-router-dom';
-import { useRequiredRole, UserRole } from '@/hooks/useRoleAuth';
+import { useMultiRoleAuth, UserRole } from '@/hooks/useMultiRoleAuth';
 
 interface RoleProtectedRouteProps {
   children: React.ReactNode;
@@ -13,9 +14,9 @@ const RoleProtectedRoute: React.FC<RoleProtectedRouteProps> = ({
   requiredRole,
   redirectTo = '/auth' 
 }) => {
-  const { loading, hasRequiredRole, unauthorized, noRole, error } = useRequiredRole(requiredRole);
+  const { userRoles, currentRole, loading, error } = useMultiRoleAuth();
 
-  // Show loading while checking role
+  // Show loading while checking roles
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -45,17 +46,34 @@ const RoleProtectedRoute: React.FC<RoleProtectedRouteProps> = ({
     );
   }
 
-  // Redirect if user has no role (not registered for any role)
-  if (noRole) {
+  // Redirect if user has no roles (not registered for any role)
+  if (userRoles.length === 0) {
     return <Navigate to="/role-selection" replace />;
   }
 
-  // Redirect if user doesn't have the required role
-  if (unauthorized) {
+  // Check if user has the required role
+  const hasRequiredRole = userRoles.includes(requiredRole);
+  
+  // If user doesn't have the required role, redirect to auth
+  if (!hasRequiredRole) {
     return <Navigate to="/auth" replace />;
   }
 
-  // Render protected content if user has required role
+  // If current role doesn't match required role but user has it, switch to it
+  if (currentRole !== requiredRole && hasRequiredRole) {
+    localStorage.setItem('currentRole', requiredRole);
+    window.location.reload(); // Reload to update current role
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Switching roles...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Render protected content if user has required role and it's current
   return <>{children}</>;
 };
 

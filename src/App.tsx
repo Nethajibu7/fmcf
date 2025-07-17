@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,6 +24,7 @@ import ProfileDetail from "./pages/ProfileDetail";
 import ProfileSettings from "./pages/ProfileSettings";
 import Subscription from "./pages/Subscription";
 import NotFound from "./pages/NotFound";
+import AddRole from "./pages/AddRole";
 
 const queryClient = new QueryClient();
 
@@ -52,6 +52,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <RoleSelection />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/add-role" 
+              element={
+                <ProtectedRoute>
+                  <AddRole />
                 </ProtectedRoute>
               } 
             />
