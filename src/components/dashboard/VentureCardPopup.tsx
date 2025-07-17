@@ -83,20 +83,20 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
             </div>
 
             {/* Metadata with Icons */}
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-2">
                 <Briefcase className="h-4 w-4 text-white/70" />
                 <span className="text-sm text-white/70">Category</span>
                 <span className="text-sm font-medium text-white">{category}</span>
               </div>
-              
-              <div className="flex items-center space-x-3">
+            
+              <div className="flex items-center space-x-2">
                 <BarChart className="h-4 w-4 text-white/70" />
                 <span className="text-sm text-white/70">Market Share</span>
                 <span className="text-sm font-medium text-white">{marketShare}</span>
               </div>
-              
-              <div className="flex items-center space-x-3">
+            
+              <div className="flex items-center space-x-2">
                 <Proportions className="h-4 w-4 text-white/70" />
                 <span className="text-sm text-white/70">Stage</span>
                 <span className="text-sm font-medium text-white">{stage}</span>
