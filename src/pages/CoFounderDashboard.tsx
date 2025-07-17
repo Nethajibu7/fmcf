@@ -268,7 +268,7 @@ const CoFounderDashboard: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-1">Browse Venture Opportunities</h3>
-                  <p className="text-sm text-gray-600">Explore exciting ventures to join</p>
+                  <p className="text-sm text-gray-600">Look for potential ventures</p>
                 </div>
               </div>
             </CardContent>
