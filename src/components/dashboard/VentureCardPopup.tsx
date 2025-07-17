@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { toast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Building2,
   BarChart,
@@ -11,11 +13,8 @@ import {
   Link,
   User,
   Mail,
-  Phone,
+  MessageCircle,
 } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
-import { useConnectionStatus } from '@/hooks/useConnectionStatus';
-import { supabase } from '@/integrations/supabase/client';
 
 interface VentureCardPopupProps {
   id: string;
@@ -31,7 +30,7 @@ interface VentureCardPopupProps {
   isOpen: boolean;
   onClose: () => void;
   onConnect: () => void;
-  userId: string;
+  isConnected?: boolean;
 }
 
 export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
@@ -45,75 +44,26 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   isOpen,
   onClose,
   onConnect,
-  userId,
+  isConnected = false,
 }) => {
-  const { user } = useAuth();
-  const { isConnected } = useConnectionStatus(userId);
   const [showForm, setShowForm] = useState(!isConnected);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
-    company: '',
-    interest: ''
+    message: ''
   });
+
+  if (!isOpen) return null;
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.interest) {
-      toast({
-        title: "Form Incomplete",
-        description: "Please fill in all required fields.",
-        variant: "destructive"
-      });
-      return;
-    }
-    
-    toast({
-      title: "Thank you!",
-      description: "Your information has been submitted. You can now view the pitch deck.",
-    });
-    setShowForm(false);
+    console.log('Form submitted:', formData);
+    setShowForm(false); // Show venture details after form submission
   };
 
-  const handleConnect = async () => {
-    if (!user || !userId) return;
-
-    try {
-      const { error } = await supabase
-        .from('connections')
-        .insert({
-          requester_id: user.id,
-          recipient_id: userId,
-          status: 'pending'
-        });
-
-      if (error) {
-        console.error('Error creating connection:', error);
-        toast({
-          title: "Connection Error",
-          description: "Failed to send connection request. Please try again.",
-          variant: "destructive"
-        });
-      } else {
-        toast({
-          title: "Connection Request Sent!",
-          description: "Your connection request has been sent successfully.",
-        });
-        onConnect();
-        onClose();
-      }
-    } catch (error) {
-      console.error('Error creating connection:', error);
-      toast({
-        title: "Connection Error", 
-        description: "Failed to send connection request. Please try again.",
-        variant: "destructive"
-      });
-    }
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
   };
-
-  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
@@ -147,81 +97,78 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
           {/* Content Section */}
           <div className="p-6 text-white space-y-6">
             
-            {/* Show Form for Non-Connected Users */}
-            {showForm && !isConnected ? (
-              <div className="space-y-4">
-                <div className="text-center">
-                  <h2 className="text-xl font-bold text-white mb-2">Get Access to {ventureName}</h2>
-                  <p className="text-white/80 text-sm">Please fill out this form to view the pitch deck details</p>
+            {showForm ? (
+              /* Connection Form for Non-Connected Users */
+              <>
+                <div className="text-center mb-6">
+                  <h2 className="text-xl font-bold text-white mb-2">Connect to View Details</h2>
+                  <p className="text-white/80 text-sm">Fill out this form to connect with {ventureName} and view their pitch deck.</p>
                 </div>
-                
+
                 <form onSubmit={handleFormSubmit} className="space-y-4">
-                  <div className="space-y-3">
-                    <div className="relative">
-                      <User className="absolute left-3 top-3 h-4 w-4 text-white/70" />
-                      <input
-                        type="text"
-                        placeholder="Full Name *"
-                        value={formData.name}
-                        onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30"
-                        required
-                      />
-                    </div>
-                    
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-3 h-4 w-4 text-white/70" />
-                      <input
-                        type="email"
-                        placeholder="Email Address *"
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
-                        className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30"
-                        required
-                      />
-                    </div>
-                    
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-3 h-4 w-4 text-white/70" />
-                      <input
-                        type="tel"
-                        placeholder="Phone Number"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30"
-                      />
-                    </div>
-                    
-                    <div className="relative">
-                      <Building2 className="absolute left-3 top-3 h-4 w-4 text-white/70" />
-                      <input
-                        type="text"
-                        placeholder="Company Name"
-                        value={formData.company}
-                        onChange={(e) => setFormData({...formData, company: e.target.value})}
-                        className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30"
-                      />
-                    </div>
-                    
-                    <textarea
-                      placeholder="Why are you interested in this venture? *"
-                      value={formData.interest}
-                      onChange={(e) => setFormData({...formData, interest: e.target.value})}
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 resize-none"
-                      rows={3}
+                  <div>
+                    <label className="flex items-center space-x-2 text-sm text-white/70 mb-2">
+                      <User className="h-4 w-4" />
+                      <span>Your Name</span>
+                    </label>
+                    <Input
+                      value={formData.name}
+                      onChange={(e) => handleInputChange('name', e.target.value)}
+                      placeholder="Enter your full name"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
                       required
                     />
                   </div>
-                  
-                  <button
-                    type="submit"
-                    className="w-full py-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-xl font-medium text-white transition-all duration-200 shadow-lg hover:shadow-xl border border-white/20"
-                  >
-                    View Pitch Deck
-                  </button>
+
+                  <div>
+                    <label className="flex items-center space-x-2 text-sm text-white/70 mb-2">
+                      <Mail className="h-4 w-4" />
+                      <span>Email Address</span>
+                    </label>
+                    <Input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => handleInputChange('email', e.target.value)}
+                      placeholder="Enter your email"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="flex items-center space-x-2 text-sm text-white/70 mb-2">
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Message</span>
+                    </label>
+                    <Textarea
+                      value={formData.message}
+                      onChange={(e) => handleInputChange('message', e.target.value)}
+                      placeholder="Why are you interested in connecting?"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50 min-h-[80px]"
+                      required
+                    />
+                  </div>
+
+                  <div className="flex justify-center space-x-4 pt-4">
+                    <Button
+                      type="button"
+                      onClick={onClose}
+                      variant="outline"
+                      className="bg-white/20 border-white/30 text-white hover:bg-white/30"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      type="submit"
+                      className="bg-white text-gray-900 hover:bg-white/90"
+                    >
+                      Connect & View
+                    </Button>
+                  </div>
                 </form>
-              </div>
+              </>
             ) : (
+              /* Venture Details for Connected Users */
               <>
                 {/* Title */}
                 <div>
@@ -262,27 +209,25 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                   </div>
                   <p className="text-sm text-white/95 leading-relaxed">{ask}</p>
                 </div>
+
+                {/* Bottom Action Buttons */}
+                <div className="flex justify-center space-x-4 pt-2">
+                  <button
+                    onClick={onClose}
+                    className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                  
+                  <button
+                    onClick={onConnect}
+                    className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
+                  >
+                    <Link className="h-5 w-5" />
+                  </button>
+                </div>
               </>
             )}
-
-            {/* Bottom Action Buttons */}
-            <div className="flex justify-center space-x-4 pt-2">
-              <button
-                onClick={onClose}
-                className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              
-              {!isConnected && !showForm && (
-                <button
-                  onClick={handleConnect}
-                  className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20"
-                >
-                  <Link className="h-5 w-5" />
-                </button>
-              )}
-            </div>
           </div>
         </div>
       </div>

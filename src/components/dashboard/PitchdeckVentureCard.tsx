@@ -25,6 +25,7 @@ interface PitchdeckVentureCardProps {
   backgroundColor: string;
   createdAt: string;
   userId: string;
+  isConnected?: boolean;
 }
 
 export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
@@ -39,18 +40,21 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   backgroundColor,
   createdAt,
   userId,
+  isConnected = false,
 }) => {
-  const { user } = useAuth();
-  const { isConnected } = useConnectionStatus(userId);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-
-  // Only show ventures from connected users (not own ventures)
-  if (!user || user.id === userId || (!isConnected && user.id !== userId)) {
-    return null;
-  }
+  const { user } = useAuth();
+  const { isConnected: actualConnectionStatus } = useConnectionStatus(userId);
 
   const handleCardClick = () => {
-    setIsPopupOpen(true);
+    // For non-connected users or users who are not the owner, show popup
+    if (!actualConnectionStatus && user?.id !== userId) {
+      setIsPopupOpen(true);
+    }
+    // For connected users or own ventures, show popup with full details
+    else {
+      setIsPopupOpen(true);
+    }
   };
 
   const handleClosePopup = () => {
@@ -170,7 +174,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         isOpen={isPopupOpen}
         onClose={handleClosePopup}
         onConnect={handleConnect}
-        userId={userId}
+        isConnected={actualConnectionStatus || user?.id === userId}
       />,
       document.body
     )}
