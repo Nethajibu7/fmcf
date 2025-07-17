@@ -1,10 +1,10 @@
 
 import React from 'react';
-import { InvestorSidebar } from '@/components/dashboard/InvestorSidebar';
-import { InvestorHeader } from '@/components/dashboard/InvestorHeader';
-import { InvestorFilterSidebar } from '@/components/dashboard/InvestorFilterSidebar';
-import { VentureOpportunityCard } from '@/components/dashboard/VentureOpportunityCard';
-import { InvestorPostCard } from '@/components/dashboard/InvestorPostCard';
+import { InvestorSidebar } from '@/components/investor/InvestorSidebar';
+import { InvestorHeader } from '@/components/investor/InvestorHeader';
+import { InvestorFilterSidebar } from '@/components/investor/InvestorFilterSidebar';
+import { VentureOpportunityCard } from '@/components/investor/VentureOpportunityCard';
+import { InvestorPostCard } from '@/components/investor/InvestorPostCard';
 import { Card, CardContent } from '@/components/ui/card';
 import { Search, TrendingUp, MessageSquare, FileText } from 'lucide-react';
 
