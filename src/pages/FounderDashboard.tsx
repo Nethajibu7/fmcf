@@ -20,8 +20,6 @@ import { FilterSection } from '@/components/dashboard/FilterSection';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { MobileFounderDashboard } from '@/components/founder/MobileFounderDashboard';
 
 interface UserProfile {
   full_name: string;
@@ -65,7 +63,6 @@ interface SearchResult {
 
 const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
-  const isMobile = useIsMobile();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [pitchdeckSlides, setPitchdeckSlides] = useState<PitchdeckSlide[]>([]);
   const [weatherUpdates, setWeatherUpdates] = useState<WeatherUpdate[]>([]);
@@ -206,11 +203,6 @@ const FounderDashboard: React.FC = () => {
   const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
-
-  // Use mobile layout on small screens
-  if (isMobile) {
-    return <MobileFounderDashboard />;
-  }
 
   if (loading) {
     return (
