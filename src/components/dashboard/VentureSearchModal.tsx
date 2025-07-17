@@ -36,7 +36,10 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md mx-auto bg-white rounded-3xl border-0 shadow-2xl p-0 overflow-hidden">
+      <DialogContent
+            className="mx-auto bg-white rounded-3xl border-0 shadow-2xl p-0 overflow-hidden"
+            style={{ maxWidth: '35%' }}
+          >
         {/* Header */}
         <div className="relative px-8 pt-8 pb-6">
           <DialogTitle className="text-2xl font-bold text-gray-900 text-left">
