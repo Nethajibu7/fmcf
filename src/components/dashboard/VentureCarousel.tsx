@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PitchdeckVentureCard } from './PitchdeckVentureCard';
-import { useConnectionStatus } from '@/hooks/useConnectionStatus';
 
 interface PitchdeckSlide {
   id: string;
@@ -91,19 +90,19 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                     className="animate-fade-in" 
                     style={{ animationDelay: `${cardIndex * 100}ms` }}
                   >
-                     <PitchdeckVentureCard
-                       id={slide.id}
-                       ventureName={slide.venture_name}
-                       logoUrl={slide.logo_url}
-                       category={slide.category}
-                       description={slide.description}
-                       marketShare={slide.market_share}
-                       stage={slide.stage}
-                       ask={slide.ask}
-                       backgroundColor={slide.background_color}
-                       createdAt={slide.created_at}
-                       userId={slide.user_id}
-                     />
+                    <PitchdeckVentureCard
+                      id={slide.id}
+                      ventureName={slide.venture_name}
+                      logoUrl={slide.logo_url}
+                      category={slide.category}
+                      description={slide.description}
+                      marketShare={slide.market_share}
+                      stage={slide.stage}
+                      ask={slide.ask}
+                      backgroundColor={slide.background_color}
+                      createdAt={slide.created_at}
+                      userId={slide.user_id}
+                    />
                   </div>
                 ))}
             </div>
