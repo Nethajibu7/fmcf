@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { LayoutDashboard, BriefcaseBusiness, Handshake, HandCoins } from 'lucide-react';
-import { UserProfileDropdown } from './UserProfileDropdown';
+import UserProfileDropdown from './UserProfileDropdown';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 interface UserProfile {

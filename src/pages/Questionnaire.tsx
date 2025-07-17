@@ -10,8 +10,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { Building, Users, TrendingUp, ArrowLeft, ArrowRight } from 'lucide-react';
+import type { Json } from '@/integrations/supabase/types';
 
 interface QuestionnaireAnswers {
+  [key: string]: Json;
   company_name?: string;
   industry?: string;
   location_city?: string;
@@ -21,7 +23,7 @@ interface QuestionnaireAnswers {
   venture_status?: string[];
   value_i_add?: string[];
   what_i_look_for?: string[];
-  portfolio_highlights?: any;
+  portfolio_highlights?: Json;
   remote_preference?: string;
   investment_range?: string;
   sectors_of_interest?: string[];
@@ -267,18 +269,20 @@ export const Questionnaire: React.FC = () => {
       }
 
       // Also keep the onboarding_data table for backward compatibility and role tracking
+      const onboardingUpsertData = {
+        user_id: user.id,
+        full_name: baseData.full_name,
+        email: baseData.email,
+        phone_number: baseData.phone_number,
+        country_code: baseData.country_code,
+        role: selectedRole,
+        questionnaire_answers: answers as Json,
+        updated_at: new Date().toISOString()
+      };
+
       const { error: onboardingError } = await supabase
         .from('onboarding_data')
-        .upsert({
-          user_id: user.id,
-          full_name: baseData.full_name,
-          email: baseData.email,
-          phone_number: baseData.phone_number,
-          country_code: baseData.country_code,
-          role: selectedRole,
-          questionnaire_answers: answers,
-          updated_at: new Date().toISOString()
-        });
+        .upsert(onboardingUpsertData);
 
       if (onboardingError) {
         console.error('Onboarding data error:', onboardingError);
