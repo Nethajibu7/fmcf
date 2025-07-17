@@ -180,8 +180,8 @@ const InvestorDashboard: React.FC = () => {
                   <Search className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Browse Investment Opportunities</h3>
-                  <p className="text-sm text-gray-600">Discover promising ventures to invest in</p>
+                  <h3 className="font-semibold text-gray-900 mb-1">Browse Venture Opportunities</h3>
+                  <p className="text-sm text-gray-600">Look for potential ventures</p>
                 </div>
               </div>
             </CardContent>
