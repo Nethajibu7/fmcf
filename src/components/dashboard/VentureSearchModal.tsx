@@ -58,7 +58,7 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
           {/* Category Field with Dropdown Icon */}
           <div className="relative">
             <Select onValueChange={(value) => handleInputChange('category', value)}>
-              <SelectTrigger className="w-full h-24 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+              <SelectTrigger className="w-full h-14 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-block-500 focus:border-transparent">
                 <SelectValue placeholder="Category" />
                 {/* <ChevronDown className="h-5 w-5 text-gray-400" /> */}
               </SelectTrigger>
