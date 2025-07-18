@@ -11,7 +11,6 @@ import { VentureCarousel } from '@/components/dashboard/VentureCarousel';
 import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
 import { InvestorConfessionModal } from '@/components/dashboard/InvestorConfessionModal';
 import { InvestorMessageCard } from '@/components/dashboard/InvestorMessageCard';
-import { MessageCard } from '@/components/dashboard/MessageCard';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { formatDistanceToNow } from 'date-fns';
@@ -255,8 +254,8 @@ const InvestorDashboard: React.FC = () => {
 
         {shouldShowConfessions && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
-            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Investor Community Feed</h2>
+            <InvestorMessageCard refreshTrigger={confessionRefreshTrigger} />
           </div>
         )}
       </div>
