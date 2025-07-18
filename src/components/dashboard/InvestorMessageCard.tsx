@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Heart, MessageCircle, Lightbulb, Users } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
+import { HugDisplay } from './HugDisplay';
+import { CommentInput } from './CommentInput';
+import { CommentsList } from './CommentsList';
 
 interface InvestorConfession {
   id: string;
@@ -18,11 +21,211 @@ interface InvestorMessageCardProps {
   refreshTrigger?: number;
 }
 
+interface UserNames {
+  [userId: string]: string;
+}
+
+interface Comment {
+  id: string;
+  message: string;
+  user_id: string;
+  confession_id: string;
+  created_at: string;
+}
+
+interface Like {
+  id: string;
+  user_id: string;
+  confession_id: string;
+}
+
 export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refreshTrigger = 0 }) => {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [confessions, setConfessions] = useState<InvestorConfession[]>([]);
-  const [likedConfessions, setLikedConfessions] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
+  const [userNames, setUserNames] = useState<UserNames>({});
+  const [showComments, setShowComments] = useState<{ [key: string]: boolean }>({});
+  const [comments, setComments] = useState<{ [key: string]: Comment[] }>({});
+  const [newComment, setNewComment] = useState<{ [key: string]: string }>({});
+  const [likes, setLikes] = useState<{ [key: string]: Like[] }>({});
+  const [likeAnimation, setLikeAnimation] = useState<{ [key: string]: boolean }>({});
+  const [connections, setConnections] = useState<string[]>([]);
+
+  const sendHeartfeltNotification = async (
+    recipientId: string, 
+    type: 'hug' | 'comment' | 'mention' | 'hug_on_your_liked_post',
+    senderName: string,
+    additionalInfo?: string
+  ) => {
+    if (recipientId === user?.id) return; // Don't notify self
+
+    let title = '';
+    let message = '';
+
+    switch (type) {
+      case 'hug':
+        title = 'Someone just hugged your message! 🫂✨';
+        message = `${senderName} just sent a hug to your message!`;
+        break;
+      case 'comment':
+        title = 'New comment on your message 💬';
+        message = `${senderName} left a comment — someone's thinking about you!`;
+        break;
+      case 'mention':
+        title = 'You were mentioned in a comment 📢';
+        message = `${senderName} mentioned you in a comment!`;
+        break;
+      case 'hug_on_your_liked_post':
+        title = 'New hug on a post you liked! 🥰';
+        message = `${senderName} liked your post!`;
+        break;
+    }
+
+    try {
+      await supabase
+        .from('notifications')
+        .insert({
+          user_id: recipientId,
+          type: type,
+          title: title,
+          message: message,
+          related_user_id: user?.id
+        });
+    } catch (error) {
+      console.error('Error sending notification:', error);
+    }
+  };
+
+  const fetchUserNames = async (userIds: string[]) => {
+    try {
+      const uniqueUserIds = [...new Set(userIds)];
+      const names: UserNames = {};
+
+      // Fetch names from onboarding_data table first
+      const { data: onboardingData, error: onboardingError } = await supabase
+        .from('onboarding_data')
+        .select('user_id, full_name')
+        .in('user_id', uniqueUserIds);
+
+      if (onboardingData) {
+        onboardingData.forEach(item => {
+          if (item.full_name) {
+            names[item.user_id] = item.full_name;
+          }
+        });
+      }
+
+      // For users not found in onboarding data, try profiles table
+      const missingUserIds = uniqueUserIds.filter(id => !names[id]);
+      if (missingUserIds.length > 0) {
+        const { data: profileData, error: profileError } = await supabase
+          .from('profiles')
+          .select('id, full_name')
+          .in('id', missingUserIds);
+
+        if (profileData) {
+          profileData.forEach(profile => {
+            if (profile.full_name) {
+              names[profile.id] = profile.full_name;
+            }
+          });
+        }
+      }
+
+      // Set fallback names for users without names
+      uniqueUserIds.forEach(userId => {
+        if (!names[userId]) {
+          names[userId] = 'Anonymous Investor';
+        }
+      });
+
+      setUserNames(names);
+    } catch (error) {
+      console.error('Error fetching user names:', error);
+    }
+  };
+
+  const fetchLikes = async (confessionIds: string[]) => {
+    try {
+      // For investor confessions, we'll use a different table or create one
+      // For now, we'll create the same structure but adapt for investor confessions
+      const { data, error } = await supabase
+        .from('confession_likes')
+        .select('*')
+        .in('confession_id', confessionIds);
+
+      if (error) {
+        console.error('Error fetching likes:', error);
+        return;
+      }
+
+      const likesMap: { [key: string]: Like[] } = {};
+      data?.forEach((like) => {
+        if (!likesMap[like.confession_id]) {
+          likesMap[like.confession_id] = [];
+        }
+        likesMap[like.confession_id].push(like);
+      });
+
+      setLikes(likesMap);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  const fetchComments = async (confessionIds: string[]) => {
+    try {
+      const { data, error } = await supabase
+        .from('confession_comments')
+        .select('*')
+        .in('confession_id', confessionIds)
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        console.error('Error fetching comments:', error);
+        return;
+      }
+
+      const commentsMap: { [key: string]: Comment[] } = {};
+      data?.forEach((comment) => {
+        if (!commentsMap[comment.confession_id]) {
+          commentsMap[comment.confession_id] = [];
+        }
+        commentsMap[comment.confession_id].push(comment);
+      });
+
+      setComments(commentsMap);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  const fetchConnections = async () => {
+    if (!user) return;
+    
+    try {
+      const { data, error } = await supabase
+        .from('connections')
+        .select('requester_id, recipient_id, status')
+        .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
+        .eq('status', 'accepted');
+
+      if (error) {
+        console.error('Error fetching connections:', error);
+        return;
+      }
+
+      const connectedUserIds = data?.map(connection => 
+        connection.requester_id === user.id ? connection.recipient_id : connection.requester_id
+      ) || [];
+      
+      setConnections(connectedUserIds);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
 
   const fetchConfessions = async () => {
     try {
@@ -39,6 +242,15 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
 
       console.log('Fetched investor confessions:', data?.length || 0);
       setConfessions(data || []);
+
+      if (data && data.length > 0) {
+        const userIds = data.map(confession => confession.user_id);
+        const confessionIds = data.map(confession => confession.id);
+        
+        await fetchUserNames(userIds);
+        await fetchLikes(confessionIds);
+        await fetchComments(confessionIds);
+      }
     } catch (error) {
       console.error('Error:', error);
     } finally {
@@ -46,35 +258,219 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
     }
   };
 
-  useEffect(() => {
-    fetchConfessions();
-  }, [refreshTrigger]);
+  const handleLike = async (confessionId: string, authorId: string) => {
+    if (!user) return;
 
-  const handleLike = (confessionId: string) => {
-    setLikedConfessions(prev => 
-      prev.includes(confessionId) 
-        ? prev.filter(id => id !== confessionId)
-        : [...prev, confessionId]
-    );
+    const existingLike = likes[confessionId]?.find(like => like.user_id === user.id);
+    
+    if (existingLike) {
+      // Unlike
+      const { error } = await supabase
+        .from('confession_likes')
+        .delete()
+        .eq('id', existingLike.id);
+
+      if (error) {
+        console.error('Error removing like:', error);
+        return;
+      }
+
+      setLikes(prev => ({
+        ...prev,
+        [confessionId]: prev[confessionId]?.filter(like => like.id !== existingLike.id) || []
+      }));
+    } else {
+      // Like
+      const { data, error } = await supabase
+        .from('confession_likes')
+        .insert({
+          user_id: user.id,
+          confession_id: confessionId
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Error adding like:', error);
+        return;
+      }
+
+      if (data) {
+        setLikes(prev => ({
+          ...prev,
+          [confessionId]: [...(prev[confessionId] || []), data]
+        }));
+
+        // Trigger heart animation
+        setLikeAnimation(prev => ({ ...prev, [confessionId]: true }));
+        setTimeout(() => {
+          setLikeAnimation(prev => ({ ...prev, [confessionId]: false }));
+        }, 1000);
+
+        // Send heartfelt notification to post author
+        await sendHeartfeltNotification(
+          authorId, 
+          'hug', 
+          userNames[user.id] || 'Someone'
+        );
+
+        // Send notifications to all existing huggers about the new hug
+        const existingHuggers = likes[confessionId] || [];
+        const senderName = userNames[user.id] || 'Someone';
+        
+        for (const hugger of existingHuggers) {
+          if (hugger.user_id !== user.id && hugger.user_id !== authorId) {
+            await sendHeartfeltNotification(
+              hugger.user_id,
+              'hug_on_your_liked_post',
+              senderName
+            );
+          }
+        }
+
+        toast({
+          title: 'Hug sent! 💞',
+          description: 'Your love has been delivered!',
+        });
+      }
+    }
+  };
+
+  const handleComment = async (confessionId: string, commentText: string, mentionedUsers: string[]) => {
+    if (!user || !commentText.trim()) return;
+
+    const { data, error } = await supabase
+      .from('confession_comments')
+      .insert({
+        user_id: user.id,
+        confession_id: confessionId,
+        message: commentText.trim()
+      })
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Error adding comment:', error);
+      return;
+    }
+
+    if (data) {
+      setComments(prev => ({
+        ...prev,
+        [confessionId]: [...(prev[confessionId] || []), data]
+      }));
+
+      // Find the confession author
+      const confession = confessions.find(c => c.id === confessionId);
+      if (confession?.user_id) {
+        // Notify post owner
+        await sendHeartfeltNotification(
+          confession.user_id,
+          'comment',
+          userNames[user.id] || 'Someone'
+        );
+      }
+
+      // Notify mentioned users
+      for (const mentionedUsername of mentionedUsers) {
+        // Find user ID by username (simplified - in a real app you'd have a proper user lookup)
+        const mentionedUserId = Object.keys(userNames).find(
+          userId => userNames[userId].toLowerCase().includes(mentionedUsername.toLowerCase())
+        );
+        
+        if (mentionedUserId) {
+          await sendHeartfeltNotification(
+            mentionedUserId,
+            'mention',
+            userNames[user.id] || 'Someone'
+          );
+        }
+      }
+
+      toast({
+        title: 'Comment posted! 💬',
+        description: 'Your thoughts have been shared!',
+      });
+    }
+  };
+
+  const handleConnect = async (userId: string) => {
+    if (!user || user.id === userId) return;
+
+    try {
+      const { error } = await supabase
+        .from('connections')
+        .insert({
+          requester_id: user.id,
+          recipient_id: userId,
+          status: 'pending',
+        });
+
+      if (error) {
+        console.error('Error sending connection request:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to send connection request. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      toast({
+        title: 'Connection Request Sent! 🤝',
+        description: `Your connection request has been sent to ${userNames[userId]}.`,
+        variant: 'default',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  useEffect(() => {
+    fetchConnections();
+    fetchConfessions();
+  }, [refreshTrigger, user]);
+
+  const toggleExpand = (id: string) => {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleComments = (id: string) => {
+    setShowComments((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   if (loading) {
     return (
-      <div className="text-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">Loading investor confessions...</p>
-      </div>
+      <Card className="border-0 shadow-sm">
+        <CardContent className="p-6">
+          <div className="animate-pulse">
+            <div className="flex items-start space-x-4">
+              <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+              <div className="flex-1 space-y-2">
+                <div className="h-4 bg-gray-200 rounded w-1/4"></div>
+                <div className="h-4 bg-gray-200 rounded"></div>
+                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     );
   }
 
   if (confessions.length === 0) {
     return (
-      <Card className="border-0 shadow-sm">
-        <CardContent className="p-6 text-center">
-          <div className="py-8">
+      <Card className="border-0 shadow-sm hover:shadow-md transition-shadow">
+        <CardContent className="p-6">
+          <div className="text-center py-8">
             <MessageCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No Investment Confessions Yet</h3>
-            <p className="text-gray-600">Be the first to share your investment insights and experiences!</p>
+            <h3 className="text-lg font-semibold text-gray-600 mb-2">No investment confessions yet</h3>
+            <p className="text-gray-500">Be the first to share your investment insights!</p>
           </div>
         </CardContent>
       </Card>
@@ -84,82 +480,125 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
   return (
     <div className="space-y-6">
       {confessions.map((confession) => {
-        const isLiked = likedConfessions.includes(confession.id);
-        const authorName = 'Anonymous Investor';
-        const authorInitials = authorName.split(' ').map(n => n[0]).join('').toUpperCase();
+        const confessionLikes = likes[confession.id] || [];
+        const confessionComments = comments[confession.id] || [];
+        const isLiked = confessionLikes.some(like => like.user_id === user?.id);
+        
+        // Create hugged by users array for display
+        const huggedByUsers = confessionLikes.map(like => ({
+          user_id: like.user_id,
+          userName: userNames[like.user_id] || 'Anonymous'
+        }));
         
         return (
           <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+            {likeAnimation[confession.id] && (
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                <Heart className="h-20 w-20 text-red-500 animate-ping" fill="currentColor" />
+              </div>
+            )}
+            
             <CardContent className="p-6">
-              {/* Post Header */}
-              <div className="flex items-start space-x-4 mb-4">
+              <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
-                  <AvatarFallback className="bg-blue-100 text-blue-600 text-sm font-medium">
-                    {authorInitials}
+                  <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
+                    {(userNames[confession.user_id] || 'AI').substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="font-semibold text-gray-900">{authorName}</h3>
-                      <p className="text-sm text-gray-500">
-                        {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                      Investor
+                <div className="flex-1">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <h3 className="font-semibold text-gray-900">
+                      {userNames[confession.user_id] || 'Anonymous Investor'}
+                    </h3>
+                    <span className="text-sm text-gray-500">
+                      {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
                     </span>
                   </div>
+
+                  <p className="text-gray-800 text-sm leading-relaxed mb-4 whitespace-pre-wrap">
+                    {expanded[confession.id]
+                      ? confession.message
+                      : confession.message.length > 300
+                      ? `${confession.message.slice(0, 300)}...`
+                      : confession.message}
+                  </p>
+
+                  {confession.message.length > 300 && (
+                    <div className="flex justify-center mb-4">
+                      <button
+                        onClick={() => toggleExpand(confession.id)}
+                        className="text-blue-600 text-sm font-medium hover:underline"
+                      >
+                        {expanded[confession.id] ? 'View Less' : 'View More'}
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Enhanced Hug Display */}
+                  <HugDisplay 
+                    hugCount={confessionLikes.length}
+                    huggedByUsers={huggedByUsers}
+                  />
+
+                  {/* Button Row */}
+                  <div className="flex items-center flex-wrap gap-2 mb-4 ">
+                    <button 
+                      onClick={() => handleLike(confession.id, confession.user_id)}
+                      className={`flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 ${
+                        isLiked 
+                          ? 'bg-red-50 text-red-600 border border-red-200 shadow-sm' 
+                          : 'bg-pink-50 text-pink-600 hover:bg-pink-100 border border-pink-200'
+                      }`}
+                    >
+                      <Heart className={`h-4 w-4 ${isLiked ? 'fill-current animate-pulse' : ''}`} />
+                      <span className="font-medium">Send Hug</span>
+                    </button>
+
+                    <button 
+                      onClick={() => toggleComments(confession.id)}
+                      className="flex items-center space-x-2 px-4 py-2 border border-[#6634F2] text-gray-700 rounded-full hover:bg-gray-50 transition-all duration-200 hover:scale-105"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Comment ({confessionComments.length})</span>
+                    </button>
+
+                    {/* Only show connect button if user is not already connected and it's not their own post */}
+                    {confession.user_id !== user?.id && !connections.includes(confession.user_id) && (
+                      <button 
+                        onClick={() => handleConnect(confession.user_id)}
+                        className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-600 border border-[#3467F1] rounded-full hover:bg-blue-100 transition-all duration-200 hover:scale-105"
+                      >
+                        <Handshake className="h-4 w-4" />
+                        <span>Connect</span>
+                      </button>
+                    )}
+
+                    <button className="flex items-center space-x-2 px-5 py-2 bg-[rgba(0,199,190,0.1)] border border-[rgba(0, 199, 190, 1)] text-block-600 rounded-full hover:bg-yellow-100 transition-all duration-300 hover:scale-105 shadow-sm">
+                    <Lightbulb className="h-4 w-4" />
+                    <span className="font-medium">Revive This Idea</span>
+                  </button>
+                  </div>
+
+                  {/* Enhanced Comments Section */}
+                  {showComments[confession.id] && (
+                    <div className="border-t pt-4 space-y-4">
+                      {/* Enhanced Comment Input */}
+                      <CommentInput
+                        currentUserName={userNames[user?.id || ''] || 'You'}
+                        currentUserId={user?.id || ''}
+                        onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
+                      />
+
+                      {/* Enhanced Comments List */}
+                      {confessionComments.length > 0 && (
+                        <CommentsList
+                          comments={confessionComments}
+                          userNames={userNames}
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
-              </div>
-
-              {/* Post Content */}
-              <div className="mb-4">
-                <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">
-                  {confession.message}
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center justify-around py-3 border-t border-gray-100">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => handleLike(confession.id)}
-                  className={`flex items-center space-x-2 rounded-lg px-4 py-2 ${
-                    isLiked ? 'text-red-500 bg-red-50' : 'text-gray-600 hover:bg-red-50 hover:text-red-500'
-                  }`}
-                >
-                  <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-                  <span className="text-sm font-medium">Appreciate</span>
-                </Button>
-                
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="flex items-center space-x-2 text-gray-600 hover:bg-blue-50 hover:text-blue-500 rounded-lg px-4 py-2"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span className="text-sm font-medium">Discuss</span>
-                </Button>
-                
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="flex items-center space-x-2 text-gray-600 hover:bg-green-50 hover:text-green-500 rounded-lg px-4 py-2"
-                >
-                  <Lightbulb className="h-4 w-4" />
-                  <span className="text-sm font-medium">Insight</span>
-                </Button>
-                
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="flex items-center space-x-2 text-gray-600 hover:bg-purple-50 hover:text-purple-500 rounded-lg px-4 py-2"
-                >
-                  <Users className="h-4 w-4" />
-                  <span className="text-sm font-medium">Network</span>
-                </Button>
               </div>
             </CardContent>
           </Card>
