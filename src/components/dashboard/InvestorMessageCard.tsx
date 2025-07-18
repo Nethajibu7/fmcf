@@ -40,7 +40,7 @@ interface Like {
   confession_id: string;
 }
 
-export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
+export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const [confessions, setConfessions] = useState<Confession[]>([]);
