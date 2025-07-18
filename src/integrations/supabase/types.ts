@@ -243,6 +243,30 @@ export type Database = {
         }
         Relationships: []
       }
+      investor_confessions: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       investors: {
         Row: {
           avatar_url: string | null

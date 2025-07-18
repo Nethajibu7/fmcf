@@ -9,6 +9,8 @@ import { MobileInvestorDashboard } from '@/components/investor/MobileInvestorDas
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { VentureCarousel } from '@/components/dashboard/VentureCarousel';
 import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
+import { InvestorConfessionModal } from '@/components/investor/InvestorConfessionModal';
+import { InvestorMessageCard } from '@/components/investor/InvestorMessageCard';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { formatDistanceToNow } from 'date-fns';
@@ -141,6 +143,8 @@ const InvestorDashboard: React.FC = () => {
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [likedConfessions, setLikedConfessions] = useState<string[]>([]);
   const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
+  const [confessionModalOpen, setConfessionModalOpen] = useState(false);
+  const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
 
   // Use mobile layout on small screens
   if (isMobile) {
@@ -157,6 +161,10 @@ const InvestorDashboard: React.FC = () => {
         ? prev.filter(id => id !== confessionId)
         : [...prev, confessionId]
     );
+  };
+
+  const handleConfessionSubmitted = () => {
+    setConfessionRefreshTrigger(prev => prev + 1);
   };
 
   const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
@@ -203,6 +211,7 @@ const InvestorDashboard: React.FC = () => {
 
           <Card 
             className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setConfessionModalOpen(true)}
           >
             <CardContent className="p-6 flex flex-col justify-center h-full">
               <div className="flex items-center space-x-3 mb-2">
@@ -246,92 +255,7 @@ const InvestorDashboard: React.FC = () => {
         {shouldShowConfessions && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Investor Community Feed</h2>
-            <div className="space-y-6">
-              {staticConfessions.map((confession) => {
-                const isLiked = likedConfessions.includes(confession.id);
-                const displayLikes = confession.likes + (isLiked ? 1 : 0);
-                
-                return (
-                  <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                    <CardContent className="p-6">
-                      {/* Post Header */}
-                      <div className="flex items-start space-x-4 mb-4">
-                        <Avatar className="h-12 w-12">
-                          <AvatarFallback className="bg-gray-200 text-gray-600 text-sm font-medium">
-                            {confession.author.charAt(0).toUpperCase()}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <h3 className="font-semibold text-gray-900">{confession.author}</h3>
-                              <p className="text-sm text-gray-500">
-                                {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Post Content */}
-                      <div className="mb-4">
-                        <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">
-                          {confession.message}
-                        </p>
-                      </div>
-
-                      {/* Post Stats */}
-                      <div className="flex items-center space-x-4 mb-4 text-sm text-gray-500">
-                        <span>{displayLikes} Likes</span>
-                        <span>{confession.comments} Comments</span>
-                      </div>
-
-                      {/* Action Buttons */}
-                      <div className="flex items-center justify-around py-3 border-t border-gray-100">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleLike(confession.id)}
-                          className={`flex items-center space-x-2 rounded-lg px-4 py-2 ${
-                            isLiked ? 'text-red-500 bg-red-50' : 'text-gray-600 hover:bg-red-50 hover:text-red-500'
-                          }`}
-                        >
-                          <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-                          <span className="text-sm font-medium">Like</span>
-                        </Button>
-                        
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="flex items-center space-x-2 text-gray-600 hover:bg-blue-50 hover:text-blue-500 rounded-lg px-4 py-2"
-                        >
-                          <MessageCircle className="h-4 w-4" />
-                          <span className="text-sm font-medium">Comment</span>
-                        </Button>
-                        
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="flex items-center space-x-2 text-gray-600 hover:bg-green-50 hover:text-green-500 rounded-lg px-4 py-2"
-                        >
-                          <Lightbulb className="h-4 w-4" />
-                          <span className="text-sm font-medium">Insight</span>
-                        </Button>
-                        
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="flex items-center space-x-2 text-gray-600 hover:bg-purple-50 hover:text-purple-500 rounded-lg px-4 py-2"
-                        >
-                          <Users className="h-4 w-4" />
-                          <span className="text-sm font-medium">Connect</span>
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
+            <InvestorMessageCard refreshTrigger={confessionRefreshTrigger} />
           </div>
         )}
 
@@ -415,6 +339,12 @@ const InvestorDashboard: React.FC = () => {
       <VentureSearchModal
         open={ventureSearchModalOpen}
         onOpenChange={setVentureSearchModalOpen}
+      />
+
+      <InvestorConfessionModal
+        open={confessionModalOpen}
+        onOpenChange={setConfessionModalOpen}
+        onConfessionSubmitted={handleConfessionSubmitted}
       />
     </FounderLayout>
   );
