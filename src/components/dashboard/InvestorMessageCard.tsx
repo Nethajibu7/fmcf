@@ -1,24 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
 import { HugDisplay } from './HugDisplay';
-import { EnhancedCommentInput } from './EnhancedCommentInput';
+import { CommentInput } from './CommentInput';
 import { CommentsList } from './CommentsList';
-import { HugProfilePreview } from './HugProfilePreview';
 
-interface InvestorConfession {
+interface Confession {
   id: string;
   message: string;
   created_at: string;
   user_id: string;
 }
 
-interface InvestorMessageCardProps {
+interface MessageCardProps {
   refreshTrigger?: number;
 }
 
@@ -40,10 +40,10 @@ interface Like {
   confession_id: string;
 }
 
-export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refreshTrigger = 0 }) => {
+export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [confessions, setConfessions] = useState<InvestorConfession[]>([]);
+  const [confessions, setConfessions] = useState<Confession[]>([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
   const [userNames, setUserNames] = useState<UserNames>({});
@@ -138,7 +138,7 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
       // Set fallback names for users without names
       uniqueUserIds.forEach(userId => {
         if (!names[userId]) {
-          names[userId] = 'Anonymous Investor';
+          names[userId] = 'Anonymous Founder';
         }
       });
 
@@ -150,8 +150,6 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
 
   const fetchLikes = async (confessionIds: string[]) => {
     try {
-      // For investor confessions, we'll use a different table or create one
-      // For now, we'll create the same structure but adapt for investor confessions
       const { data, error } = await supabase
         .from('confession_likes')
         .select('*')
@@ -237,11 +235,11 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         .limit(10);
 
       if (error) {
-        console.error('Error fetching investor confessions:', error);
+        console.error('Error fetching confessions:', error);
         return;
       }
 
-      console.log('Fetched investor confessions:', data?.length || 0);
+      console.log('Fetched confessions (including connected users):', data?.length || 0);
       setConfessions(data || []);
 
       if (data && data.length > 0) {
@@ -470,8 +468,8 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         <CardContent className="p-6">
           <div className="text-center py-8">
             <MessageCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-600 mb-2">No investment confessions yet</h3>
-            <p className="text-gray-500">Be the first to share your investment insights!</p>
+            <h3 className="text-lg font-semibold text-gray-600 mb-2">No confessions yet</h3>
+            <p className="text-gray-500">Be the first to share your venture journey!</p>
           </div>
         </CardContent>
       </Card>
@@ -492,25 +490,10 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         }));
         
         return (
-            <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
             {likeAnimation[confession.id] && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <div className="relative">
-                  <Heart className="h-16 w-16 text-pink-500 animate-bounce" fill="currentColor" />
-                  <div className="absolute inset-0 h-16 w-16 text-pink-300 animate-ping">
-                    <Heart className="h-full w-full" fill="currentColor" />
-                  </div>
-                  {/* Floating hearts */}
-                  <div className="absolute -top-2 -left-2 h-4 w-4 text-red-400 animate-pulse">
-                    <Heart className="h-full w-full" fill="currentColor" />
-                  </div>
-                  <div className="absolute -top-1 -right-3 h-3 w-3 text-pink-400 animate-pulse delay-300">
-                    <Heart className="h-full w-full" fill="currentColor" />
-                  </div>
-                  <div className="absolute -bottom-2 left-1 h-5 w-5 text-rose-400 animate-pulse delay-150">
-                    <Heart className="h-full w-full" fill="currentColor" />
-                  </div>
-                </div>
+                <Heart className="h-20 w-20 text-red-500 animate-ping" fill="currentColor" />
               </div>
             )}
             
@@ -518,13 +501,13 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
               <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
                   <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
-                    {(userNames[confession.user_id] || 'AI').substring(0, 2).toUpperCase()}
+                    {(userNames[confession.user_id] || 'AF').substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
                     <h3 className="font-semibold text-gray-900">
-                      {userNames[confession.user_id] || 'Anonymous Investor'}
+                      {userNames[confession.user_id] || 'Anonymous Founder'}
                     </h3>
                     <span className="text-sm text-gray-500">
                       {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
@@ -550,9 +533,6 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                     </div>
                   )}
 
-                  {/* Enhanced Hug Profile Preview */}
-                  <HugProfilePreview huggedUsers={huggedByUsers} />
-                  
                   {/* Enhanced Hug Display */}
                   <HugDisplay 
                     hugCount={confessionLikes.length}
@@ -602,11 +582,10 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                   {showComments[confession.id] && (
                     <div className="border-t pt-4 space-y-4">
                       {/* Enhanced Comment Input */}
-                      <EnhancedCommentInput
+                      <CommentInput
                         currentUserName={userNames[user?.id || ''] || 'You'}
                         currentUserId={user?.id || ''}
                         onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
-                        connections={connections}
                       />
 
                       {/* Enhanced Comments List */}
