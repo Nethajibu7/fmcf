@@ -7,8 +7,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
 import { HugDisplay } from './HugDisplay';
-import { CommentInput } from './CommentInput';
+import { EnhancedCommentInput } from './EnhancedCommentInput';
 import { CommentsList } from './CommentsList';
+import { HugProfilePreview } from './HugProfilePreview';
 
 interface InvestorConfession {
   id: string;
@@ -491,10 +492,25 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         }));
         
         return (
-          <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+            <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
             {likeAnimation[confession.id] && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <Heart className="h-20 w-20 text-red-500 animate-ping" fill="currentColor" />
+                <div className="relative">
+                  <Heart className="h-16 w-16 text-pink-500 animate-bounce" fill="currentColor" />
+                  <div className="absolute inset-0 h-16 w-16 text-pink-300 animate-ping">
+                    <Heart className="h-full w-full" fill="currentColor" />
+                  </div>
+                  {/* Floating hearts */}
+                  <div className="absolute -top-2 -left-2 h-4 w-4 text-red-400 animate-pulse">
+                    <Heart className="h-full w-full" fill="currentColor" />
+                  </div>
+                  <div className="absolute -top-1 -right-3 h-3 w-3 text-pink-400 animate-pulse delay-300">
+                    <Heart className="h-full w-full" fill="currentColor" />
+                  </div>
+                  <div className="absolute -bottom-2 left-1 h-5 w-5 text-rose-400 animate-pulse delay-150">
+                    <Heart className="h-full w-full" fill="currentColor" />
+                  </div>
+                </div>
               </div>
             )}
             
@@ -534,6 +550,9 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                     </div>
                   )}
 
+                  {/* Enhanced Hug Profile Preview */}
+                  <HugProfilePreview huggedUsers={huggedByUsers} />
+                  
                   {/* Enhanced Hug Display */}
                   <HugDisplay 
                     hugCount={confessionLikes.length}
@@ -583,10 +602,11 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                   {showComments[confession.id] && (
                     <div className="border-t pt-4 space-y-4">
                       {/* Enhanced Comment Input */}
-                      <CommentInput
+                      <EnhancedCommentInput
                         currentUserName={userNames[user?.id || ''] || 'You'}
                         currentUserId={user?.id || ''}
                         onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
+                        connections={connections}
                       />
 
                       {/* Enhanced Comments List */}
