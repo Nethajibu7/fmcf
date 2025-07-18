@@ -9,8 +9,8 @@ import { MobileInvestorDashboard } from '@/components/investor/MobileInvestorDas
 import { FilterSection } from '@/components/dashboard/FilterSection';
 import { VentureCarousel } from '@/components/dashboard/VentureCarousel';
 import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
-import { InvestorConfessionModal } from '@/components/investor/InvestorConfessionModal';
-import { InvestorMessageCard } from '@/components/investor/InvestorMessageCard';
+import { InvestorConfessionModal } from '@/components/dashboard/InvestorConfessionModal';
+import { InvestorMessageCard } from '@/components/dashboard/InvestorMessageCard';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { formatDistanceToNow } from 'date-fns';
@@ -218,9 +218,9 @@ const InvestorDashboard: React.FC = () => {
                 <div className="p-2 bg-green-500 rounded-xl group-hover:bg-green-600 transition-colors">
                   <TrendingUp className="h-5 w-5 text-white" />
                 </div>
-                <h3 className="font-semibold text-gray-900 text-sm">Share venture confession</h3>
+                <h3 className="font-semibold text-gray-900 text-sm">Share Investment Confession</h3>
               </div>
-              <p className="text-xs text-gray-600">Reveal honest venture reflections</p>
+              <p className="text-xs text-gray-600">Share honest investment insights</p>
             </CardContent>
           </Card>
         </div>
@@ -256,82 +256,6 @@ const InvestorDashboard: React.FC = () => {
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Investor Community Feed</h2>
             <InvestorMessageCard refreshTrigger={confessionRefreshTrigger} />
-          </div>
-        )}
-
-        {shouldShowWeatherUpdates && staticWeatherUpdates.length > 0 && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Portfolio Weather Updates ({staticWeatherUpdates.length})
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {staticWeatherUpdates.map((update, index) => {
-                const getWeatherIcon = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return '☀️';
-                    case 'cloudy': return '☁️';
-                    case 'stormy': return '⛈️';
-                    default: return '🌤️';
-                  }
-                };
-
-                const getTemperature = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return 28;
-                    case 'cloudy': return 22;
-                    case 'stormy': return 18;
-                    default: return 25;
-                  }
-                };
-
-                const getStatusColor = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return 'bg-green-50 text-green-700 border-green-200';
-                    case 'cloudy': return 'bg-yellow-50 text-yellow-700 border-yellow-200';
-                    case 'stormy': return 'bg-red-50 text-red-700 border-red-200';
-                    default: return 'bg-gray-50 text-gray-700 border-gray-200';
-                  }
-                };
-
-                return (
-                  <Card key={update.id} className="border-0 shadow-sm hover:shadow-md transition-shadow animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between mb-4">
-                        <div>
-                          <h3 className="font-semibold text-gray-900 mb-1">{update.venture_name}</h3>
-                          <p className="text-sm text-gray-500">
-                            {formatDistanceToNow(new Date(update.created_at), { addSuffix: true })}
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-2xl mb-1">{getWeatherIcon(update.weather_status)}</div>
-                          <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(update.weather_status)}`}>
-                            {getTemperature(update.weather_status)}°
-                          </span>
-                        </div>
-                      </div>
-                      
-                      <p className="text-gray-800 text-sm leading-relaxed mb-4">
-                        {update.caption}
-                      </p>
-                      
-                      <div className="flex items-center justify-between">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-blue-600 hover:bg-blue-50"
-                        >
-                          View Details
-                        </Button>
-                        <div className="flex items-center space-x-2 text-sm text-gray-500">
-                          <span>Portfolio Company</span>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
           </div>
         )}
       </div>
