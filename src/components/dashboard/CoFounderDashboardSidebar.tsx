@@ -129,7 +129,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
             }`}
             style={
               isActive('/co-founder/dashboard')
-                ? { backgroundColor: '#3467F1' }
+                ? { backgroundColor: '#4876F2' }
                 : {}
             }
             onClick={() => navigate('/cofounder/dashboard')}
@@ -139,18 +139,18 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
 
           <Button 
-            variant={isActive('/dashboard/ventures') ? "secondary" : "ghost"} 
+            variant={isActive('/cofounder/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
               isActive('/dashboard/ventures') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/dashboard/ventures')
-                ? { backgroundColor: '#3467F1' }
+              isActive('/cofounder/ventures')
+                ? { backgroundColor: '#4876F2' }
                 : {}
             }
-            onClick={() => navigate('/dashboard/ventures')}
+            onClick={() => navigate('/cofounder/ventures')}
           >
             <BriefcaseBusiness className="w-5 h-5 mr-3" />
             Ventures
@@ -165,7 +165,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
             }`}
             style={
               isActive('/connections')
-                ? { backgroundColor: '#3467F1' }
+                ? { backgroundColor: '#4876F2' }
                 : {}
             }
             onClick={() => navigate('/connections')}
@@ -183,7 +183,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
             }`}
             style={
               isActive('/subscription')
-                ? { backgroundColor: '#3467F1' }
+                ? { backgroundColor: '#4876F2' }
                 : {}
             }
             onClick={() => navigate('/subscription')}
