@@ -139,18 +139,18 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
           
           <Button 
-            variant={isActive('/dashboard/ventures') ? "secondary" : "ghost"} 
+            variant={isActive('/cofounder/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
-              isActive('/dashboard/ventures') 
+              isActive('/cofounder/ventures') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/dashboard/ventures')
+              isActive('/cofounder/ventures')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/dashboard/ventures')}
+            onClick={() => navigate('/cofounder/ventures')}
           >
             <BriefcaseBusiness className="w-5 h-5 mr-3" />
             Ventures
