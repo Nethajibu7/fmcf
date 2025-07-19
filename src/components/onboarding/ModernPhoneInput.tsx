@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 
 interface ModernPhoneInputProps {
   value: string;
@@ -11,16 +11,26 @@ interface ModernPhoneInputProps {
 }
 
 const countryCodes = [
-  { code: '+1', country: 'US', flag: '🇺🇸' },
-  { code: '+91', country: 'IN', flag: '🇮🇳' },
-  { code: '+44', country: 'UK', flag: '🇬🇧' },
-  { code: '+33', country: 'FR', flag: '🇫🇷' },
-  { code: '+49', country: 'DE', flag: '🇩🇪' },
-  { code: '+86', country: 'CN', flag: '🇨🇳' },
-  { code: '+81', country: 'JP', flag: '🇯🇵' },
-  { code: '+82', country: 'KR', flag: '🇰🇷' },
-  { code: '+61', country: 'AU', flag: '🇦🇺' },
-  { code: '+55', country: 'BR', flag: '🇧🇷' },
+  { code: '+43', country: 'Austria', flag: '🇦🇹', name: 'Austria' },
+  { code: '+32', country: 'Belgium', flag: '🇧🇪', name: 'Belgium' },
+  { code: '+359', country: 'Bulgaria', flag: '🇧🇬', name: 'Bulgaria' },
+  { code: '+385', country: 'Croatia', flag: '🇭🇷', name: 'Croatia' },
+  { code: '+1', country: 'United States', flag: '🇺🇸', name: 'United States' },
+  { code: '+91', country: 'India', flag: '🇮🇳', name: 'India' },
+  { code: '+44', country: 'United Kingdom', flag: '🇬🇧', name: 'United Kingdom' },
+  { code: '+33', country: 'France', flag: '🇫🇷', name: 'France' },
+  { code: '+49', country: 'Germany', flag: '🇩🇪', name: 'Germany' },
+  { code: '+86', country: 'China', flag: '🇨🇳', name: 'China' },
+  { code: '+81', country: 'Japan', flag: '🇯🇵', name: 'Japan' },
+  { code: '+82', country: 'South Korea', flag: '🇰🇷', name: 'South Korea' },
+  { code: '+61', country: 'Australia', flag: '🇦🇺', name: 'Australia' },
+  { code: '+55', country: 'Brazil', flag: '🇧🇷', name: 'Brazil' },
+  { code: '+39', country: 'Italy', flag: '🇮🇹', name: 'Italy' },
+  { code: '+34', country: 'Spain', flag: '🇪🇸', name: 'Spain' },
+  { code: '+31', country: 'Netherlands', flag: '🇳🇱', name: 'Netherlands' },
+  { code: '+46', country: 'Sweden', flag: '🇸🇪', name: 'Sweden' },
+  { code: '+47', country: 'Norway', flag: '🇳🇴', name: 'Norway' },
+  { code: '+45', country: 'Denmark', flag: '🇩🇰', name: 'Denmark' },
 ];
 
 export const ModernPhoneInput: React.FC<ModernPhoneInputProps> = ({
@@ -31,8 +41,14 @@ export const ModernPhoneInput: React.FC<ModernPhoneInputProps> = ({
 }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [phoneValue, setPhoneValue] = useState(value);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const selectedCountry = countryCodes.find(c => c.code === countryCode) || countryCodes[0];
+
+  const filteredCountries = countryCodes.filter(country =>
+    country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    country.code.includes(searchQuery)
+  );
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const input = e.target.value;
@@ -45,72 +61,79 @@ export const ModernPhoneInput: React.FC<ModernPhoneInputProps> = ({
   const handleCountrySelect = (code: string) => {
     onCountryCodeChange(code);
     setIsDropdownOpen(false);
-  };
-
-  const formatPlaceholder = () => {
-    switch (countryCode) {
-      case '+91':
-        return '98765 43210';
-      case '+1':
-        return '(555) 123-4567';
-      case '+44':
-        return '7911 123456';
-      default:
-        return '123 456 7890';
-    }
+    setSearchQuery('');
   };
 
   return (
     <div className="space-y-2">
-      <Label>Phone Number</Label>
+      <Label className="text-sm font-medium text-muted-foreground">Phonenumber*</Label>
       <div className="relative">
-        <div className="flex">
+        <div className="flex rounded-lg border border-input bg-background has-[:focus]:ring-2 has-[:focus]:ring-ring has-[:focus]:border-transparent overflow-hidden">
           {/* Country Code Dropdown */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center px-4 py-4 bg-gray-50 border border-r-0 border-gray-300 rounded-l-xl hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+              className="flex items-center px-3 py-3 bg-background border-r border-input hover:bg-muted/50 focus:outline-none focus:bg-muted/50 transition-colors"
             >
               <span className="text-lg mr-2">{selectedCountry.flag}</span>
-              <span className="text-gray-700 font-medium">{selectedCountry.code}</span>
-              <ChevronDown className={`w-4 h-4 ml-2 text-gray-500 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {/* Dropdown Menu */}
             {isDropdownOpen && (
-              <div className="absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
-                {countryCodes.map((country) => (
-                  <button
-                    key={country.code}
-                    type="button"
-                    onClick={() => handleCountrySelect(country.code)}
-                    className="w-full flex items-center px-4 py-3 hover:bg-gray-50 text-left transition-colors"
-                  >
-                    <span className="text-lg mr-3">{country.flag}</span>
-                    <span className="font-medium text-gray-700">{country.code}</span>
-                    <span className="ml-auto text-sm text-gray-500">{country.country}</span>
-                  </button>
-                ))}
+              <div className="absolute top-full left-0 mt-1 w-72 bg-background border border-border rounded-lg shadow-lg z-50 overflow-hidden">
+                {/* Search Input */}
+                <div className="p-3 border-b border-border">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <input
+                      type="text"
+                      placeholder="Search for countries"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full pl-10 pr-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                {/* Countries List */}
+                <div className="max-h-48 overflow-y-auto">
+                  {filteredCountries.map((country) => (
+                    <button
+                      key={country.code}
+                      type="button"
+                      onClick={() => handleCountrySelect(country.code)}
+                      className={`w-full flex items-center px-4 py-3 hover:bg-muted/50 text-left transition-colors ${
+                        selectedCountry.code === country.code ? 'bg-muted' : ''
+                      }`}
+                    >
+                      <span className="text-lg mr-3">{country.flag}</span>
+                      <span className="font-medium text-foreground flex-1">{country.name}</span>
+                      <span className="text-sm text-muted-foreground">{country.code}</span>
+                      {selectedCountry.code === country.code && (
+                        <div className="ml-2 w-2 h-2 bg-primary rounded-full"></div>
+                      )}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
           {/* Phone Number Input */}
-          <Input
-            type="tel"
-            value={phoneValue}
-            onChange={handlePhoneChange}
-            placeholder={formatPlaceholder()}
-            className="flex-1 rounded-l-none border-l-0 p-4 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-          />
-        </div>
-
-        {/* Combined Display Example */}
-        <div className="mt-2 text-sm text-gray-500">
-          {phoneValue && (
-            <span>Your number: {countryCode} {phoneValue}</span>
-          )}
+          <div className="flex-1 flex items-center">
+            <span className="px-3 py-3 text-sm font-medium text-foreground bg-background">
+              {selectedCountry.code}
+            </span>
+            <Input
+              type="tel"
+              value={phoneValue}
+              onChange={handlePhoneChange}
+              placeholder="Enter your phone number"
+              className="flex-1 border-0 bg-transparent focus:ring-0 focus:border-0 shadow-none px-0"
+            />
+          </div>
         </div>
       </div>
 
