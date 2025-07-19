@@ -15,6 +15,7 @@ import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
 import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
+import CoFounderVentures from "./pages/CoFounderVentures";
 import CoFounderConnections from "./pages/CoFounderConnections";
 import InvestorDashboard from "./pages/InvestorDashboard";
 import Ventures from "./pages/Ventures";
@@ -139,7 +140,7 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="cofounder">
-                    <Ventures />
+                    <CoFounderVentures />
                   </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
