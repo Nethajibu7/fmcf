@@ -26,6 +26,13 @@ interface UserNames {
   [userId: string]: string;
 }
 
+interface UserProfiles {
+  [userId: string]: {
+    name: string;
+    avatar_url?: string;
+  };
+}
+
 interface Comment {
   id: string;
   message: string;
@@ -47,6 +54,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
   const [userNames, setUserNames] = useState<UserNames>({});
+  const [userProfiles, setUserProfiles] = useState<UserProfiles>({});
   const [showComments, setShowComments] = useState<{ [key: string]: boolean }>({});
   const [comments, setComments] = useState<{ [key: string]: Comment[] }>({});
   const [newComment, setNewComment] = useState<{ [key: string]: string }>({});
@@ -103,6 +111,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     try {
       const uniqueUserIds = [...new Set(userIds)];
       const names: UserNames = {};
+      const profiles: UserProfiles = {};
 
       // Fetch names from onboarding_data table first
       const { data: onboardingData, error: onboardingError } = await supabase
@@ -114,35 +123,38 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         onboardingData.forEach(item => {
           if (item.full_name) {
             names[item.user_id] = item.full_name;
+            profiles[item.user_id] = { name: item.full_name };
           }
         });
       }
 
-      // For users not found in onboarding data, try profiles table
-      const missingUserIds = uniqueUserIds.filter(id => !names[id]);
-      if (missingUserIds.length > 0) {
-        const { data: profileData, error: profileError } = await supabase
-          .from('profiles')
-          .select('id, full_name')
-          .in('id', missingUserIds);
+      // For all users, fetch profile data including avatar_url
+      const { data: profileData, error: profileError } = await supabase
+        .from('profiles')
+        .select('id, full_name, avatar_url')
+        .in('id', uniqueUserIds);
 
-        if (profileData) {
-          profileData.forEach(profile => {
-            if (profile.full_name) {
-              names[profile.id] = profile.full_name;
-            }
-          });
-        }
+      if (profileData) {
+        profileData.forEach(profile => {
+          const userName = profile.full_name || names[profile.id] || 'Anonymous Founder';
+          names[profile.id] = userName;
+          profiles[profile.id] = {
+            name: userName,
+            avatar_url: profile.avatar_url
+          };
+        });
       }
 
       // Set fallback names for users without names
       uniqueUserIds.forEach(userId => {
         if (!names[userId]) {
           names[userId] = 'Anonymous Founder';
+          profiles[userId] = { name: 'Anonymous Founder' };
         }
       });
 
       setUserNames(names);
+      setUserProfiles(profiles);
     } catch (error) {
       console.error('Error fetching user names:', error);
     }
@@ -500,6 +512,13 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
+                  {userProfiles[confession.user_id]?.avatar_url && (
+                    <img 
+                      src={userProfiles[confession.user_id].avatar_url} 
+                      alt={userProfiles[confession.user_id].name}
+                      className="h-full w-full object-cover rounded-full"
+                    />
+                  )}
                   <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
                     {(userNames[confession.user_id] || 'AF').substring(0, 2).toUpperCase()}
                   </AvatarFallback>
