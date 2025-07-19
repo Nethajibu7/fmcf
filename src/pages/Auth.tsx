@@ -7,8 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { RoleIndicator } from '@/components/auth/RoleIndicator';
-import { UserRole } from '@/hooks/useMultiRoleAuth';
 
 export const Auth: React.FC = () => {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -16,7 +14,6 @@ export const Auth: React.FC = () => {
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [loading, setLoading] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
   
   const { signUp, signIn, signInWithGoogle, signInWithLinkedIn, user } = useAuth();
   const navigate = useNavigate();
@@ -78,21 +75,20 @@ export const Auth: React.FC = () => {
           description: result.error.message,
           variant: "destructive",
         });
+      } else {
+        if (isSignUp) {
+          toast({
+            title: "Success!",
+            description: "Please check your email to confirm your account.",
+          });
         } else {
-          if (isSignUp) {
-            toast({
-              title: "Success!",
-              description: "Please check your email to confirm your account.",
-            });
-            // After signup, redirect to role selection
-            navigate('/role-selection');
-          } else {
-            toast({
-              title: "Welcome back!",
-              description: "You have been signed in successfully.",
-            });
-          }
+          toast({
+            title: "Welcome back!",
+            description: "You have been signed in successfully.",
+          });
+          navigate('/onboarding');
         }
+      }
     } catch (error) {
       toast({
         title: "Error",
@@ -220,14 +216,6 @@ export const Auth: React.FC = () => {
               required
             />
           </div>
-
-          {/* Role Indicator for Sign In */}
-          {!isSignUp && (
-            <RoleIndicator
-              selectedRole={selectedRole}
-              onRoleSelect={setSelectedRole}
-            />
-          )}
 
           <Button
             type="submit"
