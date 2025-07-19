@@ -131,14 +131,14 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
               <Badge 
                 variant="secondary" 
                 className={`px-3 py-1 text-xs font-semibold rounded-full capitalize ${
-                  connection.role?.toLowerCase() === 'investor' 
+                  currentRole === 'investor' 
                     ? 'bg-green-50 text-green-700 border-green-200' 
-                    : connection.role?.toLowerCase() === 'founder'
+                    : currentRole === 'founder'
                     ? 'bg-blue-50 text-blue-700 border-blue-200'
                     : 'bg-purple-50 text-purple-700 border-purple-200'
                 }`}
               >
-                {connection.role || 'User'} 💼
+                Role: {currentRole || 'User'} 💼
               </Badge>
             </div>
           </div>
