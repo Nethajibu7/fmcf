@@ -198,7 +198,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             <button
               type="button"
               onClick={onSwitchToSignUp}
-              className="text-blue-600 hover:text-blue-700 font-semibold"
+              className="text-blue-600 hover:text-blue-700 font-semibold underline transition-colors"
             >
               Sign up
             </button>
