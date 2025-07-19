@@ -3,7 +3,6 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Globe } from 'lucide-react';
 import AnimatedTextField from './AnimatedTextField';
-import { ModernPhoneInput } from './ModernPhoneInput';
 
 interface FormData {
   fullName: string;
@@ -33,8 +32,7 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
   const isFormValid = () =>
     formData.fullName.trim().length >= 2 &&
     isValidEmail(formData.email) &&
-    isValidPhoneNumber(formData.phoneNumber) &&
-    formData.countryCode;
+    isValidPhoneNumber(formData.phoneNumber);
 
   const getFieldError = (field: keyof FormData) => {
     if (!formData[field]) return null;
@@ -85,20 +83,17 @@ const OnboardingForm: React.FC<OnboardingFormProps> = ({
 
        {/* Phone Number Field */}
       <div className="animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
-        <ModernPhoneInput
+        <AnimatedTextField
+          id="phoneNumber"
+          name="phoneNumber"
+          type="tel"
           value={formData.phoneNumber}
-          countryCode={formData.countryCode}
-          onPhoneChange={(phone) => onSelectChange('phoneNumber', phone)}
-          onCountryCodeChange={(code) => onSelectChange('countryCode', code)}
+          onChange={onInputChange}
+          disabled={isSubmitting}
+          placeholder="Phone Number"
+          label="Phone Number *"
+          error={getFieldError('phoneNumber')}
         />
-        {getFieldError('phoneNumber') && (
-          <div className="mt-2 px-1">
-            <p className="text-red-500 text-sm animate-fade-in flex items-center gap-2">
-              <span className="w-1 h-1 bg-red-500 rounded-full animate-pulse" />
-              {getFieldError('phoneNumber')}
-            </p>
-          </div>
-        )}
       </div>
 
 
