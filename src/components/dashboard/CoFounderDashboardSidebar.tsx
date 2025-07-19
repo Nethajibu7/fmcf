@@ -139,54 +139,54 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
           
           <Button 
-            variant={isActive('/dashboard/ventures') ? "secondary" : "ghost"} 
+            variant={isActive('/cofounder/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
-              isActive('/dashboard/ventures') 
+              isActive('/cofounder/ventures') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/dashboard/ventures')
+              isActive('/cofounder/ventures')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/dashboard/ventures')}
+            onClick={() => navigate('/cofounder/ventures')}
           >
             <BriefcaseBusiness className="w-5 h-5 mr-3" />
             Ventures
           </Button>
           
           <Button 
-            variant={isActive('/connections') ? "secondary" : "ghost"}
+            variant={isActive('/cofounder/connections') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-              isActive('/connections') 
+              isActive('/cofounder/connections') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/connections')
+              isActive('/cofounder/connections')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/connections')}
+            onClick={() => navigate('/cofounder/connections')}
           >
             <Handshake className="w-5 h-5 mr-3" />
             Connections
           </Button>
           
           <Button 
-            variant={isActive('/subscription') ? "secondary" : "ghost"}
+            variant={isActive('/cofounder/subscription') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-              isActive('/subscription') 
+              isActive('/cofounder/subscription') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/subscription')
+              isActive('/cofounder/subscription')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/subscription')}
+            onClick={() => navigate('/cofounder/subscription')}
           >
             <HandCoins className="w-5 h-5 mr-3" />
             Subscription

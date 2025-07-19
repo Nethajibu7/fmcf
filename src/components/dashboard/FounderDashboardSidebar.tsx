@@ -139,54 +139,54 @@ export const FounderDashboardSidebar: React.FC = () => {
           </Button>
 
           <Button 
-            variant={isActive('/dashboard/ventures') ? "secondary" : "ghost"} 
+            variant={isActive('/founder/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
-              isActive('/dashboard/ventures') 
+              isActive('/founder/ventures') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/dashboard/ventures')
+              isActive('/founder/ventures')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/dashboard/ventures')}
+            onClick={() => navigate('/founder/ventures')}
           >
             <BriefcaseBusiness className="w-5 h-5 mr-3" />
             Ventures
           </Button>
           
           <Button 
-            variant={isActive('/connections') ? "secondary" : "ghost"}
+            variant={isActive('/founder/connections') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-              isActive('/connections') 
+              isActive('/founder/connections') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/connections')
+              isActive('/founder/connections')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/connections')}
+            onClick={() => navigate('/founder/connections')}
           >
             <Handshake className="w-5 h-5 mr-3" />
             Connections
           </Button>
           
           <Button 
-            variant={isActive('/subscription') ? "secondary" : "ghost"}
+            variant={isActive('/founder/subscription') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-              isActive('/subscription') 
+              isActive('/founder/subscription') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/subscription')
+              isActive('/founder/subscription')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/subscription')}
+            onClick={() => navigate('/founder/subscription')}
           >
             <HandCoins className="w-5 h-5 mr-3" />
             Subscription

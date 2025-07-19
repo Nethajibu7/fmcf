@@ -79,6 +79,7 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            {/* Founder Routes */}
             <Route 
               path="/founder/dashboard" 
               element={
@@ -90,13 +91,37 @@ const App = () => (
               } 
             />
             <Route 
-              path="/dashboard/ventures" 
+              path="/founder/ventures" 
               element={
                 <ProtectedRoute>
-                  <VenturesDashboard />
+                  <RoleProtectedRoute requiredRole="founder">
+                    <VenturesDashboard />
+                  </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
             />
+            <Route 
+              path="/founder/connections" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="founder">
+                    <Connections />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/founder/subscription" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="founder">
+                    <Subscription />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+
+            {/* Co-Founder Routes */}
             <Route 
               path="/cofounder/dashboard" 
               element={
@@ -108,6 +133,38 @@ const App = () => (
               } 
             />
             <Route 
+              path="/cofounder/ventures" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="cofounder">
+                    <Ventures />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/cofounder/connections" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="cofounder">
+                    <Connections />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/cofounder/subscription" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="cofounder">
+                    <Subscription />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+
+            {/* Investor Routes */}
+            <Route 
               path="/investor/dashboard" 
               element={
                 <ProtectedRoute>
@@ -117,6 +174,38 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            <Route 
+              path="/investor/ventures" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="investor">
+                    <Ventures />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/investor/connections" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="investor">
+                    <Connections />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/investor/subscription" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="investor">
+                    <Subscription />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+
+            {/* Legacy Routes - Keep for backwards compatibility */}
             <Route 
               path="/ventures" 
               element={
@@ -142,6 +231,16 @@ const App = () => (
               } 
             />
             <Route 
+              path="/subscription" 
+              element={
+                <ProtectedRoute>
+                  <Subscription />
+                </ProtectedRoute>
+              } 
+            />
+            
+            {/* General Routes */}
+            <Route 
               path="/profile/:userId" 
               element={
                 <ProtectedRoute>
@@ -154,14 +253,6 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <ProfileSettings />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/subscription" 
-              element={
-                <ProtectedRoute>
-                  <Subscription />
                 </ProtectedRoute>
               } 
             />
