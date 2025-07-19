@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { UserRole } from '@/hooks/useMultiRoleAuth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Building, Users, TrendingUp } from 'lucide-react';
+import { User, Users, DollarSign, Check } from 'lucide-react';
 
 const RoleSelection: React.FC = () => {
   const { user } = useAuth();
@@ -14,33 +14,21 @@ const RoleSelection: React.FC = () => {
   const roleOptions = [
     {
       value: 'founder' as UserRole,
-      title: '🌟 Founder',
-      description: 'Build and scale your own startup',
-      icon: Building,
-      gradient: 'from-blue-500 to-cyan-500',
-      bgColor: 'bg-gradient-to-br from-blue-50 to-cyan-50',
-      borderColor: 'border-blue-200 hover:border-blue-300',
-      emoji: '🌟'
+      title: 'Founder',
+      description: 'Build and lead your venture.',
+      icon: User
     },
     {
       value: 'cofounder' as UserRole,
-      title: '🤝 Co-Founder',
-      description: 'Partner with ambitious entrepreneurs',
-      icon: Users,
-      gradient: 'from-green-500 to-emerald-500',
-      bgColor: 'bg-gradient-to-br from-green-50 to-emerald-50',
-      borderColor: 'border-green-200 hover:border-green-300',
-      emoji: '🤝'
+      title: 'Co-Founder',
+      description: 'Join a venture you believe in',
+      icon: Users
     },
     {
       value: 'investor' as UserRole,
-      title: '💼 Investor',
-      description: 'Discover and fund promising ventures',
-      icon: TrendingUp,
-      gradient: 'from-purple-500 to-violet-500',
-      bgColor: 'bg-gradient-to-br from-purple-50 to-violet-50',
-      borderColor: 'border-purple-200 hover:border-purple-300',
-      emoji: '💼'
+      title: 'Investor',
+      description: 'Discover and back ventures',
+      icon: DollarSign
     }
   ];
 
@@ -61,18 +49,54 @@ const RoleSelection: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background flex items-center justify-center p-4">
-      <div className="w-full max-w-5xl">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Choose Your Superpower! ✨
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Select your role to unlock a personalized experience
-          </p>
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Background Image */}
+      <img
+        src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/d634730e9c192afefc41aa3a6538d435b0a01cc3?placeholderIfAbsent=true"
+        className="aspect-[1.06] object-contain w-[1440px] absolute z-0 h-[1355px] right-0 bottom-0 max-md:max-w-full"
+        alt="Background decoration"
+      />
+      
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-8">
+        {/* Logo */}
+        <div className="mb-16">
+          <img 
+            src="/lovable-uploads/4a5c467a-9b5a-4ece-bba5-fcfefb5c6486.png"
+            alt="FindMyCoFounder Logo"
+            className="h-8 md:h-10 w-auto mx-auto object-contain"
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        {/* Progress Indicator */}
+        <div className="flex items-center justify-center mb-16 space-x-8">
+          <div className="flex items-center">
+            <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+              <Check className="w-4 h-4 text-white" />
+            </div>
+            <span className="ml-3 text-sm font-medium text-muted-foreground">Let's get started</span>
+          </div>
+          
+          <div className="w-20 h-0.5 bg-green-500"></div>
+          
+          <div className="flex items-center">
+            <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+              <Check className="w-4 h-4 text-white" />
+            </div>
+            <span className="ml-3 text-sm font-medium text-muted-foreground">Tell us who you are</span>
+          </div>
+          
+          <div className="w-20 h-0.5 bg-muted"></div>
+          
+          <div className="flex items-center">
+            <div className="w-8 h-8 rounded-full bg-muted border border-muted-foreground flex items-center justify-center">
+              <span className="text-sm font-medium text-muted-foreground">3</span>
+            </div>
+            <span className="ml-3 text-sm font-medium text-muted-foreground">Select your role</span>
+          </div>
+        </div>
+
+        {/* Role Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 max-w-4xl">
           {roleOptions.map((role) => {
             const IconComponent = role.icon;
             const isSelected = selectedRole === role.value;
@@ -80,47 +104,39 @@ const RoleSelection: React.FC = () => {
             return (
               <Card
                 key={role.value}
-                className={`cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
+                className={`cursor-pointer transition-all duration-200 hover:shadow-lg bg-card/80 backdrop-blur-sm border-2 rounded-2xl ${
                   isSelected 
-                    ? 'ring-2 ring-primary ring-offset-2 shadow-xl scale-105' 
-                    : 'hover:shadow-md'
-                } ${role.bgColor} ${role.borderColor} border-2`}
+                    ? 'border-primary shadow-lg scale-105' 
+                    : 'border-border hover:border-primary/50'
+                }`}
                 onClick={() => handleRoleSelect(role.value)}
               >
-                <CardHeader className="text-center pb-4">
-                  <div className={`mx-auto mb-6 p-4 rounded-full bg-gradient-to-r ${role.gradient} shadow-lg`}>
-                    <IconComponent className="h-10 w-10 text-white" />
+                <CardHeader className="text-center p-8">
+                  <div className="mx-auto mb-6 p-6 rounded-full bg-primary/10">
+                    <IconComponent className="h-12 w-12 text-primary" />
                   </div>
-                  <CardTitle className="text-2xl font-bold text-foreground mb-2">
+                  <CardTitle className="text-xl font-semibold text-foreground mb-3">
                     {role.title}
                   </CardTitle>
-                  <CardDescription className="text-muted-foreground text-base">
+                  <CardDescription className="text-muted-foreground text-sm leading-relaxed">
                     {role.description}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="text-center">
-                  {isSelected && (
-                    <div className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium animate-fade-in">
-                      Selected ✓
-                    </div>
-                  )}
-                </CardContent>
               </Card>
             );
           })}
         </div>
 
+        {/* Continue Button */}
         <div className="flex justify-center">
           <Button
             onClick={handleContinue}
             disabled={!selectedRole}
             size="lg"
-            className="px-12 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            className="px-8 py-3 text-base font-medium rounded-full shadow-md hover:shadow-lg transition-all duration-200 disabled:opacity-50"
           >
             {selectedRole ? (
-              <>
-                Continue as {roleOptions.find(r => r.value === selectedRole)?.emoji} {roleOptions.find(r => r.value === selectedRole)?.title.replace(/[🌟🤝💼] /, '')}
-              </>
+              `Continue as ${roleOptions.find(r => r.value === selectedRole)?.title}`
             ) : (
               'Select a role to continue'
             )}
