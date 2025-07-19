@@ -25,6 +25,13 @@ interface UserNames {
   [userId: string]: string;
 }
 
+interface UserProfiles {
+  [userId: string]: {
+    name: string;
+    avatar_url?: string;
+  };
+}
+
 interface Comment {
   id: string;
   message: string;
@@ -46,6 +53,7 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
   const [userNames, setUserNames] = useState<UserNames>({});
+  const [userProfiles, setUserProfiles] = useState<UserProfiles>({});
   const [showComments, setShowComments] = useState<{ [key: string]: boolean }>({});
   const [comments, setComments] = useState<{ [key: string]: Comment[] }>({});
   const [newComment, setNewComment] = useState<{ [key: string]: string }>({});
@@ -102,6 +110,7 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
     try {
       const uniqueUserIds = [...new Set(userIds)];
       const names: UserNames = {};
+      const profiles: UserProfiles = {};
 
       // Fetch names from onboarding_data table first
       const { data: onboardingData, error: onboardingError } = await supabase
@@ -113,35 +122,38 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         onboardingData.forEach(item => {
           if (item.full_name) {
             names[item.user_id] = item.full_name;
+            profiles[item.user_id] = { name: item.full_name };
           }
         });
       }
 
-      // For users not found in onboarding data, try profiles table
-      const missingUserIds = uniqueUserIds.filter(id => !names[id]);
-      if (missingUserIds.length > 0) {
-        const { data: profileData, error: profileError } = await supabase
-          .from('profiles')
-          .select('id, full_name')
-          .in('id', missingUserIds);
+      // For all users, fetch profile data including avatar_url
+      const { data: profileData, error: profileError } = await supabase
+        .from('profiles')
+        .select('id, full_name, avatar_url')
+        .in('id', uniqueUserIds);
 
-        if (profileData) {
-          profileData.forEach(profile => {
-            if (profile.full_name) {
-              names[profile.id] = profile.full_name;
-            }
-          });
-        }
+      if (profileData) {
+        profileData.forEach(profile => {
+          const userName = profile.full_name || names[profile.id] || 'Anonymous Investor';
+          names[profile.id] = userName;
+          profiles[profile.id] = {
+            name: userName,
+            avatar_url: profile.avatar_url
+          };
+        });
       }
 
       // Set fallback names for users without names
       uniqueUserIds.forEach(userId => {
         if (!names[userId]) {
           names[userId] = 'Anonymous Investor';
+          profiles[userId] = { name: 'Anonymous Investor' };
         }
       });
 
       setUserNames(names);
+      setUserProfiles(profiles);
     } catch (error) {
       console.error('Error fetching user names:', error);
     }
@@ -484,10 +496,11 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         const confessionComments = comments[confession.id] || [];
         const isLiked = confessionLikes.some(like => like.user_id === user?.id);
         
-        // Create hugged by users array for display
+        // Create hugged by users array for display with avatar URLs
         const huggedByUsers = confessionLikes.map(like => ({
           user_id: like.user_id,
-          userName: userNames[like.user_id] || 'Anonymous'
+          userName: userNames[like.user_id] || 'Anonymous',
+          avatar_url: userProfiles[like.user_id]?.avatar_url
         }));
         
         return (

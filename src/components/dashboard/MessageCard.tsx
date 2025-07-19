@@ -495,10 +495,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         const confessionComments = comments[confession.id] || [];
         const isLiked = confessionLikes.some(like => like.user_id === user?.id);
         
-        // Create hugged by users array for display
+        // Create hugged by users array for display with avatar URLs
         const huggedByUsers = confessionLikes.map(like => ({
           user_id: like.user_id,
-          userName: userNames[like.user_id] || 'Anonymous'
+          userName: userNames[like.user_id] || 'Anonymous',
+          avatar_url: userProfiles[like.user_id]?.avatar_url
         }));
         
         return (
