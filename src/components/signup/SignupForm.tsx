@@ -226,13 +226,13 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
         </button>
       </div>
 
-      <div className="mt-6 text-center">
+      <div className="mt-6 text-left">
         <p className="text-sm text-gray-600">
           Already have an account?{' '}
           <button 
             type="button"
             onClick={onSwitchToSignIn}
-            className="text-blue-600 hover:text-blue-700 font-semibold underline transition-colors"
+            className="text-[#000] hover:text-blue-700 font-semibold"
           >
             Sign in
           </button>

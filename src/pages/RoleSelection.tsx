@@ -61,53 +61,51 @@ const RoleSelection: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-3">
-            Choose Your Role
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background flex items-center justify-center p-4">
+      <div className="w-full max-w-5xl">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-foreground mb-4">
+            Choose Your Superpower! ✨
           </h1>
-          <p className="text-gray-600">
-            Select your role to get started
+          <p className="text-lg text-muted-foreground">
+            Select your role to unlock a personalized experience
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {roleOptions.map((role) => {
             const IconComponent = role.icon;
             const isSelected = selectedRole === role.value;
             
             return (
-              <div
+              <Card
                 key={role.value}
-                className={`cursor-pointer p-6 border-2 rounded-lg transition-all ${
+                className={`cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
                   isSelected 
-                    ? 'border-blue-500 bg-blue-50' 
-                    : 'border-gray-200 hover:border-gray-300 bg-white'
-                }`}
+                    ? 'ring-2 ring-primary ring-offset-2 shadow-xl scale-105' 
+                    : 'hover:shadow-md'
+                } ${role.bgColor} ${role.borderColor} border-2`}
                 onClick={() => handleRoleSelect(role.value)}
               >
-                <div className="text-center">
-                  <div className={`mx-auto mb-4 p-3 rounded-full w-16 h-16 flex items-center justify-center ${
-                    isSelected ? 'bg-blue-500' : 'bg-gray-100'
-                  }`}>
-                    <IconComponent className={`h-8 w-8 ${
-                      isSelected ? 'text-white' : 'text-gray-600'
-                    }`} />
+                <CardHeader className="text-center pb-4">
+                  <div className={`mx-auto mb-6 p-4 rounded-full bg-gradient-to-r ${role.gradient} shadow-lg`}>
+                    <IconComponent className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  <CardTitle className="text-2xl font-bold text-foreground mb-2">
                     {role.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm">
+                  </CardTitle>
+                  <CardDescription className="text-muted-foreground text-base">
                     {role.description}
-                  </p>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="text-center">
                   {isSelected && (
-                    <div className="mt-3 text-blue-600 font-medium text-sm">
-                      ✓ Selected
+                    <div className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium animate-fade-in">
+                      Selected ✓
                     </div>
                   )}
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             );
           })}
         </div>
@@ -116,12 +114,15 @@ const RoleSelection: React.FC = () => {
           <Button
             onClick={handleContinue}
             disabled={!selectedRole}
-            className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            size="lg"
+            className="px-12 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
             {selectedRole ? (
-              `Continue as ${roleOptions.find(r => r.value === selectedRole)?.title.replace(/[🌟🤝💼] /, '')}`
+              <>
+                Continue as {roleOptions.find(r => r.value === selectedRole)?.emoji} {roleOptions.find(r => r.value === selectedRole)?.title.replace(/[🌟🤝💼] /, '')}
+              </>
             ) : (
-              'Please select a role'
+              'Select a role to continue'
             )}
           </Button>
         </div>

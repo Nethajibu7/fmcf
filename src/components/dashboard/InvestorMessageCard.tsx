@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,14 +10,14 @@ import { HugDisplay } from './HugDisplay';
 import { CommentInput } from './CommentInput';
 import { CommentsList } from './CommentsList';
 
-interface Confession {
+interface InvestorConfession {
   id: string;
   message: string;
   created_at: string;
   user_id: string;
 }
 
-interface MessageCardProps {
+interface InvestorMessageCardProps {
   refreshTrigger?: number;
 }
 
@@ -40,10 +39,10 @@ interface Like {
   confession_id: string;
 }
 
-export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
+export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refreshTrigger = 0 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [confessions, setConfessions] = useState<Confession[]>([]);
+  const [confessions, setConfessions] = useState<InvestorConfession[]>([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
   const [userNames, setUserNames] = useState<UserNames>({});
@@ -138,7 +137,7 @@ export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger
       // Set fallback names for users without names
       uniqueUserIds.forEach(userId => {
         if (!names[userId]) {
-          names[userId] = 'Anonymous Founder';
+          names[userId] = 'Anonymous Investor';
         }
       });
 
@@ -150,6 +149,8 @@ export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger
 
   const fetchLikes = async (confessionIds: string[]) => {
     try {
+      // For investor confessions, we'll use a different table or create one
+      // For now, we'll create the same structure but adapt for investor confessions
       const { data, error } = await supabase
         .from('confession_likes')
         .select('*')
@@ -235,11 +236,11 @@ export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger
         .limit(10);
 
       if (error) {
-        console.error('Error fetching confessions:', error);
+        console.error('Error fetching investor confessions:', error);
         return;
       }
 
-      console.log('Fetched confessions (including connected users):', data?.length || 0);
+      console.log('Fetched investor confessions:', data?.length || 0);
       setConfessions(data || []);
 
       if (data && data.length > 0) {
@@ -468,8 +469,8 @@ export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger
         <CardContent className="p-6">
           <div className="text-center py-8">
             <MessageCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-600 mb-2">No confessions yet</h3>
-            <p className="text-gray-500">Be the first to share your venture journey!</p>
+            <h3 className="text-lg font-semibold text-gray-600 mb-2">No investment confessions yet</h3>
+            <p className="text-gray-500">Be the first to share your investment insights!</p>
           </div>
         </CardContent>
       </Card>
@@ -501,13 +502,13 @@ export const InvestorMessageCard: React.FC<MessageCardProps> = ({ refreshTrigger
               <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
                   <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
-                    {(userNames[confession.user_id] || 'AF').substring(0, 2).toUpperCase()}
+                    {(userNames[confession.user_id] || 'AI').substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
                     <h3 className="font-semibold text-gray-900">
-                      {userNames[confession.user_id] || 'Anonymous Founder'}
+                      {userNames[confession.user_id] || 'Anonymous Investor'}
                     </h3>
                     <span className="text-sm text-gray-500">
                       {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
