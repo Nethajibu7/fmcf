@@ -121,7 +121,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
       <div className="flex-1 p-6">
         <nav className="space-y-2">
           <Button
-            variant={isActive('/co-founder/dashboard') ? 'secondary' : 'ghost'}
+            variant={isActive('/cofounder/dashboard') ? 'secondary' : 'ghost'}
             className={`w-full justify-start ${
               isActive('/co-founder/dashboard')
                 ? 'text-white hover:opacity-90'
@@ -132,7 +132,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/co-founder/dashboard')}
+            onClick={() => navigate('/cofounder/dashboard')}
           >
             <LayoutDashboard className="w-5 h-5 mr-3" />
             Dashboard
