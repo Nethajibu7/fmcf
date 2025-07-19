@@ -10,6 +10,18 @@ import {
   Link,
 } from 'lucide-react';
 
+interface VentureCard {
+  id: string;
+  ventureName: string;
+  logoUrl?: string;
+  category: string;
+  description?: string;
+  marketShare: string;
+  stage: string;
+  ask: string;
+  backgroundColor: string;
+}
+
 interface VentureCardPopupProps {
   id: string;
   ventureName: string;
@@ -24,6 +36,7 @@ interface VentureCardPopupProps {
   isOpen: boolean;
   onClose: () => void;
   onConnect: () => void;
+  ventureCards?: VentureCard[];
 }
 
 export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
@@ -38,39 +51,124 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   isOpen,
   onClose,
   onConnect,
+  ventureCards = [],
 }) => {
+  const [currentCardIndex, setCurrentCardIndex] = React.useState(0);
+  const [isTransitioning, setIsTransitioning] = React.useState(false);
+
   if (!isOpen) return null;
 
-  // Sample background venture cards for the stack effect
-  const backgroundCards = [
-    { name: "TechFlow", bg: "from-purple-500 to-pink-500", delay: "0.1s" },
-    { name: "InnovateLab", bg: "from-blue-500 to-cyan-500", delay: "0.2s" },
-    { name: "StartupHub", bg: "from-green-500 to-teal-500", delay: "0.3s" },
-    { name: "VentureSpace", bg: "from-orange-500 to-red-500", delay: "0.4s" },
+  // Use provided venture cards or fallback to sample cards
+  const displayCards = ventureCards.length > 0 ? ventureCards : [
+    { 
+      id: "sample-1", 
+      ventureName: "TechFlow", 
+      category: "Technology", 
+      description: "Innovative tech solutions for modern businesses",
+      marketShare: "5%", 
+      stage: "Series A", 
+      ask: "Looking for strategic partnerships and growth capital",
+      backgroundColor: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+    },
+    { 
+      id: "sample-2", 
+      ventureName: "InnovateLab", 
+      category: "Healthcare", 
+      description: "Revolutionary healthcare technology platform",
+      marketShare: "3%", 
+      stage: "Seed", 
+      ask: "Seeking investment to scale our platform",
+      backgroundColor: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+    },
+    { 
+      id: "sample-3", 
+      ventureName: "StartupHub", 
+      category: "Fintech", 
+      description: "Next-generation financial services",
+      marketShare: "7%", 
+      stage: "Series B", 
+      ask: "Expanding to new markets with strategic capital",
+      backgroundColor: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+    },
+    { 
+      id: "sample-4", 
+      ventureName: "VentureSpace", 
+      category: "E-commerce", 
+      description: "Transforming online retail experiences",
+      marketShare: "12%", 
+      stage: "Growth", 
+      ask: "Partnership opportunities for global expansion",
+      backgroundColor: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
+    },
   ];
 
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const leftThreshold = rect.width * 0.3; // Left 30% of the popup
+    
+    if (x < leftThreshold && !isTransitioning && displayCards.length > 1) {
+      setIsTransitioning(true);
+      setCurrentCardIndex((prev) => (prev + 1) % displayCards.length);
+      setTimeout(() => setIsTransitioning(false), 600);
+    }
+  };
+
+  const currentCard = displayCards[currentCardIndex] || displayCards[0];
+  const stackCards = displayCards.slice(0, Math.min(4, displayCards.length));
+
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      {/* Background Card Stack */}
+    <div 
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      onMouseMove={handleMouseMove}
+    >
+      {/* Interactive Background Card Stack */}
       <div className="absolute inset-0 flex items-center justify-center">
-        {backgroundCards.map((card, index) => (
-          <div
-            key={index}
-            className={`absolute w-72 h-96 bg-gradient-to-br ${card.bg} rounded-[28px] shadow-2xl opacity-20 animate-bounce-in`}
-            style={{
-              transform: `translateX(${(index - 1.5) * 80}px) translateY(${index * 10}px) rotate(${(index - 1.5) * 8}deg) scale(${0.85 - index * 0.05})`,
-              animationDelay: card.delay,
-              zIndex: 10 - index,
-            }}
-          >
-            <div className="p-6 text-white">
-              <div className="w-full h-32 bg-white/10 rounded-xl mb-4 flex items-center justify-center">
-                <Building2 className="h-8 w-8 text-white/60" />
+        {stackCards.map((card, index) => {
+          const isCurrentCard = index === currentCardIndex;
+          const isNextCard = index === (currentCardIndex + 1) % stackCards.length;
+          
+          return (
+            <div
+              key={card.id}
+              className={`absolute w-72 h-96 rounded-[28px] shadow-2xl transition-all duration-600 ease-out ${
+                isTransitioning && isCurrentCard 
+                  ? 'animate-slide-out-left opacity-0' 
+                  : isTransitioning && isNextCard
+                  ? 'animate-slide-in-from-right'
+                  : 'animate-bounce-in'
+              }`}
+              style={{
+                background: card.backgroundColor || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                transform: `translateX(${(index - currentCardIndex) * 60}px) translateY(${Math.abs(index - currentCardIndex) * 8}px) rotate(${(index - currentCardIndex) * 4}deg) scale(${1 - Math.abs(index - currentCardIndex) * 0.05})`,
+                opacity: Math.abs(index - currentCardIndex) > 2 ? 0 : 0.7 - Math.abs(index - currentCardIndex) * 0.2,
+                zIndex: 20 - Math.abs(index - currentCardIndex),
+                animationDelay: `${index * 0.1}s`,
+              }}
+            >
+              <div className="p-6 text-white h-full flex flex-col">
+                <div className="w-full h-32 bg-white/10 rounded-xl mb-4 flex items-center justify-center flex-shrink-0">
+                  {card.logoUrl ? (
+                    <img 
+                      src={card.logoUrl} 
+                      alt={`${card.ventureName} logo`}
+                      className="w-full h-full object-contain rounded-xl"
+                    />
+                  ) : (
+                    <Building2 className="h-8 w-8 text-white/60" />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-white/90 mb-2">{card.ventureName}</h3>
+                  <p className="text-sm text-white/70 mb-2">{card.category}</p>
+                  {card.description && (
+                    <p className="text-xs text-white/60 line-clamp-2">{card.description}</p>
+                  )}
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-white/80">{card.name}</h3>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Main Card with Enhanced Stack Animation */}
@@ -119,10 +217,10 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
             
             {/* Title */}
             <div className="animate-fade-in" style={{ animationDelay: "0.9s" }}>
-              <h2 className="text-xl font-bold text-white mb-1">{ventureName}</h2>
-              {description && (
+              <h2 className="text-xl font-bold text-white mb-1">{currentCard.ventureName}</h2>
+              {currentCard.description && (
                 <p className="text-white/80 text-sm leading-relaxed">
-                  {description}
+                  {currentCard.description}
                 </p>
               )}
             </div>
@@ -133,7 +231,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <Briefcase className="h-4 w-4 text-white/70 mt-1" />
                 <div className="flex flex-col">
                   <span className="text-sm text-white/70">Category</span>
-                  <span className="text-sm font-medium text-white">{category}</span>
+                  <span className="text-sm font-medium text-white">{currentCard.category}</span>
                 </div>
               </div>
             
@@ -141,7 +239,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <BarChart className="h-4 w-4 text-white/70 mt-1" />
                 <div className="flex flex-col">
                   <span className="text-sm text-white/70">Market Share</span>
-                  <span className="text-sm font-medium text-white">{marketShare}</span>
+                  <span className="text-sm font-medium text-white">{currentCard.marketShare}</span>
                 </div>
               </div>
             
@@ -149,7 +247,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <Proportions className="h-4 w-4 text-white/70 mt-1" />
                 <div className="flex flex-col">
                   <span className="text-sm text-white/70">Stage</span>
-                  <span className="text-sm font-medium text-white">{stage}</span>
+                  <span className="text-sm font-medium text-white">{currentCard.stage}</span>
                 </div>
               </div>
             </div>
@@ -160,7 +258,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <HandCoins className="h-4 w-4 text-white/80" />
                 <span className="text-sm text-white/70 font-medium">Ask</span>
               </div>
-              <p className="text-sm text-white/95 leading-relaxed">{ask}</p>
+              <p className="text-sm text-white/95 leading-relaxed">{currentCard.ask}</p>
             </div>
 
             {/* Bottom Action Buttons */}
