@@ -32,9 +32,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
       [name]: type === 'checkbox' ? checked : value
     }));
   };
-  const handleSignOut = async () => {
-    await signOut();
-  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -233,7 +231,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           Already have an account?{' '}
           <button 
             type="button"
-            onClick={handleSignIn}
+            onClick={onSwitchToSignIn}
             className="text-[#000] hover:text-blue-700 font-semibold"
           >
             Sign in
