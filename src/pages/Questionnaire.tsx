@@ -694,9 +694,6 @@ export const Questionnaire: React.FC = () => {
               {getRoleTitle()} Profile
             </h1>
           </div>
-          <p className="text-gray-600 text-xl max-w-2xl mx-auto">
-            Let's create your professional profile to connect you with the right opportunities
-          </p>
         </div>
 
         {/* Modern Question Card */}
