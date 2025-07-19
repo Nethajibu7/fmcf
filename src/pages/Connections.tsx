@@ -6,6 +6,7 @@ import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters'
 import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
@@ -34,11 +35,13 @@ interface Connection {
 
 const Connections: React.FC = () => {
   const { user } = useAuth();
+  const { currentRole } = useMultiRoleAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [userName, setUserName] = useState<string>('');
 
   // Fetch profiles from Supabase
   const { data: profiles, isLoading, error, refetch } = useQuery({
@@ -115,6 +118,45 @@ const Connections: React.FC = () => {
     return connection;
   }) || [];
 
+  // Fetch user name
+  useEffect(() => {
+    const fetchUserName = async () => {
+      if (!user) return;
+
+      try {
+        // First try to get the name from onboarding_data table
+        const { data: onboardingData, error: onboardingError } = await supabase
+          .from('onboarding_data')
+          .select('full_name')
+          .eq('user_id', user.id)
+          .single();
+
+        if (onboardingData?.full_name) {
+          setUserName(onboardingData.full_name);
+        } else {
+          // Fallback to profiles table
+          const { data: profileData } = await supabase
+            .from('profiles')
+            .select('full_name')
+            .eq('id', user.id)
+            .single();
+
+          if (profileData?.full_name) {
+            setUserName(profileData.full_name);
+          } else if (user.user_metadata?.full_name) {
+            setUserName(user.user_metadata.full_name);
+          } else if (user.user_metadata?.name) {
+            setUserName(user.user_metadata.name);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching user name:', error);
+      }
+    };
+
+    fetchUserName();
+  }, [user]);
+
   const handleConnect = async (connectionId: string) => {
     if (!user) {
       toast({
@@ -176,6 +218,18 @@ const Connections: React.FC = () => {
       connection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       connection.bio.toLowerCase().includes(searchQuery.toLowerCase())
     );
+
+    // Apply role filter based on current user role
+    if (currentRole) {
+      const roleMap = {
+        'founder': 'founder',
+        'cofounder': 'cofounder',
+        'investor': 'investor'
+      };
+      
+      // For now, showing all connections since the demo data uses 'Co-Founder'
+      // In a real app, you'd filter by: filtered = filtered.filter(conn => conn.role.toLowerCase().includes(roleMap[currentRole] || ''));
+    }
 
     switch (activeFilter) {
       case 'all':
@@ -260,7 +314,7 @@ const Connections: React.FC = () => {
       <DashboardSidebar />
       
       <div className="flex-1 flex flex-col">
-        <DashboardHeader userName="Max, Network builds net worth" />
+        <DashboardHeader userName={userName ? `${userName} 👋` : "Hello there 👋"} />
         
         <main className="flex-1 p-8 overflow-y-auto bg-[#F7F5F6]">
           <div className="mb-4">

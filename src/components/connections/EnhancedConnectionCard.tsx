@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -33,6 +34,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   onViewProfile
 }) => {
   const navigate = useNavigate();
+  const { currentRole } = useMultiRoleAuth();
   const [isLoading, setIsLoading] = useState(false);
 
   const getInitials = (name: string) => {
@@ -128,13 +130,15 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
             <div className="mt-3">
               <Badge 
                 variant="secondary" 
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  connection.role === 'Investor' 
+                className={`px-3 py-1 text-xs font-semibold rounded-full capitalize ${
+                  currentRole === 'investor' 
                     ? 'bg-green-50 text-green-700 border-green-200' 
-                    : 'bg-blue-50 text-blue-700 border-blue-200'
+                    : currentRole === 'founder'
+                    ? 'bg-blue-50 text-blue-700 border-blue-200'
+                    : 'bg-purple-50 text-purple-700 border-purple-200'
                 }`}
               >
-                {connection.role}
+                {currentRole || 'User'} 💼
               </Badge>
             </div>
           </div>
