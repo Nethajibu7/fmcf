@@ -20,7 +20,8 @@ export const CTASection: React.FC = () => {
           </h2>
         </div>
         <div className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl text-[#1C1C1C] font-medium tracking-tight sm:tracking-[0px] leading-none mt-8 sm:mt-12 md:mt-12">
-          <button className="text-[#1C1C1C] rounded gap-2.5 bg-[#F7F5F6] px-6 sm:px-8 py-3 sm:py-4 hover:bg-opacity-90 transition-all min-w-[150px] sm:min-w-[100%]">
+          <button 
+                onClick={handleAuthClick} className="text-[#1C1C1C] rounded gap-2.5 bg-[#F7F5F6] px-6 sm:px-8 py-3 sm:py-4 hover:bg-opacity-90 transition-all min-w-[150px] sm:min-w-[100%]">
             Join now
           </button>
         </div>
