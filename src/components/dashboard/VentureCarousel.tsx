@@ -92,18 +92,19 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                     style={{ animationDelay: `${cardIndex * 100}ms` }}
                   >
                      <PitchdeckVentureCard
-                       id={slide.id}
-                       ventureName={slide.venture_name}
-                       logoUrl={slide.logo_url}
-                       category={slide.category}
-                       description={slide.description}
-                       marketShare={slide.market_share}
-                       stage={slide.stage}
-                       ask={slide.ask}
-                       backgroundColor={slide.background_color}
-                       createdAt={slide.created_at}
-                       userId={slide.user_id}
-                     />
+                        id={slide.id}
+                        ventureName={slide.venture_name}
+                        logoUrl={slide.logo_url}
+                        category={slide.category}
+                        description={slide.description}
+                        marketShare={slide.market_share}
+                        stage={slide.stage}
+                        ask={slide.ask}
+                        backgroundColor={slide.background_color}
+                        createdAt={slide.created_at}
+                        userId={slide.user_id}
+                        allVentureCards={slides}
+                      />
                   </div>
                 ))}
             </div>

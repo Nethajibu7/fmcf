@@ -40,6 +40,7 @@ interface VentureCardPopupProps {
 }
 
 export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
+  id,
   ventureName,
   logoUrl,
   category,
@@ -53,54 +54,26 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   onConnect,
   ventureCards = [],
 }) => {
-  const [currentCardIndex, setCurrentCardIndex] = React.useState(0);
   const [isTransitioning, setIsTransitioning] = React.useState(false);
 
   if (!isOpen) return null;
 
-  // Use provided venture cards or fallback to sample cards
-  const displayCards = ventureCards.length > 0 ? ventureCards : [
-    { 
-      id: "sample-1", 
-      ventureName: "TechFlow", 
-      category: "Technology", 
-      description: "Innovative tech solutions for modern businesses",
-      marketShare: "5%", 
-      stage: "Series A", 
-      ask: "Looking for strategic partnerships and growth capital",
-      backgroundColor: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-    },
-    { 
-      id: "sample-2", 
-      ventureName: "InnovateLab", 
-      category: "Healthcare", 
-      description: "Revolutionary healthcare technology platform",
-      marketShare: "3%", 
-      stage: "Seed", 
-      ask: "Seeking investment to scale our platform",
-      backgroundColor: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
-    },
-    { 
-      id: "sample-3", 
-      ventureName: "StartupHub", 
-      category: "Fintech", 
-      description: "Next-generation financial services",
-      marketShare: "7%", 
-      stage: "Series B", 
-      ask: "Expanding to new markets with strategic capital",
-      backgroundColor: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
-    },
-    { 
-      id: "sample-4", 
-      ventureName: "VentureSpace", 
-      category: "E-commerce", 
-      description: "Transforming online retail experiences",
-      marketShare: "12%", 
-      stage: "Growth", 
-      ask: "Partnership opportunities for global expansion",
-      backgroundColor: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
-    },
-  ];
+  // Use provided venture cards - these are the real cards to display
+  const displayCards = ventureCards.length > 0 ? ventureCards : [{
+    id,
+    ventureName,
+    logoUrl,
+    category,
+    description,
+    marketShare,
+    stage,
+    ask,
+    backgroundColor
+  }];
+
+  // Find the index of the clicked card and start with it
+  const clickedCardIndex = displayCards.findIndex(card => card.id === id);
+  const [currentCardIndex, setCurrentCardIndex] = React.useState(clickedCardIndex >= 0 ? clickedCardIndex : 0);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -187,10 +160,10 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
           
           {/* Logo/Image Section */}
           <div className="bg-black/80 rounded-t-[28px] p-3 flex items-center justify-center min-h-[180px]">
-            {logoUrl ? (
+            {currentCard.logoUrl ? (
               <img
-                src={logoUrl}
-                alt={`${ventureName} logo`}
+                src={currentCard.logoUrl}
+                alt={`${currentCard.ventureName} logo`}
                 className="w-full h-full object-contain rounded-xl bg-white/10 p-2 animate-fade-in"
                 style={{ animationDelay: "0.8s" }}
                 onError={(e) => {
@@ -204,7 +177,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
             <div
               className="w-full h-full flex items-center justify-center bg-white/10 rounded-xl animate-fade-in"
               style={{ 
-                display: logoUrl ? 'none' : 'flex',
+                display: currentCard.logoUrl ? 'none' : 'flex',
                 animationDelay: "0.8s"
               }}
             >

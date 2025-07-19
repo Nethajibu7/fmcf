@@ -11,6 +11,20 @@ import {
 } from 'lucide-react';
 import { VentureCardPopup } from './VentureCardPopup';
 
+interface PitchdeckSlide {
+  id: string;
+  venture_name: string;
+  logo_url?: string;
+  category: string;
+  description?: string;
+  market_share: string;
+  stage: string;
+  ask: string;
+  background_color: string;
+  created_at: string;
+  user_id: string;
+}
+
 interface PitchdeckVentureCardProps {
   id: string;
   ventureName: string;
@@ -23,6 +37,7 @@ interface PitchdeckVentureCardProps {
   backgroundColor: string;
   createdAt: string;
   userId?: string;
+  allVentureCards?: PitchdeckSlide[];
 }
 
 export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
@@ -37,6 +52,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   backgroundColor,
   createdAt,
   userId,
+  allVentureCards = [],
 }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
@@ -161,6 +177,17 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         isOpen={isPopupOpen}
         onClose={handleClosePopup}
         onConnect={handleConnect}
+        ventureCards={allVentureCards.map(card => ({
+          id: card.id,
+          ventureName: card.venture_name,
+          logoUrl: card.logo_url,
+          category: card.category,
+          description: card.description,
+          marketShare: card.market_share,
+          stage: card.stage,
+          ask: card.ask,
+          backgroundColor: card.background_color
+        }))}
       />,
       document.body
     )}
