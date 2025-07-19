@@ -5,15 +5,17 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 
 interface FounderLayoutProps {
   children: React.ReactNode;
+  CustomSidebar?: React.ComponentType<{}>;
 }
 
-export const FounderLayout: React.FC<FounderLayoutProps> = ({ children }) => {
+export const FounderLayout: React.FC<FounderLayoutProps> = ({ children, CustomSidebar }) => {
+  const SidebarComponent = CustomSidebar || DashboardSidebar;
   return (
     <div className="min-h-screen bg-gray-50 flex">
       {/* Fixed Left Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-100 shadow-sm z-20">
-          <DashboardSidebar />
+          <SidebarComponent />
         </div>
       </div>
 

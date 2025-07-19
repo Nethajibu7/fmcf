@@ -22,6 +22,7 @@ import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
+import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
 
 interface UserProfile {
   full_name: string;
@@ -209,7 +210,7 @@ const CoFounderDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <FounderLayout>
+      <FounderLayout CustomSidebar={CoFounderDashboardSidebar}>
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
@@ -223,7 +224,7 @@ const CoFounderDashboard: React.FC = () => {
   const firstName = userProfile?.full_name?.split(' ')[0] || 'Co-Founder';
 
   return (
-    <FounderLayout>
+    <FounderLayout CustomSidebar={CoFounderDashboardSidebar}>
       <div className="p-6">
         {showSearchResults && (
           <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">

@@ -12,6 +12,7 @@ import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
 import { InvestorConfessionModal } from '@/components/dashboard/InvestorConfessionModal';
 import { InvestorMessageCard } from '@/components/dashboard/InvestorMessageCard';
 import { FounderLayout } from '@/layouts/FounderLayout';
+import { InvestorDashboardSidebar } from '@/components/dashboard/InvestorDashboardSidebar';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -174,7 +175,7 @@ const InvestorDashboard: React.FC = () => {
   const firstName = user?.user_metadata?.full_name?.split(' ')[0] || 'Investor';
 
   return (
-    <FounderLayout>
+    <FounderLayout CustomSidebar={InvestorDashboardSidebar}>
       <div className="p-6">
         {/* Main Action Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
