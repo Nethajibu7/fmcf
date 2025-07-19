@@ -105,8 +105,40 @@ const RoleSelection: React.FC = () => {
     },
   ];
 
-  const handleRoleSelect = (roleId: string) => {
+  const handleRoleSelect = async (roleId: string) => {
     setSelectedRole(roleId);
+    
+    // Auto-navigate after selecting role
+    if (!user || !onboardingData) {
+      toast({
+        title: "Missing Data",
+        description: "Authentication or onboarding data is missing.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Navigate to questionnaire with all collected data
+      navigate('/questionnaire', { 
+        state: { 
+          onboardingData,
+          selectedRole: roleId
+        } 
+      });
+
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      toast({
+        title: "Unexpected Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleContinue = async () => {
@@ -250,7 +282,7 @@ const RoleSelection: React.FC = () => {
               <div
                 key={role.id}
                 onClick={() => handleRoleSelect(role.id)}
-                className={`relative p-8 bg-[rgba(32,92,211,0.1)] rounded-3xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-105 transform ${
+                className={`relative p-8 bg-[rgba(32,92,211,0.1)] rounded-3xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-105 transform active:scale-95 ${
                   isSelected
                     ? 'ring-4 ring-blue-500 shadow-2xl scale-105'
                     : 'hover:bg-gray-50'
@@ -280,28 +312,16 @@ const RoleSelection: React.FC = () => {
           })}
         </div>
 
-        {/* Continue Button - Only show when role is selected */}
-        {selectedRole && (
+        {/* Auto-navigation message when submitting */}
+        {isSubmitting && (
           <div className="w-full max-w-lg animate-fade-in">
-            <Button
-              onClick={handleContinue}
-              disabled={isSubmitting}
-              className="w-full h-16 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? (
-                <div className="flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
-                  Processing...
-                </div>
-              ) : (
-                <>
-                  Continue
-                  <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5-5 5M6 12h12" />
-                  </svg>
-                </>
-              )}
-            </Button>
+            <div className="text-center p-4 bg-blue-50 rounded-2xl border border-blue-200">
+              <div className="flex items-center justify-center mb-2">
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mr-3"></div>
+                <span className="text-blue-800 font-medium">Processing your selection...</span>
+              </div>
+              <p className="text-sm text-blue-600">Taking you to the next step</p>
+            </div>
           </div>
         )}
       </div>

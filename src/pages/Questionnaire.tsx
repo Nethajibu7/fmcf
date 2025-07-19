@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { ModernQuestionCard } from '@/components/questionnaire/ModernQuestionCard';
 import { useToast } from '@/hooks/use-toast';
 import { Building, Users, TrendingUp, ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Json } from '@/integrations/supabase/types';
@@ -124,8 +125,75 @@ export const Questionnaire: React.FC = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const getStepTitle = () => {
+    switch (currentStep) {
+      case 1:
+        return selectedRole === 'investor' ? 'Investment Profile' : 'Company Information';
+      case 2:
+        return 'Personal Details';
+      case 3:
+        return selectedRole === 'investor' ? 'Investment Preferences' : 'Professional Background';
+      case 4:
+        return selectedRole === 'investor' ? 'Review & Submit' : 'Collaboration Goals';
+      case 5:
+        return 'Review & Submit';
+      default:
+        return 'Profile Setup';
+    }
+  };
+
+  const getStepDescription = () => {
+    switch (currentStep) {
+      case 1:
+        return selectedRole === 'investor' 
+          ? 'Tell us about your investment focus' 
+          : 'Share details about your company or venture';
+      case 2:
+        return 'Help others get to know you better';
+      case 3:
+        return selectedRole === 'investor' 
+          ? 'What types of investments interest you?' 
+          : 'What value do you bring to partnerships?';
+      case 4:
+        return selectedRole === 'investor' 
+          ? 'Review your information before submitting' 
+          : 'What are you looking for in collaborators?';
+      case 5:
+        return 'Review your information before submitting';
+      default:
+        return 'Let\'s get started with your profile';
+    }
+  };
+
+  const isStepValid = () => {
+    switch (currentStep) {
+      case 1:
+        return selectedRole === 'investor' 
+          ? !!(answers.company_name && answers.investment_range && answers.location_city)
+          : !!(answers.company_name && answers.industry && answers.location_city);
+      case 2:
+        return !!(answers.tagline && answers.bio);
+      case 3:
+        if (selectedRole === 'investor') {
+          return !!(answers.sectors_of_interest?.length && answers.investment_stage_preference?.length);
+        } else {
+          return !!(answers.equity_expectations && answers.venture_status?.length);
+        }
+      case 4:
+        if (selectedRole === 'investor') {
+          return true; // Review step
+        } else {
+          return !!(answers.value_i_add?.length && answers.what_i_look_for?.length);
+        }
+      case 5:
+        return true; // Review step
+      default:
+        return false;
+    }
+  };
+
+  const handleSubmit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     if (!user || !selectedRole) return;
 
     setIsSubmitting(true);
@@ -322,9 +390,9 @@ export const Questionnaire: React.FC = () => {
     switch (currentStep) {
       case 1:
         return (
-          <div className="space-y-6">
-            <div>
-              <Label htmlFor="company_name">
+          <div className="space-y-8">
+            <div className="transform transition-all duration-300 hover:scale-[1.02]">
+              <Label htmlFor="company_name" className="text-lg font-medium text-gray-700 mb-3 block">
                 {selectedRole === 'investor' ? 'Company/Fund Name' : 'Company Name'}
               </Label>
               <Input
@@ -332,40 +400,44 @@ export const Questionnaire: React.FC = () => {
                 value={answers.company_name || ''}
                 onChange={(e) => handleInputChange('company_name', e.target.value)}
                 placeholder={selectedRole === 'investor' ? 'Enter your company or fund name' : 'Enter your company name'}
+                className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
               />
             </div>
             
             {selectedRole !== 'investor' && (
-              <div>
-                <Label htmlFor="industry">Industry</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="industry" className="text-lg font-medium text-gray-700 mb-3 block">Industry</Label>
                 <Input
                   id="industry"
                   value={answers.industry || ''}
                   onChange={(e) => handleInputChange('industry', e.target.value)}
                   placeholder="e.g., FinTech, HealthTech, E-commerce"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
             )}
 
             {selectedRole === 'investor' && (
-              <div>
-                <Label htmlFor="investment_range">Investment Range</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="investment_range" className="text-lg font-medium text-gray-700 mb-3 block">Investment Range</Label>
                 <Input
                   id="investment_range"
                   value={answers.investment_range || ''}
                   onChange={(e) => handleInputChange('investment_range', e.target.value)}
                   placeholder="e.g., $10K - $100K, $100K - $1M"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
             )}
 
-            <div>
-              <Label htmlFor="location_city">Location</Label>
+            <div className="transform transition-all duration-300 hover:scale-[1.02]">
+              <Label htmlFor="location_city" className="text-lg font-medium text-gray-700 mb-3 block">Location</Label>
               <Input
                 id="location_city"
                 value={answers.location_city || ''}
                 onChange={(e) => handleInputChange('location_city', e.target.value)}
                 placeholder="Enter your city"
+                className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
               />
             </div>
           </div>
@@ -373,27 +445,31 @@ export const Questionnaire: React.FC = () => {
 
       case 2:
         return (
-          <div className="space-y-6">
-            <div>
-              <Label htmlFor="tagline">Tagline</Label>
+          <div className="space-y-8">
+            <div className="transform transition-all duration-300 hover:scale-[1.02]">
+              <Label htmlFor="tagline" className="text-lg font-medium text-gray-700 mb-3 block">Professional Tagline</Label>
               <Input
                 id="tagline"
                 value={answers.tagline || ''}
                 onChange={(e) => handleInputChange('tagline', e.target.value)}
-                placeholder="A brief description of what you do"
+                placeholder="A brief description of what you do (max 100 characters)"
                 maxLength={100}
+                className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
               />
+              <p className="text-sm text-gray-500 mt-2">{answers.tagline?.length || 0}/100 characters</p>
             </div>
 
-            <div>
-              <Label htmlFor="bio">Bio</Label>
+            <div className="transform transition-all duration-300 hover:scale-[1.02]">
+              <Label htmlFor="bio" className="text-lg font-medium text-gray-700 mb-3 block">Professional Bio</Label>
               <Textarea
                 id="bio"
                 value={answers.bio || ''}
                 onChange={(e) => handleInputChange('bio', e.target.value)}
-                placeholder="Tell us about yourself and your background"
-                rows={4}
+                placeholder="Tell us about yourself, your background, and what drives you professionally..."
+                rows={6}
+                className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200 resize-none"
               />
+              <p className="text-sm text-gray-500 mt-2">{answers.bio?.length || 0} characters</p>
             </div>
           </div>
         );
@@ -401,58 +477,63 @@ export const Questionnaire: React.FC = () => {
       case 3:
         if (selectedRole === 'investor') {
           return (
-            <div className="space-y-6">
-              <div>
-                <Label htmlFor="sectors_of_interest">Sectors of Interest</Label>
+            <div className="space-y-8">
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="sectors_of_interest" className="text-lg font-medium text-gray-700 mb-3 block">Sectors of Interest</Label>
                 <Input
                   id="sectors_of_interest"
                   value={answers.sectors_of_interest?.join(', ') || ''}
                   onChange={(e) => handleArrayInputChange('sectors_of_interest', e.target.value)}
                   placeholder="e.g., FinTech, HealthTech, AI, SaaS (comma-separated)"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
 
-              <div>
-                <Label htmlFor="investment_stage_preference">Investment Stage Preference</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="investment_stage_preference" className="text-lg font-medium text-gray-700 mb-3 block">Investment Stage Preference</Label>
                 <Input
                   id="investment_stage_preference"
                   value={answers.investment_stage_preference?.join(', ') || ''}
                   onChange={(e) => handleArrayInputChange('investment_stage_preference', e.target.value)}
                   placeholder="e.g., Pre-seed, Seed, Series A (comma-separated)"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
 
-              <div>
-                <Label htmlFor="remote_preference">Remote Work Preference</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="remote_preference" className="text-lg font-medium text-gray-700 mb-3 block">Remote Work Preference</Label>
                 <Input
                   id="remote_preference"
                   value={answers.remote_preference || ''}
                   onChange={(e) => handleInputChange('remote_preference', e.target.value)}
                   placeholder="e.g., Remote, Hybrid, In-person"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
             </div>
           );
         } else {
           return (
-            <div className="space-y-6">
-              <div>
-                <Label htmlFor="equity_expectations">Equity Expectations</Label>
+            <div className="space-y-8">
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="equity_expectations" className="text-lg font-medium text-gray-700 mb-3 block">Equity Expectations</Label>
                 <Input
                   id="equity_expectations"
                   value={answers.equity_expectations || ''}
                   onChange={(e) => handleInputChange('equity_expectations', e.target.value)}
                   placeholder="e.g., 10-20%, Equal split, Negotiable"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
 
-              <div>
-                <Label htmlFor="venture_status">Venture Status</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="venture_status" className="text-lg font-medium text-gray-700 mb-3 block">Venture Status</Label>
                 <Input
                   id="venture_status"
                   value={answers.venture_status?.join(', ') || ''}
                   onChange={(e) => handleArrayInputChange('venture_status', e.target.value)}
                   placeholder="e.g., Idea stage, MVP, Revenue generating (comma-separated)"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
             </div>
@@ -462,50 +543,75 @@ export const Questionnaire: React.FC = () => {
       case 4:
         if (selectedRole === 'investor') {
           return (
-            <div className="space-y-6">
-              <div className="text-center">
-                <h3 className="text-lg font-semibold mb-4">Review Your Information</h3>
-                <div className="space-y-2 text-left">
-                  <p><strong>Company/Fund:</strong> {answers.company_name}</p>
-                  <p><strong>Investment Range:</strong> {answers.investment_range}</p>
-                  <p><strong>Location:</strong> {answers.location_city}</p>
-                  <p><strong>Tagline:</strong> {answers.tagline}</p>
-                  <p><strong>Sectors:</strong> {answers.sectors_of_interest?.join(', ')}</p>
-                  <p><strong>Investment Stages:</strong> {answers.investment_stage_preference?.join(', ')}</p>
+            <div className="space-y-6 text-center">
+              <h3 className="text-2xl font-semibold text-gray-900 mb-6">Review Your Investment Profile</h3>
+              <div className="space-y-4 text-left bg-gray-50 p-6 rounded-xl">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Company/Fund</p>
+                    <p className="text-lg text-gray-900">{answers.company_name || 'Not specified'}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Investment Range</p>
+                    <p className="text-lg text-gray-900">{answers.investment_range || 'Not specified'}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Location</p>
+                    <p className="text-lg text-gray-900">{answers.location_city || 'Not specified'}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Work Preference</p>
+                    <p className="text-lg text-gray-900">{answers.remote_preference || 'Not specified'}</p>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Tagline</p>
+                  <p className="text-lg text-gray-900">{answers.tagline || 'Not specified'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Sectors of Interest</p>
+                  <p className="text-lg text-gray-900">{answers.sectors_of_interest?.join(', ') || 'Not specified'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Investment Stages</p>
+                  <p className="text-lg text-gray-900">{answers.investment_stage_preference?.join(', ') || 'Not specified'}</p>
                 </div>
               </div>
             </div>
           );
         } else {
           return (
-            <div className="space-y-6">
-              <div>
-                <Label htmlFor="value_i_add">Value I Add</Label>
+            <div className="space-y-8">
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="value_i_add" className="text-lg font-medium text-gray-700 mb-3 block">Value I Add</Label>
                 <Input
                   id="value_i_add"
                   value={answers.value_i_add?.join(', ') || ''}
                   onChange={(e) => handleArrayInputChange('value_i_add', e.target.value)}
                   placeholder="e.g., Technical expertise, Marketing, Sales (comma-separated)"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
 
-              <div>
-                <Label htmlFor="what_i_look_for">What I Look For</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="what_i_look_for" className="text-lg font-medium text-gray-700 mb-3 block">What I Look For</Label>
                 <Input
                   id="what_i_look_for"
                   value={answers.what_i_look_for?.join(', ') || ''}
                   onChange={(e) => handleArrayInputChange('what_i_look_for', e.target.value)}
                   placeholder="e.g., Technical co-founder, Business development, Funding (comma-separated)"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
 
-              <div>
-                <Label htmlFor="remote_preference">Remote Work Preference</Label>
+              <div className="transform transition-all duration-300 hover:scale-[1.02]">
+                <Label htmlFor="remote_preference" className="text-lg font-medium text-gray-700 mb-3 block">Remote Work Preference</Label>
                 <Input
                   id="remote_preference"
                   value={answers.remote_preference || ''}
                   onChange={(e) => handleInputChange('remote_preference', e.target.value)}
                   placeholder="e.g., Remote, Hybrid, In-person"
+                  className="w-full p-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 transition-all duration-200"
                 />
               </div>
             </div>
@@ -514,18 +620,42 @@ export const Questionnaire: React.FC = () => {
 
       case 5:
         return (
-          <div className="space-y-6">
-            <div className="text-center">
-              <h3 className="text-lg font-semibold mb-4">Review Your Information</h3>
-              <div className="space-y-2 text-left">
-                <p><strong>Company:</strong> {answers.company_name}</p>
-                <p><strong>Industry:</strong> {answers.industry}</p>
-                <p><strong>Location:</strong> {answers.location_city}</p>
-                <p><strong>Tagline:</strong> {answers.tagline}</p>
-                <p><strong>Equity Expectations:</strong> {answers.equity_expectations}</p>
-                <p><strong>Venture Status:</strong> {answers.venture_status?.join(', ')}</p>
-                <p><strong>Value I Add:</strong> {answers.value_i_add?.join(', ')}</p>
-                <p><strong>What I Look For:</strong> {answers.what_i_look_for?.join(', ')}</p>
+          <div className="space-y-6 text-center">
+            <h3 className="text-2xl font-semibold text-gray-900 mb-6">Review Your Profile</h3>
+            <div className="space-y-4 text-left bg-gray-50 p-6 rounded-xl">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Company</p>
+                  <p className="text-lg text-gray-900">{answers.company_name || 'Not specified'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Industry</p>
+                  <p className="text-lg text-gray-900">{answers.industry || 'Not specified'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Location</p>
+                  <p className="text-lg text-gray-900">{answers.location_city || 'Not specified'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Equity Expectations</p>
+                  <p className="text-lg text-gray-900">{answers.equity_expectations || 'Not specified'}</p>
+                </div>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-500">Tagline</p>
+                <p className="text-lg text-gray-900">{answers.tagline || 'Not specified'}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-500">Venture Status</p>
+                <p className="text-lg text-gray-900">{answers.venture_status?.join(', ') || 'Not specified'}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-500">Value I Add</p>
+                <p className="text-lg text-gray-900">{answers.value_i_add?.join(', ') || 'Not specified'}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-500">What I Look For</p>
+                <p className="text-lg text-gray-900">{answers.what_i_look_for?.join(', ') || 'Not specified'}</p>
               </div>
             </div>
           </div>
@@ -538,89 +668,63 @@ export const Questionnaire: React.FC = () => {
 
   if (!selectedRole) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading questionnaire...</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl">
-        <CardHeader className="text-center">
-          <div className="flex items-center justify-center space-x-2 mb-4">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-indigo-400/20 to-pink-400/20 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
             {getRoleIcon()}
-            <Badge variant="secondary" className="text-sm">
-              {getRoleTitle()}
-            </Badge>
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 ml-3 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              {getRoleTitle()} Profile
+            </h1>
           </div>
-          <CardTitle className="text-2xl font-bold">
-            Complete Your Profile
-          </CardTitle>
-          <CardDescription>
-            Step {currentStep} of {getTotalSteps()} - Help us understand your background and goals
-          </CardDescription>
-          
-          {/* Progress bar */}
-          <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
-            <div 
-              className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${(currentStep / getTotalSteps()) * 100}%` }}
-            ></div>
+          <p className="text-gray-600 text-xl max-w-2xl mx-auto">
+            Let's create your professional profile to connect you with the right opportunities
+          </p>
+        </div>
+
+        {/* Modern Question Card */}
+        <ModernQuestionCard
+          title={getStepTitle()}
+          description={getStepDescription()}
+          currentStep={currentStep}
+          totalSteps={getTotalSteps()}
+          onNext={nextStep}
+          onPrev={prevStep}
+          onSubmit={handleSubmit}
+          isLastStep={currentStep === getTotalSteps()}
+          canProceed={isStepValid()}
+          isSubmitting={isSubmitting}
+          className="animate-fade-in"
+        >
+          {renderStep()}
+        </ModernQuestionCard>
+
+        {/* Error Display */}
+        {error && (
+          <div className="mt-8 max-w-2xl w-full animate-fade-in">
+            <div className="p-4 bg-red-50 border border-red-200 rounded-xl">
+              <p className="text-red-600 text-center">{error}</p>
+            </div>
           </div>
-        </CardHeader>
-
-        <CardContent>
-          {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-600 text-sm">{error}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit}>
-            {renderStep()}
-
-            <div className="flex justify-between mt-8">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={prevStep}
-                disabled={currentStep === 1}
-                className="flex items-center space-x-2"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>Previous</span>
-              </Button>
-
-              {currentStep < getTotalSteps() ? (
-                <Button
-                  type="button"
-                  onClick={nextStep}
-                  className="flex items-center space-x-2"
-                >
-                  <span>Next</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              ) : (
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex items-center space-x-2"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                      <span>Submitting...</span>
-                    </>
-                  ) : (
-                    <span>Complete Profile</span>
-                  )}
-                </Button>
-              )}
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+        )}
+      </div>
     </div>
   );
 };

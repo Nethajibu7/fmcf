@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { X } from 'lucide-react';
 import {
@@ -27,6 +26,20 @@ export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSig
 
         <SocialAuthButtons />
         <SignupForm onSubmitSuccess={onClose} onSwitchToSignIn={onSwitchToSignIn} />
+        
+        {/* Switch to Sign In */}
+        <div className="mt-6 text-center">
+          <p className="text-sm text-gray-600">
+            Already have an account?{' '}
+            <button
+              type="button"
+              onClick={onSwitchToSignIn}
+              className="text-blue-600 hover:text-blue-700 font-semibold"
+            >
+              Sign In
+            </button>
+          </p>
+        </div>
       </div>
     </DialogContent>
   );

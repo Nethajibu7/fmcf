@@ -14,9 +14,10 @@ import { useToast } from '@/hooks/use-toast';
 interface SignInModalProps {
   onClose: () => void;
   onSwitchToSignUp: () => void;
+  onSwitchToForgotPassword: () => void;
 }
 
-export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp }) => {
+export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -183,6 +184,17 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
         </form>
+
+        {/* Forgot Password Link */}
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={onSwitchToForgotPassword}
+            className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+          >
+            Forgot your password?
+          </button>
+        </div>
 
         {/* Help Text */}
         <div className="mt-4 p-3 bg-blue-50 rounded-lg">

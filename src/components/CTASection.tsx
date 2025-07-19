@@ -12,7 +12,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onSignupClick }) => {
     if (onSignupClick) {
       onSignupClick();
     } else {
-      navigate('/auth');
+      navigate('/');
     }
   };
 

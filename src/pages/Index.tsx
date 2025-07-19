@@ -11,6 +11,7 @@ import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 import { SignInModal } from '@/components/auth/SignInModal';
 import { SignupModal } from '@/components/signup/SignupModal';
+import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
 import { Dialog } from '@/components/ui/dialog';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
@@ -26,6 +27,7 @@ const Index: React.FC = () => {
     switchToSignUp, 
     switchToSignIn 
   } = useAuthModal();
+  const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -90,7 +92,17 @@ const Index: React.FC = () => {
   };
 
   const handleJoinNow = () => {
-    navigate('/sign-in');
+    openSignUp();
+  };
+
+  const handleSwitchToForgotPassword = () => {
+    setIsForgotPasswordOpen(true);
+    closeModals();
+  };
+
+  const handleBackToSignIn = () => {
+    setIsForgotPasswordOpen(false);
+    openSignIn();
   };
 
   return (
@@ -147,18 +159,29 @@ const Index: React.FC = () => {
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
-      <CTASection />
+      <CTASection onSignupClick={openSignUp} />
       <Footer />
       
       {/* Auth Modals */}
       {!user && (
         <>
           <Dialog open={isSignInOpen} onOpenChange={closeModals}>
-            <SignInModal onClose={closeModals} onSwitchToSignUp={switchToSignUp} />
+            <SignInModal 
+              onClose={closeModals} 
+              onSwitchToSignUp={switchToSignUp}
+              onSwitchToForgotPassword={handleSwitchToForgotPassword}
+            />
           </Dialog>
           
           <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-            <SignupModal onClose={closeModals} />
+            <SignupModal onClose={closeModals} onSwitchToSignIn={switchToSignIn} />
+          </Dialog>
+
+          <Dialog open={isForgotPasswordOpen} onOpenChange={setIsForgotPasswordOpen}>
+            <ForgotPasswordModal 
+              onClose={() => setIsForgotPasswordOpen(false)} 
+              onBackToSignIn={handleBackToSignIn}
+            />
           </Dialog>
         </>
       )}
