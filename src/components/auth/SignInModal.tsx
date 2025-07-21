@@ -183,15 +183,24 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
         </form>
 
         {/* Forgot Password Link */}
-        <div className="mt-4 text-center">
-          <button
-            type="button"
-            onClick={onSwitchToForgotPassword}
-            className="text-sm text-blue-600 hover:text-blue-700 font-medium"
-          >
-            Forgot password?
-          </button>
+           <div className="flex items-center justify-between mt-6">
+        <div className="flex items-center space-x-2">
+          <Checkbox
+            id="rememberMe"
+            name="rememberMe"
+            checked={formData.rememberMe}
+            onCheckedChange={(checked) => 
+              setFormData(prev => ({ ...prev, rememberMe: checked as boolean }))
+            }
+          />
+          <Label htmlFor="rememberMe" className="text-sm text-gray-600">
+            Remember me
+          </Label>
         </div>
+        <button className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded">
+          Forgot password?
+        </button>
+      </div>
 
         {/* Switch to Sign Up */}
         <div className="mt-6 text-center">
