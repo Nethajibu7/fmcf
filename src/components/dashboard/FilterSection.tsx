@@ -101,7 +101,7 @@ export const FilterSection: React.FC<FilterSectionProps> = ({ onFilterChange }) 
             {/* Sort Dropdown */}
             <div className="ml-auto flex items-center space-x-3">
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40 bg-white border-gray-200 rounded-full text-sm h-10">
+                <SelectTrigger className="w-40 border-gray-200 rounded-full text-sm h-10">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent className="bg-white border-gray-200 rounded-xl shadow-lg">
