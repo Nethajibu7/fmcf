@@ -14,6 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      cofounder_questionnaire_responses: {
+        Row: {
+          created_at: string
+          id: string
+          question_id: string
+          response: string
+          submitted_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          question_id: string
+          response: string
+          submitted_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          question_id?: string
+          response?: string
+          submitted_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cofounder_questionnaire_responses_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "cofounder_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cofounder_questions: {
         Row: {
           created_at: string
@@ -220,6 +258,44 @@ export type Database = {
         }
         Relationships: []
       }
+      founder_questionnaire_responses: {
+        Row: {
+          created_at: string
+          id: string
+          question_id: string
+          response: string
+          submitted_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          question_id: string
+          response: string
+          submitted_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          question_id?: string
+          response?: string
+          submitted_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "founder_questionnaire_responses_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "founder_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       founder_questions: {
         Row: {
           created_at: string
@@ -348,6 +424,44 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      investor_questionnaire_responses: {
+        Row: {
+          created_at: string
+          id: string
+          question_id: string
+          response: string
+          submitted_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          question_id: string
+          response: string
+          submitted_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          question_id?: string
+          response?: string
+          submitted_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "investor_questionnaire_responses_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "investor_questions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       investor_questions: {
         Row: {
