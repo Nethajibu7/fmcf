@@ -225,19 +225,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           Forgot password?
         </button>
       </div>
-
-      <div className="mt-6 text-left">
-        <p className="text-sm text-gray-600">
-          Already have an account?{' '}
-          <button 
-            type="button"
-            onClick={onSwitchToSignIn}
-            className="text-[#000] hover:text-blue-700 font-semibold"
-          >
-            Sign in
-          </button>
-        </p>
-      </div>
     </>
   );
 };

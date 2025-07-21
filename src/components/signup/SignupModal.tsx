@@ -27,7 +27,7 @@ export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSig
         <SignupForm onSubmitSuccess={onClose} onSwitchToSignIn={onSwitchToSignIn} />
         
         {/* Switch to Sign In */}
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-left">
           <p className="text-sm text-gray-600">
             Already registered?{' '}
             <button
