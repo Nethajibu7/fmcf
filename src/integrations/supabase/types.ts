@@ -89,7 +89,6 @@ export type Database = {
           created_at: string
           id: string
           message: string
-          parent_comment_id: string | null
           updated_at: string
           user_id: string
         }
@@ -98,7 +97,6 @@ export type Database = {
           created_at?: string
           id?: string
           message: string
-          parent_comment_id?: string | null
           updated_at?: string
           user_id: string
         }
@@ -107,7 +105,6 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string
-          parent_comment_id?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -117,13 +114,6 @@ export type Database = {
             columns: ["confession_id"]
             isOneToOne: false
             referencedRelation: "venture_confessions"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "confession_comments_parent_comment_id_fkey"
-            columns: ["parent_comment_id"]
-            isOneToOne: false
-            referencedRelation: "confession_comments"
             referencedColumns: ["id"]
           },
         ]
@@ -681,21 +671,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_comment_thread: {
-        Args: { confession_uuid: string }
-        Returns: {
-          id: string
-          user_id: string
-          confession_id: string
-          parent_comment_id: string
-          message: string
-          created_at: string
-          updated_at: string
-          user_name: string
-          user_avatar: string
-          reply_count: number
-        }[]
-      }
       get_user_role: {
         Args: { user_uuid: string }
         Returns: string
