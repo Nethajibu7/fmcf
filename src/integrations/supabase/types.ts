@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      cofounder_questions: {
+        Row: {
+          created_at: string
+          id: string
+          is_required: boolean
+          options: Json | null
+          order_sequence: number
+          question_category: string
+          question_text: string
+          question_type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_required?: boolean
+          options?: Json | null
+          order_sequence: number
+          question_category: string
+          question_text: string
+          question_type?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_required?: boolean
+          options?: Json | null
+          order_sequence?: number
+          question_category?: string
+          question_text?: string
+          question_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       cofounders: {
         Row: {
           avatar_url: string | null
@@ -184,6 +220,42 @@ export type Database = {
         }
         Relationships: []
       }
+      founder_questions: {
+        Row: {
+          created_at: string
+          id: string
+          is_required: boolean
+          options: Json | null
+          order_sequence: number
+          question_category: string
+          question_text: string
+          question_type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_required?: boolean
+          options?: Json | null
+          order_sequence: number
+          question_category: string
+          question_text: string
+          question_type?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_required?: boolean
+          options?: Json | null
+          order_sequence?: number
+          question_category?: string
+          question_text?: string
+          question_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       founders: {
         Row: {
           avatar_url: string | null
@@ -274,6 +346,42 @@ export type Database = {
           message?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      investor_questions: {
+        Row: {
+          created_at: string
+          id: string
+          is_required: boolean
+          options: Json | null
+          order_sequence: number
+          question_category: string
+          question_text: string
+          question_type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_required?: boolean
+          options?: Json | null
+          order_sequence: number
+          question_category: string
+          question_text: string
+          question_type?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_required?: boolean
+          options?: Json | null
+          order_sequence?: number
+          question_category?: string
+          question_text?: string
+          question_type?: string
+          updated_at?: string
         }
         Relationships: []
       }
