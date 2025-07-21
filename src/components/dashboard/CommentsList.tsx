@@ -4,7 +4,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { formatDistanceToNow } from 'date-fns';
-import { Reply, Send } from 'lucide-react';
+import { Reply, Send, MessageSquare } from 'lucide-react';
+import { ThreadedCommentsModal } from './ThreadedCommentsModal';
 
 interface Comment {
   id: string;
@@ -21,6 +22,7 @@ interface CommentsListProps {
   currentUserId: string;
   currentUserName: string;
   currentUserAvatar?: string;
+  confessionId: string;
   onReply: (commentId: string, replyText: string) => void;
 }
 
@@ -31,10 +33,12 @@ export const CommentsList: React.FC<CommentsListProps> = ({
   currentUserId, 
   currentUserName, 
   currentUserAvatar,
+  confessionId,
   onReply 
 }) => {
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [replyText, setReplyText] = useState('');
+  const [showThreadedModal, setShowThreadedModal] = useState(false);
   const handleReplySubmit = (commentId: string) => {
     if (!replyText.trim()) return;
     onReply(commentId, replyText.trim());
@@ -60,8 +64,22 @@ export const CommentsList: React.FC<CommentsListProps> = ({
   };
 
   return (
-    <div className="space-y-3">
-      {comments.map((comment) => (
+    <>
+      <div className="space-y-3">
+        {/* View All Comments Button */}
+        {comments.length > 2 && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShowThreadedModal(true)}
+            className="w-full mb-3 text-blue-600 border-blue-200 hover:bg-blue-50"
+          >
+            <MessageSquare className="h-4 w-4 mr-2" />
+            View all {comments.length} comments with replies
+          </Button>
+        )}
+        
+        {comments.slice(0, 2).map((comment) => (
         <div key={comment.id} className="space-y-3">
           <div className="flex space-x-3 animate-fade-in">
             <Avatar className="h-8 w-8">
@@ -143,8 +161,19 @@ export const CommentsList: React.FC<CommentsListProps> = ({
               )}
             </div>
           </div>
-        </div>
-      ))}
-    </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Threaded Comments Modal */}
+      <ThreadedCommentsModal
+        isOpen={showThreadedModal}
+        onClose={() => setShowThreadedModal(false)}
+        confessionId={confessionId}
+        currentUserId={currentUserId}
+        currentUserName={currentUserName}
+        currentUserAvatar={currentUserAvatar}
+      />
+    </>
   );
 };

@@ -666,6 +666,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                           currentUserId={user?.id || ''}
                           currentUserName={userNames[user?.id || ''] || 'You'}
                           currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                          confessionId={confession.id}
                           onReply={handleReply}
                         />
                       )}
