@@ -197,10 +197,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             Remember me
           </Label>
         </div>
-        <button 
-          onClick={onSwitchToForgotPassword}
-          className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded"
-        >
+        <button className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded">
           Forgot password?
         </button>
       </div>

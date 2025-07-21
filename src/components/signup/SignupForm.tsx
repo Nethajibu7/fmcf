@@ -14,8 +14,10 @@ interface SignupFormProps {
 
 export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn }) => {
   const [formData, setFormData] = useState({
+    name: '',
     email: '',
     password: '',
+    confirmPassword: '',
     rememberMe: false,
   });
   const [loading, setLoading] = useState(false);
@@ -34,7 +36,16 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Simplified validation - only email and password
+    // Enhanced validation
+    if (!formData.name.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter your full name.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (!formData.email.trim()) {
       toast({
         title: "Missing Information",
@@ -62,15 +73,25 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
       return;
     }
 
+    if (formData.password !== formData.confirmPassword) {
+      toast({
+        title: "Password Error",
+        description: "Passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
     console.log('Signing up with data:', {
       email: formData.email,
-      password: formData.password ? '[PROVIDED]' : '[MISSING]'
+      password: formData.password ? '[PROVIDED]' : '[MISSING]',
+      name: formData.name
     });
 
     setLoading(true);
 
     try {
-      const { error } = await signUp(formData.email, formData.password);
+      const { error } = await signUp(formData.email, formData.password, formData.name);
       
       console.log('Signup result:', { error });
       
@@ -84,7 +105,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
             duration: 10000, // Longer duration for important info
           });
           onSubmitSuccess();
-          setFormData({ email: '', password: '', rememberMe: false });
+          setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
         } else {
           toast({
             title: "Signup Issue",
@@ -99,7 +120,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           description: "Account created successfully. Redirecting you now...",
         });
         onSubmitSuccess();
-        setFormData({ email: '', password: '', rememberMe: false });
+        setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
       }
     } catch (error) {
       console.error('Unexpected signup error:', error);
@@ -127,6 +148,19 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <Input
+            id="name"
+            name="name"
+            type="text"
+            value={formData.name}
+            onChange={handleInputChange}
+            placeholder="Full Name"
+            className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
+            required
+          />
+        </div>
+
+        <div>
+          <Input
             id="email"
             name="email"
             type="email"
@@ -146,6 +180,19 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
             value={formData.password}
             onChange={handleInputChange}
             placeholder="Password (min. 6 characters)"
+            className="w-full p-6 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
+            required
+          />
+        </div>
+
+        <div>
+          <Input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            value={formData.confirmPassword}
+            onChange={handleInputChange}
+            placeholder="Confirm Password"
             className="w-full p-6 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
             required
           />

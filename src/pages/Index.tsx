@@ -12,8 +12,6 @@ import { Footer } from '@/components/Footer';
 import { SignInModal } from '@/components/auth/SignInModal';
 import { SignupModal } from '@/components/signup/SignupModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
-import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
-import { ResetPasswordModal } from '@/components/auth/ResetPasswordModal';
 import { Dialog } from '@/components/ui/dialog';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
@@ -30,8 +28,6 @@ const Index: React.FC = () => {
     switchToSignIn 
   } = useAuthModal();
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
-  const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
-  const [isResetPasswordOpen, setIsResetPasswordOpen] = useState(false);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -109,17 +105,6 @@ const Index: React.FC = () => {
     openSignIn();
   };
 
-  const handleRoleSelect = (role: 'founder' | 'cofounder' | 'investor') => {
-    setIsRoleSelectionOpen(false);
-    // Here you could store the role preference and redirect to appropriate onboarding
-    navigate('/onboarding', { state: { role } });
-  };
-
-  const handleSwitchToRoleSelection = () => {
-    closeModals();
-    setIsRoleSelectionOpen(true);
-  };
-
   return (
     <div className="bg-white overflow-hidden">
       <div className="bg-white w-full pb-0 max-md:pb-16">
@@ -183,7 +168,7 @@ const Index: React.FC = () => {
           <Dialog open={isSignInOpen} onOpenChange={closeModals}>
             <SignInModal 
               onClose={closeModals} 
-              onSwitchToSignUp={handleSwitchToRoleSelection}
+              onSwitchToSignUp={switchToSignUp}
               onSwitchToForgotPassword={handleSwitchToForgotPassword}
             />
           </Dialog>
@@ -195,20 +180,6 @@ const Index: React.FC = () => {
           <Dialog open={isForgotPasswordOpen} onOpenChange={setIsForgotPasswordOpen}>
             <ForgotPasswordModal 
               onClose={() => setIsForgotPasswordOpen(false)} 
-              onBackToSignIn={handleBackToSignIn}
-            />
-          </Dialog>
-
-          <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
-            <RoleSelectionModal 
-              onClose={() => setIsRoleSelectionOpen(false)} 
-              onRoleSelect={handleRoleSelect}
-            />
-          </Dialog>
-
-          <Dialog open={isResetPasswordOpen} onOpenChange={setIsResetPasswordOpen}>
-            <ResetPasswordModal 
-              onClose={() => setIsResetPasswordOpen(false)} 
               onBackToSignIn={handleBackToSignIn}
             />
           </Dialog>
