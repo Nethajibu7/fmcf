@@ -148,27 +148,27 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
         {/* Email/Password Form */}
         <form onSubmit={handleEmailSignIn} className="space-y-5">
           <div>
-            <Label htmlFor="email">Email Address</Label>
+            <Label htmlFor="email"></Label>
             <Input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder="Email Address"
               className="w-full p-4 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
           </div>
 
           <div>
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password"></Label>
             <Input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
+              className="w-full p-4 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
           </div>
@@ -176,7 +176,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-5px font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
@@ -189,27 +189,20 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             onClick={onSwitchToForgotPassword}
             className="text-sm text-blue-600 hover:text-blue-700 font-medium"
           >
-            Forgot your password?
+            Forgot password?
           </button>
-        </div>
-
-        {/* Help Text */}
-        <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-          <p className="text-sm text-blue-800">
-            💡 <strong>Can't sign in?</strong> Check your email for a confirmation link if you just signed up!
-          </p>
         </div>
 
         {/* Switch to Sign Up */}
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-600">
-            Don't have an account?{' '}
+            New to FMCF?{' '}
             <button
               type="button"
               onClick={onSwitchToSignUp}
               className="text-blue-600 hover:text-blue-700 font-semibold"
             >
-              Sign up
+              Continue
             </button>
           </p>
         </div>
