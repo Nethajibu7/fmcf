@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 interface ProfileProgressCircleProps {
   size?: number;
@@ -13,8 +14,10 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   strokeWidth = 3
 }) => {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [progress, setProgress] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [hasShownToast, setHasShownToast] = useState(false);
 
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -59,6 +62,16 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
 
         setTimeout(() => {
           setIsAnimating(false);
+          
+          // Show friendly toast if profile is incomplete and hasn't been shown yet
+          if (newProgress < 100 && !hasShownToast) {
+            setHasShownToast(true);
+            toast({
+              title: "✨ Profile Incomplete",
+              description: "Your profile isn't complete yet. Please complete it!",
+              duration: 3000,
+            });
+          }
         }, 1000);
 
       } catch (error) {
