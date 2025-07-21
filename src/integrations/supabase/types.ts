@@ -696,6 +696,21 @@ export type Database = {
           reply_count: number
         }[]
       }
+      get_threaded_comments: {
+        Args: { confession_uuid: string }
+        Returns: {
+          id: string
+          user_id: string
+          confession_id: string
+          parent_comment_id: string
+          message: string
+          created_at: string
+          updated_at: string
+          user_name: string
+          user_avatar: string
+          reply_count: number
+        }[]
+      }
       get_user_role: {
         Args: { user_uuid: string }
         Returns: string
