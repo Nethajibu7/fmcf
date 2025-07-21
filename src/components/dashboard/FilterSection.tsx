@@ -79,7 +79,7 @@ export const FilterSection: React.FC<FilterSectionProps> = ({ onFilterChange }) 
   return (
     <div className="w-full">
       {/* Main Horizontal Filter Bar - Pill Style */}
-      <Card>
+      <Card className="backdrop-blur-sm bg-blue border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
         <CardContent className="p-6">
           {/* Filter Pills Layout */}
           <div className="flex flex-wrap items-center gap-3">
