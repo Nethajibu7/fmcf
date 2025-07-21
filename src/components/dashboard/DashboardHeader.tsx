@@ -9,6 +9,7 @@ import { NotificationDropdown } from '@/components/notifications/NotificationDro
 import { MessageNotificationDropdown } from '@/components/messaging/MessageNotificationDropdown';
 import { ChatWindow } from '@/components/messaging/ChatWindow';
 import { useToast } from '@/hooks/use-toast';
+import { ProfileProgressCircle } from './ProfileProgressCircle';
 
 interface DashboardHeaderProps {
   userName?: string;
@@ -372,6 +373,9 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
           </div>
 
           <div className="flex items-center space-x-4">
+            <div className="group">
+              <ProfileProgressCircle size={48} strokeWidth={3} />
+            </div>
             <MessageNotificationDropdown onOpenChat={handleOpenChat} />
             <NotificationDropdown unreadCount={unreadCount} />
           </div>

@@ -1,0 +1,132 @@
+import React, { useEffect, useState } from 'react';
+import { Check } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+
+interface ProfileProgressCircleProps {
+  size?: number;
+  strokeWidth?: number;
+}
+
+export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
+  size = 50,
+  strokeWidth = 3
+}) => {
+  const { user } = useAuth();
+  const [progress, setProgress] = useState<number>(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+
+  useEffect(() => {
+    if (!user) return;
+
+    const calculateProgress = async () => {
+      try {
+        // Check various profile completion factors
+        let completedFields = 0;
+        const totalFields = 5; // Total fields to check
+
+        // Check if user has basic profile info
+        const { data: profileData } = await supabase
+          .from('profiles')
+          .select('full_name, tagline, avatar_url, location_city, role')
+          .eq('id', user.id)
+          .single();
+
+        // Check if user has onboarding data
+        const { data: onboardingData } = await supabase
+          .from('onboarding_data')
+          .select('full_name, phone_number, role')
+          .eq('user_id', user.id)
+          .single();
+
+        // Count completed fields
+        if (profileData?.full_name || onboardingData?.full_name) completedFields++;
+        if (profileData?.tagline) completedFields++;
+        if (profileData?.avatar_url) completedFields++;
+        if (profileData?.location_city) completedFields++;
+        if (onboardingData?.phone_number) completedFields++;
+
+        const newProgress = Math.round((completedFields / totalFields) * 100);
+        
+        // Animate the progress
+        setIsAnimating(true);
+        setTimeout(() => {
+          setProgress(newProgress);
+        }, 100);
+
+        setTimeout(() => {
+          setIsAnimating(false);
+        }, 1000);
+
+      } catch (error) {
+        console.error('Error calculating progress:', error);
+        setProgress(60); // Fallback to 60%
+      }
+    };
+
+    calculateProgress();
+  }, [user]);
+
+  const strokeDasharray = circumference;
+  const strokeDashoffset = circumference - (progress / 100) * circumference;
+
+  return (
+    <div className="relative inline-flex items-center justify-center">
+      <svg
+        width={size}
+        height={size}
+        className="transform -rotate-90 transition-transform duration-300 hover:scale-105"
+      >
+        {/* Background circle */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="transparent"
+          stroke="#E5E7EB"
+          strokeWidth={strokeWidth}
+        />
+        
+        {/* Progress circle */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="transparent"
+          stroke="#4876F2"
+          strokeWidth={strokeWidth}
+          strokeDasharray={strokeDasharray}
+          strokeDashoffset={strokeDashoffset}
+          strokeLinecap="round"
+          className={`transition-all duration-1000 ease-out ${
+            isAnimating ? 'animate-pulse' : ''
+          }`}
+          style={{
+            filter: progress === 100 ? 'drop-shadow(0 0 8px #4876F2)' : 'none'
+          }}
+        />
+      </svg>
+      
+      {/* Center content */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        {progress === 100 ? (
+          <div className="flex items-center justify-center w-6 h-6 bg-[#4876F2] rounded-full animate-scale-in">
+            <Check className="w-3 h-3 text-white" strokeWidth={3} />
+          </div>
+        ) : (
+          <span className="text-xs font-semibold text-gray-700">
+            {progress}%
+          </span>
+        )}
+      </div>
+      
+      {/* Tooltip */}
+      <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap pointer-events-none">
+        Profile {progress}% complete
+      </div>
+    </div>
+  );
+};
