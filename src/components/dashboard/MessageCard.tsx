@@ -11,6 +11,7 @@ import { HugDisplay } from './HugDisplay';
 import { CommentInput } from './CommentInput';
 import { CommentsList } from './CommentsList';
 import { VentureCreationModal } from './VentureCreationModal';
+import { ThreadedCommentsModal } from './ThreadedCommentsModal';
 
 interface Confession {
   id: string;
@@ -63,6 +64,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [likeAnimation, setLikeAnimation] = useState<{ [key: string]: boolean }>({});
   const [connections, setConnections] = useState<string[]>([]);
   const [showVentureModal, setShowVentureModal] = useState(false);
+  const [showThreadedComments, setShowThreadedComments] = useState<{ [key: string]: boolean }>({});
 
   const sendHeartfeltNotification = async (
     recipientId: string, 
