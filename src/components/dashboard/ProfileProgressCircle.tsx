@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface ProfileProgressCircleProps {
   size?: number;
@@ -87,59 +88,72 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
-    <div className="relative inline-flex items-center justify-center">
-      <svg
-        width={size}
-        height={size}
-        className="transform -rotate-90 transition-transform duration-300 hover:scale-105"
-      >
-        {/* Background circle */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="transparent"
-          stroke="#E5E7EB"
-          strokeWidth={strokeWidth}
-        />
-        
-        {/* Progress circle */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="transparent"
-          stroke="#4876F2"
-          strokeWidth={strokeWidth}
-          strokeDasharray={strokeDasharray}
-          strokeDashoffset={strokeDashoffset}
-          strokeLinecap="round"
-          className={`transition-all duration-1000 ease-out ${
-            isAnimating ? 'animate-pulse' : ''
-          }`}
-          style={{
-            filter: progress === 100 ? 'drop-shadow(0 0 8px #4876F2)' : 'none'
-          }}
-        />
-      </svg>
-      
-      {/* Center content */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        {progress === 100 ? (
-          <div className="flex items-center justify-center w-6 h-6 bg-[#4876F2] rounded-full animate-scale-in">
-            <Check className="w-3 h-3 text-white" strokeWidth={3} />
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="relative inline-flex items-center justify-center cursor-pointer group">
+            <svg
+              width={size}
+              height={size}
+              className="transform -rotate-90 transition-transform duration-300 hover:scale-105"
+            >
+              {/* Background circle */}
+              <circle
+                cx={size / 2}
+                cy={size / 2}
+                r={radius}
+                fill="transparent"
+                stroke="#E5E7EB"
+                strokeWidth={strokeWidth}
+              />
+              
+              {/* Progress circle */}
+              <circle
+                cx={size / 2}
+                cy={size / 2}
+                r={radius}
+                fill="transparent"
+                stroke="#4876F2"
+                strokeWidth={strokeWidth}
+                strokeDasharray={strokeDasharray}
+                strokeDashoffset={strokeDashoffset}
+                strokeLinecap="round"
+                className={`transition-all duration-1000 ease-out ${
+                  isAnimating ? 'animate-pulse' : ''
+                }`}
+                style={{
+                  filter: progress === 100 ? 'drop-shadow(0 0 8px #4876F2)' : 'none'
+                }}
+              />
+            </svg>
+            
+            {/* Center content */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              {progress === 100 ? (
+                <div className="flex items-center justify-center w-6 h-6 bg-[#4876F2] rounded-full animate-scale-in">
+                  <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                </div>
+              ) : (
+                <span className="text-xs font-semibold text-gray-700">
+                  {progress}%
+                </span>
+              )}
+            </div>
           </div>
-        ) : (
-          <span className="text-xs font-semibold text-gray-700">
-            {progress}%
-          </span>
+        </TooltipTrigger>
+        
+        {progress < 100 && (
+          <TooltipContent 
+            side="bottom" 
+            className="bg-white border border-gray-200 text-gray-800 shadow-lg animate-fade-in"
+          >
+            <div className="flex items-center gap-2 text-sm">
+              <span className="text-lg">😊</span>
+              <span>Your profile isn't complete yet. Please complete it!</span>
+            </div>
+          </TooltipContent>
         )}
-      </div>
-      
-      {/* Tooltip */}
-      <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap pointer-events-none">
-        Profile {progress}% complete
-      </div>
-    </div>
+      </Tooltip>
+    </TooltipProvider>
   );
 };
