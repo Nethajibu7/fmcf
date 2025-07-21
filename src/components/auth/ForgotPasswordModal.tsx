@@ -82,7 +82,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             </DialogTitle>
           </DialogHeader>
 
-          <p className="text-gray-600 mb-8">
+          <p className="text-gray-600 mb-8 text-left">
             We've sent a password reset link to <strong>{email}</strong>. 
             Please check your email and follow the instructions to reset your password.
           </p>
@@ -95,13 +95,13 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
               Back to Sign In
             </Button>
             
-            <Button
+            {/* <Button
               onClick={onClose}
               variant="outline"
               className="w-full border border-gray-300 text-gray-700 py-3 rounded-xl font-semibold"
             >
               Close
-            </Button>
+            </Button> */}
           </div>
         </div>
       </DialogContent>
