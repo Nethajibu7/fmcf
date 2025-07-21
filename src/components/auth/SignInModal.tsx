@@ -16,9 +16,10 @@ interface SignInModalProps {
   onClose: () => void;
   onSwitchToSignUp: () => void;
   onSwitchToForgotPassword: () => void;
+  onSwitchToRoleSelection: () => void;
 }
 
-export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword }) => {
+export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, onSwitchToRoleSelection }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -176,11 +177,11 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           </div>
 
           <Button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 h-14 text-white py-4 rounded-5px font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
+            type="button"
+            onClick={onSwitchToRoleSelection}
+            className="w-full bg-blue-600 hover:bg-blue-700 h-14 text-white py-4 rounded-5px font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02]"
           >
-            {loading ? 'Signing in...' : 'Continue'}
+            Continue with Role Selection
           </Button>
         </form>
 
@@ -197,7 +198,10 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             Remember me
           </Label>
         </div>
-        <button className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded">
+        <button 
+          onClick={onSwitchToForgotPassword}
+          className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded"
+        >
           Forgot password?
         </button>
       </div>

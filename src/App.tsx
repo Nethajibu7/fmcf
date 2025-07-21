@@ -27,6 +27,7 @@ import ProfileSettings from "./pages/ProfileSettings";
 import Subscription from "./pages/Subscription";
 import NotFound from "./pages/NotFound";
 import AddRole from "./pages/AddRole";
+import ResetPassword from "./pages/ResetPassword";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +42,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route 
               path="/onboarding" 
               element={

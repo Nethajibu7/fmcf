@@ -14,7 +14,6 @@ interface SignupFormProps {
 
 export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn }) => {
   const [formData, setFormData] = useState({
-    name: '',
     email: '',
     password: '',
     confirmPassword: '',
@@ -37,14 +36,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
     e.preventDefault();
     
     // Enhanced validation
-    if (!formData.name.trim()) {
-      toast({
-        title: "Missing Information",
-        description: "Please enter your full name.",
-        variant: "destructive",
-      });
-      return;
-    }
 
     if (!formData.email.trim()) {
       toast({
@@ -84,14 +75,13 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
 
     console.log('Signing up with data:', {
       email: formData.email,
-      password: formData.password ? '[PROVIDED]' : '[MISSING]',
-      name: formData.name
+      password: formData.password ? '[PROVIDED]' : '[MISSING]'
     });
 
     setLoading(true);
 
     try {
-      const { error } = await signUp(formData.email, formData.password, formData.name);
+      const { error } = await signUp(formData.email, formData.password);
       
       console.log('Signup result:', { error });
       
@@ -105,7 +95,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
             duration: 10000, // Longer duration for important info
           });
           onSubmitSuccess();
-          setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
+          setFormData({ email: '', password: '', confirmPassword: '', rememberMe: false });
         } else {
           toast({
             title: "Signup Issue",
@@ -120,7 +110,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           description: "Account created successfully. Redirecting you now...",
         });
         onSubmitSuccess();
-        setFormData({ name: '', email: '', password: '', confirmPassword: '', rememberMe: false });
+        setFormData({ email: '', password: '', confirmPassword: '', rememberMe: false });
       }
     } catch (error) {
       console.error('Unexpected signup error:', error);
@@ -146,18 +136,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <Input
-            id="name"
-            name="name"
-            type="text"
-            value={formData.name}
-            onChange={handleInputChange}
-            placeholder="Full Name"
-            className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
-            required
-          />
-        </div>
 
         <div>
           <Input
@@ -221,9 +199,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
             Remember me
           </Label>
         </div>
-        <button className="text-sm text-[#000] hover:text-blue-700 font-medium px-4 py-2 rounded">
-          Forgot password?
-        </button>
       </div>
     </>
   );
