@@ -28,6 +28,8 @@ import Subscription from "./pages/Subscription";
 import NotFound from "./pages/NotFound";
 import AddRole from "./pages/AddRole";
 import ResetPassword from "./pages/ResetPassword";
+import RoleSelectionQuestionnaire from "./pages/RoleSelectionQuestionnaire";
+import DynamicQuestionnaire from "./pages/DynamicQuestionnaire";
 
 const queryClient = new QueryClient();
 
@@ -72,6 +74,22 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Questionnaire />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/role-selection-questionnaire" 
+              element={
+                <ProtectedRoute>
+                  <RoleSelectionQuestionnaire />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/:role/questionnaire" 
+              element={
+                <ProtectedRoute>
+                  <DynamicQuestionnaire />
                 </ProtectedRoute>
               } 
             />
