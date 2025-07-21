@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -60,6 +60,49 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
   const [likes, setLikes] = useState<{ [key: string]: Like[] }>({});
   const [likeAnimation, setLikeAnimation] = useState<{ [key: string]: boolean }>({});
   const [connections, setConnections] = useState<string[]>([]);
+
+  const handleReply = async (commentId: string, replyText: string) => {
+    if (!user || !replyText.trim()) return;
+
+    // Find the original comment to get the author
+    let originalCommentAuthor = '';
+    Object.values(comments).forEach(commentList => {
+      const comment = commentList.find(c => c.id === commentId);
+      if (comment) {
+        originalCommentAuthor = comment.user_id;
+      }
+    });
+
+    // Send notification to the original commenter
+    if (originalCommentAuthor && originalCommentAuthor !== user.id) {
+      await sendHeartfeltNotification(
+        originalCommentAuthor,
+        'comment',
+        userNames[user.id] || 'Someone'
+      );
+    }
+
+    // You could extend this to store replies in a separate table
+    // For now, we'll treat it as a regular comment mention
+    const mentionedUser = Object.keys(userNames).find(
+      userId => userId === originalCommentAuthor
+    );
+    
+    if (mentionedUser) {
+      const mentionText = `@${userNames[mentionedUser]} ${replyText}`;
+      // Find the confession this comment belongs to
+      let confessionId = '';
+      Object.entries(comments).forEach(([cId, commentList]) => {
+        if (commentList.find(c => c.id === commentId)) {
+          confessionId = cId;
+        }
+      });
+      
+      if (confessionId) {
+        await handleComment(confessionId, mentionText, [userNames[mentionedUser]]);
+      }
+    }
+  };
 
   const sendHeartfeltNotification = async (
     recipientId: string, 
@@ -514,6 +557,13 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
+                  {userProfiles[confession.user_id]?.avatar_url && (
+                    <AvatarImage 
+                      src={userProfiles[confession.user_id].avatar_url} 
+                      alt={userProfiles[confession.user_id].name}
+                      className="object-cover"
+                    />
+                  )}
                   <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
                     {(userNames[confession.user_id] || 'AI').substring(0, 2).toUpperCase()}
                   </AvatarFallback>
@@ -599,6 +649,7 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                       <CommentInput
                         currentUserName={userNames[user?.id || ''] || 'You'}
                         currentUserId={user?.id || ''}
+                        currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
                         onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
                       />
 
@@ -607,6 +658,11 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                         <CommentsList
                           comments={confessionComments}
                           userNames={userNames}
+                          userProfiles={userProfiles}
+                          currentUserId={user?.id || ''}
+                          currentUserName={userNames[user?.id || ''] || 'You'}
+                          currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                          onReply={handleReply}
                         />
                       )}
                     </div>

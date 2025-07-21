@@ -1,6 +1,6 @@
 
 import React, { useState, useRef } from 'react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Send, Smile } from 'lucide-react';
@@ -8,6 +8,7 @@ import { Send, Smile } from 'lucide-react';
 interface CommentInputProps {
   currentUserName: string;
   currentUserId: string;
+  currentUserAvatar?: string;
   onSubmit: (comment: string, mentionedUsers: string[]) => void;
   placeholder?: string;
 }
@@ -15,6 +16,7 @@ interface CommentInputProps {
 export const CommentInput: React.FC<CommentInputProps> = ({
   currentUserName,
   currentUserId,
+  currentUserAvatar,
   onSubmit,
   placeholder = "Write a comment... Use @username to mention someone 💬"
 }) => {
@@ -51,6 +53,13 @@ export const CommentInput: React.FC<CommentInputProps> = ({
   return (
     <div className="flex space-x-3 bg-gray-50 rounded-lg p-3">
       <Avatar className="h-8 w-8">
+        {currentUserAvatar && (
+          <AvatarImage 
+            src={currentUserAvatar} 
+            alt={`${currentUserName}'s profile`}
+            className="object-cover"
+          />
+        )}
         <AvatarFallback className="bg-gradient-to-r from-green-500 to-blue-600 text-white text-xs">
           {currentUserName.substring(0, 2).toUpperCase()}
         </AvatarFallback>

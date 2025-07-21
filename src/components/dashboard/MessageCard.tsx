@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,6 +10,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { HugDisplay } from './HugDisplay';
 import { CommentInput } from './CommentInput';
 import { CommentsList } from './CommentsList';
+import { VentureCreationModal } from './VentureCreationModal';
 
 interface Confession {
   id: string;
@@ -61,6 +62,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [likes, setLikes] = useState<{ [key: string]: Like[] }>({});
   const [likeAnimation, setLikeAnimation] = useState<{ [key: string]: boolean }>({});
   const [connections, setConnections] = useState<string[]>([]);
+  const [showVentureModal, setShowVentureModal] = useState(false);
 
   const sendHeartfeltNotification = async (
     recipientId: string, 
@@ -104,6 +106,49 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         });
     } catch (error) {
       console.error('Error sending notification:', error);
+    }
+  };
+
+  const handleReply = async (commentId: string, replyText: string) => {
+    if (!user || !replyText.trim()) return;
+
+    // Find the original comment to get the author
+    let originalCommentAuthor = '';
+    Object.values(comments).forEach(commentList => {
+      const comment = commentList.find(c => c.id === commentId);
+      if (comment) {
+        originalCommentAuthor = comment.user_id;
+      }
+    });
+
+    // Send notification to the original commenter
+    if (originalCommentAuthor && originalCommentAuthor !== user.id) {
+      await sendHeartfeltNotification(
+        originalCommentAuthor,
+        'comment',
+        userNames[user.id] || 'Someone'
+      );
+    }
+
+    // You could extend this to store replies in a separate table
+    // For now, we'll treat it as a regular comment mention
+    const mentionedUser = Object.keys(userNames).find(
+      userId => userId === originalCommentAuthor
+    );
+    
+    if (mentionedUser) {
+      const mentionText = `@${userNames[mentionedUser]} ${replyText}`;
+      // Find the confession this comment belongs to
+      let confessionId = '';
+      Object.entries(comments).forEach(([cId, commentList]) => {
+        if (commentList.find(c => c.id === commentId)) {
+          confessionId = cId;
+        }
+      });
+      
+      if (confessionId) {
+        await handleComment(confessionId, mentionText, [userNames[mentionedUser]]);
+      }
     }
   };
 
@@ -514,10 +559,10 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
               <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
                   {userProfiles[confession.user_id]?.avatar_url && (
-                    <img 
+                    <AvatarImage 
                       src={userProfiles[confession.user_id].avatar_url} 
                       alt={userProfiles[confession.user_id].name}
-                      className="h-full w-full object-cover rounded-full"
+                      className="object-cover"
                     />
                   )}
                   <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
@@ -592,10 +637,13 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       </button>
                     )}
 
-                    <button className="flex items-center space-x-2 px-5 py-2 bg-[rgba(0,199,190,0.1)] border border-[rgba(0, 199, 190, 1)] text-block-600 rounded-full hover:bg-yellow-100 transition-all duration-300 hover:scale-105 shadow-sm">
-                    <Lightbulb className="h-4 w-4" />
-                    <span className="font-medium">Revive This Idea</span>
-                  </button>
+                    <button 
+                      onClick={() => setShowVentureModal(true)}
+                      className="flex items-center space-x-2 px-5 py-2 bg-[rgba(0,199,190,0.1)] border border-[rgba(0, 199, 190, 1)] text-block-600 rounded-full hover:bg-yellow-100 transition-all duration-300 hover:scale-105 shadow-sm"
+                    >
+                      <Lightbulb className="h-4 w-4" />
+                      <span className="font-medium">Revive This Idea</span>
+                    </button>
                   </div>
 
                   {/* Enhanced Comments Section */}
@@ -605,6 +653,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       <CommentInput
                         currentUserName={userNames[user?.id || ''] || 'You'}
                         currentUserId={user?.id || ''}
+                        currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
                         onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
                       />
 
@@ -613,6 +662,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                         <CommentsList
                           comments={confessionComments}
                           userNames={userNames}
+                          userProfiles={userProfiles}
+                          currentUserId={user?.id || ''}
+                          currentUserName={userNames[user?.id || ''] || 'You'}
+                          currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                          onReply={handleReply}
                         />
                       )}
                     </div>
@@ -623,6 +677,18 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
           </Card>
         );
       })}
+      
+      {/* Venture Creation Modal */}
+      <VentureCreationModal
+        open={showVentureModal}
+        onOpenChange={setShowVentureModal}
+        onVentureCreated={() => {
+          toast({
+            title: "Venture Created! 🚀",
+            description: "Your new venture idea has been brought to life!",
+          });
+        }}
+      />
     </div>
   );
 };
