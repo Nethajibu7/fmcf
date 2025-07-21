@@ -28,10 +28,6 @@ import Subscription from "./pages/Subscription";
 import NotFound from "./pages/NotFound";
 import AddRole from "./pages/AddRole";
 import ResetPassword from "./pages/ResetPassword";
-import QuestionnaireRoleSelection from "./pages/QuestionnaireRoleSelection";
-import FounderQuestionnaire from "./pages/FounderQuestionnaire";
-import CoFounderQuestionnaire from "./pages/CoFounderQuestionnaire";
-import InvestorQuestionnaire from "./pages/InvestorQuestionnaire";
 
 const queryClient = new QueryClient();
 
@@ -87,26 +83,8 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
-
-            {/* New Questionnaire Routes */}
-            <Route 
-              path="/questionnaire-selection" 
-              element={
-                <ProtectedRoute>
-                  <QuestionnaireRoleSelection />
-                </ProtectedRoute>
-              } 
-            />
             
             {/* Founder Routes */}
-            <Route 
-              path="/founder/questionnaire" 
-              element={
-                <ProtectedRoute>
-                  <FounderQuestionnaire />
-                </ProtectedRoute>
-              } 
-            />
             <Route 
               path="/founder/dashboard" 
               element={
@@ -150,15 +128,7 @@ const App = () => (
 
             {/* Co-Founder Routes */}
             <Route 
-              path="/cofounder/questionnaire" 
-              element={
-                <ProtectedRoute>
-                  <CoFounderQuestionnaire />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/cofounder/dashboard"
+              path="/cofounder/dashboard" 
               element={
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="cofounder">
@@ -200,15 +170,7 @@ const App = () => (
 
             {/* Investor Routes */}
             <Route 
-              path="/investor/questionnaire" 
-              element={
-                <ProtectedRoute>
-                  <InvestorQuestionnaire />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/investor/dashboard"
+              path="/investor/dashboard" 
               element={
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="investor">
