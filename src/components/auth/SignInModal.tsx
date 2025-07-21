@@ -8,6 +8,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 
@@ -21,6 +22,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const { signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
   const { toast } = useToast();
@@ -185,13 +187,11 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
         {/* Forgot Password Link */}
            <div className="flex items-center justify-between mt-6">
         <div className="flex items-center space-x-2">
-          <Checkbox
-            id="rememberMe"
-            name="rememberMe"
-            checked={formData.rememberMe}
-            onCheckedChange={(checked) => 
-              setFormData(prev => ({ ...prev, rememberMe: checked as boolean }))
-            }
+           <Checkbox
+             id="rememberMe"
+             name="rememberMe"
+             checked={rememberMe}
+             onCheckedChange={(checked) => setRememberMe(checked as boolean)}
           />
           <Label htmlFor="rememberMe" className="text-sm text-gray-600">
             Remember me
