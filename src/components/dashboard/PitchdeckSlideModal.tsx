@@ -354,16 +354,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
-            {/* Market Share */}
-            <div className="md:col-span-1">
-              <Input
-                placeholder="Type Market Share"
-                value={formData.marketShare}
-                onChange={(e) => handleInputChange('marketShare', e.target.value)}
-                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-            </div>
-
             {/* Select Stage */}
             <div className="md:col-span-1">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
