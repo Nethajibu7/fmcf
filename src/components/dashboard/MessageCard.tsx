@@ -143,6 +143,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       .insert({
         user_id: user.id,
         confession_id: confessionId,
+        parent_comment_id: commentId,
         message: mentionText.trim()
       })
       .select()
@@ -164,6 +165,21 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         ...prev,
         [confessionId]: [...(prev[confessionId] || []), data]
       }));
+
+      // Ensure the current user's name is available immediately
+      if (!userNames[user.id]) {
+        setUserNames(prev => ({
+          ...prev,
+          [user.id]: user.user_metadata?.full_name || user.email || 'You'
+        }));
+        setUserProfiles(prev => ({
+          ...prev,
+          [user.id]: { 
+            name: user.user_metadata?.full_name || user.email || 'You',
+            avatar_url: user.user_metadata?.avatar_url
+          }
+        }));
+      }
 
       // Send notification to the original commenter
       if (originalCommentAuthor && originalCommentAuthor !== user.id) {
@@ -472,6 +488,21 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         ...prev,
         [confessionId]: [...(prev[confessionId] || []), data]
       }));
+
+      // Ensure the current user's name is available immediately
+      if (!userNames[user.id]) {
+        setUserNames(prev => ({
+          ...prev,
+          [user.id]: user.user_metadata?.full_name || user.email || 'You'
+        }));
+        setUserProfiles(prev => ({
+          ...prev,
+          [user.id]: { 
+            name: user.user_metadata?.full_name || user.email || 'You',
+            avatar_url: user.user_metadata?.avatar_url
+          }
+        }));
+      }
 
       // Find the confession author
       const confession = confessions.find(c => c.id === confessionId);
