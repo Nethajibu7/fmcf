@@ -108,44 +108,36 @@ const RoleSelection: React.FC = () => {
   const handleRoleSelect = async (roleId: string) => {
     setSelectedRole(roleId);
     
-    // Founder-first onboarding flow
-    if (roleId === 'founder') {
-      if (!user || !onboardingData) {
-        toast({
-          title: "Missing Data",
-          description: "Authentication or onboarding data is missing.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      setIsSubmitting(true);
-
-      try {
-        // Navigate to questionnaire for founders only
-        navigate('/questionnaire', { 
-          state: { 
-            onboardingData,
-            selectedRole: roleId
-          } 
-        });
-      } catch (error) {
-        console.error('Unexpected error:', error);
-        toast({
-          title: "Unexpected Error",
-          description: "Something went wrong. Please try again.",
-          variant: "destructive",
-        });
-      } finally {
-        setIsSubmitting(false);
-      }
-    } else {
-      // For co-founder and investor - show message and don't navigate
+    // Auto-navigate after selecting role
+    if (!user || !onboardingData) {
       toast({
-        title: "Coming Soon!",
-        description: `${roleId === 'cofounder' ? 'Co-founder' : 'Investor'} onboarding will be available soon. Stay tuned! 🚀`,
-        variant: "default",
+        title: "Missing Data",
+        description: "Authentication or onboarding data is missing.",
+        variant: "destructive",
       });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Navigate to questionnaire with all collected data
+      navigate('/questionnaire', { 
+        state: { 
+          onboardingData,
+          selectedRole: roleId
+        } 
+      });
+
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      toast({
+        title: "Unexpected Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
