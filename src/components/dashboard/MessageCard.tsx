@@ -422,6 +422,12 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const handleComment = async (confessionId: string, commentText: string, mentionedUsers: string[]) => {
     if (!user || !commentText.trim()) return;
 
+    console.log('Attempting to add comment:', {
+      user_id: user.id,
+      confession_id: confessionId,
+      message: commentText.trim()
+    });
+
     const { data, error } = await supabase
       .from('confession_comments')
       .insert({
@@ -434,6 +440,12 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
     if (error) {
       console.error('Error adding comment:', error);
+      console.error('Error details:', {
+        message: error.message,
+        details: error.details,
+        hint: error.hint,
+        code: error.code
+      });
       toast({
         title: 'Error',
         description: 'Failed to post comment. Please try again.',
