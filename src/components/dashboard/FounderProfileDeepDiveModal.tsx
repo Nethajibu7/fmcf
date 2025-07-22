@@ -162,11 +162,11 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   const renderStep1 = () => (
     <div className="space-y-6">
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-primary mb-4">Startup Stage & Vision</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">🔹 Startup Stage & Vision</h3>
         
         <div className="space-y-3">
           <Label htmlFor="startup_stage" className="text-sm font-medium">
-            1. What stage is your startup at?
+            What stage is your startup at?
           </Label>
           <RadioGroup
             value={formData.startup_stage}
@@ -194,7 +194,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="quick_pitch" className="text-sm font-medium">
-            2. Give us your quick pitch (2–3 sentences)
+            Give us your quick pitch (2–3 sentences)
           </Label>
           <Textarea
             id="quick_pitch"
@@ -207,7 +207,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="market_tested" className="text-sm font-medium">
-            3. Have you tested the market?
+            Have you tested the market?
           </Label>
           <RadioGroup
             value={formData.market_tested}
@@ -235,7 +235,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="funding_plans" className="text-sm font-medium">
-            4. Do you plan to raise funding soon?
+            Do you plan to raise funding soon?
           </Label>
           <RadioGroup
             value={formData.funding_plans}
@@ -267,11 +267,11 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   const renderStep2 = () => (
     <div className="space-y-6">
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-primary mb-4">Partnership Preferences</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">🔹 Partnership Preferences</h3>
         
         <div className="space-y-3">
           <Label htmlFor="equity_split" className="text-sm font-medium">
-            5. Do you have a preferred equity split approach?
+            Do you have a preferred equity split approach?
           </Label>
           <RadioGroup
             value={formData.equity_split_approach}
@@ -295,7 +295,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="multiple_cofounders" className="text-sm font-medium">
-            6. Are you open to multiple co-founders if the fit is right?
+            Are you open to multiple co-founders if the fit is right?
           </Label>
           <RadioGroup
             value={formData.open_to_multiple_cofounders}
@@ -319,7 +319,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="vesting_schedule" className="text-sm font-medium">
-            7. Would you consider a vesting schedule?
+            Would you consider a vesting schedule?
           </Label>
           <RadioGroup
             value={formData.vesting_schedule_preference}
@@ -343,7 +343,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="values_dealbreakers" className="text-sm font-medium">
-            8. Any values or deal-breakers you want us to know about? (Optional)
+            Any values or deal-breakers you want us to know about? (Optional)
           </Label>
           <Input
             id="values_dealbreakers"
@@ -359,11 +359,11 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   const renderStep3 = () => (
     <div className="space-y-6">
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-primary mb-4">Long-Term Vision</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">🔹 Long-Term Vision</h3>
         
         <div className="space-y-3">
           <Label htmlFor="three_year_vision" className="text-sm font-medium">
-            9. 3-Year Vision: Where do you want this company to be culturally and in impact?
+            3-Year Vision: Where do you want this company to be culturally and in impact?
           </Label>
           <p className="text-sm text-muted-foreground">
             Note: This answer is shown on your profile, but not required for signup.
@@ -394,7 +394,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-blue-50/50 border-blue-200">
+      <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold">
             Founder Profile Deep Dive
