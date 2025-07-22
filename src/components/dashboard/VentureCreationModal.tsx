@@ -30,6 +30,7 @@ interface VentureCreationModalProps {
 
 interface VentureFormData {
   venture_name: string;
+  Tagline_Oneliner: string;
   industry: string;
   business_model: string[];
   target_market: string;
@@ -52,6 +53,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
   
   const [formData, setFormData] = useState<VentureFormData>({
     venture_name: '',
+    Tagline_Oneliner: '',
     industry: '',
     business_model: [],
     target_market: '',
@@ -64,16 +66,17 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
   });
 
   const businessModelOptions = [
-    'B2B (Business to Business)',
-    'B2C (Business to Consumer)',
-    'B2B2C (Business to Business to Consumer)',
-    'Marketplace',
-    'SaaS (Software as a Service)',
-    'E-commerce',
-    'Subscription',
-    'Freemium',
-    'Platform',
-    'Other'
+    'Just an idea',
+    'Prototype',
+    'B2B2C (Business to Business to Consumer)',,
+    'Live',
+    'Revenue-generating',
+  ];
+
+    const businessModelOptions1 = [
+    'Solo founder',
+    '>10 people',
+    '<10 people'
   ];
 
   const handleInputChange = (field: keyof VentureFormData, value: any) => {
@@ -110,6 +113,15 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
       return;
     }
 
+       if (!formData.Tagline_Oneliner.trim()) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter a Tagline/Oneliner.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -118,6 +130,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         .insert({
           user_id: user.id,
           venture_name: formData.venture_name,
+          Tagline_Oneliner: formData.Tagline_Oneliner,
           industry: formData.industry || null,
           business_model: formData.business_model.length > 0 ? formData.business_model : null,
           target_market: formData.target_market || null,
@@ -148,6 +161,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
       // Reset form
       setFormData({
         venture_name: '',
+        Tagline_Oneliner: '',
         industry: '',
         business_model: [],
         target_market: '',
@@ -181,20 +195,27 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
           <DialogTitle className="text-2xl font-semibold text-gray-900">
             Venture Creation
           </DialogTitle>
-          <p className="text-gray-600 mt-2">Tell us about your exciting new venture</p>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6 px-2">
           {/* Question 1: Venture Name */}
           <div className="space-y-2">
-            <Label htmlFor="venture_name" className="text-sm font-medium text-gray-700">
-              1. What's the name of your venture? *
-            </Label>
             <Input
               id="venture_name"
               value={formData.venture_name}
               onChange={(e) => handleInputChange('venture_name', e.target.value)}
-              placeholder="Enter your venture name"
+              placeholder="Name of the venture"
+              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+              required
+            />
+          </div>
+            {/* Question 1: Tagline/One-liner */}
+          <div className="space-y-2">
+            <Input
+              id="Tagline_Oneliner"
+              value={formData.Tagline_Oneliner}
+              onChange={(e) => handleInputChange('Tagline_Oneliner', e.target.value)}
+              placeholder="Tagline/One-liner"
               className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500"
               required
             />
@@ -202,12 +223,9 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
 
           {/* Question 2: Industry */}
           <div className="space-y-2">
-            <Label htmlFor="industry" className="text-sm font-medium text-gray-700">
-              2. Which industry does your venture operate in?
-            </Label>
             <Select value={formData.industry} onValueChange={(value) => handleInputChange('industry', value)}>
               <SelectTrigger className="rounded-xl border-gray-200 focus:border-blue-500">
-                <SelectValue placeholder="Select an industry" />
+                <SelectValue placeholder="Select Industry/Domain" />
               </SelectTrigger>
               <SelectContent className="bg-white border border-gray-200 shadow-lg rounded-xl">
                 <SelectItem value="technology">Technology</SelectItem>
@@ -224,10 +242,21 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
             </Select>
           </div>
 
+                   {/* Question 4: Target Market */}
+          <div className="space-y-2">
+            <Textarea
+              id="target_market"
+              value={formData.target_market}
+              onChange={(e) => handleInputChange('target_market', e.target.value)}
+              placeholder="Give us your elevator pitch (2-3 sentences)"
+              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500 min-h-[80px]"
+            />
+          </div>
+
           {/* Question 3: Business Model */}
           <div className="space-y-3">
             <Label className="text-sm font-medium text-gray-700">
-              3. What business model(s) does your venture use? (Select all that apply)
+              3. Stage of Venture
             </Label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {businessModelOptions.map((option) => (
@@ -249,112 +278,29 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
             </div>
           </div>
 
-          {/* Question 4: Target Market */}
-          <div className="space-y-2">
-            <Label htmlFor="target_market" className="text-sm font-medium text-gray-700">
-              4. Who is your target market?
+                    {/* Question 3: Current team size */}
+          <div className="space-y-3">
+            <Label className="text-sm font-medium text-gray-700">
+              3. Current team size
             </Label>
-            <Textarea
-              id="target_market"
-              value={formData.target_market}
-              onChange={(e) => handleInputChange('target_market', e.target.value)}
-              placeholder="Describe your target customers and market segment"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500 min-h-[80px]"
-            />
-          </div>
-
-          {/* Question 5: Funding Stage */}
-          <div className="space-y-2">
-            <Label htmlFor="funding_stage" className="text-sm font-medium text-gray-700">
-              5. What's your current funding stage?
-            </Label>
-            <Select value={formData.funding_stage} onValueChange={(value) => handleInputChange('funding_stage', value)}>
-              <SelectTrigger className="rounded-xl border-gray-200 focus:border-blue-500">
-                <SelectValue placeholder="Select funding stage" />
-              </SelectTrigger>
-              <SelectContent className="bg-white border border-gray-200 shadow-lg rounded-xl">
-                <SelectItem value="pre-seed">Pre-Seed</SelectItem>
-                <SelectItem value="seed">Seed</SelectItem>
-                <SelectItem value="series-a">Series A</SelectItem>
-                <SelectItem value="series-b">Series B</SelectItem>
-                <SelectItem value="series-c">Series C</SelectItem>
-                <SelectItem value="growth">Growth Stage</SelectItem>
-                <SelectItem value="bootstrapped">Bootstrapped</SelectItem>
-                <SelectItem value="not-seeking">Not Seeking Funding</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Question 6: Team Size */}
-          <div className="space-y-2">
-            <Label htmlFor="team_size" className="text-sm font-medium text-gray-700">
-              6. How many people are in your team?
-            </Label>
-            <Input
-              id="team_size"
-              type="number"
-              min="1"
-              value={formData.team_size || ''}
-              onChange={(e) => handleInputChange('team_size', e.target.value ? parseInt(e.target.value) : null)}
-              placeholder="Enter team size"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500"
-            />
-          </div>
-
-          {/* Question 7: Location */}
-          <div className="space-y-2">
-            <Label htmlFor="location" className="text-sm font-medium text-gray-700">
-              7. Where is your venture based?
-            </Label>
-            <Input
-              id="location"
-              value={formData.location}
-              onChange={(e) => handleInputChange('location', e.target.value)}
-              placeholder="City, Country"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500"
-            />
-          </div>
-
-          {/* Question 8: Revenue Model */}
-          <div className="space-y-2">
-            <Label htmlFor="revenue_model" className="text-sm font-medium text-gray-700">
-              8. How does your venture generate revenue?
-            </Label>
-            <Textarea
-              id="revenue_model"
-              value={formData.revenue_model}
-              onChange={(e) => handleInputChange('revenue_model', e.target.value)}
-              placeholder="Describe your revenue streams and monetization strategy"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500 min-h-[80px]"
-            />
-          </div>
-
-          {/* Question 9: Competitive Advantage */}
-          <div className="space-y-2">
-            <Label htmlFor="competitive_advantage" className="text-sm font-medium text-gray-700">
-              9. What's your competitive advantage?
-            </Label>
-            <Textarea
-              id="competitive_advantage"
-              value={formData.competitive_advantage}
-              onChange={(e) => handleInputChange('competitive_advantage', e.target.value)}
-              placeholder="What makes your venture unique and better than competitors?"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500 min-h-[80px]"
-            />
-          </div>
-
-          {/* Question 10: Growth Strategy */}
-          <div className="space-y-2">
-            <Label htmlFor="growth_strategy" className="text-sm font-medium text-gray-700">
-              10. What's your growth strategy for the next 12 months?
-            </Label>
-            <Textarea
-              id="growth_strategy"
-              value={formData.growth_strategy}
-              onChange={(e) => handleInputChange('growth_strategy', e.target.value)}
-              placeholder="Describe your plans for scaling and growing your venture"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500 min-h-[80px]"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {businessModelOptions1.map((option) => (
+                <div key={option} className="flex items-center space-x-2">
+                  <Checkbox
+                    id={`business_model_${option}`}
+                    checked={formData.business_model.includes(option)}
+                    onCheckedChange={(checked) => handleBusinessModelChange(option, checked as boolean)}
+                    className="rounded border-gray-300"
+                  />
+                  <Label 
+                    htmlFor={`business_model_${option}`} 
+                    className="text-sm text-gray-700 cursor-pointer"
+                  >
+                    {option}
+                  </Label>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="flex justify-end space-x-4 pt-6 border-t border-gray-100">
