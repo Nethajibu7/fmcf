@@ -21,6 +21,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const [isAnimating, setIsAnimating] = useState(false);
   const [hasShownToast, setHasShownToast] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -28,11 +29,11 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   useEffect(() => {
     if (!user) return;
 
-    const calculateProgress = async () => {
+  const calculateProgress = async () => {
       try {
         // Check various profile completion factors
         let completedFields = 0;
-        const totalFields = 5; // Total fields to check
+        const totalFields = 8; // Updated total fields to check
 
         // Check if user has basic profile info
         const { data: profileData } = await supabase
@@ -48,12 +49,24 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
           .eq('user_id', user.id)
           .single();
 
+        // Check if user has extended profile data
+        const { data: extendedData } = await supabase
+          .from('founder_profile_extended')
+          .select('startup_stage, quick_pitch, market_tested')
+          .eq('user_id', user.id)
+          .single();
+
         // Count completed fields
         if (profileData?.full_name || onboardingData?.full_name) completedFields++;
         if (profileData?.tagline) completedFields++;
         if (profileData?.avatar_url) completedFields++;
         if (profileData?.location_city) completedFields++;
         if (onboardingData?.phone_number) completedFields++;
+        
+        // Extended profile fields
+        if (extendedData?.startup_stage) completedFields++;
+        if (extendedData?.quick_pitch) completedFields++;
+        if (extendedData?.market_tested) completedFields++;
 
         const newProgress = Math.round((completedFields / totalFields) * 100);
         
@@ -84,10 +97,13 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
     };
 
     calculateProgress();
-  }, [user]);
+  }, [user, refreshTrigger]);
 
   const handleCircleClick = () => {
-    setIsModalOpen(true);
+    // Only open modal if profile is not complete
+    if (progress < 100) {
+      setIsModalOpen(true);
+    }
   };
 
   const strokeDasharray = circumference;
@@ -169,6 +185,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
     <FounderProfileDeepDiveModal
       isOpen={isModalOpen}
       onClose={() => setIsModalOpen(false)}
+      onComplete={() => setRefreshTrigger(prev => prev + 1)}
     />
   </>
   );

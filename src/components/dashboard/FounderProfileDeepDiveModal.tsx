@@ -18,6 +18,7 @@ import { ChevronLeft, ChevronRight, Save } from 'lucide-react';
 interface FounderProfileDeepDiveModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onComplete?: () => void;
 }
 
 interface FormData {
@@ -35,6 +36,7 @@ interface FormData {
 export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalProps> = ({
   isOpen,
   onClose,
+  onComplete,
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -153,6 +155,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
       description: "Your responses have been saved successfully.",
       duration: 3000,
     });
+    onComplete?.();
     onClose();
   };
 
