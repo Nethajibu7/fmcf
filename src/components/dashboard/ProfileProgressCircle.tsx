@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { FounderProfileDeepDiveModal } from './FounderProfileDeepDiveModal';
 
 interface ProfileProgressCircleProps {
   size?: number;
@@ -19,6 +20,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const [progress, setProgress] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [hasShownToast, setHasShownToast] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -84,14 +86,22 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
     calculateProgress();
   }, [user]);
 
+  const handleCircleClick = () => {
+    setIsModalOpen(true);
+  };
+
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <div className="relative inline-flex items-center justify-center cursor-pointer group">
+    <>
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <div 
+              className="relative inline-flex items-center justify-center cursor-pointer group"
+              onClick={handleCircleClick}
+            >
             <svg
               width={size}
               height={size}
@@ -155,5 +165,11 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
         )}
       </Tooltip>
     </TooltipProvider>
+
+    <FounderProfileDeepDiveModal
+      isOpen={isModalOpen}
+      onClose={() => setIsModalOpen(false)}
+    />
+  </>
   );
 };
