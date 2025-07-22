@@ -162,11 +162,10 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   const renderStep1 = () => (
     <div className="space-y-6">
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-foreground mb-4">🔹 Startup Stage & Vision</h3>
         
         <div className="space-y-3">
           <Label htmlFor="startup_stage" className="text-sm font-medium">
-            What stage is your startup at?
+           1.What stage is your startup at?
           </Label>
           <RadioGroup
             value={formData.startup_stage}
@@ -194,7 +193,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="quick_pitch" className="text-sm font-medium">
-            Give us your quick pitch (2–3 sentences)
+           2.Give us your quick pitch (2–3 sentences)
           </Label>
           <Textarea
             id="quick_pitch"
@@ -207,7 +206,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="market_tested" className="text-sm font-medium">
-            Have you tested the market?
+            3.Have you tested the market?
           </Label>
           <RadioGroup
             value={formData.market_tested}
@@ -235,7 +234,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="funding_plans" className="text-sm font-medium">
-            Do you plan to raise funding soon?
+            4.Do you plan to raise funding soon?
           </Label>
           <RadioGroup
             value={formData.funding_plans}
@@ -271,7 +270,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         
         <div className="space-y-3">
           <Label htmlFor="equity_split" className="text-sm font-medium">
-            Do you have a preferred equity split approach?
+            5.Do you have a preferred equity split approach?
           </Label>
           <RadioGroup
             value={formData.equity_split_approach}
@@ -402,7 +401,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
           <div className="flex items-center gap-2 mt-4">
             <div className="flex-1 bg-muted rounded-full h-2">
               <div 
-                className="bg-primary h-2 rounded-full transition-all duration-300"
+                className="bg-blue h-2 rounded-full transition-all duration-300"
                 style={{ width: `${(currentStep / totalSteps) * 100}%` }}
               />
             </div>
