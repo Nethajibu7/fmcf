@@ -165,7 +165,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         
         <div className="space-y-3">
           <Label htmlFor="startup_stage" className="text-sm font-medium">
-           1.What stage is your startup at?
+           1. What stage is your startup at?
           </Label>
           <RadioGroup
             value={formData.startup_stage}
@@ -193,7 +193,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="quick_pitch" className="text-sm font-medium">
-           2.Give us your quick pitch (2–3 sentences)
+           2. Give us your quick pitch (2–3 sentences)
           </Label>
           <Textarea
             id="quick_pitch"
@@ -206,7 +206,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="market_tested" className="text-sm font-medium">
-            3.Have you tested the market?
+            3. Have you tested the market?
           </Label>
           <RadioGroup
             value={formData.market_tested}
@@ -234,7 +234,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="funding_plans" className="text-sm font-medium">
-            4.Do you plan to raise funding soon?
+            4. Do you plan to raise funding soon?
           </Label>
           <RadioGroup
             value={formData.funding_plans}
@@ -270,7 +270,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         
         <div className="space-y-3">
           <Label htmlFor="equity_split" className="text-sm font-medium">
-            5.Do you have a preferred equity split approach?
+            5. Do you have a preferred equity split approach?
           </Label>
           <RadioGroup
             value={formData.equity_split_approach}
@@ -294,7 +294,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="multiple_cofounders" className="text-sm font-medium">
-            Are you open to multiple co-founders if the fit is right?
+           6. Are you open to multiple co-founders if the fit is right?
           </Label>
           <RadioGroup
             value={formData.open_to_multiple_cofounders}
@@ -318,7 +318,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="vesting_schedule" className="text-sm font-medium">
-            Would you consider a vesting schedule?
+           7. Would you consider a vesting schedule?
           </Label>
           <RadioGroup
             value={formData.vesting_schedule_preference}
@@ -342,7 +342,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
         <div className="space-y-3">
           <Label htmlFor="values_dealbreakers" className="text-sm font-medium">
-            Any values or deal-breakers you want us to know about? (Optional)
+            8. Any values or deal-breakers you want us to know about? (Optional)
           </Label>
           <Input
             id="values_dealbreakers"
@@ -362,7 +362,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         
         <div className="space-y-3">
           <Label htmlFor="three_year_vision" className="text-sm font-medium">
-            3-Year Vision: Where do you want this company to be culturally and in impact?
+           9. Where do you want this company to be culturally and in impact?
           </Label>
           <p className="text-sm text-muted-foreground">
             Note: This answer is shown on your profile, but not required for signup.
@@ -401,7 +401,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
           <div className="flex items-center gap-2 mt-4">
             <div className="flex-1 bg-muted rounded-full h-2">
               <div 
-                className="bg-blue h-2 rounded-full transition-all duration-300"
+                className="bg-primary h-2 rounded-full transition-all duration-300"
                 style={{ width: `${(currentStep / totalSteps) * 100}%` }}
               />
             </div>
