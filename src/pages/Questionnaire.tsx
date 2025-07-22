@@ -70,7 +70,7 @@ const Questionnaire = () => {
         description: "Welcome to your founder dashboard",
       });
 
-      navigate('/founder-dashboard');
+      navigate('/founder/dashboard');
     } catch (error) {
       console.error('Error submitting questionnaire:', error);
       toast({
