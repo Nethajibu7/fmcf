@@ -393,7 +393,7 @@ export const Questionnaire: React.FC = () => {
           <div className="space-y-8">
             <div className="transform transition-all duration-300 hover:scale-[1.02]">
               <Label htmlFor="company_name" className="text-lg font-medium text-gray-700 mb-3 block">
-                {selectedRole === 'investor' ? 'Company/Fund Name' : 'Company Name'}
+                {selectedRole === 'investor' ? 'Company/Fund Name' : 'Company Name 1'}
               </Label>
               <Input
                 id="company_name"
