@@ -46,7 +46,7 @@ const DynamicQuestionnaire: React.FC = () => {
             return [
               {
                 id: '1',
-                question_text: "What's your full name and preferred pronouns?",
+                question_text: "What's your Full Name and Preferred Pronouns?",
                 question_type: 'text',
                 question_category: 'personal',
                 options: null,
@@ -55,7 +55,7 @@ const DynamicQuestionnaire: React.FC = () => {
               },
               {
                 id: '2',
-                question_text: 'Where are you currently based? (City, Country)',
+                question_text: 'Where are you currently based?\n(City, Country)',
                 question_type: 'text',
                 question_category: 'personal',
                 options: null,
@@ -64,7 +64,7 @@ const DynamicQuestionnaire: React.FC = () => {
               },
               {
                 id: '3',
-                question_text: 'Are you open to working across time zones?',
+                question_text: 'Are you open to working across different time zones?',
                 question_type: 'multiple_choice',
                 question_category: 'collaboration',
                 options: { options: ['🌍 Global', '🌐 Regional', '📍 Local only'] },
@@ -74,7 +74,7 @@ const DynamicQuestionnaire: React.FC = () => {
               {
                 id: '4',
                 question_text: 'How many hours per week can you realistically commit?',
-                question_type: 'multiple_choice',
+                question_type: 'select',
                 question_category: 'collaboration',
                 options: { options: ['<10 hrs (Part-time)', '10–20 hrs', '20–40 hrs', '40+ hrs (All-in)'] },
                 is_required: true,
@@ -83,7 +83,7 @@ const DynamicQuestionnaire: React.FC = () => {
               {
                 id: '5',
                 question_text: 'Why are you here today?',
-                question_type: 'multiple_choice',
+                question_type: 'select',
                 question_category: 'vision',
                 options: { options: ['I have a business/idea and need a co-founder', 'I have skills and want to join a business', 'Just exploring options'] },
                 is_required: true,
@@ -91,7 +91,7 @@ const DynamicQuestionnaire: React.FC = () => {
               },
               {
                 id: '6',
-                question_text: 'Which domains/industries are you most interested in?',
+                question_text: 'Which industries/domains are you most passionate about?',
                 question_type: 'textarea',
                 question_category: 'vision',
                 options: null,
@@ -101,7 +101,7 @@ const DynamicQuestionnaire: React.FC = () => {
               {
                 id: '7',
                 question_text: 'Which 2–3 skills are you looking for in a co-founder?',
-                question_type: 'checkbox_single',
+                question_type: 'checkbox_multiple',
                 question_category: 'team',
                 options: { options: ['Technical/engineering', 'Product', 'Marketing/Sales', 'Design/UX', 'Finance', 'Leadership', 'Industry expertise'] },
                 is_required: true,
@@ -109,7 +109,7 @@ const DynamicQuestionnaire: React.FC = () => {
               },
               {
                 id: '8',
-                question_text: 'How much commitment do you expect from a co-founder?',
+                question_text: 'How much commitment do you expect from your co-founder?',
                 question_type: 'multiple_choice',
                 question_category: 'team',
                 options: { options: ['Full-time', 'Part-time okay', 'Flexible / milestone-based'] },
@@ -159,11 +159,11 @@ const DynamicQuestionnaire: React.FC = () => {
   const getRoleInfo = () => {
     const roleConfig = {
       founder: {
-        title: 'Founder',
-        subtitle: 'Visionary Leader',
+        title: 'Let\'s Get to Know You',
+        subtitle: 'Founder Questionnaire',
         icon: <Building className="h-6 w-6" />,
         color: 'from-purple-500 to-indigo-600',
-        description: 'Share your entrepreneurial vision and journey'
+        description: 'We\'re excited to help you find the perfect match for your vision. This quick questionnaire has just 8 simple questions, and it\'s the first step toward your founder dashboard.'
       },
       cofounder: {
         title: 'Co-Founder', 
