@@ -40,27 +40,109 @@ const DynamicQuestionnaire: React.FC = () => {
 
       setIsLoading(true);
       try {
-        // Simulate questions for now - in production you'd fetch from the database
-        const mockQuestions: Question[] = [
-          {
-            id: '1',
-            question_text: `What drives your passion for being a ${currentRole}?`,
-            question_type: 'textarea',
-            question_category: 'motivation',
-            options: null,
-            is_required: true,
-            order_sequence: 1
-          },
-          {
-            id: '2',
-            question_text: 'What industry interests you most?',
-            question_type: 'multiple_choice',
-            question_category: 'focus',
-            options: { options: ['Technology', 'Healthcare', 'Finance', 'Education', 'Other'] },
-            is_required: true,
-            order_sequence: 2
+        // Role-specific questions
+        const getQuestionsForRole = (role: UserRole): Question[] => {
+          if (role === 'founder') {
+            return [
+              {
+                id: '1',
+                question_text: "What's your full name and preferred pronouns?",
+                question_type: 'text',
+                question_category: 'personal',
+                options: null,
+                is_required: true,
+                order_sequence: 1
+              },
+              {
+                id: '2',
+                question_text: 'Where are you currently based? (City, Country)',
+                question_type: 'text',
+                question_category: 'personal',
+                options: null,
+                is_required: true,
+                order_sequence: 2
+              },
+              {
+                id: '3',
+                question_text: 'Are you open to working across time zones?',
+                question_type: 'multiple_choice',
+                question_category: 'collaboration',
+                options: { options: ['🌍 Global', '🌐 Regional', '📍 Local only'] },
+                is_required: true,
+                order_sequence: 3
+              },
+              {
+                id: '4',
+                question_text: 'How many hours per week can you realistically commit?',
+                question_type: 'multiple_choice',
+                question_category: 'collaboration',
+                options: { options: ['<10 hrs (Part-time)', '10–20 hrs', '20–40 hrs', '40+ hrs (All-in)'] },
+                is_required: true,
+                order_sequence: 4
+              },
+              {
+                id: '5',
+                question_text: 'Why are you here today?',
+                question_type: 'multiple_choice',
+                question_category: 'vision',
+                options: { options: ['I have a business/idea and need a co-founder', 'I have skills and want to join a business', 'Just exploring options'] },
+                is_required: true,
+                order_sequence: 5
+              },
+              {
+                id: '6',
+                question_text: 'Which domains/industries are you most interested in?',
+                question_type: 'textarea',
+                question_category: 'vision',
+                options: null,
+                is_required: true,
+                order_sequence: 6
+              },
+              {
+                id: '7',
+                question_text: 'Which 2–3 skills are you looking for in a co-founder?',
+                question_type: 'checkbox_single',
+                question_category: 'team',
+                options: { options: ['Technical/engineering', 'Product', 'Marketing/Sales', 'Design/UX', 'Finance', 'Leadership', 'Industry expertise'] },
+                is_required: true,
+                order_sequence: 7
+              },
+              {
+                id: '8',
+                question_text: 'How much commitment do you expect from a co-founder?',
+                question_type: 'multiple_choice',
+                question_category: 'team',
+                options: { options: ['Full-time', 'Part-time okay', 'Flexible / milestone-based'] },
+                is_required: true,
+                order_sequence: 8
+              }
+            ];
           }
-        ];
+          
+          // Default questions for other roles
+          return [
+            {
+              id: '1',
+              question_text: `What drives your passion for being a ${role}?`,
+              question_type: 'textarea',
+              question_category: 'motivation',
+              options: null,
+              is_required: true,
+              order_sequence: 1
+            },
+            {
+              id: '2',
+              question_text: 'What industry interests you most?',
+              question_type: 'multiple_choice',
+              question_category: 'focus',
+              options: { options: ['Technology', 'Healthcare', 'Finance', 'Education', 'Other'] },
+              is_required: true,
+              order_sequence: 2
+            }
+          ];
+        };
+        
+        const mockQuestions = getQuestionsForRole(currentRole);
         
         setQuestions(mockQuestions);
       } catch (error: any) {
