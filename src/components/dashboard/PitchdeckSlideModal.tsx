@@ -28,11 +28,11 @@ interface PitchdeckSlideModalProps {
 }
 
 const colorSwatches = [
-    'linear-gradient(180deg, rgba(32, 92, 211, 1), rgba(103, 52, 243, 1))', // Blue to Purple Gradient
+  '#4363E3', // Navy
   '#6634F2', // Purple
   '#1C1C1C', // Dark Gray
-  '#1E40AF', // Navy
-  '#312E81', // Dark Purple
+  '#2A3F5C', // Navy
+  '#180C46', // Dark Purple
 ];
 
 export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
