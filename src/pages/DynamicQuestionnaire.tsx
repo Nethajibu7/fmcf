@@ -17,11 +17,9 @@ const DynamicQuestionnaire: React.FC = () => {
   const { toast } = useToast();
   
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
 
   const validRoles: UserRole[] = ['founder', 'cofounder', 'investor'];
   const currentRole = role as UserRole;
@@ -147,7 +145,6 @@ const DynamicQuestionnaire: React.FC = () => {
         setQuestions(mockQuestions);
       } catch (error: any) {
         console.error('Error loading questions:', error);
-        setError('Failed to load questions. Please try again.');
       } finally {
         setIsLoading(false);
       }
@@ -234,96 +231,71 @@ const DynamicQuestionnaire: React.FC = () => {
   }
 
   const roleInfo = getRoleInfo();
-  const currentQuestion = questions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
-  const isLastQuestion = currentQuestionIndex === questions.length - 1;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100 p-4 sm:p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <div className={`p-3 rounded-full bg-gradient-to-r ${roleInfo.color} text-white shadow-lg`}>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-6 sm:p-8">
+      <div className="max-w-3xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-3 mb-6">
+            <div className={`p-4 rounded-2xl bg-gradient-to-r ${roleInfo.color} text-white shadow-lg`}>
               {roleInfo.icon}
             </div>
             <div className="text-left">
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{roleInfo.title}</h1>
-              <p className="text-gray-600">{roleInfo.subtitle}</p>
+              <h1 className="text-3xl sm:text-4xl font-bold text-slate-800">{roleInfo.title}</h1>
+              <p className="text-slate-600 text-lg">{roleInfo.subtitle}</p>
             </div>
           </div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{roleInfo.description}</p>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">{roleInfo.description}</p>
         </div>
 
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-sm font-medium text-gray-600">
-              Question {currentQuestionIndex + 1} of {questions.length}
-            </span>
-            <span className="text-sm font-medium text-gray-600">
-              {Math.round(progress)}% Complete
-            </span>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-purple-500 h-2 rounded-full transition-all duration-300" 
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
-
-        <Card className="mb-8 shadow-xl border-0">
-          <CardHeader className="pb-6">
-            <div className="flex items-center justify-center mb-4">
-              <Sparkles className="h-6 w-6 text-purple-500" />
+        {/* Questions Form */}
+        <div className="space-y-8">
+          {questions.map((question, index) => (
+            <div key={question.id} className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-200">
+              <div className="mb-6">
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-purple-100 to-blue-100 rounded-full flex items-center justify-center">
+                    <span className="text-sm font-semibold text-purple-600">{index + 1}</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-medium text-slate-800 leading-relaxed">
+                      {question.question_text}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="ml-11">
+                <DynamicQuestionRenderer
+                  question={question}
+                  value={answers[question.id]}
+                  onChange={(value) => handleAnswerChange(question.id, value)}
+                />
+              </div>
             </div>
-          </CardHeader>
-          <CardContent className="px-6 pb-8">
-            <DynamicQuestionRenderer
-              question={currentQuestion}
-              value={answers[currentQuestion.id]}
-              onChange={(value) => handleAnswerChange(currentQuestion.id, value)}
-            />
-          </CardContent>
-        </Card>
+          ))}
+        </div>
 
-        <div className="flex items-center justify-between">
+        {/* Submit Button */}
+        <div className="mt-12 text-center">
           <Button
-            variant="outline"
-            onClick={() => setCurrentQuestionIndex(prev => Math.max(prev - 1, 0))}
-            disabled={currentQuestionIndex === 0}
-            className="flex items-center gap-2"
+            onClick={handleSubmit}
+            disabled={isSubmitting}
+            className={`bg-gradient-to-r ${roleInfo.color} text-white px-12 py-4 text-lg font-medium rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50`}
           >
-            <ArrowLeft className="h-4 w-4" />
-            Previous
+            {isSubmitting ? (
+              <>
+                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-3" />
+                Submitting your answers...
+              </>
+            ) : (
+              <>
+                <Check className="h-5 w-5 mr-3" />
+                Complete Your Journey
+              </>
+            )}
           </Button>
-
-          {isLastQuestion ? (
-            <Button
-              onClick={handleSubmit}
-              disabled={isSubmitting}
-              className={`bg-gradient-to-r ${roleInfo.color} text-white flex items-center gap-2 px-6 py-3`}
-            >
-              {isSubmitting ? (
-                <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  <Check className="h-4 w-4" />
-                  Complete Journey
-                </>
-              )}
-            </Button>
-          ) : (
-            <Button
-              onClick={() => setCurrentQuestionIndex(prev => Math.min(prev + 1, questions.length - 1))}
-              className="flex items-center gap-2"
-            >
-              Next
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          )}
         </div>
       </div>
     </div>
