@@ -52,16 +52,35 @@ const Questionnaire = () => {
         return;
       }
 
-      // Save questionnaire responses to Supabase
+      // Check if onboarding data exists first
+      const { data: existingData, error: fetchError } = await supabase
+        .from('onboarding_data')
+        .select('*')
+        .eq('user_id', user.id)
+        .single();
+
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        throw fetchError;
+      }
+
+      if (!existingData) {
+        toast({
+          title: "Missing Information",
+          description: "Please complete the onboarding form first.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Update existing onboarding data with questionnaire responses
       const { error } = await supabase
         .from('onboarding_data')
-        .upsert({
-          user_id: user.id,
-          full_name: form.fullName,
-          email: user.email || '',
+        .update({
           questionnaire_answers: form,
-          role: 'founder'
-        });
+          role: 'founder',
+          updated_at: new Date().toISOString()
+        })
+        .eq('user_id', user.id);
 
       if (error) throw error;
 
