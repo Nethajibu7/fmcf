@@ -17,6 +17,7 @@ interface Notification {
   is_read: boolean;
   created_at: string;
   related_user_id: string | null;
+  confession_id?: string | null;
   sender_name?: string;
   sender_avatar?: string;
 }
@@ -218,6 +219,48 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
     }
   };
 
+  // Navigate to specific confession when clicking notification
+  const handleNotificationClick = async (notification: Notification) => {
+    if (!notification.confession_id) return;
+
+    // Mark notification as read if not already
+    if (!notification.is_read) {
+      try {
+        await supabase
+          .from('notifications')
+          .update({ is_read: true })
+          .eq('id', notification.id);
+        
+        // Refresh notifications
+        queryClient.invalidateQueries({ queryKey: ['notifications-detailed'] });
+        queryClient.invalidateQueries({ queryKey: ['unread-notifications'] });
+      } catch (error) {
+        console.error('Error marking notification as read:', error);
+      }
+    }
+
+    // Close dropdown
+    setIsOpen(false);
+
+    // Wait a moment for any navigation to complete
+    setTimeout(() => {
+      // Find the confession element by ID and scroll to it
+      const confessionElement = document.querySelector(`[data-confession-id="${notification.confession_id}"]`);
+      if (confessionElement) {
+        confessionElement.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'center' 
+        });
+        
+        // Add a subtle highlight effect
+        confessionElement.classList.add('ring-2', 'ring-blue-300', 'ring-opacity-50');
+        setTimeout(() => {
+          confessionElement.classList.remove('ring-2', 'ring-blue-300', 'ring-opacity-50');
+        }, 3000);
+      }
+    }, 100);
+  };
+
   const getInitials = (name: string) => {
     return name
       .split(' ')
@@ -302,7 +345,14 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
                     {unreadNotifications.map((notification) => (
                       <div
                         key={notification.id}
-                        className="p-4 border-b border-gray-100 bg-blue-50 hover:bg-blue-100 transition-colors"
+                        className={`p-4 border-b border-gray-100 bg-blue-50 hover:bg-blue-100 transition-colors ${
+                          notification.type === 'comment' || notification.type === 'mention' ? 'cursor-pointer' : ''
+                        }`}
+                        onClick={() => {
+                          if (notification.type === 'comment' || notification.type === 'mention') {
+                            handleNotificationClick(notification);
+                          }
+                        }}
                       >
                         <div className="flex items-start space-x-3">
                           <div className="relative">
@@ -357,7 +407,14 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ unre
                     {readNotifications.map((notification) => (
                       <div
                         key={notification.id}
-                        className="p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors"
+                        className={`p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors ${
+                          notification.type === 'comment' || notification.type === 'mention' ? 'cursor-pointer' : ''
+                        }`}
+                        onClick={() => {
+                          if (notification.type === 'comment' || notification.type === 'mention') {
+                            handleNotificationClick(notification);
+                          }
+                        }}
                       >
                         <div className="flex items-start space-x-3">
                           <Avatar className="w-10 h-10">

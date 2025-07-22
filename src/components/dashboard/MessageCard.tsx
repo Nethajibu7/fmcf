@@ -70,6 +70,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     recipientId: string, 
     type: 'hug' | 'comment' | 'mention' | 'hug_on_your_liked_post',
     senderName: string,
+    confessionId?: string,
     additionalInfo?: string
   ) => {
     if (recipientId === user?.id) return; // Don't notify self
@@ -104,7 +105,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
           type: type,
           title: title,
           message: message,
-          related_user_id: user?.id
+          related_user_id: user?.id,
+          confession_id: confessionId
         });
     } catch (error) {
       console.error('Error sending notification:', error);
@@ -168,7 +170,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         await sendHeartfeltNotification(
           originalCommentAuthor,
           'mention',
-          userNames[user.id] || 'Someone'
+          userNames[user.id] || 'Someone',
+          confessionId
         );
       }
 
@@ -394,7 +397,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         await sendHeartfeltNotification(
           authorId, 
           'hug', 
-          userNames[user.id] || 'Someone'
+          userNames[user.id] || 'Someone',
+          confessionId
         );
 
         // Send notifications to all existing huggers about the new hug
@@ -406,7 +410,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
             await sendHeartfeltNotification(
               hugger.user_id,
               'hug_on_your_liked_post',
-              senderName
+              senderName,
+              confessionId
             );
           }
         }
@@ -475,7 +480,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         await sendHeartfeltNotification(
           confession.user_id,
           'comment',
-          userNames[user.id] || 'Someone'
+          userNames[user.id] || 'Someone',
+          confessionId
         );
       }
 
@@ -490,7 +496,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
           await sendHeartfeltNotification(
             mentionedUserId,
             'mention',
-            userNames[user.id] || 'Someone'
+            userNames[user.id] || 'Someone',
+            confessionId
           );
         }
       }
@@ -600,7 +607,11 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         }));
         
         return (
-          <Card key={confession.id} className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+          <Card 
+            key={confession.id} 
+            className="border-0 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
+            data-confession-id={confession.id}
+          >
             {likeAnimation[confession.id] && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
                 <Heart className="h-20 w-20 text-red-500 animate-ping" fill="currentColor" />

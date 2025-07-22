@@ -531,6 +531,7 @@ export type Database = {
       }
       notifications: {
         Row: {
+          confession_id: string | null
           created_at: string
           id: string
           is_read: boolean
@@ -541,6 +542,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          confession_id?: string | null
           created_at?: string
           id?: string
           is_read?: boolean
@@ -551,6 +553,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          confession_id?: string | null
           created_at?: string
           id?: string
           is_read?: boolean
