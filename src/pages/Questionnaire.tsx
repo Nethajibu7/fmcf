@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Building, Sparkles, Globe, Clock, Target, Users, Briefcase, Heart, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Building, Sparkles, Globe, Clock, Target, Users, Briefcase, Heart } from 'lucide-react';
 
 interface QuestionnaireAnswers {
   [key: string]: string | string[];
@@ -41,42 +41,12 @@ export const Questionnaire: React.FC = () => {
     cofounderCommitment: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [hasOnboardingData, setHasOnboardingData] = useState<boolean | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const checkOnboardingData = async () => {
-      if (!user) {
-        navigate('/auth');
-        return;
-      }
-
-      setIsLoading(true);
-      try {
-        const { data: onboardingData } = await supabase
-          .from('onboarding_data')
-          .select('*')
-          .eq('user_id', user.id)
-          .maybeSingle();
-
-        setHasOnboardingData(!!onboardingData);
-        
-        // Pre-fill form with existing data if available
-        if (onboardingData?.full_name) {
-          setAnswers(prev => ({
-            ...prev,
-            fullName: onboardingData.full_name
-          }));
-        }
-      } catch (error) {
-        console.error('Error checking onboarding data:', error);
-        setHasOnboardingData(false);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    checkOnboardingData();
+    if (!user) {
+      navigate('/auth');
+      return;
+    }
   }, [user, navigate]);
 
   const handleInputChange = (field: keyof QuestionnaireAnswers, value: string | string[]) => {
@@ -203,81 +173,6 @@ export const Questionnaire: React.FC = () => {
     'Leadership',
     'Industry expertise'
   ];
-
-  // Loading state
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background flex items-center justify-center p-6">
-        <Card className="w-full max-w-md shadow-lg">
-          <CardContent className="p-8 text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent mx-auto mb-4" />
-            <h2 className="text-xl font-semibold text-foreground mb-2">Loading...</h2>
-            <p className="text-muted-foreground">Checking your onboarding status...</p>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  // Missing onboarding data state
-  if (hasOnboardingData === false) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background flex items-center justify-center p-6">
-        <Card className="w-full max-w-2xl shadow-xl border-0 bg-card/50 backdrop-blur-sm">
-          <CardContent className="p-8 text-center">
-            <div className="mb-6">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-100 text-orange-600 mb-4">
-                <AlertCircle className="h-8 w-8" />
-              </div>
-              <h1 className="text-2xl font-bold text-foreground mb-2">
-                Oops! Just One More Step 💫
-              </h1>
-              <p className="text-lg text-muted-foreground mb-4">
-                ❗We couldn't find your onboarding info yet.
-              </p>
-            </div>
-            
-            <div className="bg-muted/30 rounded-lg p-6 mb-6 text-left">
-              <p className="text-foreground mb-4">
-                To unlock your dashboard and complete your journey, please fill out the onboarding form first — this helps us understand your role and guide you better!
-              </p>
-              
-              <div className="space-y-2 mb-4">
-                <p className="font-medium text-foreground">✅ What to do next:</p>
-                <ul className="space-y-1 text-muted-foreground">
-                  <li>👉 Go back to the Onboarding Form</li>
-                  <li>👉 Complete your role selection and basic details</li>
-                  <li>👉 Then return here to finish the Questionnaire</li>
-                </ul>
-              </div>
-              
-              <p className="text-sm text-muted-foreground">
-                Once that's done, hit "Continue to Dashboard" again — and you're all set! 🚀
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                onClick={() => navigate('/onboarding')}
-                className="h-12 px-6 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg rounded-lg transition-all duration-200 hover:scale-105"
-              >
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                🔙 Go to Onboarding Form
-              </Button>
-              
-              <Button
-                variant="outline"
-                onClick={() => window.location.reload()}
-                className="h-12 px-6 rounded-lg transition-all duration-200 hover:scale-105"
-              >
-                🔄 Refresh Page
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
