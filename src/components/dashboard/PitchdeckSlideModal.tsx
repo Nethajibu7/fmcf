@@ -28,7 +28,7 @@ interface PitchdeckSlideModalProps {
 }
 
 const colorSwatches = [
-  '#4F46E5', // Blue
+    'linear-gradient(180deg, rgba(32, 92, 211, 1), rgba(103, 52, 243, 1))', // Blue to Purple Gradient
   '#7C3AED', // Purple
   '#1F2937', // Dark Gray
   '#1E40AF', // Navy
