@@ -114,43 +114,68 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const handleReply = async (commentId: string, replyText: string) => {
     if (!user || !replyText.trim()) return;
 
-    // Find the original comment to get the author
+    // Find the original comment to get the confession ID and author
+    let confessionId = '';
     let originalCommentAuthor = '';
-    Object.values(comments).forEach(commentList => {
+    
+    Object.entries(comments).forEach(([cId, commentList]) => {
       const comment = commentList.find(c => c.id === commentId);
       if (comment) {
+        confessionId = cId;
         originalCommentAuthor = comment.user_id;
       }
     });
 
-    // Send notification to the original commenter
-    if (originalCommentAuthor && originalCommentAuthor !== user.id) {
-      await sendHeartfeltNotification(
-        originalCommentAuthor,
-        'comment',
-        userNames[user.id] || 'Someone'
-      );
+    if (!confessionId) {
+      console.error('Could not find confession for comment');
+      return;
     }
 
-    // You could extend this to store replies in a separate table
-    // For now, we'll treat it as a regular comment mention
-    const mentionedUser = Object.keys(userNames).find(
-      userId => userId === originalCommentAuthor
-    );
+    // Create the reply mention text
+    const originalAuthorName = userNames[originalCommentAuthor] || 'Someone';
+    const mentionText = `@${originalAuthorName} ${replyText}`;
     
-    if (mentionedUser) {
-      const mentionText = `@${userNames[mentionedUser]} ${replyText}`;
-      // Find the confession this comment belongs to
-      let confessionId = '';
-      Object.entries(comments).forEach(([cId, commentList]) => {
-        if (commentList.find(c => c.id === commentId)) {
-          confessionId = cId;
-        }
+    // Add the reply as a new comment
+    const { data, error } = await supabase
+      .from('confession_comments')
+      .insert({
+        user_id: user.id,
+        confession_id: confessionId,
+        message: mentionText.trim()
+      })
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Error adding reply:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to post reply. Please try again.',
+        variant: 'destructive',
       });
-      
-      if (confessionId) {
-        await handleComment(confessionId, mentionText, [userNames[mentionedUser]]);
+      return;
+    }
+
+    if (data) {
+      // Update comments immediately for real-time feel
+      setComments(prev => ({
+        ...prev,
+        [confessionId]: [...(prev[confessionId] || []), data]
+      }));
+
+      // Send notification to the original commenter
+      if (originalCommentAuthor && originalCommentAuthor !== user.id) {
+        await sendHeartfeltNotification(
+          originalCommentAuthor,
+          'mention',
+          userNames[user.id] || 'Someone'
+        );
       }
+
+      toast({
+        title: 'Reply posted! 💬',
+        description: 'Your reply has been shared!',
+      });
     }
   };
 
@@ -409,10 +434,16 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
     if (error) {
       console.error('Error adding comment:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to post comment. Please try again.',
+        variant: 'destructive',
+      });
       return;
     }
 
     if (data) {
+      // Update comments immediately for real-time feel
       setComments(prev => ({
         ...prev,
         [confessionId]: [...(prev[confessionId] || []), data]
