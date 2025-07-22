@@ -420,7 +420,14 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   };
 
   const handleComment = async (confessionId: string, commentText: string, mentionedUsers: string[]) => {
-    if (!user || !commentText.trim()) return;
+    if (!user || !commentText.trim()) {
+      toast({
+        title: 'Authentication Required',
+        description: 'Please sign in to post comments.',
+        variant: 'destructive',
+      });
+      return;
+    }
 
     console.log('Attempting to add comment:', {
       user_id: user.id,
@@ -448,7 +455,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       });
       toast({
         title: 'Error',
-        description: 'Failed to post comment. Please try again.',
+        description: `Failed to post comment: ${error.message}`,
         variant: 'destructive',
       });
       return;
