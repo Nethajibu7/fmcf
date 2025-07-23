@@ -19,7 +19,7 @@ export const Auth: React.FC = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Redirect authenticated users based on their role
+  // Redirect authenticated users based on their onboarding status
   useEffect(() => {
     const checkUserAndRedirect = async () => {
       if (user) {
@@ -27,7 +27,7 @@ export const Auth: React.FC = () => {
           // Check if user has completed onboarding
           const { data: onboardingData } = await supabase
             .from('onboarding_data')
-            .select('role')
+            .select('*')
             .eq('user_id', user.id)
             .single();
 
@@ -37,18 +37,23 @@ export const Auth: React.FC = () => {
             return;
           }
 
-          // Get user's role and redirect to appropriate dashboard
-          const { data: userRole } = await supabase
-            .rpc('get_user_role', { user_uuid: user.id });
-
-          if (userRole) {
-            navigate(`/${userRole}/dashboard`);
+          if (onboardingData.role) {
+            // User has completed full onboarding including role selection
+            if (onboardingData.role === 'founder') {
+              navigate('/founder/dashboard');
+            } else if (onboardingData.role === 'cofounder') {
+              navigate('/cofounder/dashboard');
+            } else if (onboardingData.role === 'investor') {
+              navigate('/investor/dashboard');
+            } else {
+              navigate('/dashboard');
+            }
           } else {
-            // No role assigned, redirect to role selection
-            navigate('/role-selection');
+            // User has basic onboarding but no role, redirect to onboarding to continue flow
+            navigate('/onboarding');
           }
         } catch (error) {
-          console.error('Error checking user role:', error);
+          console.error('Error checking user status:', error);
           navigate('/onboarding');
         }
       }
@@ -86,7 +91,7 @@ export const Auth: React.FC = () => {
             title: "Welcome back!",
             description: "You have been signed in successfully.",
           });
-          navigate('/onboarding');
+          // Don't manually navigate - let the useEffect handle redirect based on onboarding status
         }
       }
     } catch (error) {
