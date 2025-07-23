@@ -181,6 +181,58 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           </Button>
         </div>
 
+        {/* Switch Account Section - Only show if user has multiple roles */}
+        {user && userRoles.length > 1 && (
+          <div className="p-4 border rounded-lg mb-6 bg-gray-50">
+            <div className="flex items-center space-x-3 mb-4">
+              <Avatar className="h-12 w-12">
+                <AvatarImage 
+                  src={user?.user_metadata?.avatar_url} 
+                  alt={user?.user_metadata?.full_name || user?.email} 
+                />
+                <AvatarFallback>
+                  {(user?.user_metadata?.full_name || user?.email || 'U')
+                    .split(' ')
+                    .map(n => n[0])
+                    .join('')
+                    .toUpperCase()
+                    .slice(0, 2)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-foreground truncate">
+                  {user?.user_metadata?.full_name || user?.email?.split('@')[0]}
+                </p>
+                <p className="text-xs text-muted-foreground truncate">
+                  {user?.email}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-muted-foreground mb-2">Switch Account</p>
+              {userRoles.map((role) => (
+                <Button
+                  key={role}
+                  variant={currentRole === role ? "default" : "outline"}
+                  className="w-full justify-start h-auto p-3"
+                  onClick={() => handleRoleSwitch(role)}
+                >
+                  <div className="flex items-center space-x-3 w-full">
+                    {getRoleIcon(role)}
+                    <span className="flex-1 text-left">{getRoleLabel(role)}</span>
+                    {currentRole === role && (
+                      <Badge variant="secondary" className="text-xs">
+                        Active
+                      </Badge>
+                    )}
+                  </div>
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
@@ -218,58 +270,6 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               required
             />
           </div>
-
-      {/* Switch Account Section - Only show if user has multiple roles */}
-      {user && userRoles.length > 1 && (
-        <div className="mb-6">
-          <div className="flex items-center space-x-3 mb-4">
-            <Avatar className="h-12 w-12">
-              <AvatarImage 
-                src={user?.user_metadata?.avatar_url} 
-                alt={user?.user_metadata?.full_name || user?.email} 
-              />
-              <AvatarFallback>
-                {(user?.user_metadata?.full_name || user?.email || 'U')
-                  .split(' ')
-                  .map(n => n[0])
-                  .join('')
-                  .toUpperCase()
-                  .slice(0, 2)}
-              </AvatarFallback>
-            </Avatar>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">
-                {user?.user_metadata?.full_name || user?.email?.split('@')[0]}
-              </p>
-              <p className="text-xs text-muted-foreground truncate">
-                {user?.email}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-muted-foreground mb-2">Switch Account</p>
-            {userRoles.map((role) => (
-              <Button
-                key={role}
-                variant={currentRole === role ? "default" : "outline"}
-                className="w-full justify-start h-auto p-3"
-                onClick={() => handleRoleSwitch(role)}
-              >
-                <div className="flex items-center space-x-3 w-full">
-                  {getRoleIcon(role)}
-                  <span className="flex-1 text-left">{getRoleLabel(role)}</span>
-                  {currentRole === role && (
-                    <Badge variant="secondary" className="text-xs">
-                      Active
-                    </Badge>
-                  )}
-                </div>
-              </Button>
-            ))}
-          </div>
-        </div>
-      )}
 
           <Button
             type="submit"
