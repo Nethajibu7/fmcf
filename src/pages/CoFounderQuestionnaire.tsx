@@ -1,10 +1,9 @@
-// src/pages/CoFounderQuestionnaire.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Card,
-  CardContent,
   CardHeader,
+  CardContent,
   Typography,
   TextField,
   MenuItem,
@@ -16,113 +15,142 @@ import {
   InputLabel,
   Select,
   Slide,
+  IconButton,
 } from '@mui/material';
 import GroupIcon from '@mui/icons-material/Group';
 
 const CoFounderQuestionnaire = () => {
-  const [form, setForm] = React.useState({
+  const [formData, setFormData] = useState({
     location: '',
     hoursPerWeek: '',
     currentRole: '',
     topSkills: '',
-    experience: '',
-    industries: [],
-    ventureType: '',
+    yearsOfExperience: '',
+    preferredDomains: [],
+    ventureStage: '',
   });
 
-  const handleChange = (field: string) => (event: any) => {
-    setForm({ ...form, [field]: event.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleMultiSelect = (e) => {
+    const { value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      preferredDomains: typeof value === 'string' ? value.split(',') : value,
+    }));
   };
 
   return (
-    <Slide direction="up" in mountOnEnter unmountOnExit>
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-        <Card sx={{ maxWidth: 600, width: '100%', p: 2, borderRadius: 3, boxShadow: 5 }}>
+    <Slide direction="up" in={true} mountOnEnter unmountOnExit>
+      <Box sx={{ maxWidth: 800, mx: 'auto', mt: 4, p: 2 }}>
+        <Card elevation={6}>
           <CardHeader
             avatar={<GroupIcon color="primary" />}
             title={
-              <Typography variant="h5" fontWeight="bold">
+              <Typography variant="h6" fontWeight="bold">
                 Co-Founder Module!
               </Typography>
             }
           />
-          <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <TextField
-              label="Location (City & Timezone)"
-              variant="outlined"
-              value={form.location}
-              onChange={handleChange('location')}
-              fullWidth
-            />
+          <CardContent>
+            <Box display="flex" flexDirection="column" gap={3}>
 
-            <FormControl fullWidth>
-              <FormLabel>How many hours per week can you commit?</FormLabel>
-              <RadioGroup row value={form.hoursPerWeek} onChange={handleChange('hoursPerWeek')}>
-                <FormControlLabel value="<10" control={<Radio />} label="<10 hrs" />
-                <FormControlLabel value="10–20" control={<Radio />} label="10–20 hrs" />
-                <FormControlLabel value="20–40" control={<Radio />} label="20–40 hrs" />
-                <FormControlLabel value="40+" control={<Radio />} label="40+ hrs" />
-              </RadioGroup>
-            </FormControl>
+              <TextField
+                label="Location (City & Timezone)"
+                variant="outlined"
+                name="location"
+                value={formData.location}
+                onChange={handleChange}
+                fullWidth
+              />
 
-            <FormControl fullWidth>
-              <InputLabel>Current Role</InputLabel>
-              <Select
-                value={form.currentRole}
-                onChange={handleChange('currentRole')}
-                label="Current Role"
-              >
-                <MenuItem value="Employed full-time">Employed full-time</MenuItem>
-                <MenuItem value="Freelancer">Freelancer</MenuItem>
-                <MenuItem value="Student">Student</MenuItem>
-                <MenuItem value="Unavailable">Unavailable</MenuItem>
-              </Select>
-            </FormControl>
+              <FormControl component="fieldset">
+                <FormLabel component="legend">How many hours per week can you realistically commit?</FormLabel>
+                <RadioGroup
+                  name="hoursPerWeek"
+                  value={formData.hoursPerWeek}
+                  onChange={handleChange}
+                  row
+                >
+                  <FormControlLabel value="<10" control={<Radio />} label="<10 hrs" />
+                  <FormControlLabel value="10–20" control={<Radio />} label="10–20 hrs" />
+                  <FormControlLabel value="20–40" control={<Radio />} label="20–40 hrs" />
+                  <FormControlLabel value="40+" control={<Radio />} label="40+ hrs (Full-time)" />
+                </RadioGroup>
+              </FormControl>
 
-            <TextField
-              label="Top 2–3 Skill Areas"
-              variant="outlined"
-              value={form.topSkills}
-              onChange={handleChange('topSkills')}
-              fullWidth
-            />
+              <FormControl fullWidth>
+                <InputLabel>What best describes your current role?</InputLabel>
+                <Select
+                  name="currentRole"
+                  value={formData.currentRole}
+                  onChange={handleChange}
+                  label="What best describes your current role?"
+                >
+                  <MenuItem value="Employed full-time">Employed full-time</MenuItem>
+                  <MenuItem value="Freelancer">Freelancer</MenuItem>
+                  <MenuItem value="Student">Student</MenuItem>
+                  <MenuItem value="Unavailable">Unavailable</MenuItem>
+                </Select>
+              </FormControl>
 
-            <FormControl fullWidth>
-              <InputLabel>Years of Experience</InputLabel>
-              <Select
-                value={form.experience}
-                onChange={handleChange('experience')}
-                label="Years of Experience"
-              >
-                <MenuItem value="0-1">0–1 years</MenuItem>
-                <MenuItem value="1-3">1–3 years</MenuItem>
-                <MenuItem value="3-5">3–5 years</MenuItem>
-                <MenuItem value="5+">5+ years</MenuItem>
-              </Select>
-            </FormControl>
+              <TextField
+                label="What are your top 2–3 skill areas?"
+                variant="outlined"
+                name="topSkills"
+                value={formData.topSkills}
+                onChange={handleChange}
+                fullWidth
+              />
 
-            <TextField
-              label="Preferred Domains / Industries"
-              variant="outlined"
-              value={form.industries}
-              onChange={handleChange('industries')}
-              placeholder="Eg: Fintech, Healthtech"
-              fullWidth
-              multiline
-            />
+              <TextField
+                label="How many years of experience do you have?"
+                variant="outlined"
+                name="yearsOfExperience"
+                value={formData.yearsOfExperience}
+                onChange={handleChange}
+                fullWidth
+              />
 
-            <FormControl fullWidth>
-              <InputLabel>Venture Type / Stage</InputLabel>
-              <Select
-                value={form.ventureType}
-                onChange={handleChange('ventureType')}
-                label="Venture Type / Stage"
-              >
-                <MenuItem value="Ideation">Ideation</MenuItem>
-                <MenuItem value="Pre-seed / MVP">Pre-seed / MVP</MenuItem>
-                <MenuItem value="Growth-stage">Growth-stage</MenuItem>
-              </Select>
-            </FormControl>
+              <FormControl fullWidth>
+                <InputLabel>Preferred domains/industries</InputLabel>
+                <Select
+                  multiple
+                  name="preferredDomains"
+                  value={formData.preferredDomains}
+                  onChange={handleMultiSelect}
+                  label="Preferred domains/industries"
+                >
+                  <MenuItem value="AI">AI</MenuItem>
+                  <MenuItem value="Fintech">Fintech</MenuItem>
+                  <MenuItem value="HealthTech">HealthTech</MenuItem>
+                  <MenuItem value="EdTech">EdTech</MenuItem>
+                  <MenuItem value="SaaS">SaaS</MenuItem>
+                </Select>
+              </FormControl>
+
+              <FormControl fullWidth>
+                <InputLabel>What stage is your venture in?</InputLabel>
+                <Select
+                  name="ventureStage"
+                  value={formData.ventureStage}
+                  onChange={handleChange}
+                  label="What stage is your venture in?"
+                >
+                  <MenuItem value="Just an idea">Just an idea</MenuItem>
+                  <MenuItem value="Prototype or MVP">Prototype or MVP</MenuItem>
+                  <MenuItem value="Already launched">Already launched</MenuItem>
+                  <MenuItem value="Funded">Funded</MenuItem>
+                </Select>
+              </FormControl>
+
+            </Box>
           </CardContent>
         </Card>
       </Box>
