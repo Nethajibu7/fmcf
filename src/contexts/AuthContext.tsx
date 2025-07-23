@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
+import { useNavigate } from 'react-router-dom';
 
 interface AuthContextType {
   user: User | null;
@@ -27,6 +28,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const hasRedirected = useRef(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Set up auth state listener
@@ -37,11 +40,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser(session?.user ?? null);
         setLoading(false);
 
-        // Handle user redirect after successful authentication
-        if (event === 'SIGNED_IN' && session?.user) {
+        // Only redirect on successful sign in events, not on every auth state change
+        if (event === 'SIGNED_IN' && session?.user && !hasRedirected.current) {
+          hasRedirected.current = true;
           setTimeout(async () => {
             await handleUserRedirect(session.user);
           }, 0);
+        }
+        
+        // Reset redirect flag on sign out
+        if (event === 'SIGNED_OUT') {
+          hasRedirected.current = false;
         }
       }
     );
@@ -55,7 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     return () => subscription.unsubscribe();
-  }, []);
+  }, [navigate]);
 
   const signUp = async (email: string, password: string, fullName?: string) => {
     const redirectUrl = `${window.location.origin}/onboarding`;
@@ -225,14 +234,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (!onboardingData) {
         // First-time user - redirect to onboarding
-        window.location.href = '/onboarding';
+        navigate('/onboarding');
         return;
       }
 
       // Check if user has selected a role
       if (!onboardingData.role) {
         // User completed onboarding but no role - redirect to role selection
-        window.location.href = '/role-selection';
+        navigate('/role-selection');
         return;
       }
 
@@ -247,30 +256,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!questionnaireData) {
         // User has role but no questionnaire - redirect to questionnaire
         if (onboardingData.role === 'founder') {
-          window.location.href = '/questionnaire';
+          navigate('/questionnaire');
         } else if (onboardingData.role === 'cofounder') {
-          window.location.href = '/cofounder-questionnaire';
+          navigate('/cofounder-questionnaire');
         } else if (onboardingData.role === 'investor') {
-          window.location.href = '/investor-questionnaire';
+          navigate('/investor-questionnaire');
         }
         return;
       }
 
       // User has completed everything - redirect to appropriate dashboard
       if (onboardingData.role === 'founder') {
-        window.location.href = '/founder/dashboard';
+        navigate('/founder/dashboard');
       } else if (onboardingData.role === 'cofounder') {
-        window.location.href = '/cofounder/dashboard';
+        navigate('/cofounder/dashboard');
       } else if (onboardingData.role === 'investor') {
-        window.location.href = '/investor/dashboard';
+        navigate('/investor/dashboard');
       } else {
         // Fallback to general dashboard
-        window.location.href = '/dashboard';
+        navigate('/dashboard');
       }
     } catch (error) {
       console.error('Error checking user completion status:', error);
       // Fallback to onboarding on error
-      window.location.href = '/onboarding';
+      navigate('/onboarding');
     }
   };
 
