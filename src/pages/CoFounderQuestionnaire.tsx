@@ -174,31 +174,6 @@ export const CoFounderQuestionnaire: React.FC = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
-            {/* Domain Interest */}
-            <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
-              <CardHeader className="pb-6">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <Target className="h-5 w-5 text-emerald-500" />
-                  Domain Interest
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="domain" className="text-sm font-medium">
-                    What domains/industries are you most excited about?
-                  </Label>
-                  <Input
-                    id="domain"
-                    type="text"
-                    placeholder="e.g., FinTech, HealthTech, AI/ML, Sustainability, E-commerce..."
-                    value={answers.domain_interest}
-                    onChange={(e) => handleInputChange('domain_interest', e.target.value)}
-                    className="rounded-lg border-2 focus:border-emerald-500 transition-colors"
-                  />
-                </div>
-              </CardContent>
-            </Card>
-          
           {/* Collaboration Style */}
           <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
             <CardHeader className="pb-6">
@@ -224,13 +199,38 @@ export const CoFounderQuestionnaire: React.FC = () => {
                     <Label htmlFor="balanced" className="cursor-pointer flex-1">20–40 hrs</Label>
                   </div>
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="40+ hrs (Full-time)" id="flexible" />
+                    <RadioGroupItem value="Flexible based on needs" id="flexible" />
                     <Label htmlFor="flexible" className="cursor-pointer flex-1">40+ hrs (Full-time)</Label>
                   </div>
                 </RadioGroup>
               </div>
             </CardContent>
           </Card>
+
+          {/* Domain Interest */}
+            <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
+              <CardHeader className="pb-6">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Target className="h-5 w-5 text-emerald-500" />
+                  Domain Interest
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="domain" className="text-sm font-medium">
+                    What domains/industries are you most excited about?
+                  </Label>
+                  <Input
+                    id="domain"
+                    type="text"
+                    placeholder="e.g., FinTech, HealthTech, AI/ML, Sustainability, E-commerce..."
+                    value={answers.domain_interest}
+                    onChange={(e) => handleInputChange('domain_interest', e.target.value)}
+                    className="rounded-lg border-2 focus:border-emerald-500 transition-colors"
+                  />
+                </div>
+              </CardContent>
+            </Card>
 
           {/* Commitment & Partnership */}
           <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
