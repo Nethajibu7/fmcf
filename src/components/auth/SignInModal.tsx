@@ -181,7 +181,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           
             <div className="flex justify-center gap-4 flex-wrap">
               {/* Founder */}
-              <div className="w-36 p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
                 <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
                   <UserRound className="w-5 h-5" />
                 </div>
@@ -189,7 +189,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               </div>
           
               {/* Co-Founder */}
-              <div className="w-36 p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
                 <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
                   <UsersRound className="w-5 h-5" />
                 </div>
@@ -197,7 +197,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               </div>
           
               {/* Investor */}
-              <div className="w-36 p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
                 <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
                   <DollarSign className="w-5 h-5" />
                 </div>
