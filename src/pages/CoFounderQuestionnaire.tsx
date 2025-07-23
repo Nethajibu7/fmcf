@@ -3,9 +3,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { User, MapPin, Clock, Briefcase, Star, Layers, Rocket } from "lucide-react";
+import {
+  User,
+  MapPin,
+  Clock,
+  Briefcase,
+  Star,
+  Layers,
+  Rocket,
+} from "lucide-react";
 
 export default function CoFounderQuestionnaire() {
   const [answers, setAnswers] = useState({
@@ -22,11 +36,18 @@ export default function CoFounderQuestionnaire() {
     setAnswers({ ...answers, [key]: value });
   };
 
+  const handleSubmit = () => {
+    console.log("Submitted answers:", answers);
+    // You can replace this with saving to Supabase or navigating to the next page
+  };
+
   return (
     <div className="max-w-3xl mx-auto space-y-6 py-10">
       <div className="flex items-center gap-3 pb-6">
         <User className="h-6 w-6 text-emerald-600" />
-        <h2 className="text-2xl font-semibold tracking-tight">Co Founder Module!</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Co Founder Module!
+        </h2>
       </div>
 
       {/* Location */}
@@ -188,6 +209,16 @@ export default function CoFounderQuestionnaire() {
           </Select>
         </CardContent>
       </Card>
+
+      {/* Submit Button */}
+      <div className="flex justify-end pt-6">
+        <button
+          onClick={handleSubmit}
+          className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-6 rounded-lg transition-colors duration-200"
+        >
+          ✨ Submit
+        </button>
+      </div>
     </div>
   );
 }
