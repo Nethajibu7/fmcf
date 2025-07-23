@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   Dialog,
@@ -30,11 +29,11 @@ interface PitchdeckSlideModalProps {
 }
 
 const colorSwatches = [
-  '#4363E3', // Navy
-  '#6634F2', // Purple
-  '#1C1C1C', // Dark Gray
-  '#2A3F5C', // Navy
-  '#180C46', // Dark Purple
+  '#4363E3',
+  '#6634F2',
+  '#1C1C1C',
+  '#2A3F5C',
+  '#180C46',
 ];
 
 export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
@@ -60,162 +59,87 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   });
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
+    setFormData(prev => ({ ...prev, [field]: value }));
   };
 
   const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      // Validate file type
       const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
       if (!allowedTypes.includes(file.type)) {
-        toast({
-          title: "Invalid File Type",
-          description: "Please upload a PNG, JPG, JPEG, or SVG file.",
-          variant: "destructive",
-        });
+        toast({ title: 'Invalid File Type', description: 'Please upload PNG, JPG, JPEG, or SVG.', variant: 'destructive' });
         return;
       }
-
-      // Validate file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
-        toast({
-          title: "File Too Large",
-          description: "Please upload an image smaller than 5MB.",
-          variant: "destructive",
-        });
+        toast({ title: 'File Too Large', description: 'Please upload an image smaller than 5MB.', variant: 'destructive' });
         return;
       }
-
-      setFormData(prev => ({
-        ...prev,
-        logo: file
-      }));
+      setFormData(prev => ({ ...prev, logo: file }));
     }
   };
 
   const uploadLogo = async (file: File): Promise<string | null> => {
     if (!user) return null;
-
     try {
       const fileExt = file.name.split('.').pop();
       const fileName = `${user.id}/${Date.now()}.${fileExt}`;
       const filePath = fileName;
-
-      console.log('Uploading file to path:', filePath);
-
       const { data, error } = await supabase.storage
         .from('pitchdeck-images')
-        .upload(filePath, file, {
-          cacheControl: '3600',
-          upsert: false
-        });
-
+        .upload(filePath, file, { cacheControl: '3600', upsert: false });
       if (error) {
-        console.error('Error uploading logo:', error);
-        toast({
-          title: "Upload Error",
-          description: `Failed to upload image: ${error.message}`,
-          variant: "destructive",
-        });
+        toast({ title: 'Upload Error', description: `Failed: ${error.message}`, variant: 'destructive' });
         return null;
       }
-
-      console.log('Upload successful:', data);
-
       const { data: publicUrlData } = supabase.storage
         .from('pitchdeck-images')
         .getPublicUrl(filePath);
-
-      console.log('Public URL:', publicUrlData.publicUrl);
       return publicUrlData.publicUrl;
     } catch (error) {
-      console.error('Unexpected error during upload:', error);
-      toast({
-        title: "Upload Error",
-        description: "An unexpected error occurred during upload.",
-        variant: "destructive",
-      });
+      toast({ title: 'Upload Error', description: 'Unexpected error occurred.', variant: 'destructive' });
       return null;
     }
   };
 
   const handleCreateSlide = async () => {
     if (!user) {
-      toast({
-        title: "Authentication Required",
-        description: "Please log in to create a pitch deck slide.",
-        variant: "destructive",
-      });
+      toast({ title: 'Authentication Required', description: 'Please log in.', variant: 'destructive' });
       return;
     }
-
     if (!formData.ventureName || !formData.category || !formData.marketShare || !formData.stage || !formData.ask) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
-      });
+      toast({ title: 'Missing Information', description: 'Please fill all required fields.', variant: 'destructive' });
       return;
     }
-
     if (!formData.logo) {
-      toast({
-        title: "Image Required",
-        description: "Please upload an image before creating the slide.",
-        variant: "destructive",
-      });
+      toast({ title: 'Image Required', description: 'Please upload an image.', variant: 'destructive' });
       return;
     }
 
     setLoading(true);
 
     try {
-      console.log('Starting image upload...');
       const logoUrl = await uploadLogo(formData.logo);
-      
-      if (!logoUrl) {
-        console.error('Failed to upload logo');
-        return;
-      }
+      if (!logoUrl) return;
 
-      console.log('Image uploaded successfully, creating slide record...');
-
-      const { error } = await supabase
-        .from('pitchdeck_slides')
-        .insert({
-          user_id: user.id,
-          venture_name: formData.ventureName,
-          logo_url: logoUrl,
-          category: formData.category,
-          description: formData.caption,
-          market_share: formData.marketShare,
-          stage: formData.stage,
-          ask: formData.ask,
-          background_color: selectedColor,
-        });
-
-      if (error) {
-        console.error('Error creating slide:', error);
-        toast({
-          title: "Error",
-          description: `Failed to create pitch deck slide: ${error.message}`,
-          variant: "destructive",
-        });
-        return;
-      }
-
-      console.log('Slide created successfully');
-
-      toast({
-        title: "Success!",
-        description: "Your pitch deck slide has been created successfully.",
+      const { error } = await supabase.from('pitchdeck_slides').insert({
+        user_id: user.id,
+        venture_name: formData.ventureName,
+        logo_url: logoUrl,
+        category: formData.category,
+        description: formData.caption,
+        market_share: formData.marketShare,
+        stage: formData.stage,
+        ask: formData.ask,
+        background_color: selectedColor,
       });
 
-      // Reset form
+      if (error) {
+        toast({ title: 'Error', description: `Creation failed: ${error.message}`, variant: 'destructive' });
+        return;
+      }
+
+      toast({ title: 'Success!', description: 'Pitch deck slide created.' });
+
       setFormData({
         ventureName: '',
         logo: null,
@@ -232,12 +156,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       onSlideCreated?.();
       onOpenChange(false);
     } catch (error) {
-      console.error('Error:', error);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
-        variant: "destructive",
-      });
+      toast({ title: 'Error', description: 'Unexpected error.', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -246,7 +165,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl w-full mx-4 rounded-3xl border-0 shadow-2xl bg-white p-0 overflow-hidden">
-        {/* Header */}
         <DialogHeader className="px-8 pt-8 pb-0">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-3xl font-bold text-gray-900">
@@ -270,7 +188,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 style={{ backgroundColor: color }}
               />
             ))}
-            {/* Custom Color Picker */}
             <div className="relative">
               <input
                 type="color"
@@ -281,7 +198,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 }}
                 className="w-12 h-12 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0"
               />
-              
               <div
                 className={`w-12 h-12 rounded-2xl border-4 border-white shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer ${
                   selectedColor === customColor
@@ -297,14 +213,11 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                     hsl(240, 100%, 50%),
                     hsl(300, 100%, 50%),
                     hsl(360, 100%, 50%)
-                  )`
+                  )`,
                 }}
               >
                 <div className="w-full h-full rounded-xl bg-white flex items-center justify-center">
-                  <div
-                    className="w-6 h-6 rounded-full"
-                    style={{ backgroundColor: customColor }}
-                  />
+                  <div className="w-6 h-6 rounded-full" style={{ backgroundColor: customColor }} />
                 </div>
               </div>
             </div>
@@ -312,134 +225,108 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
 
           {/* Form Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Venture Name */}
-            <div className="md:col-span-1">
-              <Input
-                placeholder="Name of the venture"
-                value={formData.ventureName}
-                onChange={(e) => handleInputChange('ventureName', e.target.value)}
-                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            <Input
+              placeholder="Name of the venture"
+              value={formData.ventureName}
+              onChange={(e) => handleInputChange('ventureName', e.target.value)}
+              className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+            <label className="relative cursor-pointer">
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/jpg,image/svg+xml"
+                onChange={handleLogoUpload}
+                className="hidden"
               />
-            </div>
-
-            {/* Upload Logo */}
-            <div className="md:col-span-1">
-              <label className="relative cursor-pointer">
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/jpg,image/svg+xml"
-                  onChange={handleLogoUpload}
-                  className="hidden"
-                />
-                <div className="h-14 rounded-2xl border-2 border-dashed border-gray-200 hover:border-purple-300 flex items-center justify-center transition-colors duration-200">
-                  <div className="flex items-center space-x-2 text-gray-600">
-                    <Upload className="h-5 w-5" />
-                    <span className="text-lg">
-                      {formData.logo ? formData.logo.name : 'Upload Logo'}
-                    </span>
-                  </div>
+              <div className="h-14 rounded-2xl border-2 border-dashed border-gray-200 hover:border-purple-300 flex items-center justify-center transition-colors duration-200">
+                <div className="flex items-center space-x-2 text-gray-600">
+                  <Upload className="h-5 w-5" />
+                  <span className="text-lg">{formData.logo ? formData.logo.name : 'Upload Logo'}</span>
                 </div>
-              </label>
+              </div>
+            </label>
+            <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
+              <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
+                <SelectValue placeholder="Select Industry/Domain" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="fintech">FinTech</SelectItem>
+                <SelectItem value="healthtech">HealthTech</SelectItem>
+                <SelectItem value="edtech">EdTech</SelectItem>
+                <SelectItem value="ecommerce">E-commerce</SelectItem>
+                <SelectItem value="saas">SaaS</SelectItem>
+                <SelectItem value="ai">AI/ML</SelectItem>
+                <SelectItem value="blockchain">Blockchain</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
+              <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
+                <SelectValue placeholder="Select Funding Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ideation">Ideation</SelectItem>
+                <SelectItem value="pre-seed">Pre-Seed</SelectItem>
+                <SelectItem value="seed">Seed</SelectItem>
+                <SelectItem value="series-a">Series A</SelectItem>
+                <SelectItem value="series-b">Series B</SelectItem>
+                <SelectItem value="growth">Growth</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* RadioGroup and Textareas */}
+          <div className="space-y-6 w-full">
+            <div className="w-full">
+              <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
+                Equity range you're offering
+              </Label>
+              <RadioGroup
+                value={formData.radioSelection}
+                onValueChange={(value) => handleInputChange('radioSelection', value)}
+                className="flex flex-row gap-4 w-full overflow-x-auto"
+              >
+                {[
+                  { value: 'growth', label: '10-20%' },
+                  { value: 'product', label: '20-40%' },
+                  { value: 'market', label: '40%+' },
+                  { value: 'funding', label: 'Open to negotiation' },
+                ].map(({ value, label }) => (
+                  <div
+                    key={value}
+                    className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto"
+                  >
+                    <RadioGroupItem value={value} id={value} />
+                    <Label htmlFor={value} className="cursor-pointer text-lg">{label}</Label>
+                  </div>
+                ))}
+              </RadioGroup>
             </div>
 
-            {/* Select Category */}
-            <div className="md:col-span-1">
-              <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
-                <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Industry/Domain" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="fintech">FinTech</SelectItem>
-                  <SelectItem value="healthtech">HealthTech</SelectItem>
-                  <SelectItem value="edtech">EdTech</SelectItem>
-                  <SelectItem value="ecommerce">E-commerce</SelectItem>
-                  <SelectItem value="saas">SaaS</SelectItem>
-                  <SelectItem value="ai">AI/ML</SelectItem>
-                  <SelectItem value="blockchain">Blockchain</SelectItem>
-                </SelectContent>
-              </Select>
+            <Textarea
+              placeholder="Give us your elevator pitch (2-3 sentences)"
+              value={formData.caption}
+              onChange={(e) => handleInputChange('caption', e.target.value)}
+              className="w-full min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+
+            <Textarea
+              placeholder="Company values or deal-breakers"
+              value={formData.userInput}
+              onChange={(e) => handleInputChange('userInput', e.target.value)}
+              className="w-full min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+
+            <div className="flex justify-end pt-4">
+              <Button
+                onClick={handleCreateSlide}
+                disabled={loading || !formData.logo}
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {loading ? 'Creating...' : 'Create Slide'}
+              </Button>
             </div>
-
-            {/* Select Stage */}
-            <div className="md:col-span-1">
-              <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
-                <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Funding Status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="ideation">Ideation</SelectItem>
-                  <SelectItem value="pre-seed">Pre-Seed</SelectItem>
-                  <SelectItem value="seed">Seed</SelectItem>
-                  <SelectItem value="series-a">Series A</SelectItem>
-                  <SelectItem value="series-b">Series B</SelectItem>
-                  <SelectItem value="growth">Growth</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-   <div className="space-y-6 w-full">
-  {/* Equity Range RadioGroup */}
-  <div className="w-full">
-    <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
-      Equity range you're offering
-    </Label>
-    <RadioGroup 
-      value={formData.radioSelection} 
-      onValueChange={(value) => handleInputChange('radioSelection', value)}
-      className="flex flex-row flex-wrap gap-4 w-full"
-    >
-      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
-        <RadioGroupItem value="growth" id="growth" />
-        <Label htmlFor="growth" className="cursor-pointer text-lg">10-20%</Label>
-      </div>
-      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
-        <RadioGroupItem value="product" id="product" />
-        <Label htmlFor="product" className="cursor-pointer text-lg">20-40%</Label>
-      </div>
-      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
-        <RadioGroupItem value="market" id="market" />
-        <Label htmlFor="market" className="cursor-pointer text-lg">40%+</Label>
-      </div>
-      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
-        <RadioGroupItem value="funding" id="funding" />
-        <Label htmlFor="funding" className="cursor-pointer text-lg">Open to negotiation</Label>
-      </div>
-    </RadioGroup>
-  </div>
-
-  {/* Caption */}
-  <div className="w-full">
-    <Textarea
-      placeholder="Give us your elevator pitch (2-3 sentences)"
-      value={formData.caption}
-      onChange={(e) => handleInputChange('caption', e.target.value)}
-      className="w-full min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-    />
-  </div>
-
-  {/* Additional User Input */}
-  <div className="w-full">
-    <Textarea
-      placeholder="Company values or deal-breakers"
-      value={formData.userInput}
-      onChange={(e) => handleInputChange('userInput', e.target.value)}
-      className="w-full min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-    />
-  </div>
-
-           {/* Create Button */}
-           <div className="flex justify-end pt-4">
-             <Button
-               onClick={handleCreateSlide}
-               disabled={loading || !formData.logo}
-               className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-             >
-               {loading ? 'Creating...' : 'Create Slide'}
-             </Button>
-           </div>
-     </div>
-         </div>
-       </div>
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   );
