@@ -1,193 +1,133 @@
-import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { User, MapPin, Clock, Briefcase, Star, Layers, Rocket } from "lucide-react";
+// src/pages/CoFounderQuestionnaire.tsx
+import React from 'react';
+import {
+  Box,
+  Card,
+  CardContent,
+  CardHeader,
+  Typography,
+  TextField,
+  MenuItem,
+  FormControl,
+  FormLabel,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  InputLabel,
+  Select,
+  Slide,
+} from '@mui/material';
+import GroupIcon from '@mui/icons-material/Group';
 
-export default function CoFounderQuestionnaire() {
-  const [answers, setAnswers] = useState({
-    location: "",
-    hours: "",
-    currentRole: "",
-    topSkills: "",
-    experienceYears: "",
-    industries: "",
-    ventureStage: "",
+const CoFounderQuestionnaire = () => {
+  const [form, setForm] = React.useState({
+    location: '',
+    hoursPerWeek: '',
+    currentRole: '',
+    topSkills: '',
+    experience: '',
+    industries: [],
+    ventureType: '',
   });
 
-  const handleChange = (key: string, value: string) => {
-    setAnswers({ ...answers, [key]: value });
+  const handleChange = (field: string) => (event: any) => {
+    setForm({ ...form, [field]: event.target.value });
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 py-10">
-      <div className="flex items-center gap-3 pb-6">
-        <User className="h-6 w-6 text-emerald-600" />
-        <h2 className="text-2xl font-semibold tracking-tight">Co Founder Module!</h2>
-      </div>
-
-      {/* Location */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-gray-500" />
-            Location (City & Timezone)
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            placeholder="e.g., Chennai, India (IST)"
-            value={answers.location}
-            onChange={(e) => handleChange("location", e.target.value)}
+    <Slide direction="up" in mountOnEnter unmountOnExit>
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+        <Card sx={{ maxWidth: 600, width: '100%', p: 2, borderRadius: 3, boxShadow: 5 }}>
+          <CardHeader
+            avatar={<GroupIcon color="primary" />}
+            title={
+              <Typography variant="h5" fontWeight="bold">
+                Co-Founder Module!
+              </Typography>
+            }
           />
-        </CardContent>
-      </Card>
+          <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <TextField
+              label="Location (City & Timezone)"
+              variant="outlined"
+              value={form.location}
+              onChange={handleChange('location')}
+              fullWidth
+            />
 
-      {/* Hours per week */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-gray-500" />
-            How many hours per week can you realistically commit?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <RadioGroup
-            value={answers.hours}
-            onValueChange={(value) => handleChange("hours", value)}
-            className="space-y-2"
-          >
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="<10" id="r1" />
-              <Label htmlFor="r1">Less than 10 hrs</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="10–20" id="r2" />
-              <Label htmlFor="r2">10–20 hrs</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="20–40" id="r3" />
-              <Label htmlFor="r3">20–40 hrs</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="40+" id="r4" />
-              <Label htmlFor="r4">40+ hrs (Full-time)</Label>
-            </div>
-          </RadioGroup>
-        </CardContent>
-      </Card>
+            <FormControl fullWidth>
+              <FormLabel>How many hours per week can you commit?</FormLabel>
+              <RadioGroup row value={form.hoursPerWeek} onChange={handleChange('hoursPerWeek')}>
+                <FormControlLabel value="<10" control={<Radio />} label="<10 hrs" />
+                <FormControlLabel value="10–20" control={<Radio />} label="10–20 hrs" />
+                <FormControlLabel value="20–40" control={<Radio />} label="20–40 hrs" />
+                <FormControlLabel value="40+" control={<Radio />} label="40+ hrs" />
+              </RadioGroup>
+            </FormControl>
 
-      {/* Current Role */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-gray-500" />
-            What best describes your current role?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <RadioGroup
-            value={answers.currentRole}
-            onValueChange={(value) => handleChange("currentRole", value)}
-            className="space-y-2"
-          >
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="Employed" id="c1" />
-              <Label htmlFor="c1">Employed full-time</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="Freelancer" id="c2" />
-              <Label htmlFor="c2">Freelancer</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="Student" id="c3" />
-              <Label htmlFor="c3">Student</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="Unavailable" id="c4" />
-              <Label htmlFor="c4">Unavailable</Label>
-            </div>
-          </RadioGroup>
-        </CardContent>
-      </Card>
+            <FormControl fullWidth>
+              <InputLabel>Current Role</InputLabel>
+              <Select
+                value={form.currentRole}
+                onChange={handleChange('currentRole')}
+                label="Current Role"
+              >
+                <MenuItem value="Employed full-time">Employed full-time</MenuItem>
+                <MenuItem value="Freelancer">Freelancer</MenuItem>
+                <MenuItem value="Student">Student</MenuItem>
+                <MenuItem value="Unavailable">Unavailable</MenuItem>
+              </Select>
+            </FormControl>
 
-      {/* Top Skills */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Star className="h-4 w-4 text-gray-500" />
-            What are your top 2–3 skill areas?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            placeholder="e.g., Product Management, UI/UX Design, AI Engineering"
-            value={answers.topSkills}
-            onChange={(e) => handleChange("topSkills", e.target.value)}
-          />
-        </CardContent>
-      </Card>
+            <TextField
+              label="Top 2–3 Skill Areas"
+              variant="outlined"
+              value={form.topSkills}
+              onChange={handleChange('topSkills')}
+              fullWidth
+            />
 
-      {/* Experience Years */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-gray-500" />
-            How many years of experience do you have?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            placeholder="e.g., 3 years"
-            value={answers.experienceYears}
-            onChange={(e) => handleChange("experienceYears", e.target.value)}
-          />
-        </CardContent>
-      </Card>
+            <FormControl fullWidth>
+              <InputLabel>Years of Experience</InputLabel>
+              <Select
+                value={form.experience}
+                onChange={handleChange('experience')}
+                label="Years of Experience"
+              >
+                <MenuItem value="0-1">0–1 years</MenuItem>
+                <MenuItem value="1-3">1–3 years</MenuItem>
+                <MenuItem value="3-5">3–5 years</MenuItem>
+                <MenuItem value="5+">5+ years</MenuItem>
+              </Select>
+            </FormControl>
 
-      {/* Preferred Domains/Industries */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-gray-500" />
-            Which domains/industries are you most interested in?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="e.g., HealthTech, FinTech, EdTech"
-            value={answers.industries}
-            onChange={(e) => handleChange("industries", e.target.value)}
-          />
-        </CardContent>
-      </Card>
+            <TextField
+              label="Preferred Domains / Industries"
+              variant="outlined"
+              value={form.industries}
+              onChange={handleChange('industries')}
+              placeholder="Eg: Fintech, Healthtech"
+              fullWidth
+              multiline
+            />
 
-      {/* Venture Stage */}
-      <Card className="shadow-md border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Rocket className="h-4 w-4 text-gray-500" />
-            What stage is your venture currently in?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Select onValueChange={(value) => handleChange("ventureStage", value)}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select stage" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Idea">Idea Stage</SelectItem>
-              <SelectItem value="Prototype">Prototype / MVP</SelectItem>
-              <SelectItem value="Launched">Launched</SelectItem>
-              <SelectItem value="Revenue">Revenue Generating</SelectItem>
-              <SelectItem value="Scaling">Scaling</SelectItem>
-            </SelectContent>
-          </Select>
-        </CardContent>
-      </Card>
-    </div>
+            <FormControl fullWidth>
+              <InputLabel>Venture Type / Stage</InputLabel>
+              <Select
+                value={form.ventureType}
+                onChange={handleChange('ventureType')}
+                label="Venture Type / Stage"
+              >
+                <MenuItem value="Ideation">Ideation</MenuItem>
+                <MenuItem value="Pre-seed / MVP">Pre-seed / MVP</MenuItem>
+                <MenuItem value="Growth-stage">Growth-stage</MenuItem>
+              </Select>
+            </FormControl>
+          </CardContent>
+        </Card>
+      </Box>
+    </Slide>
   );
-}
+};
+
+export default CoFounderQuestionnaire;
