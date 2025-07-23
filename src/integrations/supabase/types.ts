@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      cofounder_profile_questions: {
+        Row: {
+          collaboration_style: string | null
+          commitment_level: string | null
+          communication_preference: string | null
+          created_at: string
+          domain_interest: string | null
+          id: string
+          partnership_expectations: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          collaboration_style?: string | null
+          commitment_level?: string | null
+          communication_preference?: string | null
+          created_at?: string
+          domain_interest?: string | null
+          id?: string
+          partnership_expectations?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          collaboration_style?: string | null
+          commitment_level?: string | null
+          communication_preference?: string | null
+          created_at?: string
+          domain_interest?: string | null
+          id?: string
+          partnership_expectations?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cofounder_questions: {
         Row: {
           created_at: string
@@ -392,6 +428,51 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      investor_profile_questions: {
+        Row: {
+          created_at: string
+          decision_timeline: string | null
+          engagement_level: string | null
+          funding_range: string | null
+          geographic_focus: string | null
+          id: string
+          investment_stage: string | null
+          mentorship_involvement: string | null
+          portfolio_size: string | null
+          preferred_sectors: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          decision_timeline?: string | null
+          engagement_level?: string | null
+          funding_range?: string | null
+          geographic_focus?: string | null
+          id?: string
+          investment_stage?: string | null
+          mentorship_involvement?: string | null
+          portfolio_size?: string | null
+          preferred_sectors?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          decision_timeline?: string | null
+          engagement_level?: string | null
+          funding_range?: string | null
+          geographic_focus?: string | null
+          id?: string
+          investment_stage?: string | null
+          mentorship_involvement?: string | null
+          portfolio_size?: string | null
+          preferred_sectors?: string[] | null
           updated_at?: string
           user_id?: string
         }

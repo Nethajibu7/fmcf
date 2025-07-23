@@ -30,6 +30,8 @@ import AddRole from "./pages/AddRole";
 import ResetPassword from "./pages/ResetPassword";
 import RoleSelectionQuestionnaire from "./pages/RoleSelectionQuestionnaire";
 import DynamicQuestionnaire from "./pages/DynamicQuestionnaire";
+import CoFounderQuestionnaire from "./pages/CoFounderQuestionnaire";
+import InvestorQuestionnaire from "./pages/InvestorQuestionnaire";
 
 const queryClient = new QueryClient();
 
@@ -74,6 +76,22 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Questionnaire />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/cofounder-questionnaire" 
+              element={
+                <ProtectedRoute>
+                  <CoFounderQuestionnaire />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/investor-questionnaire" 
+              element={
+                <ProtectedRoute>
+                  <InvestorQuestionnaire />
                 </ProtectedRoute>
               } 
             />

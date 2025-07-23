@@ -121,13 +121,30 @@ const RoleSelection: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Navigate to questionnaire with all collected data
-      navigate('/questionnaire', { 
-        state: { 
-          onboardingData,
-          selectedRole: roleId
-        } 
-      });
+      // Navigate to role-specific questionnaire pages
+      if (roleId === 'cofounder') {
+        navigate('/cofounder-questionnaire', { 
+          state: { 
+            onboardingData,
+            selectedRole: roleId
+          } 
+        });
+      } else if (roleId === 'investor') {
+        navigate('/investor-questionnaire', { 
+          state: { 
+            onboardingData,
+            selectedRole: roleId
+          } 
+        });
+      } else {
+        // Default founder questionnaire
+        navigate('/questionnaire', { 
+          state: { 
+            onboardingData,
+            selectedRole: roleId
+          } 
+        });
+      }
 
     } catch (error) {
       console.error('Unexpected error:', error);
