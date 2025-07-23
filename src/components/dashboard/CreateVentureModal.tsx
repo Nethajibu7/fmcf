@@ -123,7 +123,14 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
       <VentureCreationModal 
         open={ventureCreationModalOpen} 
         onOpenChange={setVentureCreationModalOpen}
-        onVentureCreated={onVentureCreated}
+        onVentureCreated={(ventureData) => {
+          if (ventureData) {
+            // Store the venture data and navigate to detail page
+            localStorage.setItem('newVentureData', JSON.stringify(ventureData));
+            window.location.href = `/venture/${ventureData.id}`;
+          }
+          onVentureCreated?.();
+        }}
       />
 
       {/* Pitchdeck Slide Modal */}

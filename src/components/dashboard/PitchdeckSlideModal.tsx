@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   Dialog,
@@ -16,8 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
 import { Upload } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -31,10 +28,10 @@ interface PitchdeckSlideModalProps {
 
 const colorSwatches = [
   '#4363E3', // Navy
-  '#6634F2', // Purple
-  '#1C1C1C', // Dark Gray
-  '#2A3F5C', // Navy
-  '#180C46', // Dark Purple
+  '#7C3AED', // Purple
+  '#1F2937', // Dark Gray
+  '#1E40AF', // Navy
+  '#312E81', // Dark Purple
 ];
 
 export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
@@ -55,8 +52,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
     stage: '',
     ask: '',
     caption: '',
-    userInput: '',
-    radioSelection: '',
   });
 
   const handleInputChange = (field: string, value: string) => {
@@ -224,8 +219,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         stage: '',
         ask: '',
         caption: '',
-        userInput: '',
-        radioSelection: '',
       });
       setSelectedColor(colorSwatches[0]);
 
@@ -281,7 +274,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 }}
                 className="w-12 h-12 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0"
               />
-              
               <div
                 className={`w-12 h-12 rounded-2xl border-4 border-white shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer ${
                   selectedColor === customColor
@@ -346,7 +338,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-1">
               <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Industry/Domain" />
+                  <SelectValue placeholder="Select Category" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="fintech">FinTech</SelectItem>
@@ -360,11 +352,21 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
+            {/* Market Share */}
+            <div className="md:col-span-1">
+              <Input
+                placeholder="Type Market Share"
+                value={formData.marketShare}
+                onChange={(e) => handleInputChange('marketShare', e.target.value)}
+                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              />
+            </div>
+
             {/* Select Stage */}
             <div className="md:col-span-1">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Funding Status" />
+                  <SelectValue placeholder="Select Stage" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="ideation">Ideation</SelectItem>
@@ -377,55 +379,26 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
+            {/* Ask Amount */}
+            <div className="md:col-span-1">
+              <Input
+                placeholder="Type Ask Here"
+                value={formData.ask}
+                onChange={(e) => handleInputChange('ask', e.target.value)}
+                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
           {/* Caption */}
           <div>
             <Textarea
-              placeholder="Give us your elevator pitch (2-3 sentences)"
+              placeholder="Caption"
               value={formData.caption}
               onChange={(e) => handleInputChange('caption', e.target.value)}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
           </div>
-
-          {/* Additional User Input */}
-          <div>
-            <Textarea
-              placeholder="Company values or deal-breakers"
-              value={formData.userInput}
-              onChange={(e) => handleInputChange('userInput', e.target.value)}
-              className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            />
-          </div>
-
-          {/* Radio Button Selection */}
-          <div className="space-y-3">
-            <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
-              Equity range you're offering
-            </Label>
-            <RadioGroup 
-              value={formData.radioSelection} 
-              onValueChange={(value) => handleInputChange('radioSelection', value)}
-              className="flex flex-col space-y-2"
-            >
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="growth" id="growth" />
-                <Label htmlFor="growth" className="cursor-pointer text-lg">10-20%</Label>
-              </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="product" id="product" />
-                <Label htmlFor="product" className="cursor-pointer text-lg">20-40%</Label>
-              </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="market" id="market" />
-                <Label htmlFor="market" className="cursor-pointer text-lg">40%+</Label>
-              </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="funding" id="funding" />
-                <Label htmlFor="funding" className="cursor-pointer text-lg">Open to negotiation</Label>
-              </div>
-            </RadioGroup>
-          </div>
-
 
           {/* Create Button */}
           <div className="flex justify-end pt-4">
