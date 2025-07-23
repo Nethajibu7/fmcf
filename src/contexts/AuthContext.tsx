@@ -229,8 +229,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const currentPath = window.location.pathname;
       console.log('handleUserRedirect called for path:', currentPath);
       
-      // If user is already on a dashboard, don't redirect them away
-      if (currentPath.includes('/dashboard')) {
+      // If user is already on any dashboard, don't redirect them away
+      const dashboardPaths = ['/founder/dashboard', '/cofounder/dashboard', '/investor/dashboard'];
+      if (dashboardPaths.some(path => currentPath.includes(path))) {
         console.log('User already on dashboard, skipping redirect');
         return;
       }

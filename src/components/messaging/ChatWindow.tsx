@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
+import { MinimizedChatWindow } from './MinimizedChatWindow';
 
 interface Message {
   id: string;
@@ -25,8 +26,10 @@ interface ChatWindowProps {
   recipientName: string;
   recipientAvatar?: string;
   isOpen: boolean;
+  isMinimized: boolean;
   onClose: () => void;
   onMinimize: () => void;
+  onMaximize: () => void;
 }
 
 export const ChatWindow: React.FC<ChatWindowProps> = ({
@@ -34,8 +37,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   recipientName,
   recipientAvatar,
   isOpen,
+  isMinimized,
   onClose,
-  onMinimize
+  onMinimize,
+  onMaximize
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -159,11 +164,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   if (!isOpen) return null;
 
+  if (isMinimized) {
+    return (
+      <MinimizedChatWindow
+        recipientName={recipientName}
+        recipientAvatar={recipientAvatar}
+        onMaximize={onMaximize}
+        onClose={onClose}
+        unreadCount={messages.filter(msg => msg.receiver_id === user?.id && !msg.is_read).length}
+      />
+    );
+  }
+
   return (
-      //   <div className="fixed bottom-0 right-8 z-50 animate-slide-in-right">
-      // <Card className="w-80 h-96 flex flex-col shadow-xl border-0">
-        <div className="fixed bottom-0 z-50 animate-slide-in-right" style={{ right: '17rem' }}>
-  <Card className="flex flex-col shadow-xl border-0" style={{ width: '30rem', height: '35rem' }}>
+    <div className="fixed bottom-0 z-50 animate-slide-in-right transition-all duration-300" style={{ right: '17rem' }}>
+      <Card className="flex flex-col shadow-xl border-0" style={{ width: '30rem', height: '35rem' }}>
 
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b bg-white rounded-t-lg">
