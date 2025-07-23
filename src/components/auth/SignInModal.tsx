@@ -16,9 +16,10 @@ interface SignInModalProps {
   onClose: () => void;
   onSwitchToSignUp: () => void;
   onSwitchToForgotPassword: () => void;
+  onSwitchToRoleSelection: () => void;
 }
 
-export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, }) => {
+export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, onSwitchToRoleSelection }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
