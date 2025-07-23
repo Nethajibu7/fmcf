@@ -16,10 +16,9 @@ interface SignInModalProps {
   onClose: () => void;
   onSwitchToSignUp: () => void;
   onSwitchToForgotPassword: () => void;
-  onSwitchToRoleSelection: () => void;
 }
 
-export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, onSwitchToRoleSelection }) => {
+export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -143,7 +142,6 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
         </label>
         <div className="relative">
           <select
-            onChange={(e) => onSwitchToRoleSelection(e.target.value)}
             className="block w-full p-3 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700 text-sm bg-white"
           >
             <option value="" disabled selected>Select your role</option>
