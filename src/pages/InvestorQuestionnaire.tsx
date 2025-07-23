@@ -1,203 +1,283 @@
-import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
+import { useToast } from '@/hooks/use-toast';
+import { DollarSign } from 'lucide-react';
 
-export default function InvestorQuestionnaireForm() {
-  const [answers, setAnswers] = useState({
-    location: "",
-    investorType: "",
-    chequeSize: "",
-    investmentStage: "",
-    investmentThesis: "",
-    industries: "",
-    founderPreferences: "",
-    dealFlowSources: "",
-    equityPreference: "",
-    supportLevel: "",
+interface InvestorAnswers {
+  location: string;
+  investor_type: string;
+  cheque_size: string;
+  investment_stage: string;
+  preferred_industries: string[];
+  founder_type: string;
+  deal_flow: string;
+  equity_preference: string;
+  support_type: string;
+}
+
+const industryOptions = [
+  'FinTech', 'HealthTech', 'AI/ML', 'E-commerce', 'SaaS', 'Sustainability', 'EdTech', 'Gaming', 'Real Estate', 'Food & Beverage'
+];
+
+export const InvestorQuestionnaire: React.FC = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const locationState = useLocation().state as { onboardingData?: any } | null;
+  const { toast } = useToast();
+
+  const [answers, setAnswers] = useState<InvestorAnswers>({
+    location: '',
+    investor_type: '',
+    cheque_size: '',
+    investment_stage: '',
+    preferred_industries: [],
+    founder_type: '',
+    deal_flow: '',
+    equity_preference: '',
+    support_type: ''
   });
 
-  const handleChange = (field: string, value: string) => {
-    setAnswers((prev) => ({ ...prev, [field]: value }));
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!user) {
+      navigate('/auth');
+      return;
+    }
+
+    if (!locationState?.onboardingData) {
+      toast({
+        title: "Complete Onboarding First",
+        description: "Please complete the onboarding process first.",
+        variant: "destructive",
+      });
+      navigate('/onboarding');
+    }
+  }, [user, navigate, locationState, toast]);
+
+  const handleInputChange = (field: keyof InvestorAnswers, value: string | string[]) => {
+    setAnswers(prev => ({ ...prev, [field]: value }));
   };
 
+  const toggleIndustry = (industry: string) => {
+    setAnswers(prev => ({
+      ...prev,
+      preferred_industries: prev.preferred_industries.includes(industry)
+        ? prev.preferred_industries.filter(i => i !== industry)
+        : [...prev.preferred_industries, industry]
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !locationState?.onboardingData) return;
+    setIsSubmitting(true);
+
+    try {
+      const onboardingData = locationState.onboardingData;
+
+      const investorData = {
+        user_id: user.id,
+        full_name: onboardingData.full_name,
+        email: onboardingData.email,
+        location_city: answers.location,
+        tagline: `${answers.investor_type} investor focused on ${answers.investment_stage} stage`,
+        bio: `${answers.support_type} investor. Interested in ${answers.preferred_industries.join(', ')}.`,
+        updated_at: new Date().toISOString()
+      };
+
+      const { data: existing } = await supabase.from('investors').select('id').eq('user_id', user.id).maybeSingle();
+      if (existing) {
+        const { error } = await supabase.from('investors').update(investorData).eq('user_id', user.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.from('investors').insert(investorData);
+        if (error) throw error;
+      }
+
+      const { error: answersError } = await supabase.from('investor_profile_questions').upsert({
+        user_id: user.id,
+        ...answers
+      });
+      if (answersError) throw answersError;
+
+      await supabase.from('onboarding_data').update({
+        role: 'investor',
+        updated_at: new Date().toISOString()
+      }).eq('user_id', user.id);
+
+      toast({
+        title: "✨ Profile Complete!",
+        description: "Welcome to your investor journey!"
+      });
+
+      navigate('/investor/dashboard');
+    } catch (error: any) {
+      console.error('Submission error:', error);
+      toast({
+        title: 'Error',
+        description: error.message || 'Submission failed.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const isValid = Object.values(answers).every(value => Array.isArray(value) ? value.length > 0 : !!value);
+
   return (
-    <form className="space-y-6">
-      {/* Location */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Location (City & Country)</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            placeholder="E.g., San Francisco, USA"
-            value={answers.location}
-            onChange={(e) => handleChange("location", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Investor Type */}
-      <Card>
-        <CardHeader>
-          <CardTitle>What type of investor are you?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Select onValueChange={(value) => handleChange("investorType", value)}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select investor type" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Angel">Angel</SelectItem>
-              <SelectItem value="VC">Venture Capitalist (VC)</SelectItem>
-              <SelectItem value="Family Office">Family Office</SelectItem>
-              <SelectItem value="Syndicate">Syndicate</SelectItem>
-              <SelectItem value="Other">Other</SelectItem>
-            </SelectContent>
-          </Select>
-        </CardContent>
-      </Card>
-
-      {/* Cheque Size */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Typical cheque size?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            placeholder="E.g., $50k–$250k"
-            value={answers.chequeSize}
-            onChange={(e) => handleChange("chequeSize", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Investment Stage */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Preferred stage of investment?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Select onValueChange={(value) => handleChange("investmentStage", value)}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select investment stage" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Pre-seed">Pre-seed</SelectItem>
-              <SelectItem value="Seed">Seed</SelectItem>
-              <SelectItem value="Series A">Series A</SelectItem>
-              <SelectItem value="Growth">Growth</SelectItem>
-            </SelectContent>
-          </Select>
-        </CardContent>
-      </Card>
-
-      {/* Investment Thesis */}
-      <Card>
-        <CardHeader>
-          <CardTitle>What is your investment thesis?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="Describe your investment thesis or focus..."
-            value={answers.investmentThesis}
-            onChange={(e) => handleChange("investmentThesis", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Industries of Interest */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Which industries are you most interested in?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="E.g., HealthTech, FinTech, Robotics, AI"
-            value={answers.industries}
-            onChange={(e) => handleChange("industries", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Founder Preferences */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Do you prefer any specific type of founders?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="E.g., Technical founders, solo founders, women-led, etc."
-            value={answers.founderPreferences}
-            onChange={(e) => handleChange("founderPreferences", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Deal Flow Source */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Where do you usually discover new startups?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="E.g., Accelerators, referrals, pitch events..."
-            value={answers.dealFlowSources}
-            onChange={(e) => handleChange("dealFlowSources", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Equity Stake Preference */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Preferred equity stake range?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            placeholder="E.g., 5% – 15%"
-            value={answers.equityPreference}
-            onChange={(e) => handleChange("equityPreference", e.target.value)}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Support Level */}
-      <Card>
-        <CardHeader>
-          <CardTitle>What level of support do you offer founders?</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <RadioGroup
-            onValueChange={(value) => handleChange("supportLevel", value)}
-            defaultValue={answers.supportLevel}
-          >
-            <div className="flex flex-col gap-2">
-              <div>
-                <RadioGroupItem value="Hands-on" id="hands-on" />
-                <Label htmlFor="hands-on" className="ml-2">Hands-on (Active mentoring, networking, etc.)</Label>
-              </div>
-              <div>
-                <RadioGroupItem value="Available" id="available" />
-                <Label htmlFor="available" className="ml-2">Available when needed</Label>
-              </div>
-              <div>
-                <RadioGroupItem value="Passive" id="passive" />
-                <Label htmlFor="passive" className="ml-2">Passive (Minimal involvement)</Label>
-              </div>
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <div className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg">
+              <DollarSign className="h-6 w-6" />
             </div>
-          </RadioGroup>
-        </CardContent>
-      </Card>
+            <div className="text-left">
+              <h1 className="text-3xl font-bold text-foreground">Investor Questionnaire</h1>
+              <p className="text-muted-foreground">Tell us about your investment preferences and profile</p>
+            </div>
+          </div>
+        </div>
 
-      {/* Submit Button */}
-      <div className="pt-4 text-center">
-        <Button type="submit">Submit</Button>
+        <form onSubmit={handleSubmit} className="space-y-8">
+          <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle>Investor Profile</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div>
+                <Label>Location (City & Timezone)</Label>
+                <Input
+                  value={answers.location}
+                  onChange={(e) => handleInputChange('location', e.target.value)}
+                  placeholder="e.g., Bangalore (IST)"
+                />
+              </div>
+
+              <div>
+                <Label>Type of Investor</Label>
+                <RadioGroup value={answers.investor_type} onValueChange={(val) => handleInputChange('investor_type', val)}>
+                  {["Angel", "VC (Institutional)", "Micro VC", "Syndicate/Group", "Family Office", "Corporate Investor"].map(type => (
+                    <div key={type} className="flex items-center space-x-2">
+                      <RadioGroupItem value={type} id={type} />
+                      <Label htmlFor={type}>{type}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+
+              <div>
+                <Label>Typical Cheque Size</Label>
+                <RadioGroup value={answers.cheque_size} onValueChange={(val) => handleInputChange('cheque_size', val)}>
+                  {["<$10K", "$10K–$50K", "$50K–$250K", "$250K–$1M", "$1M+"].map(size => (
+                    <div key={size} className="flex items-center space-x-2">
+                      <RadioGroupItem value={size} id={size} />
+                      <Label htmlFor={size}>{size}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+
+              <div>
+                <Label>Stage of Investment</Label>
+                <RadioGroup value={answers.investment_stage} onValueChange={(val) => handleInputChange('investment_stage', val)}>
+                  {["Idea", "MVP", "Early Revenue", "Scaling", "Growth (Series A+)"]?.map(stage => (
+                    <div key={stage} className="flex items-center space-x-2">
+                      <RadioGroupItem value={stage} id={stage} />
+                      <Label htmlFor={stage}>{stage}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+
+              <div>
+                <Label>Preferred Industries</Label>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                  {industryOptions.map(industry => (
+                    <div
+                      key={industry}
+                      onClick={() => toggleIndustry(industry)}
+                      className={`p-2 rounded-lg cursor-pointer border ${answers.preferred_industries.includes(industry) ? 'bg-purple-500 text-white' : 'bg-muted/20'}`}
+                    >
+                      {industry}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <Label>Preferred Founder Types</Label>
+                <RadioGroup value={answers.founder_type} onValueChange={(val) => handleInputChange('founder_type', val)}>
+                  {["Solo founder", "Technical founder", "Domain expert", "Team already formed", "Open to all"]?.map(type => (
+                    <div key={type} className="flex items-center space-x-2">
+                      <RadioGroupItem value={type} id={type} />
+                      <Label htmlFor={type}>{type}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+
+              <div>
+                <Label>Deal Flow Source Preferences</Label>
+                <RadioGroup value={answers.deal_flow} onValueChange={(val) => handleInputChange('deal_flow', val)}>
+                  {["Inbound", "Referrals only", "Platform sourced", "Startup competitions"]?.map(flow => (
+                    <div key={flow} className="flex items-center space-x-2">
+                      <RadioGroupItem value={flow} id={flow} />
+                      <Label htmlFor={flow}>{flow}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+
+              <div>
+                <Label>Equity Stake Preference</Label>
+                <RadioGroup value={answers.equity_preference} onValueChange={(val) => handleInputChange('equity_preference', val)}>
+                  {["1–5%", "5–10%", "10–25%", "Flexible"]?.map(eq => (
+                    <div key={eq} className="flex items-center space-x-2">
+                      <RadioGroupItem value={eq} id={eq} />
+                      <Label htmlFor={eq}>{eq}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+
+              <div>
+                <Label>Do you provide only capital or support too?</Label>
+                <RadioGroup value={answers.support_type} onValueChange={(val) => handleInputChange('support_type', val)}>
+                  {["Capital only", "Capital + Advisory", "Hands-on mentoring", "Network Access"]?.map(support => (
+                    <div key={support} className="flex items-center space-x-2">
+                      <RadioGroupItem value={support} id={support} />
+                      <Label htmlFor={support}>{support}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="flex justify-center">
+            <Button
+              type="submit"
+              disabled={!isValid || isSubmitting}
+              className="h-14 px-8 text-lg font-semibold bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 shadow-lg rounded-xl transition-all duration-200"
+            >
+              {isSubmitting ? 'Submitting...' : '✨ Continue to Dashboard'}
+            </Button>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   );
-}
+};
+
+export default InvestorQuestionnaire;
