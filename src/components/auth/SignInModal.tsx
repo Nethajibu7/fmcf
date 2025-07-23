@@ -39,6 +39,52 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
     }
   };
 
+  const handleRoleSelection = async (role: 'founder' | 'cofounder' | 'investor') => {
+    setSelectedRole(role);
+    
+    // If email and password are filled, automatically sign in and navigate
+    if (email && password && !loading) {
+      setLoading(true);
+      
+      try {
+        const result = await signIn(email, password);
+        
+        if (result.error) {
+          toast({
+            title: "Sign-in Issue",
+            description: result.error.message || "Failed to sign in. Please check your credentials.",
+            variant: "destructive",
+            duration: 8000,
+          });
+        } else {
+          toast({
+            title: "Welcome back! 🎉",
+            description: "You have been signed in successfully.",
+          });
+          onClose();
+          
+          // Navigate to the selected role's dashboard
+          if (role === 'founder') {
+            window.location.href = '/founder/dashboard';
+          } else if (role === 'cofounder') {
+            window.location.href = '/cofounder/dashboard';
+          } else if (role === 'investor') {
+            window.location.href = '/investor/dashboard';
+          }
+        }
+      } catch (error) {
+        console.error('Unexpected sign-in error:', error);
+        toast({
+          title: "Error",
+          description: "An unexpected error occurred during sign-in.",
+          variant: "destructive",
+        });
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -197,7 +243,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             <div className="flex justify-center gap-4 flex-wrap">
               {/* Founder */}
               <div 
-                onClick={() => setSelectedRole('founder')}
+                onClick={() => handleRoleSelection('founder')}
                 className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
                   selectedRole === 'founder' 
                     ? 'border-blue-400 shadow-md bg-blue-50' 
@@ -212,7 +258,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           
               {/* Co-Founder */}
               <div 
-                onClick={() => setSelectedRole('cofounder')}
+                onClick={() => handleRoleSelection('cofounder')}
                 className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
                   selectedRole === 'cofounder' 
                     ? 'border-emerald-400 shadow-md bg-emerald-50' 
@@ -227,7 +273,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           
               {/* Investor */}
               <div 
-                onClick={() => setSelectedRole('investor')}
+                onClick={() => handleRoleSelection('investor')}
                 className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
                   selectedRole === 'investor' 
                     ? 'border-purple-400 shadow-md bg-purple-50' 
