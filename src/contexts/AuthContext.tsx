@@ -227,6 +227,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       // Get current path to avoid unnecessary redirects
       const currentPath = window.location.pathname;
+      console.log('handleUserRedirect called for path:', currentPath);
+      
+      // If user is already on a dashboard, don't redirect them away
+      if (currentPath.includes('/dashboard')) {
+        console.log('User already on dashboard, skipping redirect');
+        return;
+      }
       
       // Check if user has completed onboarding
       const { data: onboardingData } = await supabase
