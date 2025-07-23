@@ -177,30 +177,34 @@ export const CoFounderQuestionnaire: React.FC = () => {
           {/* Collaboration Style */}
           <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
             <CardHeader className="pb-6">
+              <CardTitle className="flex items-center gap-2 text-xl">
+                <HandHeart className="h-5 w-5 text-emerald-500" />
+                Collaboration Style
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-3">
-                <Label className="text-sm font-medium">How many hours per week can you realistically commit</Label>
+                <Label className="text-sm font-medium">How do you prefer to collaborate?</Label>
                 <RadioGroup 
                   value={answers.collaboration_style} 
                   onValueChange={(value) => handleInputChange('collaboration_style', value)}
                   className="grid grid-cols-1 md:grid-cols-2 gap-4"
                 >
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="<10 hrs" id="handson" />
-                    <Label htmlFor="handson" className="cursor-pointer flex-1">&lt;10 hrs</Label>
+                    <RadioGroupItem value="Hands-on and deeply involved" id="handson" />
+                    <Label htmlFor="handson" className="cursor-pointer flex-1">Hands-on and deeply involved</Label>
                   </div>
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="10–20 hrs" id="strategic" />
-                    <Label htmlFor="strategic" className="cursor-pointer flex-1">10–20 hrs</Label>
+                    <RadioGroupItem value="Strategic and high-level guidance" id="strategic" />
+                    <Label htmlFor="strategic" className="cursor-pointer flex-1">Strategic and high-level guidance</Label>
                   </div>
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="20–40 hrs" id="balanced" />
-                    <Label htmlFor="balanced" className="cursor-pointer flex-1">20–40 hrs</Label>
+                    <RadioGroupItem value="Balanced approach" id="balanced" />
+                    <Label htmlFor="balanced" className="cursor-pointer flex-1">Balanced approach</Label>
                   </div>
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="40+ hrs (Full-time)" id="flexible" />
-                    <Label htmlFor="flexible" className="cursor-pointer flex-1">40+ hrs (Full-time)</Label>
+                    <RadioGroupItem value="Flexible based on needs" id="flexible" />
+                    <Label htmlFor="flexible" className="cursor-pointer flex-1">Flexible based on needs</Label>
                   </div>
                 </RadioGroup>
               </div>
@@ -208,29 +212,28 @@ export const CoFounderQuestionnaire: React.FC = () => {
           </Card>
 
           {/* Domain Interest */}
-            <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
-              <CardHeader className="pb-6">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <Target className="h-5 w-5 text-emerald-500" />
-                  Domain Interest
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="domain" className="text-sm font-medium">
-                    What domains/industries are you most excited about?
-                  </Label>
-                  <Input
-                    id="domain"
-                    type="text"
-                    placeholder="e.g., FinTech, HealthTech, AI/ML, Sustainability, E-commerce..."
-                    value={answers.domain_interest}
-                    onChange={(e) => handleInputChange('domain_interest', e.target.value)}
-                    className="rounded-lg border-2 focus:border-emerald-500 transition-colors"
-                  />
-                </div>
-              </CardContent>
-            </Card>
+          <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
+            <CardHeader className="pb-6">
+              <CardTitle className="flex items-center gap-2 text-xl">
+                <Target className="h-5 w-5 text-emerald-500" />
+                Domain Interest
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="domain" className="text-sm font-medium">
+                  What domains/industries are you most excited about?
+                </Label>
+                <Textarea
+                  id="domain"
+                  placeholder="e.g., FinTech, HealthTech, AI/ML, Sustainability, E-commerce..."
+                  value={answers.domain_interest}
+                  onChange={(e) => handleInputChange('domain_interest', e.target.value)}
+                  className="min-h-[100px] rounded-lg border-2 focus:border-emerald-500 transition-colors resize-none"
+                />
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Commitment & Partnership */}
           <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
