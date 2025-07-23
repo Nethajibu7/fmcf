@@ -173,47 +173,38 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             />
           </div>
 
-                  {/* Divider */}
-  <div className="mb-6">
-  <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
-    Choose your role to get started
-  </label>
-
-  <div className="space-y-2">
-    {/* Founder */}
-    <div className="w-full p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex items-center space-x-3 cursor-pointer">
-      <div className="w-8 h-8 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center">
-        <UserRound className="w-4 h-4" />
-      </div>
-      <div className="text-left flex-1">
-        <p className="text-sm font-medium text-gray-800">Founder</p>
-        <p className="text-xs text-gray-500">Build and lead your venture</p>
-      </div>
-    </div>
-
-    {/* Co-Founder */}
-    <div className="w-full p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex items-center space-x-3 cursor-pointer">
-      <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center">
-        <UsersRound className="w-4 h-4" />
-      </div>
-      <div className="text-left flex-1">
-        <p className="text-sm font-medium text-gray-800">Co-Founder</p>
-        <p className="text-xs text-gray-500">Collaborate and co-create</p>
-      </div>
-    </div>
-
-    {/* Investor */}
-    <div className="w-full p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex items-center space-x-3 cursor-pointer">
-      <div className="w-8 h-8 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center">
-        <DollarSign className="w-4 h-4" />
-      </div>
-      <div className="text-left flex-1">
-        <p className="text-sm font-medium text-gray-800">Investor</p>
-        <p className="text-xs text-gray-500">Fund and support ventures</p>
-      </div>
-    </div>
-  </div>
-</div>
+      {/* Choose your role */}
+            <div className="mb-6">
+            <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
+              Choose your role to get started
+            </label>
+          
+            <div className="flex justify-center gap-4 flex-wrap">
+              {/* Founder */}
+              <div className="w-36 p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
+                  <UserRound className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
+              </div>
+          
+              {/* Co-Founder */}
+              <div className="w-36 p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+                <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
+                  <UsersRound className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
+              </div>
+          
+              {/* Investor */}
+              <div className="w-36 p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+                <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
+                  <DollarSign className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
+              </div>
+            </div>
+          </div>
 
           <Button
             type="submit"
