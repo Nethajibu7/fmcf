@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X,UserRound, UsersRound, DollarSign } from 'lucide-react';
 import {
   DialogContent,
   DialogHeader,
@@ -136,24 +136,6 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
         </div>
 
         {/* Divider */}
-        <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-600 mb-2 text-center">
-          Choose your role to get started
-        </label>
-        <div className="relative">
-          <select
-            className="block w-full p-3 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700 text-sm bg-white"
-          >
-            <option value="" disabled selected>Select your role</option>
-            <option value="founder">Founder</option>
-            <option value="cofounder">Co-Founder</option>
-            <option value="investor">Investor</option>
-          </select>
-        </div>
-      </div>
-
-
-        {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-200"></div>
@@ -190,6 +172,48 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               required
             />
           </div>
+
+                  {/* Divider */}
+  <div className="mb-6">
+  <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
+    Choose your role to get started
+  </label>
+
+  <div className="space-y-2">
+    {/* Founder */}
+    <div className="w-full p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex items-center space-x-3 cursor-pointer">
+      <div className="w-8 h-8 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center">
+        <UserRound className="w-4 h-4" />
+      </div>
+      <div className="text-left flex-1">
+        <p className="text-sm font-medium text-gray-800">Founder</p>
+        <p className="text-xs text-gray-500">Build and lead your venture</p>
+      </div>
+    </div>
+
+    {/* Co-Founder */}
+    <div className="w-full p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex items-center space-x-3 cursor-pointer">
+      <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center">
+        <UsersRound className="w-4 h-4" />
+      </div>
+      <div className="text-left flex-1">
+        <p className="text-sm font-medium text-gray-800">Co-Founder</p>
+        <p className="text-xs text-gray-500">Collaborate and co-create</p>
+      </div>
+    </div>
+
+    {/* Investor */}
+    <div className="w-full p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex items-center space-x-3 cursor-pointer">
+      <div className="w-8 h-8 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center">
+        <DollarSign className="w-4 h-4" />
+      </div>
+      <div className="text-left flex-1">
+        <p className="text-sm font-medium text-gray-800">Investor</p>
+        <p className="text-xs text-gray-500">Fund and support ventures</p>
+      </div>
+    </div>
+  </div>
+</div>
 
           <Button
             type="submit"
