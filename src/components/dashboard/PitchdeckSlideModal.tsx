@@ -377,54 +377,57 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
-       {/* Radio Button Selection */}
-          <div className="space-y-3 w-full>
-            <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
-              Equity range you're offering
-            </Label>
-            <RadioGroup 
-              value={formData.radioSelection} 
-              onValueChange={(value) => handleInputChange('radioSelection', value)}
-              className="flex flex-row flex-wrap gap-4"
-            >
-              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="growth" id="growth" />
-                <Label htmlFor="growth" className="cursor-pointer text-lg">10-20%</Label>
-              </div>
-              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="product" id="product" />
-                <Label htmlFor="product" className="cursor-pointer text-lg">20-40%</Label>
-              </div>
-              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="market" id="market" />
-                <Label htmlFor="market" className="cursor-pointer text-lg">40%+</Label>
-              </div>
-              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="funding" id="funding" />
-                <Label htmlFor="funding" className="cursor-pointer text-lg">Open to negotiation</Label>
-              </div>
-            </RadioGroup>
-          </div>
+   <div className="space-y-6 w-full">
+  {/* Equity Range RadioGroup */}
+  <div className="w-full">
+    <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
+      Equity range you're offering
+    </Label>
+    <RadioGroup 
+      value={formData.radioSelection} 
+      onValueChange={(value) => handleInputChange('radioSelection', value)}
+      className="flex flex-row flex-wrap gap-4 w-full"
+    >
+      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
+        <RadioGroupItem value="growth" id="growth" />
+        <Label htmlFor="growth" className="cursor-pointer text-lg">10-20%</Label>
+      </div>
+      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
+        <RadioGroupItem value="product" id="product" />
+        <Label htmlFor="product" className="cursor-pointer text-lg">20-40%</Label>
+      </div>
+      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
+        <RadioGroupItem value="market" id="market" />
+        <Label htmlFor="market" className="cursor-pointer text-lg">40%+</Label>
+      </div>
+      <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
+        <RadioGroupItem value="funding" id="funding" />
+        <Label htmlFor="funding" className="cursor-pointer text-lg">Open to negotiation</Label>
+      </div>
+    </RadioGroup>
+  </div>
 
-          {/* Caption */}
-          <div className="w-full">
-            <Textarea
-              placeholder="Give us your elevator pitch (2-3 sentences)"
-              value={formData.caption}
-              onChange={(e) => handleInputChange('caption', e.target.value)}
-              className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            />
-          </div>
+  {/* Caption */}
+  <div className="w-full">
+    <Textarea
+      placeholder="Give us your elevator pitch (2-3 sentences)"
+      value={formData.caption}
+      onChange={(e) => handleInputChange('caption', e.target.value)}
+      className="w-full min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+    />
+  </div>
 
-           {/* Additional User Input */}
-          <div className="w-full">
-             <Textarea
-               placeholder="Company values or deal-breakers"
-               value={formData.userInput}
-               onChange={(e) => handleInputChange('userInput', e.target.value)}
-               className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-             />
-           </div>
+  {/* Additional User Input */}
+  <div className="w-full">
+    <Textarea
+      placeholder="Company values or deal-breakers"
+      value={formData.userInput}
+      onChange={(e) => handleInputChange('userInput', e.target.value)}
+      className="w-full min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+    />
+  </div>
+</div>
+
 
            {/* Create Button */}
            <div className="flex justify-end pt-4">
