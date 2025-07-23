@@ -24,9 +24,20 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(null);
 
   const { signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
   const { toast } = useToast();
+  
+  const handleRoleNavigation = () => {
+    if (selectedRole === 'founder') {
+      window.location.href = '/founder/dashboard';
+    } else if (selectedRole === 'cofounder') {
+      window.location.href = '/cofounder/dashboard';
+    } else if (selectedRole === 'investor') {
+      window.location.href = '/investor/dashboard';
+    }
+  };
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,6 +71,9 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           description: "You have been signed in successfully.",
         });
         onClose();
+        if (selectedRole) {
+          handleRoleNavigation();
+        }
       }
     } catch (error) {
       console.error('Unexpected sign-in error:', error);
@@ -182,7 +196,14 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           
             <div className="flex justify-center gap-4 flex-wrap">
               {/* Founder */}
-              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+              <div 
+                onClick={() => setSelectedRole('founder')}
+                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                  selectedRole === 'founder' 
+                    ? 'border-blue-400 shadow-md bg-blue-50' 
+                    : 'border-gray-200 hover:border-blue-400 hover:shadow-md'
+                }`}
+              >
                 <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
                   <UserRound className="w-5 h-5" />
                 </div>
@@ -190,7 +211,14 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               </div>
           
               {/* Co-Founder */}
-              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+              <div 
+                onClick={() => setSelectedRole('cofounder')}
+                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                  selectedRole === 'cofounder' 
+                    ? 'border-emerald-400 shadow-md bg-emerald-50' 
+                    : 'border-gray-200 hover:border-emerald-400 hover:shadow-md'
+                }`}
+              >
                 <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
                   <UsersRound className="w-5 h-5" />
                 </div>
@@ -198,7 +226,14 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               </div>
           
               {/* Investor */}
-              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+              <div 
+                onClick={() => setSelectedRole('investor')}
+                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                  selectedRole === 'investor' 
+                    ? 'border-purple-400 shadow-md bg-purple-50' 
+                    : 'border-gray-200 hover:border-purple-400 hover:shadow-md'
+                }`}
+              >
                 <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
                   <DollarSign className="w-5 h-5" />
                 </div>
