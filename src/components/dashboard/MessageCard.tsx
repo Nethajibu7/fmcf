@@ -3,7 +3,9 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit, Trash, Flag, } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit, Trash, Flag, Save, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -66,6 +68,13 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [connections, setConnections] = useState<string[]>([]);
   const [showVentureModal, setShowVentureModal] = useState(false);
   const [showThreadedComments, setShowThreadedComments] = useState<{ [key: string]: boolean }>({});
+  
+  // Edit, Delete, Report states
+  const [editingConfession, setEditingConfession] = useState<string | null>(null);
+  const [editText, setEditText] = useState('');
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [reportingConfession, setReportingConfession] = useState<string | null>(null);
+  const [reportReason, setReportReason] = useState('');
 
   const sendHeartfeltNotification = async (
     recipientId: string, 
@@ -578,6 +587,176 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
     }
   };
 
+  // Edit, Delete, Report handlers
+  const handleEditConfession = (confessionId: string, currentMessage: string) => {
+    setEditingConfession(confessionId);
+    setEditText(currentMessage);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!user || !editingConfession || !editText.trim()) return;
+
+    try {
+      const { error } = await supabase
+        .from('venture_confessions')
+        .update({ 
+          message: editText.trim(),
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', editingConfession)
+        .eq('user_id', user.id);
+
+      if (error) {
+        console.error('Error updating confession:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to update message. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      // Update local state
+      setConfessions(prev => prev.map(confession => 
+        confession.id === editingConfession 
+          ? { ...confession, message: editText.trim() }
+          : confession
+      ));
+
+      setEditingConfession(null);
+      setEditText('');
+
+      toast({
+        title: 'Message updated! ✏️',
+        description: 'Your message has been successfully updated.',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingConfession(null);
+    setEditText('');
+  };
+
+  const handleDeleteConfession = async (confessionId: string) => {
+    if (!user) return;
+
+    try {
+      // First delete associated comments
+      await supabase
+        .from('confession_comments')
+        .delete()
+        .eq('confession_id', confessionId);
+
+      // Then delete associated likes
+      await supabase
+        .from('confession_likes')
+        .delete()
+        .eq('confession_id', confessionId);
+
+      // Finally delete the confession
+      const { error } = await supabase
+        .from('venture_confessions')
+        .delete()
+        .eq('id', confessionId)
+        .eq('user_id', user.id);
+
+      if (error) {
+        console.error('Error deleting confession:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to delete message. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      // Remove from local state
+      setConfessions(prev => prev.filter(confession => confession.id !== confessionId));
+      
+      // Clean up related state
+      setLikes(prev => {
+        const newLikes = { ...prev };
+        delete newLikes[confessionId];
+        return newLikes;
+      });
+      
+      setComments(prev => {
+        const newComments = { ...prev };
+        delete newComments[confessionId];
+        return newComments;
+      });
+
+      toast({
+        title: 'Message deleted! 🗑️',
+        description: 'Your message has been successfully removed.',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const handleReportConfession = (confessionId: string) => {
+    setReportingConfession(confessionId);
+    setShowReportModal(true);
+  };
+
+  const handleSubmitReport = async () => {
+    if (!user || !reportingConfession || !reportReason.trim()) return;
+
+    try {
+      // Create a notification for admin review (you might want to create a separate reports table)
+      const { error } = await supabase
+        .from('notifications')
+        .insert({
+          user_id: 'admin', // You'd need to have an admin user ID or create a reports table
+          type: 'report',
+          title: 'Content Report',
+          message: `User ${userNames[user.id] || user.email} reported a message: ${reportReason.trim()}`,
+          related_user_id: user.id,
+          confession_id: reportingConfession
+        });
+
+      if (error) {
+        console.error('Error submitting report:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to submit report. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      setShowReportModal(false);
+      setReportingConfession(null);
+      setReportReason('');
+
+      toast({
+        title: 'Report submitted! 🚩',
+        description: 'Thank you for helping keep our community safe. We\'ll review this content.',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
   useEffect(() => {
     fetchConnections();
     fetchConfessions();
@@ -659,16 +838,31 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-background border shadow-lg z-50">
-                    <DropdownMenuItem className="cursor-pointer hover:bg-muted">
-                      <Edit className="h-4 w-4 mr-2" />
-                      Edit
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer hover:bg-muted">
-                      <Trash className="h-4 w-4 mr-2" />
-                      Delete
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer hover:bg-muted">
-                      <Flag  className="h-4 w-4 mr-2" />
+                    {/* Show Edit and Delete only for own posts */}
+                    {confession.user_id === user?.id && (
+                      <>
+                        <DropdownMenuItem 
+                          className="cursor-pointer hover:bg-muted"
+                          onClick={() => handleEditConfession(confession.id, confession.message)}
+                        >
+                          <Edit className="h-4 w-4 mr-2" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          className="cursor-pointer hover:bg-muted text-red-600"
+                          onClick={() => handleDeleteConfession(confession.id)}
+                        >
+                          <Trash className="h-4 w-4 mr-2" />
+                          Delete
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                    {/* Always show Report button */}
+                    <DropdownMenuItem 
+                      className="cursor-pointer hover:bg-muted"
+                      onClick={() => handleReportConfession(confession.id)}
+                    >
+                      <Flag className="h-4 w-4 mr-2" />
                       Report
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -699,13 +893,43 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                     </span>
                   </div>
 
-                  <p className="text-gray-800 text-sm leading-relaxed mb-4 whitespace-pre-wrap">
-                    {expanded[confession.id]
-                      ? confession.message
-                      : confession.message.length > 300
-                      ? `${confession.message.slice(0, 300)}...`
-                      : confession.message}
-                  </p>
+                  {/* Message Content - Edit Mode or Display Mode */}
+                  {editingConfession === confession.id ? (
+                    <div className="mb-4 space-y-3">
+                      <Textarea
+                        value={editText}
+                        onChange={(e) => setEditText(e.target.value)}
+                        className="min-h-[100px] resize-none text-sm"
+                        placeholder="Edit your message..."
+                      />
+                      <div className="flex items-center space-x-2">
+                        <Button 
+                          size="sm" 
+                          onClick={handleSaveEdit}
+                          className="bg-green-600 hover:bg-green-700 text-white"
+                        >
+                          <Save className="h-4 w-4 mr-1" />
+                          Save
+                        </Button>
+                        <Button 
+                          size="sm" 
+                          variant="outline" 
+                          onClick={handleCancelEdit}
+                        >
+                          <X className="h-4 w-4 mr-1" />
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-gray-800 text-sm leading-relaxed mb-4 whitespace-pre-wrap">
+                      {expanded[confession.id]
+                        ? confession.message
+                        : confession.message.length > 300
+                        ? `${confession.message.slice(0, 300)}...`
+                        : confession.message}
+                    </p>
+                  )}
 
                   {confession.message.length > 300 && (
                     <div className="flex justify-center mb-4">
@@ -809,6 +1033,49 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
           });
         }}
       />
+
+      {/* Report Modal */}
+      <Dialog open={showReportModal} onOpenChange={setShowReportModal}>
+        <DialogContent className="bg-background border shadow-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center space-x-2">
+              <Flag className="h-5 w-5 text-red-500" />
+              <span>Report Content</span>
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <p className="text-sm text-muted-foreground">
+              Help us keep our community safe by reporting inappropriate content. Please describe the issue below:
+            </p>
+            <Textarea
+              value={reportReason}
+              onChange={(e) => setReportReason(e.target.value)}
+              placeholder="Please describe why you're reporting this content (e.g., offensive language, false information, spam, harassment)..."
+              className="min-h-[100px] resize-none"
+            />
+          </div>
+          <DialogFooter>
+            <Button 
+              variant="outline" 
+              onClick={() => {
+                setShowReportModal(false);
+                setReportingConfession(null);
+                setReportReason('');
+              }}
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleSubmitReport}
+              disabled={!reportReason.trim()}
+              className="bg-red-600 hover:bg-red-700 text-white"
+            >
+              <Flag className="h-4 w-4 mr-2" />
+              Submit Report
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
