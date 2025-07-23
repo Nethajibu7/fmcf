@@ -426,8 +426,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       className="w-full min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
     />
   </div>
-</div>
-
 
            {/* Create Button */}
            <div className="flex justify-end pt-4">
@@ -439,6 +437,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                {loading ? 'Creating...' : 'Create Slide'}
              </Button>
            </div>
+     </div>
          </div>
        </div>
       </DialogContent>
