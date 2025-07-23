@@ -7,40 +7,50 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { DollarSign, TrendingUp, Globe, Clock, Target, Users, Briefcase, Sparkles } from 'lucide-react';
+import { Sparkles, Globe } from 'lucide-react';
 
 interface InvestorAnswers {
-  preferred_sectors: string[];
-  funding_range: string;
-  engagement_level: string;
+  location: string;
+  investor_type: string;
+  cheque_size: string;
   investment_stage: string;
-  geographic_focus: string;
-  decision_timeline: string;
-  portfolio_size: string;
-  mentorship_involvement: string;
+  investment_thesis: string;
+  preferred_industries: string[];
+  founder_type: string;
+  deal_flow: string;
+  equity_stake: string;
+  support_type: string;
 }
 
-export const InvestorQuestionnaire: React.FC = () => {
+const investorTypeOptions = ['Angel', 'VC (Institutional)', 'Micro VC', 'Syndicate/Group', 'Family Office', 'Corporate Investor'];
+const chequeSizes = ['<$10K', '$10K–$50K', '$50K–$250K', '$250K–$1M', '$1M+'];
+const stages = ['Idea', 'MVP', 'Early Revenue', 'Scaling', 'Growth (Series A+)'];
+const founderTypes = ['Solo founder', 'Technical founder', 'Domain expert', 'Team already formed', 'Open to all'];
+const dealSources = ['Inbound', 'Referrals only', 'Platform sourced', 'Startup competitions'];
+const equityOptions = ['1–5%', '5–10%', '10–25%', 'Flexible'];
+const supportOptions = ['Capital only', 'Capital + Advisory', 'Hands-on mentoring', 'Network Access'];
+const industryOptions = ['FinTech', 'HealthTech', 'AI/ML', 'E-commerce', 'SaaS', 'Sustainability', 'EdTech', 'Gaming', 'Real Estate', 'Food & Beverage'];
+
+const InvestorQuestionnaire: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
-  
-  const state = location.state as { onboardingData?: any; selectedRole?: string } | null;
-  
+  const state = location.state as { onboardingData?: any } | null;
+
   const [answers, setAnswers] = useState<InvestorAnswers>({
-    preferred_sectors: [],
-    funding_range: '',
-    engagement_level: '',
+    location: '',
+    investor_type: '',
+    cheque_size: '',
     investment_stage: '',
-    geographic_focus: '',
-    decision_timeline: '',
-    portfolio_size: '',
-    mentorship_involvement: ''
+    investment_thesis: '',
+    preferred_industries: [],
+    founder_type: '',
+    deal_flow: '',
+    equity_stake: '',
+    support_type: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -49,32 +59,42 @@ export const InvestorQuestionnaire: React.FC = () => {
       navigate('/auth');
       return;
     }
-    
+
     if (!state?.onboardingData) {
       toast({
-        title: "Complete Onboarding First",
-        description: "Please complete the onboarding process first.",
-        variant: "destructive",
+        title: 'Complete Onboarding First',
+        description: 'Please complete the onboarding process first.',
+        variant: 'destructive',
       });
       navigate('/onboarding');
-      return;
     }
   }, [user, navigate, state, toast]);
 
   const handleInputChange = (field: keyof InvestorAnswers, value: string | string[]) => {
-    setAnswers(prev => ({
-      ...prev,
-      [field]: value
-    }));
+    setAnswers(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSectorToggle = (sector: string) => {
-    setAnswers(prev => ({
-      ...prev,
-      preferred_sectors: prev.preferred_sectors.includes(sector)
-        ? prev.preferred_sectors.filter(s => s !== sector)
-        : [...prev.preferred_sectors, sector]
-    }));
+  const handleMultiSelectToggle = (field: keyof InvestorAnswers, item: string) => {
+    const current = answers[field] as string[];
+    const updated = current.includes(item)
+      ? current.filter(i => i !== item)
+      : [...current, item];
+    setAnswers(prev => ({ ...prev, [field]: updated }));
+  };
+
+  const isFormValid = () => {
+    return (
+      answers.location &&
+      answers.investor_type &&
+      answers.cheque_size &&
+      answers.investment_stage &&
+      answers.investment_thesis &&
+      answers.preferred_industries.length &&
+      answers.founder_type &&
+      answers.deal_flow &&
+      answers.equity_stake &&
+      answers.support_type
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -84,353 +104,200 @@ export const InvestorQuestionnaire: React.FC = () => {
     setIsSubmitting(true);
     try {
       const onboardingData = state.onboardingData;
-
-      // Prepare investor data
-      const investorData = {
+      const investorProfile = {
         user_id: user.id,
+        ...answers,
         full_name: onboardingData.full_name,
         email: onboardingData.email,
-        phone_number: onboardingData.phone_number || '',
-        country_code: onboardingData.country_code || '+1',
-        company_name: '', // Can be added to questionnaire if needed
-        investment_range: answers.funding_range,
-        location_city: answers.geographic_focus,
-        tagline: `${answers.engagement_level} investor in ${answers.preferred_sectors.slice(0, 2).join(', ')}`,
-        bio: `Investing in ${answers.investment_stage} companies. ${answers.mentorship_involvement} approach to portfolio support.`,
-        sectors_of_interest: answers.preferred_sectors,
-        investment_stage_preference: [answers.investment_stage],
-        remote_preference: answers.geographic_focus,
-        updated_at: new Date().toISOString()
+        created_at: new Date().toISOString(),
       };
 
-      // Check if investor already exists
-      const { data: existingInvestor } = await supabase
-        .from('investors')
-        .select('id')
-        .eq('user_id', user.id)
-        .maybeSingle();
+      await supabase
+        .from('investor_questionnaire')
+        .upsert(investorProfile, { onConflict: 'user_id' });
 
-      if (existingInvestor) {
-        const { error } = await supabase
-          .from('investors')
-          .update(investorData)
-          .eq('user_id', user.id);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from('investors')
-          .insert(investorData);
-        if (error) throw error;
-      }
-
-      // Store investor profile questions
-      const { error: questionsError } = await supabase
-        .from('investor_profile_questions')
-        .upsert({
-          user_id: user.id,
-          ...answers
-        });
-
-      if (questionsError) throw questionsError;
-
-      // Update onboarding data with role
-      const { error: onboardingError } = await supabase
+      await supabase
         .from('onboarding_data')
-        .update({
-          role: 'investor',
-          updated_at: new Date().toISOString()
-        })
+        .update({ role: 'investor', updated_at: new Date().toISOString() })
         .eq('user_id', user.id);
 
-      if (onboardingError) throw onboardingError;
-
-      toast({
-        title: "✨ Profile Complete!",
-        description: "Welcome to your investor journey!",
-      });
-
+      toast({ title: '✨ Profile Complete!', description: 'Welcome to your investor journey!' });
       navigate('/investor/dashboard');
-
-    } catch (error: any) {
-      console.error('Error submitting questionnaire:', error);
+    } catch (err: any) {
       toast({
-        title: "Error",
-        description: error.message || "Failed to submit questionnaire. Please try again.",
-        variant: "destructive",
+        title: 'Error',
+        description: err.message || 'Something went wrong.',
+        variant: 'destructive',
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const isFormValid = () => {
-    return answers.preferred_sectors.length > 0 && 
-           answers.funding_range && 
-           answers.engagement_level && 
-           answers.investment_stage && 
-           answers.geographic_focus && 
-           answers.decision_timeline && 
-           answers.portfolio_size && 
-           answers.mentorship_involvement;
-  };
-
-  const sectorOptions = [
-    'FinTech',
-    'HealthTech',
-    'AI/ML',
-    'E-commerce',
-    'SaaS',
-    'Sustainability',
-    'EdTech',
-    'Gaming',
-    'Real Estate',
-    'Food & Beverage'
-  ];
-
-  if (!state?.onboardingData) {
-    return null;
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <div className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg">
-              <DollarSign className="h-6 w-6" />
-            </div>
-            <div className="text-left">
-              <h1 className="text-3xl font-bold text-foreground">Investor Questionnaire</h1>
-              <p className="text-muted-foreground">Tell us about your investment preferences and approach</p>
-            </div>
-          </div>
-        </div>
+    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto p-6 space-y-6">
+      {/* Location */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Location</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Input
+            placeholder="City & Timezone"
+            value={answers.location}
+            onChange={e => handleInputChange('location', e.target.value)}
+          />
+        </CardContent>
+      </Card>
 
-        <form onSubmit={handleSubmit} className="space-y-8">
-          {/* Investment Preferences */}
-          <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
-            <CardHeader className="pb-6">
-              <CardTitle className="flex items-center gap-2 text-xl">
-                <Target className="h-5 w-5 text-purple-500" />
-                Investment Preferences
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Preferred Sectors */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Which sectors interest you most? (Select 2-4)</Label>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                  {sectorOptions.map((sector) => (
-                    <div
-                      key={sector}
-                      onClick={() => handleSectorToggle(sector)}
-                      className={`p-3 rounded-lg border-2 cursor-pointer transition-all duration-200 hover:scale-105 ${
-                        answers.preferred_sectors.includes(sector)
-                          ? 'bg-purple-500 text-white border-purple-500 shadow-md'
-                          : 'bg-muted/30 hover:bg-muted/50 border-border'
-                      }`}
-                    >
-                      <span className="text-sm font-medium">{sector}</span>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Selected: {answers.preferred_sectors.length}/4
-                </p>
+      {/* Investor Type */}
+      <Card>
+        <CardHeader><CardTitle>Type of Investor</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.investor_type} onValueChange={val => handleInputChange('investor_type', val)}>
+            {investorTypeOptions.map(type => (
+              <div key={type} className="flex items-center space-x-2">
+                <RadioGroupItem value={type} id={type} />
+                <Label htmlFor={type}>{type}</Label>
               </div>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
 
-              {/* Funding Range */}
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">What's your typical investment range?</Label>
-                <Select value={answers.funding_range} onValueChange={(value) => handleInputChange('funding_range', value)}>
-                  <SelectTrigger className="h-12 rounded-lg border-2">
-                    <SelectValue placeholder="Select your investment range" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="$1K - $10K">$1K - $10K</SelectItem>
-                    <SelectItem value="$10K - $50K">$10K - $50K</SelectItem>
-                    <SelectItem value="$50K - $100K">$50K - $100K</SelectItem>
-                    <SelectItem value="$100K - $500K">$100K - $500K</SelectItem>
-                    <SelectItem value="$500K - $1M">$500K - $1M</SelectItem>
-                    <SelectItem value="$1M+">$1M+</SelectItem>
-                  </SelectContent>
-                </Select>
+      {/* Cheque Size */}
+      <Card>
+        <CardHeader><CardTitle>Typical Cheque Size</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.cheque_size} onValueChange={val => handleInputChange('cheque_size', val)}>
+            {chequeSizes.map(size => (
+              <div key={size} className="flex items-center space-x-2">
+                <RadioGroupItem value={size} id={size} />
+                <Label htmlFor={size}>{size}</Label>
               </div>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
 
-              {/* Investment Stage */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Which investment stage do you prefer?</Label>
-                <RadioGroup 
-                  value={answers.investment_stage} 
-                  onValueChange={(value) => handleInputChange('investment_stage', value)}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-4"
-                >
-                  <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Pre-seed / Idea stage" id="preseed" />
-                    <Label htmlFor="preseed" className="cursor-pointer flex-1">Pre-seed / Idea stage</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Seed stage" id="seed" />
-                    <Label htmlFor="seed" className="cursor-pointer flex-1">Seed stage</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Series A/B" id="series" />
-                    <Label htmlFor="series" className="cursor-pointer flex-1">Series A/B</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Any stage" id="anystage" />
-                    <Label htmlFor="anystage" className="cursor-pointer flex-1">Any stage</Label>
-                  </div>
-                </RadioGroup>
+      {/* Stage of Investment */}
+      <Card>
+        <CardHeader><CardTitle>Stage of Investment</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.investment_stage} onValueChange={val => handleInputChange('investment_stage', val)}>
+            {stages.map(stage => (
+              <div key={stage} className="flex items-center space-x-2">
+                <RadioGroupItem value={stage} id={stage} />
+                <Label htmlFor={stage}>{stage}</Label>
               </div>
-            </CardContent>
-          </Card>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
 
-          {/* Engagement & Geography */}
-          <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
-            <CardHeader className="pb-6">
-              <CardTitle className="flex items-center gap-2 text-xl">
-                <TrendingUp className="h-5 w-5 text-purple-500" />
-                Engagement & Geography
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Engagement Level */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">How engaged do you like to be with your investments?</Label>
-                <RadioGroup 
-                  value={answers.engagement_level} 
-                  onValueChange={(value) => handleInputChange('engagement_level', value)}
-                  className="flex flex-col space-y-2"
-                >
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Hands-on advisor" id="handson" />
-                    <Label htmlFor="handson" className="cursor-pointer">Hands-on advisor</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Strategic guidance" id="strategic" />
-                    <Label htmlFor="strategic" className="cursor-pointer">Strategic guidance</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Passive investor" id="passive" />
-                    <Label htmlFor="passive" className="cursor-pointer">Passive investor</Label>
-                  </div>
-                </RadioGroup>
-              </div>
+      {/* Investment Thesis */}
+      <Card>
+        <CardHeader><CardTitle>Investment Thesis</CardTitle></CardHeader>
+        <CardContent>
+          <Textarea
+            placeholder="Briefly describe your investment thesis"
+            value={answers.investment_thesis}
+            onChange={e => handleInputChange('investment_thesis', e.target.value)}
+          />
+        </CardContent>
+      </Card>
 
-              {/* Geographic Focus */}
-              <div className="space-y-2">
-                <Label htmlFor="geography" className="text-sm font-medium flex items-center gap-1">
-                  <Globe className="h-4 w-4" />
-                  What's your geographic investment focus?
-                </Label>
-                <Input
-                  id="geography"
-                  placeholder="e.g., Global, North America, Europe, Asia-Pacific"
-                  value={answers.geographic_focus}
-                  onChange={(e) => handleInputChange('geographic_focus', e.target.value)}
-                  className="h-12 rounded-lg border-2 focus:border-purple-500 transition-colors"
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Investment Process */}
-          <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm">
-            <CardHeader className="pb-6">
-              <CardTitle className="flex items-center gap-2 text-xl">
-                <Clock className="h-5 w-5 text-purple-500" />
-                Investment Process
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Decision Timeline */}
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">What's your typical decision timeline?</Label>
-                <Select value={answers.decision_timeline} onValueChange={(value) => handleInputChange('decision_timeline', value)}>
-                  <SelectTrigger className="h-12 rounded-lg border-2">
-                    <SelectValue placeholder="Select your decision timeline" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1-2 weeks">1-2 weeks</SelectItem>
-                    <SelectItem value="1 month">1 month</SelectItem>
-                    <SelectItem value="2-3 months">2-3 months</SelectItem>
-                    <SelectItem value="3+ months">3+ months</SelectItem>
-                    <SelectItem value="Depends on opportunity">Depends on opportunity</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Portfolio Size */}
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">How many companies do you typically invest in per year?</Label>
-                <Select value={answers.portfolio_size} onValueChange={(value) => handleInputChange('portfolio_size', value)}>
-                  <SelectTrigger className="h-12 rounded-lg border-2">
-                    <SelectValue placeholder="Select your portfolio approach" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1-2 companies">1-2 companies</SelectItem>
-                    <SelectItem value="3-5 companies">3-5 companies</SelectItem>
-                    <SelectItem value="6-10 companies">6-10 companies</SelectItem>
-                    <SelectItem value="10+ companies">10+ companies</SelectItem>
-                    <SelectItem value="Opportunistic">Opportunistic</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Mentorship Involvement */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">How do you prefer to support your portfolio companies?</Label>
-                <RadioGroup 
-                  value={answers.mentorship_involvement} 
-                  onValueChange={(value) => handleInputChange('mentorship_involvement', value)}
-                  className="flex flex-col space-y-2"
-                >
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Regular mentoring sessions" id="regular" />
-                    <Label htmlFor="regular" className="cursor-pointer">Regular mentoring sessions</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="As-needed consultation" id="asneeded" />
-                    <Label htmlFor="asneeded" className="cursor-pointer">As-needed consultation</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Network introductions" id="network" />
-                    <Label htmlFor="network" className="cursor-pointer">Network introductions</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Financial support only" id="financial" />
-                    <Label htmlFor="financial" className="cursor-pointer">Financial support only</Label>
-                  </div>
-                </RadioGroup>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Submit Button */}
-          <div className="flex justify-center pt-6">
-            <Button
-              type="submit"
-              disabled={!isFormValid() || isSubmitting}
-              className="h-14 px-8 text-lg font-semibold bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 shadow-lg rounded-xl transition-all duration-200 hover:scale-105 disabled:hover:scale-100"
+      {/* Preferred Industries */}
+      <Card>
+        <CardHeader><CardTitle>Preferred Industries</CardTitle></CardHeader>
+        <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-2">
+          {industryOptions.map(ind => (
+            <div
+              key={ind}
+              onClick={() => handleMultiSelectToggle('preferred_industries', ind)}
+              className={`cursor-pointer p-2 rounded border text-sm text-center ${
+                answers.preferred_industries.includes(ind)
+                  ? 'bg-purple-600 text-white'
+                  : 'bg-muted/30'
+              }`}
             >
-              {isSubmitting ? (
-                <>
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-2" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-5 w-5 mr-2" />
-                  ✨ Continue to Dashboard
-                </>
-              )}
-            </Button>
-          </div>
-        </form>
+              {ind}
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* Preferred Founder Types */}
+      <Card>
+        <CardHeader><CardTitle>Preferred Founder Type</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.founder_type} onValueChange={val => handleInputChange('founder_type', val)}>
+            {founderTypes.map(type => (
+              <div key={type} className="flex items-center space-x-2">
+                <RadioGroupItem value={type} id={type} />
+                <Label htmlFor={type}>{type}</Label>
+              </div>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
+
+      {/* Deal Flow Source Preferences */}
+      <Card>
+        <CardHeader><CardTitle>Deal Flow Source Preference</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.deal_flow} onValueChange={val => handleInputChange('deal_flow', val)}>
+            {dealSources.map(source => (
+              <div key={source} className="flex items-center space-x-2">
+                <RadioGroupItem value={source} id={source} />
+                <Label htmlFor={source}>{source}</Label>
+              </div>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
+
+      {/* Equity Stake Preference */}
+      <Card>
+        <CardHeader><CardTitle>Equity Stake Preference</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.equity_stake} onValueChange={val => handleInputChange('equity_stake', val)}>
+            {equityOptions.map(eq => (
+              <div key={eq} className="flex items-center space-x-2">
+                <RadioGroupItem value={eq} id={eq} />
+                <Label htmlFor={eq}>{eq}</Label>
+              </div>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
+
+      {/* Support Type */}
+      <Card>
+        <CardHeader><CardTitle>Support Provided</CardTitle></CardHeader>
+        <CardContent className="space-y-2">
+          <RadioGroup value={answers.support_type} onValueChange={val => handleInputChange('support_type', val)}>
+            {supportOptions.map(sup => (
+              <div key={sup} className="flex items-center space-x-2">
+                <RadioGroupItem value={sup} id={sup} />
+                <Label htmlFor={sup}>{sup}</Label>
+              </div>
+            ))}
+          </RadioGroup>
+        </CardContent>
+      </Card>
+
+      {/* Submit */}
+      <div className="text-center pt-4">
+        <Button
+          type="submit"
+          disabled={!isFormValid() || isSubmitting}
+          className="px-6 py-3 bg-gradient-to-r from-purple-500 to-purple-700 rounded-lg text-white text-lg hover:scale-105 transition"
+        >
+          {isSubmitting ? 'Submitting...' : <><Sparkles className="w-5 h-5 mr-2" /> Submit & Continue</>}
+        </Button>
       </div>
-    </div>
+    </form>
   );
 };
 
