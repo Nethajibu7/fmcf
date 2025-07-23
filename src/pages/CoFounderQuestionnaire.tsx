@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -22,6 +23,8 @@ import {
 } from "lucide-react";
 
 export default function CoFounderQuestionnaire() {
+  const navigate = useNavigate();
+
   const [answers, setAnswers] = useState({
     location: "",
     hours: "",
@@ -37,8 +40,15 @@ export default function CoFounderQuestionnaire() {
   };
 
   const handleSubmit = () => {
-    console.log("Submitted answers:", answers);
-    // You can replace this with saving to Supabase or navigating to the next page
+    const allFilled = Object.values(answers).every((val) => val.trim() !== "");
+    if (!allFilled) {
+      alert("Please fill all the fields before continuing.");
+      return;
+    }
+
+    console.log("Submitted:", answers);
+    // Save to DB or handle data here if needed
+    navigate("/cofounder/dashboard");
   };
 
   return (
@@ -211,10 +221,10 @@ export default function CoFounderQuestionnaire() {
       </Card>
 
       {/* Submit Button */}
-      <div className="flex justify-end pt-6">
+      <div className="flex justify-center pt-6">
         <button
           onClick={handleSubmit}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-6 rounded-lg transition-colors duration-200"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-8 rounded-lg shadow-md transition-all duration-200"
         >
           ✨ Submit
         </button>
