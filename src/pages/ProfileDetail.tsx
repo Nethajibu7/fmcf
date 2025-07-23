@@ -417,10 +417,8 @@ export default function ProfileDetail() {
           recipientName={profile.full_name || 'Unknown User'}
           recipientAvatar={profile.avatar_url}
           isOpen={isChatOpen}
-          isMinimized={false}
           onClose={() => setIsChatOpen(false)}
           onMinimize={() => setIsChatOpen(false)}
-          onMaximize={() => setIsChatOpen(true)}
         />
       )}
     </>

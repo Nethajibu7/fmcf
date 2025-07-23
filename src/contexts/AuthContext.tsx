@@ -225,17 +225,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const handleUserRedirect = async (user: any) => {
     try {
-      // Get current path to avoid unnecessary redirects
-      const currentPath = window.location.pathname;
-      console.log('handleUserRedirect called for path:', currentPath);
-      
-      // If user is already on any dashboard, don't redirect them away
-      const dashboardPaths = ['/founder/dashboard', '/cofounder/dashboard', '/investor/dashboard'];
-      if (dashboardPaths.some(path => currentPath.includes(path))) {
-        console.log('User already on dashboard, skipping redirect');
-        return;
-      }
-      
       // Check if user has completed onboarding
       const { data: onboardingData } = await supabase
         .from('onboarding_data')
@@ -244,19 +233,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .maybeSingle();
 
       if (!onboardingData) {
-        // First-time user - redirect to onboarding only if not already there
-        if (currentPath !== '/onboarding') {
-          navigate('/onboarding');
-        }
+        // First-time user - redirect to onboarding
+        navigate('/onboarding');
         return;
       }
 
       // Check if user has selected a role
       if (!onboardingData.role) {
-        // User completed onboarding but no role - redirect to role selection only if not already there
-        if (currentPath !== '/role-selection') {
-          navigate('/role-selection');
-        }
+        // User completed onboarding but no role - redirect to role selection
+        navigate('/role-selection');
         return;
       }
 
@@ -269,35 +254,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .maybeSingle();
 
       if (!questionnaireData) {
-        // User has role but no questionnaire - redirect to questionnaire only if not already there
-        if (onboardingData.role === 'founder' && currentPath !== '/questionnaire') {
+        // User has role but no questionnaire - redirect to questionnaire
+        if (onboardingData.role === 'founder') {
           navigate('/questionnaire');
-        } else if (onboardingData.role === 'cofounder' && currentPath !== '/cofounder-questionnaire') {
+        } else if (onboardingData.role === 'cofounder') {
           navigate('/cofounder-questionnaire');
-        } else if (onboardingData.role === 'investor' && currentPath !== '/investor-questionnaire') {
+        } else if (onboardingData.role === 'investor') {
           navigate('/investor-questionnaire');
         }
         return;
       }
 
-      // User has completed everything - redirect to appropriate dashboard only if needed
-      const expectedDashboard = onboardingData.role === 'founder' ? '/founder/dashboard' :
-                               onboardingData.role === 'cofounder' ? '/cofounder/dashboard' :
-                               onboardingData.role === 'investor' ? '/investor/dashboard' : '/dashboard';
-      
-      // Only redirect if user is on onboarding flow pages, not if they're already on their dashboard
-      const onboardingFlowPages = ['/onboarding', '/role-selection', '/questionnaire', '/cofounder-questionnaire', '/investor-questionnaire'];
-      
-      if (onboardingFlowPages.includes(currentPath)) {
-        navigate(expectedDashboard);
+      // User has completed everything - redirect to appropriate dashboard
+      if (onboardingData.role === 'founder') {
+        navigate('/founder/dashboard');
+      } else if (onboardingData.role === 'cofounder') {
+        navigate('/cofounder/dashboard');
+      } else if (onboardingData.role === 'investor') {
+        navigate('/investor/dashboard');
+      } else {
+        // Fallback to general dashboard
+        navigate('/dashboard');
       }
     } catch (error) {
       console.error('Error checking user completion status:', error);
-      // Only redirect to onboarding on error if not already in a valid location
-      const currentPath = window.location.pathname;
-      if (!currentPath.includes('/dashboard') && currentPath !== '/onboarding') {
-        navigate('/onboarding');
-      }
+      // Fallback to onboarding on error
+      navigate('/onboarding');
     }
   };
 

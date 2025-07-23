@@ -311,16 +311,6 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
     );
   };
 
-  const handleMaximizeChat = (userId: string) => {
-    setActiveChats(prev => 
-      prev.map(chat => 
-        chat.userId === userId 
-          ? { ...chat, isMinimized: false }
-          : chat
-      )
-    );
-  };
-
   const displayName = userName || fullName || 'Hey there!';
 
   return (
@@ -403,10 +393,8 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
             recipientName={chat.userName}
             recipientAvatar={chat.userAvatar}
             isOpen={!chat.isMinimized}
-            isMinimized={chat.isMinimized}
             onClose={() => handleCloseChat(chat.userId)}
             onMinimize={() => handleMinimizeChat(chat.userId)}
-            onMaximize={() => handleMaximizeChat(chat.userId)}
           />
         </div>
       ))}

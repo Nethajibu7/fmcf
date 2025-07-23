@@ -160,7 +160,7 @@ export const CommentsList: React.FC<CommentsListProps> = ({
 
   return (
     <div className="space-y-3">
-      {topLevelComments.reverse().map((comment) => (
+      {topLevelComments.map((comment) => (
         <div key={comment.id} className="space-y-3">
           {renderComment(comment)}
           

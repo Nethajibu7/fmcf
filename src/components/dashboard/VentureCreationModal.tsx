@@ -25,7 +25,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 interface VentureCreationModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onVentureCreated?: (ventureData?: any) => void;
+  onVentureCreated?: () => void;
 }
 
 interface VentureFormData {
@@ -125,7 +125,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
     setLoading(true);
 
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from('ventures')
         .insert({
           user_id: user.id,
@@ -140,9 +140,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
           revenue_model: formData.revenue_model || null,
           competitive_advantage: formData.competitive_advantage || null,
           growth_strategy: formData.growth_strategy || null,
-        })
-        .select()
-        .single();
+        });
 
       if (error) {
         console.error('Error creating venture:', error);
@@ -176,7 +174,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
       });
 
       onOpenChange(false);
-      onVentureCreated?.(data);
+      onVentureCreated?.();
 
     } catch (error) {
       console.error('Error:', error);

@@ -27,28 +27,6 @@ const VentureDetail: React.FC = () => {
   const { user } = useAuth();
   const [venture, setVenture] = useState<PitchdeckSlide | null>(null);
   const [loading, setLoading] = useState(true);
-  const [ventureData, setVentureData] = useState<any>(null);
-  
-  // Listen for new venture data from local storage
-  useEffect(() => {
-    const newVentureData = localStorage.getItem('newVentureData');
-    if (newVentureData) {
-      const parsedData = JSON.parse(newVentureData);
-      setVentureData({
-        venture_name: parsedData.venture_name,
-        category: parsedData.industry || 'Technology',
-        description: parsedData.target_market || 'Smart Roots. Stronger Harvests.',
-        logo_url: parsedData.logo_url,
-        fundraising_text: 'Raising $5M\nSeries A to\nscale ops and\nenhance AI\ncapabilities.',
-        amount_raised: '$2.1M',
-        problem: 'Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.',
-        solution: parsedData.competitive_advantage || 'Our platform offers AI-powered solutions to optimize business operations.'
-      });
-      localStorage.removeItem('newVentureData'); // Clean up
-      setLoading(false);
-      return;
-    }
-  }, []);
 
   useEffect(() => {
     const fetchVenture = async () => {
@@ -114,7 +92,7 @@ const VentureDetail: React.FC = () => {
     );
   }
 
-  if (!venture && !ventureData) {
+  if (!venture) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -129,11 +107,11 @@ const VentureDetail: React.FC = () => {
   }
 
   // Transform venture data for the interactive card
-  const finalVentureData = ventureData || {
-    venture_name: venture?.venture_name || '',
-    category: venture?.category || '',
-    description: venture?.description || 'Smart Roots. Stronger Harvests.',
-    logo_url: venture?.logo_url,
+  const ventureData = {
+    venture_name: venture.venture_name,
+    category: venture.category,
+    description: venture.description || 'Smart Roots. Stronger Harvests.',
+    logo_url: venture.logo_url,
     fundraising_text: 'Raising $5M\nSeries A to\nscale ops and\nenhance AI\ncapabilities.',
     amount_raised: '$2.1M',
     problem: 'Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.',
@@ -152,7 +130,7 @@ const VentureDetail: React.FC = () => {
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
         <InteractiveVentureCard 
-          venture={finalVentureData} 
+          venture={ventureData} 
           onSave={handleSaveVenture}
         />
       </div>
