@@ -416,27 +416,28 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             />
           </div>
 
-          {/* Additional User Input */}
-          <div>
-            <Textarea
-              placeholder="Company values or deal-breakers"
-              value={formData.userInput}
-              onChange={(e) => handleInputChange('userInput', e.target.value)}
-              className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            />
-          </div>
+           {/* Additional User Input */}
+           <div>
+             <Textarea
+               placeholder="Company values or deal-breakers"
+               value={formData.userInput}
+               onChange={(e) => handleInputChange('userInput', e.target.value)}
+               className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+             />
+           </div>
 
-          {/* Create Button */}
-          <div className="flex justify-end pt-4">
-            <Button
-              onClick={handleCreateSlide}
-              disabled={loading || !formData.logo}
-              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? 'Creating...' : 'Create Slide'}
-            </Button>
-          </div>
-        </div>
+           {/* Create Button */}
+           <div className="flex justify-end pt-4">
+             <Button
+               onClick={handleCreateSlide}
+               disabled={loading || !formData.logo}
+               className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+             >
+               {loading ? 'Creating...' : 'Create Slide'}
+             </Button>
+           </div>
+         </div>
+       </div>
       </DialogContent>
     </Dialog>
   );
