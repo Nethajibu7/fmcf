@@ -426,21 +426,21 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <RadioGroup 
               value={formData.radioSelection} 
               onValueChange={(value) => handleInputChange('radioSelection', value)}
-              className="flex flex-col space-y-2"
+              className="flex flex-row flex-wrap gap-4"
             >
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
                 <RadioGroupItem value="growth" id="growth" />
                 <Label htmlFor="growth" className="cursor-pointer text-lg">10-20%</Label>
               </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
                 <RadioGroupItem value="product" id="product" />
                 <Label htmlFor="product" className="cursor-pointer text-lg">20-40%</Label>
               </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
                 <RadioGroupItem value="market" id="market" />
                 <Label htmlFor="market" className="cursor-pointer text-lg">40%+</Label>
               </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+              <div className="flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-50 transition-colors">
                 <RadioGroupItem value="funding" id="funding" />
                 <Label htmlFor="funding" className="cursor-pointer text-lg">Open to negotiation</Label>
               </div>
