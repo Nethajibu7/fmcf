@@ -26,46 +26,18 @@ const Onboarding: React.FC = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  // Check if user has already completed onboarding
+  // Pre-fill form with user data
   useEffect(() => {
-    const checkOnboardingCompletion = async () => {
-      if (!user) return;
+    if (!user) return;
 
-      try {
-        const { data: onboardingData, error } = await supabase
-          .from('onboarding_data')
-          .select('*')
-          .eq('user_id', user.id)
-          .single();
-
-        if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
-          console.error('Error checking onboarding completion:', error);
-          setCheckingCompletion(false);
-          return;
-        }
-
-        if (onboardingData) {
-          // User has already completed onboarding, redirect to dashboard
-          navigate('/dashboard');
-          return;
-        }
-
-        // User hasn't completed onboarding, pre-fill form with user data
-        setFormData({
-          fullName: user.user_metadata?.full_name || user.user_metadata?.name || '',
-          email: user.email || '',
-          phoneNumber: '',
-          countryCode: '+1'
-        });
-      } catch (error) {
-        console.error('Error checking onboarding completion:', error);
-      } finally {
-        setCheckingCompletion(false);
-      }
-    };
-
-    checkOnboardingCompletion();
-  }, [user, navigate]);
+    setFormData({
+      fullName: user.user_metadata?.full_name || user.user_metadata?.name || '',
+      email: user.email || '',
+      phoneNumber: '',
+      countryCode: '+1'
+    });
+    setCheckingCompletion(false);
+  }, [user]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

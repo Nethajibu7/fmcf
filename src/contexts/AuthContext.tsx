@@ -31,11 +31,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
+      async (event, session) => {
         console.log('Auth state changed:', event, session?.user?.email);
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
+
+        // Handle user redirect after successful authentication
+        if (event === 'SIGNED_IN' && session?.user) {
+          setTimeout(async () => {
+            await handleUserRedirect(session.user);
+          }, 0);
+        }
       }
     );
 
@@ -204,6 +211,66 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSession(null);
       setUser(null);
       return { error: null };
+    }
+  };
+
+  const handleUserRedirect = async (user: any) => {
+    try {
+      // Check if user has completed onboarding
+      const { data: onboardingData } = await supabase
+        .from('onboarding_data')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (!onboardingData) {
+        // First-time user - redirect to onboarding
+        window.location.href = '/onboarding';
+        return;
+      }
+
+      // Check if user has selected a role
+      if (!onboardingData.role) {
+        // User completed onboarding but no role - redirect to role selection
+        window.location.href = '/role-selection';
+        return;
+      }
+
+      // Check if user has completed questionnaire based on their role
+      const { data: questionnaireData } = await supabase
+        .from('questionnaire_responses')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('questionnaire_type', 'onboarding')
+        .maybeSingle();
+
+      if (!questionnaireData) {
+        // User has role but no questionnaire - redirect to questionnaire
+        if (onboardingData.role === 'founder') {
+          window.location.href = '/questionnaire';
+        } else if (onboardingData.role === 'cofounder') {
+          window.location.href = '/cofounder-questionnaire';
+        } else if (onboardingData.role === 'investor') {
+          window.location.href = '/investor-questionnaire';
+        }
+        return;
+      }
+
+      // User has completed everything - redirect to appropriate dashboard
+      if (onboardingData.role === 'founder') {
+        window.location.href = '/founder/dashboard';
+      } else if (onboardingData.role === 'cofounder') {
+        window.location.href = '/cofounder/dashboard';
+      } else if (onboardingData.role === 'investor') {
+        window.location.href = '/investor/dashboard';
+      } else {
+        // Fallback to general dashboard
+        window.location.href = '/dashboard';
+      }
+    } catch (error) {
+      console.error('Error checking user completion status:', error);
+      // Fallback to onboarding on error
+      window.location.href = '/onboarding';
     }
   };
 
