@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit, MousePointer } from 'lucide-react';
+import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit, Trash, Flag, } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -664,8 +664,12 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       Edit
                     </DropdownMenuItem>
                     <DropdownMenuItem className="cursor-pointer hover:bg-muted">
-                      <MousePointer className="h-4 w-4 mr-2" />
-                      Select
+                      <Trash className="h-4 w-4 mr-2" />
+                      Delete
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-muted">
+                      <Flag  className="h-4 w-4 mr-2" />
+                      Report
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
