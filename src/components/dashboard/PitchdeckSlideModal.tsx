@@ -377,6 +377,26 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
+          {/* Caption */}
+          <div>
+            <Textarea
+              placeholder="Give us your elevator pitch (2-3 sentences)"
+              value={formData.caption}
+              onChange={(e) => handleInputChange('caption', e.target.value)}
+              className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+          </div>
+
+          {/* Additional User Input */}
+          <div>
+            <Textarea
+              placeholder="Company values or deal-breakers"
+              value={formData.userInput}
+              onChange={(e) => handleInputChange('userInput', e.target.value)}
+              className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+          </div>
+
           {/* Radio Button Selection */}
           <div className="space-y-3">
             <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
@@ -406,25 +426,6 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             </RadioGroup>
           </div>
 
-          {/* Caption */}
-          <div>
-            <Textarea
-              placeholder="Give us your elevator pitch (2-3 sentences)"
-              value={formData.caption}
-              onChange={(e) => handleInputChange('caption', e.target.value)}
-              className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            />
-          </div>
-
-          {/* Additional User Input */}
-          <div>
-            <Textarea
-              placeholder="Company values or deal-breakers"
-              value={formData.userInput}
-              onChange={(e) => handleInputChange('userInput', e.target.value)}
-              className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            />
-          </div>
 
           {/* Create Button */}
           <div className="flex justify-end pt-4">
