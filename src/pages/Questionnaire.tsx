@@ -124,8 +124,8 @@ export const Questionnaire: React.FC = () => {
       // Prepare founder data
       const founderData = {
         user_id: user.id,
-        full_name: onboardingData.full_name,
-        email: onboardingData.email,
+        full_name: onboardingData.full_name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Unknown',
+        email: onboardingData.email || user.email,
         phone_number: onboardingData.phone_number || '',
         country_code: onboardingData.country_code || '+1',
         company_name: '', // Will be filled later
