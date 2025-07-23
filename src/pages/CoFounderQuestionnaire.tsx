@@ -188,7 +188,7 @@ export const CoFounderQuestionnaire: React.FC = () => {
                 >
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
                     <RadioGroupItem value="<10 hrs" id="handson" />
-                    <Label htmlFor="handson" className="cursor-pointer flex-1"><10 hrs</Label>
+                    <Label htmlFor="handson" className="cursor-pointer flex-1">&lt;10 hrs</Label>
                   </div>
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
                     <RadioGroupItem value="10–20 hrs" id="strategic" />
@@ -199,7 +199,7 @@ export const CoFounderQuestionnaire: React.FC = () => {
                     <Label htmlFor="balanced" className="cursor-pointer flex-1">20–40 hrs</Label>
                   </div>
                   <div className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-muted/50 transition-colors">
-                    <RadioGroupItem value="Flexible based on needs" id="flexible" />
+                    <RadioGroupItem value="40+ hrs (Full-time)" id="flexible" />
                     <Label htmlFor="flexible" className="cursor-pointer flex-1">40+ hrs (Full-time)</Label>
                   </div>
                 </RadioGroup>
