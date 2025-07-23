@@ -346,7 +346,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-1">
               <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Category" />
+                  <SelectValue placeholder="Select Industry/Domain" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="fintech">FinTech</SelectItem>
@@ -364,7 +364,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-1">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Stage" />
+                  <SelectValue placeholder="Select Funding Status" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="ideation">Ideation</SelectItem>
@@ -377,21 +377,39 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
-            {/* Ask Amount */}
-            <div className="md:col-span-1">
-              <Input
-                placeholder="Type Ask Here"
-                value={formData.ask}
-                onChange={(e) => handleInputChange('ask', e.target.value)}
-                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-            </div>
+          {/* Radio Button Selection */}
+          <div className="space-y-3">
+            <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
+              Equity range you're offering
+            </Label>
+            <RadioGroup 
+              value={formData.radioSelection} 
+              onValueChange={(value) => handleInputChange('radioSelection', value)}
+              className="flex flex-col space-y-2"
+            >
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="growth" id="growth" />
+                <Label htmlFor="growth" className="cursor-pointer text-lg">10-20%</Label>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="product" id="product" />
+                <Label htmlFor="product" className="cursor-pointer text-lg">20-40%</Label>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="market" id="market" />
+                <Label htmlFor="market" className="cursor-pointer text-lg">40%+</Label>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="funding" id="funding" />
+                <Label htmlFor="funding" className="cursor-pointer text-lg">Open to negotiation</Label>
+              </div>
+            </RadioGroup>
           </div>
 
           {/* Caption */}
           <div>
             <Textarea
-              placeholder="Caption"
+              placeholder="Give us your elevator pitch (2-3 sentences)"
               value={formData.caption}
               onChange={(e) => handleInputChange('caption', e.target.value)}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
@@ -401,38 +419,11 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           {/* Additional User Input */}
           <div>
             <Textarea
-              placeholder="Additional details or description..."
+              placeholder="Company values or deal-breakers"
               value={formData.userInput}
               onChange={(e) => handleInputChange('userInput', e.target.value)}
               className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
-          </div>
-
-          {/* Radio Button Selection */}
-          <div className="space-y-3">
-            <Label className="text-lg font-medium text-gray-700">Select Priority Focus:</Label>
-            <RadioGroup 
-              value={formData.radioSelection} 
-              onValueChange={(value) => handleInputChange('radioSelection', value)}
-              className="flex flex-col space-y-2"
-            >
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="growth" id="growth" />
-                <Label htmlFor="growth" className="cursor-pointer text-lg">Growth & Scaling</Label>
-              </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="product" id="product" />
-                <Label htmlFor="product" className="cursor-pointer text-lg">Product Development</Label>
-              </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="market" id="market" />
-                <Label htmlFor="market" className="cursor-pointer text-lg">Market Expansion</Label>
-              </div>
-              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                <RadioGroupItem value="funding" id="funding" />
-                <Label htmlFor="funding" className="cursor-pointer text-lg">Funding & Investment</Label>
-              </div>
-            </RadioGroup>
           </div>
 
           {/* Create Button */}
