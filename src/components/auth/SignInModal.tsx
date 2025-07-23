@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, UserRound, UsersRound, DollarSign, Building, Users, TrendingUp } from 'lucide-react';
+import { X,UserRound, UsersRound, DollarSign } from 'lucide-react';
 import {
   DialogContent,
   DialogHeader,
@@ -11,28 +11,21 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { useMultiRoleAuth, UserRole } from '@/hooks/useMultiRoleAuth';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { useNavigate } from 'react-router-dom';
 
 interface SignInModalProps {
   onClose: () => void;
   onSwitchToSignUp: () => void;
   onSwitchToForgotPassword: () => void;
-  onSwitchToRoleSelection?: () => void;
 }
 
-export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, onSwitchToRoleSelection }) => {
+export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSignUp, onSwitchToForgotPassword, }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
-  const { signIn, signInWithGoogle, signInWithLinkedIn, user } = useAuth();
+  const { signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
   const { toast } = useToast();
-  const { userRoles, currentRole, switchRole } = useMultiRoleAuth();
-  const navigate = useNavigate();
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,45 +98,6 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
     }
   };
 
-  const getRoleIcon = (role: UserRole) => {
-    switch (role) {
-      case 'founder':
-        return <Building className="w-4 h-4" />;
-      case 'cofounder':
-        return <Users className="w-4 h-4" />;
-      case 'investor':
-        return <TrendingUp className="w-4 h-4" />;
-    }
-  };
-
-  const getRoleLabel = (role: UserRole) => {
-    switch (role) {
-      case 'founder':
-        return 'Founder';
-      case 'cofounder':
-        return 'Co-Founder';
-      case 'investor':
-        return 'Investor';
-    }
-  };
-
-  const getRoleDashboardPath = (role: UserRole) => {
-    switch (role) {
-      case 'founder':
-        return '/founder/dashboard';
-      case 'cofounder':
-        return '/cofounder/dashboard';
-      case 'investor':
-        return '/investor/dashboard';
-    }
-  };
-
-  const handleRoleSwitch = (role: UserRole) => {
-    switchRole(role);
-    navigate(getRoleDashboardPath(role));
-    onClose();
-  };
-
   return (
     <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden">
       <div className="p-8">
@@ -181,58 +135,6 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           </Button>
         </div>
 
-        {/* Switch Account Section - Only show if user has multiple roles */}
-        {user && userRoles.length > 1 && (
-          <div className="p-4 border rounded-lg mb-6 bg-gray-50">
-            <div className="flex items-center space-x-3 mb-4">
-              <Avatar className="h-12 w-12">
-                <AvatarImage 
-                  src={user?.user_metadata?.avatar_url} 
-                  alt={user?.user_metadata?.full_name || user?.email} 
-                />
-                <AvatarFallback>
-                  {(user?.user_metadata?.full_name || user?.email || 'U')
-                    .split(' ')
-                    .map(n => n[0])
-                    .join('')
-                    .toUpperCase()
-                    .slice(0, 2)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">
-                  {user?.user_metadata?.full_name || user?.email?.split('@')[0]}
-                </p>
-                <p className="text-xs text-muted-foreground truncate">
-                  {user?.email}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xs font-medium text-muted-foreground mb-2">Switch Account</p>
-              {userRoles.map((role) => (
-                <Button
-                  key={role}
-                  variant={currentRole === role ? "default" : "outline"}
-                  className="w-full justify-start h-auto p-3"
-                  onClick={() => handleRoleSwitch(role)}
-                >
-                  <div className="flex items-center space-x-3 w-full">
-                    {getRoleIcon(role)}
-                    <span className="flex-1 text-left">{getRoleLabel(role)}</span>
-                    {currentRole === role && (
-                      <Badge variant="secondary" className="text-xs">
-                        Active
-                      </Badge>
-                    )}
-                  </div>
-                </Button>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
@@ -269,6 +171,39 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
               className="w-full p-6 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
               required
             />
+          </div>
+
+      {/* Choose your role */}
+            <div className="mb-6">
+            <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
+              Choose your role to get started
+            </label>
+          
+            <div className="flex justify-center gap-4 flex-wrap">
+              {/* Founder */}
+              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
+                  <UserRound className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
+              </div>
+          
+              {/* Co-Founder */}
+              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+                <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
+                  <UsersRound className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
+              </div>
+          
+              {/* Investor */}
+              <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
+                <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
+                  <DollarSign className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
+              </div>
+            </div>
           </div>
 
           <Button
