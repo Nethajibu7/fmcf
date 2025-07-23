@@ -137,72 +137,23 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
         </div>
 
         {/* Divider */}
-        <div className="relative mb-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-gray-500 font-medium">
-              or
-            </span>
-          </div>
+        <div className="mb-6">
+        <label className="block text-sm font-medium text-gray-600 mb-2 text-center">
+          Choose your role to get started
+        </label>
+        <div className="relative">
+          <select
+            onChange={(e) => onSwitchToRoleSelection(e.target.value)}
+            className="block w-full p-3 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700 text-sm bg-white"
+          >
+            <option value="" disabled selected>Select your role</option>
+            <option value="founder">Founder</option>
+            <option value="cofounder">Co-Founder</option>
+            <option value="investor">Investor</option>
+          </select>
         </div>
+      </div>
 
-        {/* Role Selection Cards */}
-        <div className="space-y-4 mb-6">
-          <h3 className="text-center text-sm font-medium text-gray-600 mb-4">Choose your role to get started</h3>
-          
-          <button
-            onClick={() => onSwitchToRoleSelection()}
-            className="w-full p-4 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-200"
-          >
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"/>
-                </svg>
-              </div>
-              <div className="text-left flex-1">
-                <h3 className="font-bold text-base">Founder</h3>
-                <p className="text-white text-opacity-90 text-sm">Build and lead your venture</p>
-              </div>
-            </div>
-          </button>
-
-          <button
-            onClick={() => onSwitchToRoleSelection()}
-            className="w-full p-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-emerald-200"
-          >
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 4C16 2.9 15.1 2 14 2H10C8.9 2 8 2.9 8 4H16ZM19 7V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V7L4 6V4H8.5L9.5 3H14.5L15.5 4H20V6L19 7ZM6 19H18V7H6V19Z"/>
-                </svg>
-              </div>
-              <div className="text-left flex-1">
-                <h3 className="font-bold text-base">Co-Founder</h3>
-                <p className="text-white text-opacity-90 text-sm">Collaborate and co-create</p>
-              </div>
-            </div>
-          </button>
-
-          <button
-            onClick={() => onSwitchToRoleSelection()}
-            className="w-full p-4 rounded-xl bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-purple-200"
-          >
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11,8C11,9.66 9.66,11 8,11C6.34,11 5,9.66 5,8C5,6.34 6.34,5 8,5C9.66,5 11,6.34 11,8ZM21,10V8L19,7L17,8V10L15,11L17,12V14L19,15L21,14V12L23,11L21,10ZM1,18V20H15V18C15,15 9,13.9 8,13.9C7,13.9 1,15 1,18Z"/>
-                </svg>
-              </div>
-              <div className="text-left flex-1">
-                <h3 className="font-bold text-base">Investor</h3>
-                <p className="text-white text-opacity-90 text-sm">Fund and support ventures</p>
-              </div>
-            </div>
-          </button>
-        </div>
 
         {/* Divider */}
         <div className="relative mb-6">
