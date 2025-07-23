@@ -114,14 +114,27 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
     setIsSaving(true);
     try {
-      const { error } = await supabase
+      // Save to both the old table and the new unified table
+      const { error: extendedError } = await supabase
         .from('founder_profile_extended')
         .upsert({
           user_id: user.id,
           ...formData,
         });
 
-      if (error) throw error;
+      if (extendedError) throw extendedError;
+
+      // Also save to the unified questionnaire responses table
+      const { error: responseError } = await supabase
+        .from('questionnaire_responses')
+        .upsert({
+          user_id: user.id,
+          questionnaire_type: 'deep_dive',
+          responses: formData as any,
+          completed_at: currentStep === totalSteps ? new Date().toISOString() : null
+        });
+
+      if (responseError) throw responseError;
     } catch (error) {
       console.error('Error saving progress:', error);
     } finally {

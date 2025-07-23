@@ -161,17 +161,28 @@ export const Questionnaire: React.FC = () => {
         if (error) throw error;
       }
 
-      // Update onboarding data with questionnaire answers
+      // Update onboarding data with role
       const { error: onboardingError } = await supabase
         .from('onboarding_data')
         .update({
           role: state?.selectedRole || 'founder',
-          questionnaire_answers: answers,
           updated_at: new Date().toISOString()
         })
         .eq('user_id', user.id);
 
       if (onboardingError) throw onboardingError;
+
+      // Store questionnaire responses in the unified table
+      const { error: responseError } = await supabase
+        .from('questionnaire_responses')
+        .upsert({
+          user_id: user.id,
+          questionnaire_type: 'onboarding',
+          responses: answers,
+          completed_at: new Date().toISOString()
+        });
+
+      if (responseError) throw responseError;
 
       toast({
         title: "✨ Profile Complete!",
