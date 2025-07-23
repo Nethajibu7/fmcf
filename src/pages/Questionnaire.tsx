@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -25,7 +25,11 @@ interface QuestionnaireAnswers {
 export const Questionnaire: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
+  
+  // Get state data from navigation (proper flow)
+  const state = location.state as { onboardingData?: any; selectedRole?: string } | null;
   
   const [answers, setAnswers] = useState<QuestionnaireAnswers>({
     location: '',
@@ -43,7 +47,40 @@ export const Questionnaire: React.FC = () => {
       navigate('/auth');
       return;
     }
-  }, [user, navigate]);
+    
+    // If no state data (direct navigation), check if user completed onboarding
+    if (!state?.onboardingData) {
+      const checkOnboardingData = async () => {
+        try {
+          const { data: onboardingData } = await supabase
+            .from('onboarding_data')
+            .select('*')
+            .eq('user_id', user.id)
+            .maybeSingle();
+
+          if (!onboardingData) {
+            toast({
+              title: "Complete Onboarding First",
+              description: "Please complete the onboarding process first.",
+              variant: "destructive",
+            });
+            navigate('/onboarding');
+            return;
+          }
+        } catch (error) {
+          console.error('Error checking onboarding data:', error);
+          toast({
+            title: "Error",
+            description: "Failed to check onboarding status. Please try again.",
+            variant: "destructive",
+          });
+          navigate('/onboarding');
+        }
+      };
+
+      checkOnboardingData();
+    }
+  }, [user, navigate, state, toast]);
 
   const handleInputChange = (field: keyof QuestionnaireAnswers, value: string | string[]) => {
     setAnswers(prev => ({
@@ -67,15 +104,21 @@ export const Questionnaire: React.FC = () => {
 
     setIsSubmitting(true);
     try {
-      // Get current onboarding data
-      const { data: onboardingData } = await supabase
-        .from('onboarding_data')
-        .select('*')
-        .eq('user_id', user.id)
-        .maybeSingle();
-
+      // Get onboarding data from state (proper flow) or database (direct navigation)
+      let onboardingData = state?.onboardingData;
+      
       if (!onboardingData) {
-        throw new Error('Onboarding data not found. Please complete the onboarding form first.');
+        // Fallback: fetch from database if not in state
+        const { data: dbOnboardingData } = await supabase
+          .from('onboarding_data')
+          .select('*')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (!dbOnboardingData) {
+          throw new Error('Onboarding data not found. Please complete the onboarding form first.');
+        }
+        onboardingData = dbOnboardingData;
       }
 
       // Prepare founder data
@@ -122,7 +165,7 @@ export const Questionnaire: React.FC = () => {
       const { error: onboardingError } = await supabase
         .from('onboarding_data')
         .update({
-          role: 'founder',
+          role: state?.selectedRole || 'founder',
           questionnaire_answers: answers,
           updated_at: new Date().toISOString()
         })
