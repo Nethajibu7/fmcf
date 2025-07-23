@@ -378,7 +378,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             </div>
 
        {/* Radio Button Selection */}
-          <div className="space-y-3">
+          <div className="space-y-3 w-full>
             <Label className="text-lg font-medium text-gray-700 whitespace-nowrap">
               Equity range you're offering
             </Label>
@@ -407,7 +407,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           </div>
 
           {/* Caption */}
-          <div>
+          <div className="w-full">
             <Textarea
               placeholder="Give us your elevator pitch (2-3 sentences)"
               value={formData.caption}
@@ -417,7 +417,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           </div>
 
            {/* Additional User Input */}
-           <div>
+          <div className="w-full">
              <Textarea
                placeholder="Company values or deal-breakers"
                value={formData.userInput}
