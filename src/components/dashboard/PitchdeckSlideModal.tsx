@@ -16,6 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 import { Upload } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -53,6 +55,8 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
     stage: '',
     ask: '',
     caption: '',
+    userInput: '',
+    radioSelection: '',
   });
 
   const handleInputChange = (field: string, value: string) => {
@@ -220,6 +224,8 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         stage: '',
         ask: '',
         caption: '',
+        userInput: '',
+        radioSelection: '',
       });
       setSelectedColor(colorSwatches[0]);
 
@@ -390,6 +396,43 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               onChange={(e) => handleInputChange('caption', e.target.value)}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
+          </div>
+
+          {/* Additional User Input */}
+          <div>
+            <Textarea
+              placeholder="Additional details or description..."
+              value={formData.userInput}
+              onChange={(e) => handleInputChange('userInput', e.target.value)}
+              className="min-h-24 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+          </div>
+
+          {/* Radio Button Selection */}
+          <div className="space-y-3">
+            <Label className="text-lg font-medium text-gray-700">Select Priority Focus:</Label>
+            <RadioGroup 
+              value={formData.radioSelection} 
+              onValueChange={(value) => handleInputChange('radioSelection', value)}
+              className="flex flex-col space-y-2"
+            >
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="growth" id="growth" />
+                <Label htmlFor="growth" className="cursor-pointer text-lg">Growth & Scaling</Label>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="product" id="product" />
+                <Label htmlFor="product" className="cursor-pointer text-lg">Product Development</Label>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="market" id="market" />
+                <Label htmlFor="market" className="cursor-pointer text-lg">Market Expansion</Label>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value="funding" id="funding" />
+                <Label htmlFor="funding" className="cursor-pointer text-lg">Funding & Investment</Label>
+              </div>
+            </RadioGroup>
           </div>
 
           {/* Create Button */}

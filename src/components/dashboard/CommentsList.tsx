@@ -84,7 +84,7 @@ export const CommentsList: React.FC<CommentsListProps> = ({
           />
         )}
         <AvatarFallback className={`bg-gradient-to-r from-purple-500 to-pink-600 text-white ${isReply ? 'text-xs' : 'text-xs'}`}>
-          {(userNames[comment.user_id] || 'AF').substring(0, 2).toUpperCase()}
+          {(userProfiles[comment.user_id]?.name || userNames[comment.user_id] || 'AF').substring(0, 2).toUpperCase()}
         </AvatarFallback>
       </Avatar>
       <div className="flex-1">
@@ -92,7 +92,7 @@ export const CommentsList: React.FC<CommentsListProps> = ({
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center space-x-2">
               <span className={`font-medium ${isReply ? 'text-xs' : 'text-sm'} text-gray-900`}>
-                {userNames[comment.user_id] || 'Anonymous'}
+                {userProfiles[comment.user_id]?.name || userNames[comment.user_id] || 'Anonymous Founder'}
               </span>
               <span className="text-xs text-gray-500">
                 {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
@@ -132,7 +132,7 @@ export const CommentsList: React.FC<CommentsListProps> = ({
             </Avatar>
             <div className="flex-1 flex space-x-2">
               <Textarea
-                placeholder={`Reply to ${userNames[comment.user_id]}...`}
+                placeholder={`Reply to ${userProfiles[comment.user_id]?.name || userNames[comment.user_id] || 'this founder'}...`}
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 className="min-h-[60px] resize-none text-sm"

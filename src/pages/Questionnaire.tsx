@@ -13,8 +13,6 @@ import { Building, Sparkles, Globe, Clock, Target, Users, Briefcase, Heart } fro
 
 interface QuestionnaireAnswers {
   [key: string]: string | string[];
-  fullName: string;
-  pronouns: string;
   location: string;
   timeZones: string;
   commitment: string;
@@ -30,8 +28,6 @@ export const Questionnaire: React.FC = () => {
   const { toast } = useToast();
   
   const [answers, setAnswers] = useState<QuestionnaireAnswers>({
-    fullName: '',
-    pronouns: '',
     location: '',
     timeZones: '',
     commitment: '',
@@ -85,14 +81,14 @@ export const Questionnaire: React.FC = () => {
       // Prepare founder data
       const founderData = {
         user_id: user.id,
-        full_name: answers.fullName || onboardingData.full_name,
+        full_name: onboardingData.full_name,
         email: onboardingData.email,
         phone_number: onboardingData.phone_number || '',
         country_code: onboardingData.country_code || '+1',
         company_name: '', // Will be filled later
         industry: answers.industries,
         location_city: answers.location,
-        tagline: `${answers.pronouns} | ${answers.commitment}`,
+        tagline: `${answers.commitment}`,
         bio: `Looking for: ${answers.skills.join(', ')}. Open to ${answers.timeZones.toLowerCase()} collaboration.`,
         equity_expectations: answers.cofounderCommitment,
         venture_status: [answers.purpose],
@@ -154,8 +150,7 @@ export const Questionnaire: React.FC = () => {
   };
 
   const isFormValid = () => {
-    return answers.fullName && 
-           answers.location && 
+    return answers.location && 
            answers.timeZones && 
            answers.commitment && 
            answers.purpose && 
@@ -200,29 +195,6 @@ export const Questionnaire: React.FC = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Full Name & Pronouns */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-sm font-medium">Full Name</Label>
-                  <Input
-                    id="fullName"
-                    placeholder="Full Name"
-                    value={answers.fullName}
-                    onChange={(e) => handleInputChange('fullName', e.target.value)}
-                    className="h-12 rounded-lg border-2 focus:border-primary transition-colors"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="pronouns" className="text-sm font-medium">Preferred Pronouns</Label>
-                  <Input
-                    id="pronouns"
-                    placeholder="e.g., she/her, he/him, they/them"
-                    value={answers.pronouns}
-                    onChange={(e) => handleInputChange('pronouns', e.target.value)}
-                    className="h-12 rounded-lg border-2 focus:border-primary transition-colors"
-                  />
-                </div>
-              </div>
 
               {/* Location */}
               <div className="space-y-2">

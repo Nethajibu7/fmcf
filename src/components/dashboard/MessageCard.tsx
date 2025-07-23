@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Handshake, Heart, MessageCircle, Lightbulb } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit, MousePointer } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -649,7 +650,28 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
               </div>
             )}
             
-            <CardContent className="p-6">
+            <CardHeader className="p-4 pb-0">
+              <div className="flex justify-end">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                      <MoreHorizontal className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="bg-background border shadow-lg z-50">
+                    <DropdownMenuItem className="cursor-pointer hover:bg-muted">
+                      <Edit className="h-4 w-4 mr-2" />
+                      Edit
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-muted">
+                      <MousePointer className="h-4 w-4 mr-2" />
+                      Select
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </CardHeader>
+            <CardContent className="p-6 pt-2">
               <div className="flex items-start space-x-4">
                 <Avatar className="h-12 w-12">
                   {userProfiles[confession.user_id]?.avatar_url && (
