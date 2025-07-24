@@ -355,7 +355,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             </div>
 
             {/* Select Stage */}
-            <div className="md:col-span-2">
+            <div className="md:col-span-1">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
                   <SelectValue placeholder="Select Funding Status" />
@@ -378,7 +378,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <RadioGroup 
               value={formData.priorityLevel} 
               onValueChange={(value) => handleInputChange('priorityLevel', value)}
-              className="flex grid-cols-2 gap-4"
+              className="grid grid-cols-2 gap-4"
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="urgent" id="urgent" />
