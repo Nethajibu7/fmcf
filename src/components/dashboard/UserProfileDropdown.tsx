@@ -55,7 +55,7 @@ const UserProfileDropdown: React.FC = () => {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate('/auth');
+    navigate('/');
   };
 
   const handleSettings = () => {

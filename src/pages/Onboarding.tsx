@@ -170,7 +170,7 @@ const Onboarding: React.FC = () => {
         variant: "default",
       });
       
-      navigate('/auth');
+      navigate('/');
     } catch (error) {
       console.error('Logout error:', error);
       toast({

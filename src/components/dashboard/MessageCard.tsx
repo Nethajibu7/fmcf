@@ -838,33 +838,35 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-background border shadow-lg z-50">
-                    {/* Show Edit and Delete only for own posts */}
-                    {confession.user_id === user?.id && (
-                      <>
-                        <DropdownMenuItem 
-                          className="cursor-pointer hover:bg-muted"
-                          onClick={() => handleEditConfession(confession.id, confession.message)}
-                        >
-                          <Edit className="h-4 w-4 mr-2" />
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          className="cursor-pointer hover:bg-muted text-red-600"
-                          onClick={() => handleDeleteConfession(confession.id)}
-                        >
-                          <Trash className="h-4 w-4 mr-2" />
-                          Delete
-                        </DropdownMenuItem>
-                      </>
-                    )}
-                    {/* Always show Report button */}
-                    <DropdownMenuItem 
-                      className="cursor-pointer hover:bg-muted"
-                      onClick={() => handleReportConfession(confession.id)}
-                    >
-                      <Flag className="h-4 w-4 mr-2" />
-                      Report
-                    </DropdownMenuItem>
+                     {/* Show Edit and Delete only for own posts */}
+                     {confession.user_id === user?.id && (
+                       <>
+                         <DropdownMenuItem 
+                           className="cursor-pointer hover:bg-muted"
+                           onClick={() => handleEditConfession(confession.id, confession.message)}
+                         >
+                           <Edit className="h-4 w-4 mr-2" />
+                           Edit
+                         </DropdownMenuItem>
+                         <DropdownMenuItem 
+                           className="cursor-pointer hover:bg-muted text-red-600"
+                           onClick={() => handleDeleteConfession(confession.id)}
+                         >
+                           <Trash className="h-4 w-4 mr-2" />
+                           Delete
+                         </DropdownMenuItem>
+                       </>
+                     )}
+                     {/* Show Report button only for posts by connections */}
+                     {confession.user_id !== user?.id && connections.includes(confession.user_id) && (
+                       <DropdownMenuItem 
+                         className="cursor-pointer hover:bg-muted"
+                         onClick={() => handleReportConfession(confession.id)}
+                       >
+                         <Flag className="h-4 w-4 mr-2" />
+                         Report
+                       </DropdownMenuItem>
+                     )}
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>

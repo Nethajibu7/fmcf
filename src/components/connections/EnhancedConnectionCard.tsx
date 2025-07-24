@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
+import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -36,6 +37,28 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   const navigate = useNavigate();
   const { currentRole } = useMultiRoleAuth();
   const [isLoading, setIsLoading] = useState(false);
+  const [realConnectionCount, setRealConnectionCount] = useState(connection.connectionCount);
+
+  // Fetch real connection count
+  React.useEffect(() => {
+    const fetchConnectionCount = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('connections')
+          .select('id', { count: 'exact' })
+          .or(`requester_id.eq.${connection.userId},recipient_id.eq.${connection.userId}`)
+          .eq('status', 'accepted');
+
+        if (!error && data) {
+          setRealConnectionCount(data.length);
+        }
+      } catch (error) {
+        console.error('Error fetching connection count:', error);
+      }
+    };
+
+    fetchConnectionCount();
+  }, [connection.userId]);
 
   const getInitials = (name: string) => {
     return name
@@ -183,7 +206,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
           </div>
           <div className="flex items-center space-x-2 text-gray-600">
             <Users className="h-4 w-4" />
-            <span className="text-sm font-medium">{connection.connectionCount}</span>
+            <span className="text-sm font-medium">{realConnectionCount}</span>
             <span className="text-xs text-gray-500">Connections</span>
           </div>
         </div>
