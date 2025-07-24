@@ -11,10 +11,9 @@ import { Plus, Lightbulb } from 'lucide-react';
 interface Venture {
   id: string;
   venture_name: string;
-  category: string;
-  description: string;
-  logo_url?: string;
-  stage: string;
+  industry?: string;
+  target_market?: string;
+  funding_stage?: string;
   created_at: string;
 }
 
@@ -37,7 +36,7 @@ const VenturesDashboard: React.FC = () => {
 
       try {
         const { data, error } = await supabase
-          .from('pitchdeck_slides')
+          .from('ventures')
           .select('*')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
@@ -68,7 +67,7 @@ const VenturesDashboard: React.FC = () => {
   };
 
   const handleViewVenture = (ventureId: string) => {
-    window.location.href = `/ventures/${ventureId}`;
+    window.location.href = `/venture/${ventureId}`;
   };
 
   const handleCreateVenture = () => {
@@ -81,7 +80,7 @@ const VenturesDashboard: React.FC = () => {
       const fetchVentures = async () => {
         try {
           const { data, error } = await supabase
-            .from('pitchdeck_slides')
+            .from('ventures')
             .select('*')
             .eq('user_id', user.id)
             .order('created_at', { ascending: false });
@@ -206,7 +205,7 @@ const VenturesDashboard: React.FC = () => {
                   {/* Card Content */}
                   <div className="p-6">
                     <Badge className="bg-gray-100 text-gray-600 text-sm px-3 py-1 mb-3 border-0">
-                      {venture.category}
+                      {venture.industry || 'Technology'}
                     </Badge>
                     
                     <h3 className="font-semibold text-gray-900 mb-4">

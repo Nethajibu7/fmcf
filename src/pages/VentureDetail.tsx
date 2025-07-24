@@ -8,16 +8,18 @@ import { ArrowLeft } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import InteractiveVentureCard from '@/components/venture/InteractiveVentureCard';
 
-interface PitchdeckSlide {
+interface Venture {
   id: string;
   venture_name: string;
-  logo_url?: string;
-  category: string;
-  description?: string;
-  market_share: string;
-  stage: string;
-  ask: string;
-  background_color: string;
+  industry?: string;
+  business_model?: string[];
+  target_market?: string;
+  funding_stage?: string;
+  team_size?: number;
+  location?: string;
+  revenue_model?: string;
+  competitive_advantage?: string;
+  growth_strategy?: string;
   created_at: string;
 }
 
@@ -25,7 +27,7 @@ const VentureDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [venture, setVenture] = useState<PitchdeckSlide | null>(null);
+  const [venture, setVenture] = useState<Venture | null>(null);
   const [loading, setLoading] = useState(true);
   const [ventureData, setVentureData] = useState<any>(null);
   
@@ -55,12 +57,12 @@ const VentureDetail: React.FC = () => {
       if (!user || !id) return;
 
       try {
-        const { data, error } = await supabase
-          .from('pitchdeck_slides')
-          .select('*')
-          .eq('id', id)
-          .eq('user_id', user.id)
-          .single();
+    const { data, error } = await supabase
+      .from('ventures')
+      .select('*')
+      .eq('id', id)
+      .eq('user_id', user.id)
+      .single();
 
         if (error) {
           console.error('Error fetching venture:', error);
@@ -81,15 +83,15 @@ const VentureDetail: React.FC = () => {
     if (!user || !id) return;
 
     try {
-      const { error } = await supabase
-        .from('pitchdeck_slides')
-        .update({
-          venture_name: updatedVenture.venture_name,
-          category: updatedVenture.category,
-          description: updatedVenture.description,
-        })
-        .eq('id', id)
-        .eq('user_id', user.id);
+    const { error } = await supabase
+      .from('ventures')
+      .update({
+        venture_name: updatedVenture.venture_name,
+        industry: updatedVenture.category,
+        target_market: updatedVenture.description,
+      })
+      .eq('id', id)
+      .eq('user_id', user.id);
 
       if (error) {
         console.error('Error updating venture:', error);
@@ -131,13 +133,13 @@ const VentureDetail: React.FC = () => {
   // Transform venture data for the interactive card
   const finalVentureData = ventureData || {
     venture_name: venture?.venture_name || '',
-    category: venture?.category || '',
-    description: venture?.description || 'Smart Roots. Stronger Harvests.',
-    logo_url: venture?.logo_url,
+    category: venture?.industry || '',
+    description: venture?.target_market || 'Smart Roots. Stronger Harvests.',
+    logo_url: null,
     fundraising_text: 'Raising $5M\nSeries A to\nscale ops and\nenhance AI\ncapabilities.',
     amount_raised: '$2.1M',
     problem: 'Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.',
-    solution: 'Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.'
+    solution: venture?.competitive_advantage || 'Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.'
   };
 
   return (
