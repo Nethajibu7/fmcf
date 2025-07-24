@@ -340,7 +340,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-1">
               <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Category" />
+                  <SelectValue placeholder="Select Industry/Domain" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="fintech">FinTech</SelectItem>
@@ -358,7 +358,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-2">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Stage" />
+                  <SelectValue placeholder="Select Funding Status" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="ideation">Ideation</SelectItem>
@@ -372,9 +372,9 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             </div>
           </div>
 
-          {/* Priority Level Radio Options */}
+          {/* Equity range you're offering Radio Options */}
           <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-gray-900">Priority Level</h3>
+            <h3 className="text-xl font-semibold text-gray-900">Equity range you're offering</h3>
             <RadioGroup 
               value={formData.priorityLevel} 
               onValueChange={(value) => handleInputChange('priorityLevel', value)}
@@ -382,19 +382,19 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="urgent" id="urgent" />
-                <Label htmlFor="urgent" className="text-lg">🔴 Urgent</Label>
+                <Label htmlFor="urgent" className="text-lg">10-20%</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="high" id="high" />
-                <Label htmlFor="high" className="text-lg">🟡 High</Label>
+                <Label htmlFor="high" className="text-lg">20-40%</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="medium" id="medium" />
-                <Label htmlFor="medium" className="text-lg">🟢 Medium</Label>
+                <Label htmlFor="medium" className="text-lg">40%+</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="low" id="low" />
-                <Label htmlFor="low" className="text-lg">🔵 Low</Label>
+                <Label htmlFor="low" className="text-lg">Open to negotiation</Label>
               </div>
             </RadioGroup>
           </div>
@@ -402,7 +402,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           {/* Caption */}
           <div>
             <Textarea
-              placeholder="Caption"
+              placeholder="Give us your elevator pitch (2-3 sentences)"
               value={formData.caption}
               onChange={(e) => handleInputChange('caption', e.target.value)}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
@@ -412,7 +412,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           {/* Additional Information */}
           <div>
             <Textarea
-              placeholder="Additional Information"
+              placeholder="Company values or deal-breakers"
               value={formData.additionalInfo}
               onChange={(e) => handleInputChange('additionalInfo', e.target.value)}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
