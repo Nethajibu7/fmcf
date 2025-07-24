@@ -233,7 +233,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
             </div>
 
             {/* Bottom Action Buttons */}
-            <div className="flex justify-center space-x-4 pt-2 animate-fade-in" style={{ animationDelay: "1.2s" }}>
+            <div className="flex justify-around space-x-4 pt-2 animate-fade-in" style={{ animationDelay: "1.2s" }}>
               <button
                 onClick={onClose}
                 className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20 group"
