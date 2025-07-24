@@ -8,6 +8,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -48,10 +50,10 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
     ventureName: '',
     logo: null as File | null,
     category: '',
-    marketShare: '',
     stage: '',
-    ask: '',
     caption: '',
+    additionalInfo: '',
+    priorityLevel: '',
   });
 
   const handleInputChange = (field: string, value: string) => {
@@ -148,7 +150,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       return;
     }
 
-    if (!formData.ventureName || !formData.category || !formData.marketShare || !formData.stage || !formData.ask) {
+    if (!formData.ventureName || !formData.category || !formData.stage || !formData.priorityLevel) {
       toast({
         title: "Missing Information",
         description: "Please fill in all required fields.",
@@ -187,9 +189,9 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           logo_url: logoUrl,
           category: formData.category,
           description: formData.caption,
-          market_share: formData.marketShare,
+          market_share: formData.additionalInfo,
           stage: formData.stage,
-          ask: formData.ask,
+          ask: formData.priorityLevel,
           background_color: selectedColor,
         });
 
@@ -215,10 +217,10 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         ventureName: '',
         logo: null,
         category: '',
-        marketShare: '',
         stage: '',
-        ask: '',
         caption: '',
+        additionalInfo: '',
+        priorityLevel: '',
       });
       setSelectedColor(colorSwatches[0]);
 
@@ -352,18 +354,8 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               </Select>
             </div>
 
-            {/* Market Share */}
-            <div className="md:col-span-1">
-              <Input
-                placeholder="Type Market Share"
-                value={formData.marketShare}
-                onChange={(e) => handleInputChange('marketShare', e.target.value)}
-                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-            </div>
-
             {/* Select Stage */}
-            <div className="md:col-span-1">
+            <div className="md:col-span-2">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
                   <SelectValue placeholder="Select Stage" />
@@ -378,16 +370,33 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 </SelectContent>
               </Select>
             </div>
+          </div>
 
-            {/* Ask Amount */}
-            <div className="md:col-span-1">
-              <Input
-                placeholder="Type Ask Here"
-                value={formData.ask}
-                onChange={(e) => handleInputChange('ask', e.target.value)}
-                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-            </div>
+          {/* Priority Level Radio Options */}
+          <div className="space-y-4">
+            <h3 className="text-xl font-semibold text-gray-900">Priority Level</h3>
+            <RadioGroup 
+              value={formData.priorityLevel} 
+              onValueChange={(value) => handleInputChange('priorityLevel', value)}
+              className="grid grid-cols-2 gap-4"
+            >
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="urgent" id="urgent" />
+                <Label htmlFor="urgent" className="text-lg">🔴 Urgent</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="high" id="high" />
+                <Label htmlFor="high" className="text-lg">🟡 High</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="medium" id="medium" />
+                <Label htmlFor="medium" className="text-lg">🟢 Medium</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="low" id="low" />
+                <Label htmlFor="low" className="text-lg">🔵 Low</Label>
+              </div>
+            </RadioGroup>
           </div>
 
           {/* Caption */}
@@ -396,6 +405,16 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               placeholder="Caption"
               value={formData.caption}
               onChange={(e) => handleInputChange('caption', e.target.value)}
+              className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            />
+          </div>
+
+          {/* Additional Information */}
+          <div>
+            <Textarea
+              placeholder="Additional Information"
+              value={formData.additionalInfo}
+              onChange={(e) => handleInputChange('additionalInfo', e.target.value)}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
           </div>
