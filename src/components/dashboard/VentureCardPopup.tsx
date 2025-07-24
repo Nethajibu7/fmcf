@@ -211,27 +211,26 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
               <div className="flex items-start space-x-2">
                 <BarChart className="h-4 w-4 text-white/70 mt-1" />
                 <div className="flex flex-col">
-                  <span className="text-sm text-white/70">Market Share</span>
-                  <span className="text-sm font-medium text-white">{currentCard.marketShare}</span>
+                  <span className="text-sm text-white/70">Equity Range</span>
+                  <span className="text-sm font-medium text-white">{currentCard.ask} </span>
                 </div>
               </div>
             
               <div className="flex items-start space-x-2">
                 <Proportions className="h-4 w-4 text-white/70 mt-1" />
                 <div className="flex flex-col">
-                  <span className="text-sm text-white/70">Stage</span>
+                  <span className="text-sm text-white/70">Funding</span>
                   <span className="text-sm font-medium text-white">{currentCard.stage}</span>
                 </div>
               </div>
             </div>
 
             {/* Ask Section */}
-            <div className="bg-white/10 rounded-2xl p-4 animate-fade-in" style={{ animationDelay: "1.1s" }}>
+            <div>
               <div className="flex items-center space-x-2 mb-2">
-                <HandCoins className="h-4 w-4 text-white/80" />
-                <span className="text-sm text-white/70 font-medium">Ask</span>
+                  <HandCoins className="h-4 w-4 text-white/80" />
               </div>
-              <p className="text-sm text-white/95 leading-relaxed">{currentCard.ask}</p>
+              <p className="text-sm text-white/95 leading-relaxed">{currentCard.marketShare}</p>
             </div>
 
             {/* Bottom Action Buttons */}
