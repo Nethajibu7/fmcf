@@ -378,7 +378,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <RadioGroup 
               value={formData.priorityLevel} 
               onValueChange={(value) => handleInputChange('priorityLevel', value)}
-              className="grid grid-cols-2 gap-4"
+              className="flex grid-cols-2 gap-4"
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="urgent" id="urgent" />
