@@ -41,21 +41,21 @@ export const WhyChooseSection: React.FC = () => {
   className="left-[358px] top-[427px]"
   icon={
     <svg xmlns="http://www.w3.org/2000/svg" width="51" height="45" viewBox="0 0 51 45" fill="none">
-        <path d="M18.6667 21.875C24.1896 21.875 28.6667 17.4258 28.6667 11.9375C28.6667 6.44917 24.1896 2 18.6667 2C13.1439 2 8.66675 6.44917 8.66675 11.9375C8.66675 17.4258 13.1439 21.875 18.6667 21.875Z" stroke="url(#paint0_linear_145_120)" strokeWidth="2.5" strokeMiterlimit="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M35.3333 43.4062V35.1316C35.3333 31.4697 32.345 28.5 28.66 28.5C22.8533 28.5 14.48 28.5 8.67167 28.5C4.98667 28.5 2 31.4697 2 35.1316V43.4062" stroke="url(#paint1_linear_145_120)" strokeWidth="2.5" strokeMiterlimit="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M35.3333 21.8748L40.0466 26.5587L49.4749 17.1909" stroke="url(#paint2_linear_145_120)" strokeWidth="2.5" strokeMiterlimit="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M18.6667 21.875C24.1896 21.875 28.6667 17.4258 28.6667 11.9375C28.6667 6.44917 24.1896 2 18.6667 2C13.1439 2 8.66675 6.44917 8.66675 11.9375C8.66675 17.4258 13.1439 21.875 18.6667 21.875Z" stroke="url(#paint0_linear_145_120)" stroke-width="2.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35.3333 43.4062V35.1316C35.3333 31.4697 32.345 28.5 28.66 28.5C22.8533 28.5 14.48 28.5 8.67167 28.5C4.98667 28.5 2 31.4697 2 35.1316V43.4062" stroke="url(#paint1_linear_145_120)" stroke-width="2.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35.3333 21.8748L40.0466 26.5587L49.4749 17.1909" stroke="url(#paint2_linear_145_120)" stroke-width="2.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         <defs>
         <linearGradient id="paint0_linear_145_120" x1="23.7582" y1="12.0814" x2="26.9963" y2="12.0814" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#8AACF5"/>
-        <stop offset="1" stopColor="#497AF9"/>
+        <stop stop-color="#8AACF5"/>
+        <stop offset="1" stop-color="#497AF9"/>
         </linearGradient>
         <linearGradient id="paint1_linear_145_120" x1="27.1524" y1="36.061" x2="32.5492" y2="36.061" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#8AACF5"/>
-        <stop offset="1" stopColor="#497AF9"/>
+        <stop stop-color="#8AACF5"/>
+        <stop offset="1" stop-color="#497AF9"/>
         </linearGradient>
         <linearGradient id="paint2_linear_145_120" x1="46.0042" y1="21.9426" x2="48.2938" y2="21.9426" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#8AACF5"/>
-        <stop offset="1" stopColor="#497AF9"/>
+        <stop stop-color="#8AACF5"/>
+        <stop offset="1" stop-color="#497AF9"/>
         </linearGradient>
         </defs>
       </svg>
