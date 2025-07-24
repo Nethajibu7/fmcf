@@ -133,7 +133,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
             <div className="flex items-start space-x-2 min-w-[100px]">
               <BarChart className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
-                <p className="text-xs text-white/70 mb-1">Market Share</p>
+                <p className="text-xs text-white/70 mb-1">Equity Range</p>
                 <p className="text-sm font-semibold text-white">{ask}</p>
               </div>
             </div>
@@ -142,7 +142,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
             <div className="flex items-start space-x-2 min-w-[100px]">
               <Proportions className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
-                <p className="text-xs text-white/70 mb-1">Stage</p>
+                <p className="text-xs text-white/70 mb-1">Funding</p>
                 <p className="text-sm font-semibold text-white">{stage}</p>
               </div>
             </div>
@@ -153,7 +153,6 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
             <div className="flex items-start space-x-3">
               <HandCoins className="h-4 w-4 text-white/80 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs text-white/70 mb-1">Ask</p>
                 <p className="text-sm font-medium leading-relaxed">{marketShare}</p>
               </div>
             </div>
