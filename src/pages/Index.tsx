@@ -19,78 +19,114 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 
 const Index: React.FC = () => {
-  const { isSignInOpen, isSignUpOpen, openSignIn, openSignUp, closeModals, switchToSignUp, switchToSignIn } = useAuthModal();
+  const { 
+    isSignInOpen, 
+    isSignUpOpen, 
+    openSignIn, 
+    openSignUp, 
+    closeModals, 
+    switchToSignUp, 
+    switchToSignIn 
+  } = useAuthModal();
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
   const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
 
+  // Check if user has completed onboarding and redirect appropriately
   useEffect(() => {
     const checkUserOnboardingStatus = async () => {
+      // Only check onboarding status if user is authenticated
       if (user && !loading) {
         setCheckingOnboarding(true);
+        
         try {
+          // Check if user has onboarding data (completed onboarding)
           const { data: onboardingData, error } = await supabase
             .from('onboarding_data')
             .select('*')
             .eq('user_id', user.id)
             .single();
-          if (error && error.code !== 'PGRST116') {
+
+          if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
             console.error('Error checking onboarding status:', error);
+            setCheckingOnboarding(false);
             return;
           }
-          if (onboardingData?.role) {
-            const role = onboardingData.role;
-            if (role === 'founder') navigate('/founder/dashboard');
-            else if (role === 'cofounder') navigate('/cofounder/dashboard');
-            else if (role === 'investor') navigate('/investor/dashboard');
-            else navigate('/dashboard');
+
+          if (onboardingData && onboardingData.role) {
+            // User has completed full onboarding including role selection, redirect to dashboard
+            if (onboardingData.role === 'founder') {
+              navigate('/founder/dashboard');
+            } else if (onboardingData.role === 'cofounder') {
+              navigate('/cofounder/dashboard');
+            } else if (onboardingData.role === 'investor') {
+              navigate('/investor/dashboard');
+            } else {
+              navigate('/dashboard');
+            }
           } else {
+            // User hasn't completed onboarding, redirect to onboarding
             navigate('/onboarding');
           }
         } catch (error) {
-          console.error('Error:', error);
+          console.error('Error checking onboarding status:', error);
         } finally {
           setCheckingOnboarding(false);
         }
       } else if (!loading && !user) {
+        // User is not authenticated and loading is complete - stay on home page
         setCheckingOnboarding(false);
       }
     };
+
     checkUserOnboardingStatus();
   }, [user, loading, navigate]);
 
+  // Show loading while checking auth state or onboarding status (only when user is authenticated)
   if (loading || (user && checkingOnboarding)) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 bg-white">
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center">
-          <div className="animate-spin h-10 w-10 border-b-2 border-blue-600 rounded-full mx-auto mb-4" />
-          <p className="text-gray-600 text-base">Loading...</p>
+          <div className="animate-spin rounded-full h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600 text-sm sm:text-base">Loading...</p>
         </div>
       </div>
     );
   }
 
-  const handleSignIn = () => openSignIn();
-  const handleJoinNow = () => openSignUp();
+  // If user is not authenticated, show the home page content
+  const handleSignIn = () => {
+    openSignIn();
+  };
+
+  const handleJoinNow = () => {
+    openSignUp();
+  };
+
   const handleSwitchToForgotPassword = () => {
     setIsForgotPasswordOpen(true);
     closeModals();
   };
+
   const handleBackToSignIn = () => {
     setIsForgotPasswordOpen(false);
     openSignIn();
   };
+
   const handleSwitchToRoleSelection = () => {
     setIsRoleSelectionOpen(true);
     closeModals();
   };
+
   const handleRoleSelect = (role: string) => {
     setIsRoleSelectionOpen(false);
+    // Store the selected role and redirect to onboarding
     localStorage.setItem('selectedRole', role);
     navigate('/onboarding');
   };
+
   const handleBackToAuth = () => {
     setIsRoleSelectionOpen(false);
     openSignIn();
@@ -98,83 +134,89 @@ const Index: React.FC = () => {
 
   return (
     <div className="bg-white overflow-hidden">
-      <div className="bg-white w-full pb-0">
-        <div className="relative flex flex-col items-center justify-center px-4 py-8 sm:px-8 md:px-12 lg:px-20 sm:py-12 md:py-16 lg:py-[51px]">
+      <div className="bg-white w-full pb-0 max-md:pb-16">
+        <div className="flex flex-col relative min-h-0 mb-0 w-full items-center justify-center px-4 sm:px-8 md:px-12 lg:px-20 py-8 sm:py-12 md:py-16 lg:py-[51px]">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/c1db37adce00c7af13a1695e19f9c83404b4a4bd"
-            className="absolute inset-0 w-full h-full object-cover"
+            src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/c1db37adce00c7af13a1695e19f9c83404b4a4bd?placeholderIfAbsent=true"
+            className="absolute h-full w-full object-cover inset-0"
             alt="Hero background"
           />
           <Header onSignupClick={openSignUp} />
           <main className="w-full max-w-7xl mx-auto">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-6 mt-12">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-8 mt-12 sm:mt-16 md:mt-20 lg:mt-[90px]">
+              {/* Left Image - Hidden on mobile, shown on tablet+ */}
               <img
-                src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27"
-                className="hidden md:block w-32 sm:w-40 md:w-48 lg:w-[230px] rounded-2xl lg:rounded-[32px]"
-                alt="Profile Left"
+                src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/3ae6b1bac4801e55743fc3e0a9f71619c11a9a27?placeholderIfAbsent=true"
+                className="hidden md:block aspect-[0.67] object-contain w-32 sm:w-40 md:w-48 lg:w-[230px] rounded-2xl lg:rounded-[32px] z-[1] relative order-1 lg:order-none lg:mt-32"
+                alt="Profile preview"
               />
-              <div className="text-center z-10 flex-1 px-2">
-                <h1 className="text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight">
-                  The future of your <br className="hidden sm:block" /> business starts here
+              
+              {/* Center Content */}
+              <div className="z-10 flex flex-col items-center text-center flex-1 px-2 sm:px-4 order-2 lg:order-none">
+                <h1 className="w-full text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[88px] text-white font-semibold text-center tracking-tight sm:tracking-[-1px] md:tracking-[-2px] lg:tracking-[-3px] leading-tight sm:leading-[1.1] md:leading-[1.05] lg:leading-[100px] max-w-4xl">
+                  The future of your <br className="hidden sm:block"/> business starts here
                 </h1>
-                <div className="mt-10 w-full max-w-md mx-auto">
-                  <button onClick={handleSignIn} className="w-full rounded bg-[#1C1C1C] text-white px-8 py-4 text-lg hover:bg-opacity-90 transition">
+                <div className="flex flex-col items-center mt-8 sm:mt-12 md:mt-16 lg:mt-[90px] w-full max-w-md">
+                  <button 
+                    onClick={handleSignIn}
+                    className="w-full sm:w-auto min-w-[200px] rounded bg-[#1C1C1C] gap-2.5 text-base sm:text-lg text-[#F7F5F6] font-medium tracking-[-0.5px] leading-none px-6 sm:px-8 py-3 sm:py-4 hover:bg-opacity-90 transition-all"
+                  >
                     Sign in
                   </button>
-                  <p className="text-white mt-8 text-xl">New to FMCF?</p>
+                  <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-lg sm:text-xl md:text-2xl text-white text-center tracking-tight sm:tracking-[-1px] leading-relaxed mt-8 sm:mt-10 md:mt-12">
+                    <span className="font-normal">New to FMCF?</span>
+                  </div>
                 </div>
               </div>
+              
+              {/* Right Image - Hidden on mobile, shown on tablet+ */}
               <img
-                src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/fcf8f34bf618bf00fc45337d6d034758c8505859"
-                className="hidden md:block w-24 sm:w-32 md:w-36 lg:w-[177px] rounded-2xl lg:rounded-[32px]"
-                alt="Profile Right"
+                src="https://cdn.builder.io/api/v1/image/assets/36fd6ef6cc7749dc8360de9b5c094ac3/fcf8f34bf618bf00fc45337d6d034758c8505859?placeholderIfAbsent=true"
+                className="hidden md:block aspect-[0.67] object-contain w-24 sm:w-32 md:w-36 lg:w-[177px] rounded-2xl lg:rounded-[32px] z-[1] order-3 lg:order-none"
+                alt="Profile preview"
               />
             </div>
           </main>
         </div>
       </div>
-
+      
       <DescriptionSection />
-      <div className="bg-white p-4 sm:p-8 md:p-16 lg:p-24">
+      <div className="bg-white flex w-full flex-col items-center justify-center p-4 sm:p-8 md:p-16 lg:p-24 xl:p-32">
         <FeaturesSection />
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
       <CTASection onSignupClick={openSignUp} />
       <Footer />
-
+      
+      {/* Auth Modals */}
       {!user && (
         <>
           <Dialog open={isSignInOpen} onOpenChange={closeModals}>
-            <div className="max-h-[90vh] overflow-y-auto p-4">
-              <SignInModal
-                onClose={closeModals}
-                onSwitchToSignUp={switchToSignUp}
-                onSwitchToForgotPassword={handleSwitchToForgotPassword}
-                onSwitchToRoleSelection={handleSwitchToRoleSelection}
-              />
-            </div>
+            <SignInModal 
+              onClose={closeModals} 
+              onSwitchToSignUp={switchToSignUp}
+              onSwitchToForgotPassword={handleSwitchToForgotPassword}
+              onSwitchToRoleSelection={handleSwitchToRoleSelection}
+            />
           </Dialog>
-
+          
           <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-            <div className="max-h-[90vh] overflow-y-auto p-4">
-              <SignupModal onClose={closeModals} onSwitchToSignIn={switchToSignIn} />
-            </div>
+            <SignupModal onClose={closeModals} onSwitchToSignIn={switchToSignIn} />
           </Dialog>
 
           <Dialog open={isForgotPasswordOpen} onOpenChange={setIsForgotPasswordOpen}>
-            <div className="max-h-[90vh] overflow-y-auto p-4">
-              <ForgotPasswordModal
-                onClose={() => setIsForgotPasswordOpen(false)}
-                onBackToSignIn={handleBackToSignIn}
-              />
-            </div>
+            <ForgotPasswordModal 
+              onClose={() => setIsForgotPasswordOpen(false)} 
+              onBackToSignIn={handleBackToSignIn}
+            />
           </Dialog>
 
           <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
-            <div className="max-h-[90vh] overflow-y-auto p-4">
-              <RoleSelectionModal onRoleSelect={handleRoleSelect} onBackToAuth={handleBackToAuth} />
-            </div>
+            <RoleSelectionModal 
+              onRoleSelect={handleRoleSelect}
+              onBackToAuth={handleBackToAuth}
+            />
           </Dialog>
         </>
       )}
