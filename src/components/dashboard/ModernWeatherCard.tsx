@@ -165,18 +165,39 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </div>
         </div>
 
-        {/* User Name */}
-        <div className="mb-6">
+        {/* User Profile Section */}
+        <div className="mb-6 flex items-center space-x-3">
+          {/* Profile Avatar */}
+          <div className="w-12 h-12 rounded-full overflow-hidden bg-white/20 backdrop-blur-sm border-2 border-white/30">
+            {userId ? (
+              <img 
+                src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${userId}`} 
+                alt={`${creatorName}'s avatar`}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-white text-xl font-bold">
+                {creatorName.charAt(0).toUpperCase()}
+              </div>
+            )}
+          </div>
+          {/* User Name */}
           <h3 className="text-2xl font-bold text-white opacity-90">
             {creatorName}
           </h3>
         </div>
 
-        {/* Weather Title */}
+        {/* Weather Title with Added By Founder Tag */}
         <div className="mb-4">
-          <h2 className="text-3xl font-bold text-white leading-tight">
+          <h2 className="text-3xl font-bold text-white leading-tight mb-2">
             {location}
           </h2>
+          <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-md border-2 border-white/40 text-white text-sm font-medium hover:bg-white/10 hover:shadow-lg transition-all duration-200 hover:border-white/60">
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
+            </svg>
+            <span>Added by {creatorName}</span>
+          </span>
         </div>
 
         {/* Timestamp */}

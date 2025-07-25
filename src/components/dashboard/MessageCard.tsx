@@ -830,7 +830,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
             )}
             
             <CardContent className="p-6 pt-2">
-              <div className="flex items-start space-x-4">
+              <div className="flex items-start space-x-4" data-confession-id={confession.id}>
                 <Avatar className="h-12 w-12">
                   {userProfiles[confession.user_id]?.avatar_url && (
                     <AvatarImage 
@@ -1002,17 +1002,50 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                         onSubmit={(comment, mentionedUsers) => handleComment(confession.id, comment, mentionedUsers)}
                       />
 
-                      {/* Enhanced Comments List */}
+                      {/* Enhanced Comments List with Progressive Loading */}
                       {confessionComments.length > 0 && (
-                        <CommentsList
-                          comments={confessionComments}
-                          userNames={userNames}
-                          userProfiles={userProfiles}
-                          currentUserId={user?.id || ''}
-                          currentUserName={userNames[user?.id || ''] || 'You'}
-                          currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
-                          onReply={handleReply}
-                        />
+                        <div className="space-y-3">
+                          <CommentsList
+                            comments={confessionComments.slice(0, 3)}
+                            userNames={userNames}
+                            userProfiles={userProfiles}
+                            currentUserId={user?.id || ''}
+                            currentUserName={userNames[user?.id || ''] || 'You'}
+                            currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                            onReply={handleReply}
+                          />
+                          {confessionComments.length > 3 && (
+                            <div className="flex justify-center">
+                              <Button
+                                variant="ghost"
+                                onClick={() => {
+                                  // Show all comments by passing all comments to CommentsList
+                                  const fullCommentsList = document.querySelector(`[data-confession-id="${confession.id}"] .full-comments-list`);
+                                  if (fullCommentsList) {
+                                    fullCommentsList.classList.remove('hidden');
+                                    (fullCommentsList.previousElementSibling as HTMLElement).style.display = 'none';
+                                  }
+                                }}
+                                className="text-sm text-blue-600 hover:text-blue-800"
+                              >
+                                See {confessionComments.length - 3} more comments
+                              </Button>
+                            </div>
+                          )}
+                          {confessionComments.length > 3 && (
+                            <div className="hidden full-comments-list">
+                              <CommentsList
+                                comments={confessionComments}
+                                userNames={userNames}
+                                userProfiles={userProfiles}
+                                currentUserId={user?.id || ''}
+                                currentUserName={userNames[user?.id || ''] || 'You'}
+                                currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                                onReply={handleReply}
+                              />
+                            </div>
+                          )}
+                        </div>
                       )}
                     </div>
                   )}

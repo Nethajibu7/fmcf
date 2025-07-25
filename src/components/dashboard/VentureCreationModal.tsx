@@ -68,7 +68,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
   const businessModelOptions = [
     'Just an idea',
     'Prototype',
-    'B2B2C (Business to Business to Consumer)',,
+    'B2B2C (Business to Business to Consumer)',
     'Live',
     'Revenue-generating',
   ];
@@ -130,7 +130,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         .insert({
           user_id: user.id,
           venture_name: formData.venture_name,
-          Tagline_Oneliner: formData.Tagline_Oneliner,
           industry: formData.industry || null,
           business_model: formData.business_model.length > 0 ? formData.business_model : null,
           target_market: formData.target_market || null,
