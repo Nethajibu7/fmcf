@@ -254,7 +254,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <Globe className="h-4 w-4 mr-2" />
-            ({connectionCount} Connect)
+            ({connectionCount}) Connect
           </Button>
         </div>
       </CardContent>
