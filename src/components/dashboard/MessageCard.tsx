@@ -786,7 +786,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
               </div>
             )}
             
-            <CardContent className="p-6 pt-2">
+            <CardContent className="p-6">
               <div className="flex items-start space-x-4" data-confession-id={confession.id}>
                 <Avatar className="h-12 w-12">
                   {userProfiles[confession.user_id]?.avatar_url && (
