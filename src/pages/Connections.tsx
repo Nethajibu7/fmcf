@@ -96,7 +96,7 @@ const Connections: React.FC = () => {
     enabled: !!user,
   });
 
-  // Transform profiles into connection format - show ALL users
+  // Transform profiles into connection format
   const connections: Connection[] = profiles?.map(profile => {
     const connectionStatus = connectionStatuses?.find(conn => conn.recipient_id === profile.id);
     
@@ -104,11 +104,11 @@ const Connections: React.FC = () => {
       id: profile.id,
       name: profile.full_name || profile.email || 'Unknown User',
       country: 'USA', // You might want to add this to profiles table
-      bio: profile.full_name ? `${profile.full_name} is building something amazing in the startup ecosystem.` : 'Building something amazing in the startup ecosystem.',
-      role: 'Co-Founder' as const, // This will be dynamically fetched by the card component
-      profileImage: profile.avatar_url || `https://api.dicebear.com/7.x/avataaars/svg?seed=${profile.id}`,
+      bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
+      role: 'Co-Founder' as const, // You might want to get this from onboarding_data
+      profileImage: profile.avatar_url || `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
       ventureCount: Math.floor(Math.random() * 10) + 1, // Mock data
-      connectionCount: Math.floor(Math.random() * 500) + 50, // This will be dynamically fetched by the card component
+      connectionCount: Math.floor(Math.random() * 500) + 50, // Mock data
       userId: profile.id,
       isConnected: connectionStatus?.status === 'accepted',
       connectionStatus: (connectionStatus?.status as 'none' | 'pending' | 'accepted' | 'rejected') || 'none'
