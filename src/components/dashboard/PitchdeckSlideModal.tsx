@@ -265,7 +265,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 style={{ backgroundColor: color }}
               />
             ))}
-            {/* Enhanced Custom Color Picker */}
+            {/* Enhanced Custom Color Picker with Image */}
             <div className="relative">
               <input
                 type="color"
@@ -283,23 +283,26 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                     : 'hover:ring-2 hover:ring-gray-200 hover:ring-offset-1'
                 }`}
                 style={{
-                  background: `conic-gradient(
-                    hsl(0, 100%, 50%),
-                    hsl(60, 100%, 50%),
-                    hsl(120, 100%, 50%),
-                    hsl(180, 100%, 50%),
-                    hsl(240, 100%, 50%),
-                    hsl(300, 100%, 50%),
-                    hsl(360, 100%, 50%)
-                  )`
+                  backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(`
+                    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>
+                      <defs>
+                        <linearGradient id='rainbow' x1='0%' y1='0%' x2='100%' y2='100%'>
+                          <stop offset='0%' stop-color='#ff0000'/>
+                          <stop offset='16%' stop-color='#ff8800'/>
+                          <stop offset='32%' stop-color='#ffff00'/>
+                          <stop offset='48%' stop-color='#00ff00'/>
+                          <stop offset='64%' stop-color='#0088ff'/>
+                          <stop offset='80%' stop-color='#4400ff'/>
+                          <stop offset='100%' stop-color='#ff0044'/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx='20' cy='20' r='18' fill='url(#rainbow)' stroke='white' stroke-width='2'/>
+                      <circle cx='20' cy='20' r='8' fill='${customColor}' stroke='white' stroke-width='1'/>
+                    </svg>
+                  `)}")`,
+                  backgroundSize: 'cover'
                 }}
               >
-                <div className="absolute inset-2 rounded-xl bg-white flex items-center justify-center">
-                  <div
-                    className="w-10 h-10 rounded-full border-2 border-gray-200 shadow-inner"
-                    style={{ backgroundColor: customColor }}
-                  />
-                </div>
                 <div className="absolute top-1 right-1 w-3 h-3 bg-white rounded-full shadow-sm flex items-center justify-center">
                   <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
                 </div>

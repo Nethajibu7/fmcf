@@ -829,25 +829,48 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
               </div>
             )}
             
-            <CardHeader className="p-4 pb-2">
-              <div className="flex justify-end">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                      <MoreHorizontal className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="bg-background border shadow-lg z-50">
-                     {/* Show Edit and Delete only for own posts */}
-                     {confession.user_id === user?.id && (
-                       <>
-                         <DropdownMenuItem 
-                           className="cursor-pointer hover:bg-muted"
-                           onClick={() => handleEditConfession(confession.id, confession.message)}
-                         >
-                           <Edit className="h-4 w-4 mr-2" />
-                           Edit
-                         </DropdownMenuItem>
+            <CardContent className="p-6 pt-2">
+              <div className="flex items-start space-x-4">
+                <Avatar className="h-12 w-12">
+                  {userProfiles[confession.user_id]?.avatar_url && (
+                    <AvatarImage 
+                      src={userProfiles[confession.user_id].avatar_url} 
+                      alt={userProfiles[confession.user_id].name}
+                    />
+                  )}
+                  <AvatarFallback className="bg-gradient-to-br from-purple-400 to-pink-400 text-white font-semibold">
+                    {userProfiles[confession.user_id]?.name?.substring(0, 2)?.toUpperCase() || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <h3 className="font-semibold text-gray-900 truncate">
+                        {userProfiles[confession.user_id]?.name || 'Anonymous User'}
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
+                      </p>
+                    </div>
+                    
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="bg-background border shadow-lg z-50">
+                         {/* Show Edit and Delete only for own posts */}
+                         {confession.user_id === user?.id && (
+                           <>
+                             <DropdownMenuItem 
+                               className="cursor-pointer hover:bg-muted"
+                               onClick={() => handleEditConfession(confession.id, confession.message)}
+                             >
+                               <Edit className="h-4 w-4 mr-2" />
+                               Edit
+                             </DropdownMenuItem>
                          <DropdownMenuItem 
                            className="cursor-pointer hover:bg-muted text-red-600"
                            onClick={() => handleDeleteConfession(confession.id)}
@@ -868,32 +891,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                        </DropdownMenuItem>
                      )}
                   </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </CardHeader>
-            <CardContent className="p-6 pt-2">
-              <div className="flex items-start space-x-4">
-                <Avatar className="h-12 w-12">
-                  {userProfiles[confession.user_id]?.avatar_url && (
-                    <AvatarImage 
-                      src={userProfiles[confession.user_id].avatar_url} 
-                      alt={userProfiles[confession.user_id].name}
-                      className="object-cover"
-                    />
-                  )}
-                  <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
-                    {(userNames[confession.user_id] || 'AF').substring(0, 2).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <div className="flex items-center space-x-2 mb-2">
-                    <h3 className="font-semibold text-gray-900">
-                      {userNames[confession.user_id] || 'Anonymous Founder'}
-                    </h3>
-                    <span className="text-sm text-gray-500">
-                      {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
-                    </span>
-                  </div>
+                 </DropdownMenu>
+               </div>
 
                   {/* Message Content - Edit Mode or Display Mode */}
                   {editingConfession === confession.id ? (

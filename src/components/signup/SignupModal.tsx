@@ -15,7 +15,7 @@ interface SignupModalProps {
 
 export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSignIn }) => {
   return (
-    <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden">
+    <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
       <div className="p-8">
         <DialogHeader className="text-center mb-8">
           <DialogTitle className="text-3xl font-bold text-gray-900 mb-2">

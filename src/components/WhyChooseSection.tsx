@@ -41,21 +41,21 @@ export const WhyChooseSection: React.FC = () => {
   className="left-[358px] top-[427px]"
   icon={
     <svg xmlns="http://www.w3.org/2000/svg" width="51" height="45" viewBox="0 0 51 45" fill="none">
-        <path d="M18.6667 21.875C24.1896 21.875 28.6667 17.4258 28.6667 11.9375C28.6667 6.44917 24.1896 2 18.6667 2C13.1439 2 8.66675 6.44917 8.66675 11.9375C8.66675 17.4258 13.1439 21.875 18.6667 21.875Z" stroke="url(#paint0_linear_145_120)" stroke-width="2.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M35.3333 43.4062V35.1316C35.3333 31.4697 32.345 28.5 28.66 28.5C22.8533 28.5 14.48 28.5 8.67167 28.5C4.98667 28.5 2 31.4697 2 35.1316V43.4062" stroke="url(#paint1_linear_145_120)" stroke-width="2.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M35.3333 21.8748L40.0466 26.5587L49.4749 17.1909" stroke="url(#paint2_linear_145_120)" stroke-width="2.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.6667 21.875C24.1896 21.875 28.6667 17.4258 28.6667 11.9375C28.6667 6.44917 24.1896 2 18.6667 2C13.1439 2 8.66675 6.44917 8.66675 11.9375C8.66675 17.4258 13.1439 21.875 18.6667 21.875Z" stroke="url(#paint0_linear_145_120)" strokeWidth="2.5" strokeMiterlimit="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M35.3333 43.4062V35.1316C35.3333 31.4697 32.345 28.5 28.66 28.5C22.8533 28.5 14.48 28.5 8.67167 28.5C4.98667 28.5 2 31.4697 2 35.1316V43.4062" stroke="url(#paint1_linear_145_120)" strokeWidth="2.5" strokeMiterlimit="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M35.3333 21.8748L40.0466 26.5587L49.4749 17.1909" stroke="url(#paint2_linear_145_120)" strokeWidth="2.5" strokeMiterlimit="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         <defs>
         <linearGradient id="paint0_linear_145_120" x1="23.7582" y1="12.0814" x2="26.9963" y2="12.0814" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#8AACF5"/>
-        <stop offset="1" stop-color="#497AF9"/>
+        <stop stopColor="#8AACF5"/>
+        <stop offset="1" stopColor="#497AF9"/>
         </linearGradient>
         <linearGradient id="paint1_linear_145_120" x1="27.1524" y1="36.061" x2="32.5492" y2="36.061" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#8AACF5"/>
-        <stop offset="1" stop-color="#497AF9"/>
+        <stop stopColor="#8AACF5"/>
+        <stop offset="1" stopColor="#497AF9"/>
         </linearGradient>
         <linearGradient id="paint2_linear_145_120" x1="46.0042" y1="21.9426" x2="48.2938" y2="21.9426" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#8AACF5"/>
-        <stop offset="1" stop-color="#497AF9"/>
+        <stop stopColor="#8AACF5"/>
+        <stop offset="1" stopColor="#497AF9"/>
         </linearGradient>
         </defs>
       </svg>
@@ -73,16 +73,16 @@ export const WhyChooseSection: React.FC = () => {
       <path d="M25.7191 11.3862C25.8549 11.522 26.0415 11.5983 26.2367 11.5983C26.4318 11.5983 26.6185 11.522 26.7542 11.3862L31.0218 7.11862C31.3103 6.83016 31.3103 6.372 31.0218 6.08354C30.7334 5.79507 30.2752 5.79507 29.9867 6.08354L26.2367 9.8336L25.0234 8.62035C24.7349 8.33188 24.2768 8.33188 23.9883 8.62035C23.6999 8.90881 23.6999 9.36697 23.9883 9.65543L25.7191 11.3862Z" fill="url(#paint2_linear_145_127)"/>
       <defs>
       <linearGradient id="paint0_linear_145_127" x1="41.5014" y1="35.0237" x2="50.4062" y2="35.0237" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8AACF5"/>
-      <stop offset="1" stop-color="#497AF9"/>
+      <stop stopColor="#8AACF5"/>
+      <stop offset="1" stopColor="#497AF9"/>
       </linearGradient>
       <linearGradient id="paint1_linear_145_127" x1="31.9395" y1="8.85247" x2="34.7651" y2="8.85247" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8AACF5"/>
-      <stop offset="1" stop-color="#497AF9"/>
+      <stop stopColor="#8AACF5"/>
+      <stop offset="1" stopColor="#497AF9"/>
       </linearGradient>
       <linearGradient id="paint2_linear_145_127" x1="29.4058" y1="8.77426" x2="30.6146" y2="8.77426" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8AACF5"/>
-      <stop offset="1" stop-color="#497AF9"/>
+      <stop stopColor="#8AACF5"/>
+      <stop offset="1" stopColor="#497AF9"/>
       </linearGradient>
       </defs>
       </svg>
@@ -99,12 +99,12 @@ export const WhyChooseSection: React.FC = () => {
         <path d="M19.2606 21.9818V24.7333H17.8847C17.1248 24.7333 16.5088 25.3493 16.5088 26.1092V37.1149C16.5088 37.8748 17.1248 38.4908 17.8847 38.4908H31.6422C32.4021 38.4908 33.0181 37.8748 33.0181 37.1149V26.1092C33.0181 25.3493 32.4021 24.7333 31.6422 24.7333H30.2663V21.9818C30.2663 18.9426 27.8027 16.479 24.7635 16.479C21.7242 16.479 19.2606 18.9426 19.2606 21.9818ZM30.2663 35.7394H19.2606V27.4847H30.2663V35.7394ZM27.5149 21.9818V24.7333H22.012V21.9818C22.012 20.4624 23.2436 19.2304 24.7635 19.2304C26.2829 19.2304 27.5149 20.4624 27.5149 21.9818Z" fill="url(#paint1_linear_145_134)"/>
         <defs>
         <linearGradient id="paint0_linear_145_134" x1="37.3718" y1="27.8982" x2="45.3905" y2="27.8982" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#8AACF5"/>
-        <stop offset="1" stop-color="#497AF9"/>
+         <stop stopColor="#8AACF5"/>
+         <stop offset="1" stopColor="#497AF9"/>
         </linearGradient>
         <linearGradient id="paint1_linear_145_134" x1="28.9663" y1="27.6443" x2="31.6392" y2="27.6443" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#8AACF5"/>
-        <stop offset="1" stop-color="#497AF9"/>
+         <stop stopColor="#8AACF5"/>
+         <stop offset="1" stopColor="#497AF9"/>
         </linearGradient>
         </defs>
         </svg>
