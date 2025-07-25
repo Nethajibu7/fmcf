@@ -17,7 +17,7 @@ interface ModernWeatherCardProps {
   humidity: number;
   windSpeed: number;
   weatherIcon: string;
-  weatherStatus?: 'sunny' | 'cloudy' | 'stormy';
+  weatherStatus?: 'sunny' | 'cloudy' | 'stormy' | 'rainy';
   userId?: string;
   onCelebrate?: () => void;
   onConnect?: () => void;
@@ -41,10 +41,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const { toast } = useToast();
   const [creatorName, setCreatorName] = useState<string>('Founder');
   const [userProfileData, setUserProfileData] = useState<any>(null);
+  const [connectionCount, setConnectionCount] = useState<number>(0);
 
-  // Fetch the creator's name from Supabase
+  // Fetch the creator's name and profile data from Supabase
   useEffect(() => {
-    const fetchCreatorName = async () => {
+    const fetchCreatorData = async () => {
       if (!userId) {
         setCreatorName('Founder');
         return;
@@ -60,28 +61,39 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
         if (onboardingData?.full_name) {
           setCreatorName(onboardingData.full_name);
-          return;
         }
 
-        // Fallback to profiles table
+        // Fetch profile data including avatar
         const { data: profileData, error: profileError } = await supabase
           .from('profiles')
-          .select('full_name')
+          .select('full_name, avatar_url')
           .eq('id', userId)
           .single();
 
-        if (profileData?.full_name) {
-          setCreatorName(profileData.full_name);
-        } else {
-          setCreatorName('Founder');
+        if (profileData) {
+          setUserProfileData(profileData);
+          if (!onboardingData?.full_name && profileData.full_name) {
+            setCreatorName(profileData.full_name);
+          }
+        }
+
+        // Fetch connection count
+        const { data: connections, error: connectionsError } = await supabase
+          .from('connections')
+          .select('id', { count: 'exact' })
+          .or(`requester_id.eq.${userId},recipient_id.eq.${userId}`)
+          .eq('status', 'accepted');
+
+        if (!connectionsError && connections) {
+          setConnectionCount(connections.length);
         }
       } catch (error) {
-        console.error('Error fetching creator name:', error);
+        console.error('Error fetching creator data:', error);
         setCreatorName('Founder');
       }
     };
 
-    fetchCreatorName();
+    fetchCreatorData();
   }, [userId]);
 
   const formatTimestamp = (timeString: string) => {
@@ -89,7 +101,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     return formatDistanceToNow(date, { addSuffix: true });
   };
 
-  const getWeatherTheme = (status: 'sunny' | 'cloudy' | 'stormy') => {
+  const getWeatherTheme = (status: 'sunny' | 'cloudy' | 'stormy' | 'rainy') => {
     switch (status) {
       case 'sunny':
         return {
@@ -105,6 +117,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         return {
           gradient: 'bg-gradient-to-br from-slate-800 via-slate-900 to-black',
           description: 'Intense and focused energy'
+        };
+      case 'rainy':
+        return {
+          gradient: 'bg-[#28145D]',
+          description: 'Refreshing and renewing energy'
         };
       default:
         return {
@@ -237,7 +254,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <Globe className="h-4 w-4 mr-2" />
-            Connect
+            ({connectionCount} Connect)
           </Button>
         </div>
       </CardContent>

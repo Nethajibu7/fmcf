@@ -14,7 +14,7 @@ interface Connection {
   name: string;
   country: string;
   bio: string;
-  role: 'Investor' | 'Co-Founder';
+  role: 'Investor' | 'Co-Founder' | 'Founder';
   profileImage: string;
   ventureCount: number;
   connectionCount: number;
@@ -103,7 +103,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
         };
       default:
         return {
-          text: 'Connect for Opportunity',
+          text: `(${realConnectionCount} Connect)`,
           icon: Handshake,
           className: 'bg-[#1C1C1C] text-white hover:bg-black hover:shadow-lg hover:scale-105',
           iconClassName: ''
