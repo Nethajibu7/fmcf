@@ -292,7 +292,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               
               {/* Color Picker Dropdown */}
               {showColorPicker && (
-                <div className="absolute top-full top-101 left-194 mt-2 p-4 bg-white rounded-2xl shadow-2xl border z-50 min-w-[280px]">
+                <div className="absolute p-4 bg-white rounded-2xl shadow-2xl border z-50 min-w-[280px]" style={{ left: '140px', top: '101px' }}>
                   <div className="space-y-4">
                     <h4 className="font-semibold text-gray-900">Choose Color</h4>
                     
