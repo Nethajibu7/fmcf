@@ -31,7 +31,7 @@ interface Venture {
   venture_name: string;
 }
 
-type WeatherStatus = 'sunny' | 'cloudy' | 'stormy';
+type WeatherStatus = 'sunny' | 'cloudy' | 'stormy' | 'rainy';
 
 const weatherOptions = [
   {
@@ -60,6 +60,15 @@ const weatherOptions = [
     emoji: '⛈️',
     bgColor: 'bg-[#091735]',
     hoverColor: 'hover:bg-slate-900',
+  },
+  {
+    id: 'rainy',
+    label: 'Rainy',
+    description: '(mixed progress)',
+    icon: CloudRain,
+    emoji: '🌧️',
+    bgColor: 'bg-[#28145D]',
+    hoverColor: 'hover:bg-[#1F0E4A]',
   },
 ];
 
@@ -205,7 +214,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
           </div>
 
           {/* Weather Options */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {weatherOptions.map((option) => {
               const isSelected = selectedWeather === option.id;
               

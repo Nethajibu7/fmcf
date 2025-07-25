@@ -41,6 +41,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const { toast } = useToast();
   const [creatorName, setCreatorName] = useState<string>('Founder');
   const [userProfileData, setUserProfileData] = useState<any>(null);
+  const [connectionCount, setConnectionCount] = useState<number>(0);
 
   // Fetch the creator's name from Supabase
   useEffect(() => {
@@ -82,6 +83,29 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     };
 
     fetchCreatorName();
+  }, [userId]);
+
+  // Fetch connection count
+  useEffect(() => {
+    const fetchConnectionCount = async () => {
+      if (!userId) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('connections')
+          .select('id', { count: 'exact' })
+          .or(`requester_id.eq.${userId},recipient_id.eq.${userId}`)
+          .eq('status', 'accepted');
+
+        if (!error && data) {
+          setConnectionCount(data.length);
+        }
+      } catch (error) {
+        console.error('Error fetching connection count:', error);
+      }
+    };
+
+    fetchConnectionCount();
   }, [userId]);
 
   const formatTimestamp = (timeString: string) => {
@@ -170,9 +194,9 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         <div className="mb-6 flex items-center space-x-3">
           {/* Profile Avatar */}
           <div className="w-12 h-12 rounded-full overflow-hidden bg-white/20 backdrop-blur-sm border-2 border-white/30">
-            {userProfileData?.avatar_url ? (
+            {user?.user_metadata?.avatar_url ? (
               <img 
-                src={userProfileData.avatar_url} 
+                src={user.user_metadata.avatar_url} 
                 alt={`${creatorName}'s avatar`}
                 className="w-full h-full object-cover"
               />
@@ -218,6 +242,14 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         <div className="mb-8">
           <p className="text-lg text-white opacity-90 leading-relaxed">
             {description}
+          </p>
+        </div>
+
+        {/* Connection Count */}
+        <div className="mb-4">
+          <p className="text-sm text-white opacity-75 flex items-center space-x-1">
+            <span>🧑‍🤝‍🧑</span>
+            <span>{connectionCount} Connections</span>
           </p>
         </div>
 

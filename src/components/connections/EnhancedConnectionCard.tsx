@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
+import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -36,8 +37,10 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 }) => {
   const navigate = useNavigate();
   const { currentRole } = useMultiRoleAuth();
+  const { user } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [realConnectionCount, setRealConnectionCount] = useState(connection.connectionCount);
+  const [userRole, setUserRole] = useState<string>('');
 
   // Fetch real connection count
   React.useEffect(() => {
@@ -58,6 +61,58 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
     };
 
     fetchConnectionCount();
+  }, [connection.userId]);
+
+  // Fetch user role
+  React.useEffect(() => {
+    const fetchUserRole = async () => {
+      if (!connection.userId) return;
+
+      try {
+        // Check if user is a founder
+        const { data: founderData } = await supabase
+          .from('founders')
+          .select('id')
+          .eq('user_id', connection.userId)
+          .single();
+
+        if (founderData) {
+          setUserRole('Founder');
+          return;
+        }
+
+        // Check if user is a cofounder
+        const { data: cofounderData } = await supabase
+          .from('cofounders')
+          .select('id')
+          .eq('user_id', connection.userId)
+          .single();
+
+        if (cofounderData) {
+          setUserRole('Co-Founder');
+          return;
+        }
+
+        // Check if user is an investor
+        const { data: investorData } = await supabase
+          .from('investors')
+          .select('id')
+          .eq('user_id', connection.userId)
+          .single();
+
+        if (investorData) {
+          setUserRole('Investor');
+          return;
+        }
+
+        setUserRole('User');
+      } catch (error) {
+        console.error('Error fetching user role:', error);
+        setUserRole('User');
+      }
+    };
+
+    fetchUserRole();
   }, [connection.userId]);
 
   const getInitials = (name: string) => {
@@ -154,20 +209,20 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
               <Badge 
                 variant="secondary" 
                 className={`px-4 py-2 text-sm font-medium rounded-full capitalize shadow-sm transition-all duration-200 ${
-                  connection.role?.toLowerCase() === 'investor' 
+                  userRole?.toLowerCase() === 'investor' 
                     ? 'bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-700 border border-amber-200 hover:shadow-amber-100' 
-                    : connection.role?.toLowerCase() === 'founder'
+                    : userRole?.toLowerCase() === 'founder'
                     ? 'bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 border border-blue-200 hover:shadow-blue-100'
-                    : connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder'
+                    : userRole?.toLowerCase() === 'co-founder' || userRole?.toLowerCase() === 'cofounder'
                     ? 'bg-gradient-to-r from-emerald-50 to-green-50 text-emerald-700 border border-emerald-200 hover:shadow-emerald-100'
                     : 'bg-gradient-to-r from-purple-50 to-pink-50 text-purple-700 border border-purple-200 hover:shadow-purple-100'
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  {connection.role?.toLowerCase() === 'investor' && '💰'}
-                  {connection.role?.toLowerCase() === 'founder' && '🚀'}
-                  {(connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder') && '🤝'}
-                  {connection.role === 'Co-Founder' ? 'Co-Founder' : connection.role || 'User'}
+                  {userRole?.toLowerCase() === 'investor' && '💰'}
+                  {userRole?.toLowerCase() === 'founder' && '🚀'}
+                  {(userRole?.toLowerCase() === 'co-founder' || userRole?.toLowerCase() === 'cofounder') && '🤝'}
+                  {userRole || 'User'}
                 </span>
               </Badge>
             </div>
