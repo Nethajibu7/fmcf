@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
-import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit, Trash, Flag, Save, X } from 'lucide-react';
+import { Handshake, Heart, MessageCircle, Lightbulb, MoreHorizontal, Edit2, Trash2, Flag, Save, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -73,8 +73,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   // Edit, Delete, Report states
   const [editingConfession, setEditingConfession] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
-  const [showReportModal, setShowReportModal] = useState(false);
-  const [reportingConfession, setReportingConfession] = useState<string | null>(null);
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [selectedConfessionForReport, setSelectedConfessionForReport] = useState<any>(null);
   const [reportReason, setReportReason] = useState('');
 
   const sendHeartfeltNotification = async (
@@ -710,52 +710,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   };
 
   const handleReportConfession = (confessionId: string) => {
-    setReportingConfession(confessionId);
-    setShowReportModal(true);
-  };
-
-  const handleSubmitReport = async () => {
-    if (!user || !reportingConfession || !reportReason.trim()) return;
-
-    try {
-      // Create a notification for admin review (you might want to create a separate reports table)
-      const { error } = await supabase
-        .from('notifications')
-        .insert({
-          user_id: 'admin', // You'd need to have an admin user ID or create a reports table
-          type: 'report',
-          title: 'Content Report',
-          message: `User ${userNames[user.id] || user.email} reported a message: ${reportReason.trim()}`,
-          related_user_id: user.id,
-          confession_id: reportingConfession
-        });
-
-      if (error) {
-        console.error('Error submitting report:', error);
-        toast({
-          title: 'Error',
-          description: 'Failed to submit report. Please try again.',
-          variant: 'destructive',
-        });
-        return;
-      }
-
-      setShowReportModal(false);
-      setReportingConfession(null);
-      setReportReason('');
-
-      toast({
-        title: 'Report submitted! 🚩',
-        description: 'Thank you for helping keep our community safe. We\'ll review this content.',
-      });
-    } catch (error) {
-      console.error('Error:', error);
-      toast({
-        title: 'Error',
-        description: 'An unexpected error occurred. Please try again.',
-        variant: 'destructive',
-      });
-    }
+    setSelectedConfessionForReport(confessions.find(c => c.id === confessionId));
+    setReportModalOpen(true);
   };
 
   useEffect(() => {
@@ -854,45 +810,40 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                         {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
                       </p>
                     </div>
-                    
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-background border shadow-lg z-50">
-                         {/* Show Edit and Delete only for own posts */}
-                         {confession.user_id === user?.id && (
-                           <>
-                             <DropdownMenuItem 
-                               className="cursor-pointer hover:bg-muted"
-                               onClick={() => handleEditConfession(confession.id, confession.message)}
-                             >
-                               <Edit className="h-4 w-4 mr-2" />
-                               Edit
-                             </DropdownMenuItem>
-                         <DropdownMenuItem 
-                           className="cursor-pointer hover:bg-muted text-red-600"
-                           onClick={() => handleDeleteConfession(confession.id)}
-                         >
-                           <Trash className="h-4 w-4 mr-2" />
-                           Delete
-                         </DropdownMenuItem>
-                       </>
-                     )}
-                     {/* Show Report button only for posts by connections */}
-                     {confession.user_id !== user?.id && connections.includes(confession.user_id) && (
-                       <DropdownMenuItem 
-                         className="cursor-pointer hover:bg-muted"
-                         onClick={() => handleReportConfession(confession.id)}
-                       >
-                         <Flag className="h-4 w-4 mr-2" />
-                         Report
-                       </DropdownMenuItem>
-                     )}
-                  </DropdownMenuContent>
-                 </DropdownMenu>
+                      {/* Three dots menu */}
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          {confession.user_id === user?.id ? (
+                            <>
+                              <DropdownMenuItem>
+                                <Edit2 className="mr-2 h-4 w-4" />
+                                Edit
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="text-red-600">
+                                <Trash2 className="mr-2 h-4 w-4" />
+                                Delete
+                              </DropdownMenuItem>
+                            </>
+                          ) : (
+                            connections.includes(confession.user_id) && (
+                              <DropdownMenuItem 
+                                onClick={() => {
+                                  setSelectedConfessionForReport(confession);
+                                  setReportModalOpen(true);
+                                }}
+                              >
+                                <Flag className="mr-2 h-4 w-4" />
+                                Report
+                              </DropdownMenuItem>
+                            )
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                </div>
 
                   {/* Message Content - Edit Mode or Display Mode */}
@@ -1069,48 +1020,13 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         }}
       />
 
-      {/* Report Modal */}
-      <Dialog open={showReportModal} onOpenChange={setShowReportModal}>
-        <DialogContent className="bg-background border shadow-lg">
-          <DialogHeader>
-            <DialogTitle className="flex items-center space-x-2">
-              <Flag className="h-5 w-5 text-red-500" />
-              <span>Report Content</span>
-            </DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 py-4">
-            <p className="text-sm text-muted-foreground">
-              Help us keep our community safe by reporting inappropriate content. Please describe the issue below:
-            </p>
-            <Textarea
-              value={reportReason}
-              onChange={(e) => setReportReason(e.target.value)}
-              placeholder="Please describe why you're reporting this content (e.g., offensive language, false information, spam, harassment)..."
-              className="min-h-[100px] resize-none"
-            />
-          </div>
-          <DialogFooter>
-            <Button 
-              variant="outline" 
-              onClick={() => {
-                setShowReportModal(false);
-                setReportingConfession(null);
-                setReportReason('');
-              }}
-            >
-              Cancel
-            </Button>
-            <Button 
-              onClick={handleSubmitReport}
-              disabled={!reportReason.trim()}
-              className="bg-red-600 hover:bg-red-700 text-white"
-            >
-              <Flag className="h-4 w-4 mr-2" />
-              Submit Report
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      
+      <ReportModal
+        open={reportModalOpen}
+        onOpenChange={setReportModalOpen}
+        messageId={selectedConfessionForReport?.id || ''}
+        messageContent={selectedConfessionForReport?.message || ''}
+      />
     </div>
   );
 };

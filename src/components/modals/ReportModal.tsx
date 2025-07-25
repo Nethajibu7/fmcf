@@ -51,15 +51,16 @@ export const ReportModal: React.FC<ReportModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      // Create a report record (you'll need to create this table)
+      // For now, we'll send this as a notification to administrators
+      // In a real app, you'd have a dedicated reports table
       const { error } = await supabase
-        .from('reports')
+        .from('notifications')
         .insert({
-          reporter_id: user.id,
-          reported_message_id: messageId,
-          reason: reportReason,
-          message_content: messageContent,
-          status: 'pending'
+          user_id: 'admin', // This would be replaced with actual admin user ID
+          type: 'report',
+          title: 'Content Report',
+          message: `Report from ${user.email}: ${reportReason}`,
+          related_user_id: user.id
         });
 
       if (error) {

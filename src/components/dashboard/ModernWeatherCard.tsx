@@ -40,6 +40,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const { user } = useAuth();
   const { toast } = useToast();
   const [creatorName, setCreatorName] = useState<string>('Founder');
+  const [userProfileData, setUserProfileData] = useState<any>(null);
 
   // Fetch the creator's name from Supabase
   useEffect(() => {
