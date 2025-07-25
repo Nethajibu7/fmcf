@@ -240,7 +240,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl w-full mx-4 rounded-3xl border-0 shadow-2xl bg-white p-0 overflow-hidden">
+      <DialogContent className="sm:max-w-2xl w-full mx-4 rounded-3xl border-0 shadow-2xl bg-white p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <DialogHeader className="px-8 pt-8 pb-0">
           <div className="flex items-center justify-between">
@@ -265,7 +265,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 style={{ backgroundColor: color }}
               />
             ))}
-            {/* Custom Color Picker */}
+            {/* Enhanced Custom Color Picker */}
             <div className="relative">
               <input
                 type="color"
@@ -274,10 +274,10 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                   setCustomColor(e.target.value);
                   setSelectedColor(e.target.value);
                 }}
-                className="w-12 h-12 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0"
+                className="w-20 h-20 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0"
               />
               <div
-                className={`w-12 h-12 rounded-2xl border-4 border-white shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer ${
+                className={`w-20 h-20 rounded-2xl border-4 border-white shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer relative overflow-hidden ${
                   selectedColor === customColor
                     ? 'ring-4 ring-gray-300 ring-offset-2'
                     : 'hover:ring-2 hover:ring-gray-200 hover:ring-offset-1'
@@ -294,12 +294,18 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                   )`
                 }}
               >
-                <div className="w-full h-full rounded-xl bg-white flex items-center justify-center">
+                <div className="absolute inset-2 rounded-xl bg-white flex items-center justify-center">
                   <div
-                    className="w-6 h-6 rounded-full"
+                    className="w-10 h-10 rounded-full border-2 border-gray-200 shadow-inner"
                     style={{ backgroundColor: customColor }}
                   />
                 </div>
+                <div className="absolute top-1 right-1 w-3 h-3 bg-white rounded-full shadow-sm flex items-center justify-center">
+                  <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                </div>
+              </div>
+              <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-xs text-gray-600 font-medium">
+                Custom
               </div>
             </div>
           </div>

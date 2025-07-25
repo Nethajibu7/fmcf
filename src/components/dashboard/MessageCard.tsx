@@ -829,7 +829,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
               </div>
             )}
             
-            <CardHeader className="p-4 pb-0">
+            <CardHeader className="p-4 pb-2">
               <div className="flex justify-end">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
