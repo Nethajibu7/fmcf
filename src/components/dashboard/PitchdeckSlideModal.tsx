@@ -45,6 +45,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   const { toast } = useToast();
   const [selectedColor, setSelectedColor] = useState(colorSwatches[0]);
   const [customColor, setCustomColor] = useState('#FF0000');
+  const [showColorPicker, setShowColorPicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     ventureName: '',
@@ -259,59 +260,85 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                 onClick={() => setSelectedColor(color)}
                 className={`w-20 h-20 rounded-2xl transition-all duration-200 hover:scale-110 ${
                   selectedColor === color
-                    ? 'ring-4 ring-gray-300 ring-offset-2'
+                    ? 'ring-4 ring-primary ring-offset-2'
                     : 'hover:ring-2 hover:ring-gray-200 hover:ring-offset-1'
                 }`}
                 style={{ backgroundColor: color }}
               />
             ))}
-            {/* Enhanced Custom Color Picker with Image */}
+            
+            {/* Manual Color Picker */}
             <div className="relative">
-              <input
-                type="color"
-                value={customColor}
-                onChange={(e) => {
-                  setCustomColor(e.target.value);
-                  setSelectedColor(e.target.value);
-                }}
-                className="w-20 h-20 rounded-2xl border-0 cursor-pointer opacity-0 absolute inset-0"
-              />
-              <div
+              <button
+                onClick={() => setShowColorPicker(!showColorPicker)}
                 className={`w-20 h-20 rounded-2xl border-4 border-white shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer relative overflow-hidden ${
-                  selectedColor === customColor
-                    ? 'ring-4 ring-gray-300 ring-offset-2'
+                  showColorPicker
+                    ? 'ring-4 ring-primary ring-offset-2'
                     : 'hover:ring-2 hover:ring-gray-200 hover:ring-offset-1'
                 }`}
-                onClick={() => {
-                  setSelectedColor(customColor);
-                }}
                 style={{
-                  backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(`
-                    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>
-                      <defs>
-                        <linearGradient id='rainbow' x1='0%' y1='0%' x2='100%' y2='100%'>
-                          <stop offset='0%' stop-color='#ff0000'/>
-                          <stop offset='16%' stop-color='#ff8800'/>
-                          <stop offset='32%' stop-color='#ffff00'/>
-                          <stop offset='48%' stop-color='#00ff00'/>
-                          <stop offset='64%' stop-color='#0088ff'/>
-                          <stop offset='80%' stop-color='#4400ff'/>
-                          <stop offset='100%' stop-color='#ff0044'/>
-                        </linearGradient>
-                      </defs>
-                      <circle cx='20' cy='20' r='18' fill='url(#rainbow)' stroke='white' stroke-width='2'/>
-                      <circle cx='20' cy='20' r='8' fill='${customColor}' stroke='white' stroke-width='1'/>
-                    </svg>
-                  `)}")`,
-                  backgroundSize: 'cover'
+                  background: `linear-gradient(135deg, 
+                    #ff0000 0%, #ff8800 16%, #ffff00 32%, 
+                    #00ff00 48%, #0088ff 64%, #4400ff 80%, #ff0044 100%)`
                 }}
               >
-                <div className="absolute top-1 right-1 w-3 h-3 bg-white rounded-full shadow-sm flex items-center justify-center">
-                  <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                <div className="absolute inset-2 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                  <div 
+                    className="w-8 h-8 rounded-full border-2 border-white"
+                    style={{ backgroundColor: selectedColor }}
+                  />
                 </div>
-              </div>
+              </button>
+              
+              {/* Color Picker Dropdown */}
+              {showColorPicker && (
+                <div className="absolute top-full left-0 mt-2 p-4 bg-white rounded-2xl shadow-2xl border z-50 min-w-[280px]">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-900">Choose Color</h4>
+                    
+                    {/* Predefined colors */}
+                    <div className="grid grid-cols-6 gap-2">
+                      {[
+                        '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD',
+                        '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9', '#F8C471', '#82E0AA',
+                        '#F1948A', '#85C1E9', '#F4D03F', '#A569BD', '#5DADE2', '#58D68D'
+                      ].map((color) => (
+                        <button
+                          key={color}
+                          onClick={() => {
+                            setSelectedColor(color);
+                            setShowColorPicker(false);
+                          }}
+                          className="w-8 h-8 rounded-lg border-2 border-gray-200 hover:scale-110 transition-transform"
+                          style={{ backgroundColor: color }}
+                        />
+                      ))}
+                    </div>
+                    
+                    {/* Custom color input */}
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="color"
+                        value={customColor}
+                        onChange={(e) => setCustomColor(e.target.value)}
+                        className="w-10 h-10 rounded-lg border cursor-pointer"
+                      />
+                      <button
+                        onClick={() => {
+                          setSelectedColor(customColor);
+                          setShowColorPicker(false);
+                        }}
+                        className="px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm"
+                      >
+                        Use Custom
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
               <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-xs text-gray-600 font-medium">
-                Custom
+                Pick Color
               </div>
             </div>
           </div>

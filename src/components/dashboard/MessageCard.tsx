@@ -13,6 +13,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { HugDisplay } from './HugDisplay';
 import { CommentInput } from './CommentInput';
 import { CommentsList } from './CommentsList';
+import { ReportModal } from '@/components/modals/ReportModal';
 import { VentureCreationModal } from './VentureCreationModal';
 import { ThreadedCommentsModal } from './ThreadedCommentsModal';
 

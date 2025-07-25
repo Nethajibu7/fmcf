@@ -169,7 +169,13 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         <div className="mb-6 flex items-center space-x-3">
           {/* Profile Avatar */}
           <div className="w-12 h-12 rounded-full overflow-hidden bg-white/20 backdrop-blur-sm border-2 border-white/30">
-            {userId ? (
+            {userProfileData?.avatar_url ? (
+              <img 
+                src={userProfileData.avatar_url} 
+                alt={`${creatorName}'s avatar`}
+                className="w-full h-full object-cover"
+              />
+            ) : userId ? (
               <img 
                 src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${userId}`} 
                 alt={`${creatorName}'s avatar`}

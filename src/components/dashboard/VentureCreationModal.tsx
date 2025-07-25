@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { AnimatedInput, AnimatedTextarea } from '@/components/ui/animated-input';
 import {
   Select,
   SelectContent,
@@ -201,23 +202,21 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-6 px-2">
           {/* Question 1: Venture Name */}
           <div className="space-y-2">
-            <Input
+            <AnimatedInput
               id="venture_name"
+              label="Name of the venture"
               value={formData.venture_name}
               onChange={(e) => handleInputChange('venture_name', e.target.value)}
-              placeholder="Name of the venture"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500"
               required
             />
           </div>
             {/* Question 1: Tagline/One-liner */}
           <div className="space-y-2">
-            <Input
+            <AnimatedInput
               id="Tagline_Oneliner"
+              label="Tagline/One-liner"
               value={formData.Tagline_Oneliner}
               onChange={(e) => handleInputChange('Tagline_Oneliner', e.target.value)}
-              placeholder="Tagline/One-liner"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500"
               required
             />
           </div>
@@ -245,12 +244,12 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
 
                    {/* Question 4: Target Market */}
           <div className="space-y-2">
-            <Textarea
+            <AnimatedTextarea
               id="target_market"
+              label="Give us your elevator pitch (2-3 sentences)"
               value={formData.target_market}
               onChange={(e) => handleInputChange('target_market', e.target.value)}
-              placeholder="Give us your elevator pitch (2-3 sentences)"
-              className="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-blue-500 min-h-[80px]"
+              className="min-h-[80px]"
             />
           </div>
 
