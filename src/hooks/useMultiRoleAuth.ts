@@ -32,9 +32,9 @@ export const useMultiRoleAuth = (): MultiRoleAuthResult => {
       }
 
       try {
-        // Get all user roles
+        // Get all user roles from role-specific tables
         const { data, error: rolesError } = await supabase
-          .rpc('get_user_roles', { user_uuid: user.id });
+          .rpc('get_user_roles_from_tables', { user_uuid: user.id });
 
         if (rolesError) {
           console.error('Error fetching user roles:', rolesError);

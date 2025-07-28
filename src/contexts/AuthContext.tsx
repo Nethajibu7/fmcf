@@ -236,67 +236,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
       
-      // Check if user has completed onboarding
-      const { data: onboardingData } = await supabase
-        .from('onboarding_data')
-        .select('*')
-        .eq('user_id', user.id)
-        .maybeSingle();
+      // Check what roles the user has from role-specific tables
+      const { data: userRoles } = await supabase
+        .rpc('get_user_roles_from_tables', { user_uuid: user.id });
 
-      if (!onboardingData) {
-        // First-time user - redirect to onboarding only if not already there
-        if (currentPath !== '/onboarding') {
-          navigate('/onboarding');
-        }
-        return;
-      }
-
-      // Check if user has selected a role
-      if (!onboardingData.role) {
-        // User completed onboarding but no role - redirect to role selection only if not already there
+      const roles = userRoles?.map((r: { role: string }) => r.role) || [];
+      
+      // If user has no roles, redirect to role selection
+      if (roles.length === 0) {
         if (currentPath !== '/role-selection') {
           navigate('/role-selection');
         }
         return;
       }
 
-      // Check if user has completed questionnaire based on their role
-      const { data: questionnaireData } = await supabase
-        .from('questionnaire_responses')
-        .select('*')
-        .eq('user_id', user.id)
-        .eq('questionnaire_type', 'onboarding')
-        .maybeSingle();
-
-      if (!questionnaireData) {
-        // User has role but no questionnaire - redirect to questionnaire only if not already there
-        if (onboardingData.role === 'founder' && currentPath !== '/questionnaire') {
-          navigate('/questionnaire');
-        } else if (onboardingData.role === 'cofounder' && currentPath !== '/cofounder-questionnaire') {
-          navigate('/cofounder-questionnaire');
-        } else if (onboardingData.role === 'investor' && currentPath !== '/investor-questionnaire') {
-          navigate('/investor-questionnaire');
-        }
-        return;
+      // If user has roles, check current role and redirect to appropriate dashboard
+      const savedRole = localStorage.getItem('currentRole');
+      const currentRole = savedRole && roles.includes(savedRole) ? savedRole : roles[0];
+      
+      // Save current role if not set
+      if (!savedRole || !roles.includes(savedRole)) {
+        localStorage.setItem('currentRole', currentRole);
       }
 
-      // User has completed everything - redirect to appropriate dashboard only if needed
-      const expectedDashboard = onboardingData.role === 'founder' ? '/founder/dashboard' :
-                               onboardingData.role === 'cofounder' ? '/cofounder/dashboard' :
-                               onboardingData.role === 'investor' ? '/investor/dashboard' : '/dashboard';
+      // Redirect to appropriate dashboard based on current role
+      const expectedDashboard = currentRole === 'founder' ? '/founder/dashboard' :
+                               currentRole === 'cofounder' ? '/cofounder/dashboard' :
+                               currentRole === 'investor' ? '/investor/dashboard' : '/dashboard';
       
-      // Only redirect if user is on onboarding flow pages, not if they're already on their dashboard
-      const onboardingFlowPages = ['/onboarding', '/role-selection', '/questionnaire', '/cofounder-questionnaire', '/investor-questionnaire'];
-      
-      if (onboardingFlowPages.includes(currentPath)) {
+      // Only redirect if user is not already on their dashboard
+      if (!currentPath.includes('/dashboard')) {
         navigate(expectedDashboard);
       }
     } catch (error) {
-      console.error('Error checking user completion status:', error);
-      // Only redirect to onboarding on error if not already in a valid location
+      console.error('Error checking user roles:', error);
+      // On error, redirect to role selection if not already in a valid location
       const currentPath = window.location.pathname;
-      if (!currentPath.includes('/dashboard') && currentPath !== '/onboarding') {
-        navigate('/onboarding');
+      if (!currentPath.includes('/dashboard') && currentPath !== '/role-selection') {
+        navigate('/role-selection');
       }
     }
   };

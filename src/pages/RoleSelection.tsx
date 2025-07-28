@@ -4,7 +4,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import OnboardingLogo from '@/components/onboarding/OnboardingLogo';
+import { RoleManager } from '@/components/RoleManager';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, Users, DollarSign, Check } from 'lucide-react';
 
 interface LocationState {
