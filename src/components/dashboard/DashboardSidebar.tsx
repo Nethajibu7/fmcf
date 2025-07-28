@@ -230,9 +230,9 @@ export const DashboardSidebar: React.FC = () => {
       </div>
 
       {/* User Profile Section */}
-      <div className="border-t border-gray-200 p-4">
+      {/* <div className="border-t border-gray-200 p-4">
         <UserProfileDropdown />
-      </div>
+      </div> */}
     </div>
   );
 };
