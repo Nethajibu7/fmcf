@@ -999,6 +999,13 @@ export type Database = {
           reply_count: number
         }[]
       }
+      get_roles_for_email: {
+        Args: { email_address: string }
+        Returns: {
+          role: string
+          user_id: string
+        }[]
+      }
       get_threaded_comments: {
         Args: { confession_uuid: string }
         Returns: {
@@ -1019,6 +1026,12 @@ export type Database = {
         Returns: string
       }
       get_user_roles: {
+        Args: { user_uuid: string }
+        Returns: {
+          role: string
+        }[]
+      }
+      get_user_roles_from_tables: {
         Args: { user_uuid: string }
         Returns: {
           role: string
