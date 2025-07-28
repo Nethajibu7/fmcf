@@ -141,7 +141,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
             <div className="relative">
               <Avatar className="w-20 h-20 ring-4 ring-gray-50 group-hover:ring-gray-100 transition-all duration-300">
                 <AvatarImage 
-                  src={connection.profileImage} 
+                  src={connection.profileImage && !connection.profileImage.includes('unsplash') ? connection.profileImage : undefined} 
                   alt={connection.name}
                   className="object-cover"
                 />
@@ -167,7 +167,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
                   {connection.role?.toLowerCase() === 'investor' && '💰'}
                   {connection.role?.toLowerCase() === 'founder' && '🚀'}
                   {(connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder') && '🤝'}
-                  {connection.role === 'Co-Founder' ? 'Co-Founder' : connection.role || 'User'}
+                  {connection.role || 'User'}
                 </span>
               </Badge>
             </div>

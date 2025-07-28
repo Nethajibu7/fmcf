@@ -17,6 +17,7 @@ interface Profile {
   email: string | null;
   avatar_url: string | null;
   created_at: string | null;
+  role: string | null;
 }
 
 interface Connection {
@@ -24,7 +25,7 @@ interface Connection {
   name: string;
   country: string;
   bio: string;
-  role: 'Investor' | 'Co-Founder';
+  role: 'Investor' | 'Co-Founder' | 'Founder';
   profileImage: string;
   ventureCount: number;
   connectionCount: number;
@@ -105,8 +106,8 @@ const Connections: React.FC = () => {
       name: profile.full_name || profile.email || 'Unknown User',
       country: 'USA', // You might want to add this to profiles table
       bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-      role: 'Co-Founder' as const, // You might want to get this from onboarding_data
-      profileImage: profile.avatar_url || `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
+      role: (profile.role || 'Co-Founder') as 'Investor' | 'Co-Founder' | 'Founder',
+      profileImage: profile.avatar_url || '',
       ventureCount: Math.floor(Math.random() * 10) + 1, // Mock data
       connectionCount: Math.floor(Math.random() * 500) + 50, // Mock data
       userId: profile.id,

@@ -229,8 +229,11 @@ export const DashboardSidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* User Profile Section */}
-      <div className="border-t border-gray-200 p-4">
+      {/* Spacer to push UserProfileDropdown to bottom */}
+      <div className="flex-1" />
+
+      {/* User Profile Section - Fixed at bottom */}
+      <div className="border-t border-gray-200 p-4 mt-auto">
         <UserProfileDropdown />
       </div>
     </div>
