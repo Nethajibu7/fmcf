@@ -127,33 +127,12 @@ const Onboarding: React.FC = () => {
         return;
       }
 
-      // Get the selected role from localStorage (set during signup)
-      const selectedRole = localStorage.getItem('selectedRole');
-      
-      // Navigate to appropriate questionnaire based on role
-      if (selectedRole === 'cofounder') {
-        navigate('/cofounder-questionnaire', { 
-          state: { 
-            onboardingData: formData,
-            selectedRole: selectedRole
-          } 
-        });
-      } else if (selectedRole === 'investor') {
-        navigate('/investor-questionnaire', { 
-          state: { 
-            onboardingData: formData,
-            selectedRole: selectedRole
-          } 
-        });
-      } else {
-        // Default to founder questionnaire
-        navigate('/questionnaire', { 
-          state: { 
-            onboardingData: formData,
-            selectedRole: selectedRole || 'founder'
-          } 
-        });
-      }
+      // Pass the form data to role selection page via URL state
+      navigate('/role-selection', { 
+        state: { 
+          onboardingData: formData 
+        } 
+      });
 
       toast({
         title: "Details Confirmed! ✅",

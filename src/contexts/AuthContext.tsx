@@ -7,8 +7,8 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string, fullName?: string, selectedRole?: string) => Promise<{ error: any }>;
-  signIn: (email: string, password: string, selectedRole?: string) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, fullName?: string) => Promise<{ error: any }>;
+  signIn: (email: string, password: string) => Promise<{ error: any }>;
   signInWithGoogle: () => Promise<{ error: any }>;
   signInWithLinkedIn: () => Promise<{ error: any }>;
   signOut: () => Promise<{ error: any }>;
@@ -66,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const signUp = async (email: string, password: string, fullName?: string, selectedRole?: string) => {
+  const signUp = async (email: string, password: string, fullName?: string) => {
     const redirectUrl = `${window.location.origin}/onboarding`;
     console.log('SignUp redirect URL:', redirectUrl);
     
@@ -114,7 +114,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { error };
   };
 
-  const signIn = async (email: string, password: string, selectedRole?: string) => {
+  const signIn = async (email: string, password: string) => {
     console.log('Attempting sign in for:', email);
     
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -253,31 +253,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // Check if user has selected a role
       if (!onboardingData.role) {
-        // Check if role is stored in localStorage (from signup modal)
-        const selectedRole = localStorage.getItem('selectedRole');
-        if (selectedRole) {
-          // Update onboarding data with the role from localStorage
-          await supabase
-            .from('onboarding_data')
-            .update({ role: selectedRole })
-            .eq('user_id', user.id);
-          
-          // Clear localStorage role and continue with the flow
-          localStorage.removeItem('selectedRole');
-          
-          // Navigate to appropriate questionnaire
-          if (selectedRole === 'cofounder' && currentPath !== '/cofounder-questionnaire') {
-            navigate('/cofounder-questionnaire');
-          } else if (selectedRole === 'investor' && currentPath !== '/investor-questionnaire') {
-            navigate('/investor-questionnaire');
-          } else if (selectedRole === 'founder' && currentPath !== '/questionnaire') {
-            navigate('/questionnaire');
-          }
-        } else {
-          // No role selected - redirect to onboarding to start again
-          if (currentPath !== '/onboarding') {
-            navigate('/onboarding');
-          }
+        // User completed onboarding but no role - redirect to role selection only if not already there
+        if (currentPath !== '/role-selection') {
+          navigate('/role-selection');
         }
         return;
       }
