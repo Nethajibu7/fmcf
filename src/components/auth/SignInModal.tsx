@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X,UserRound, UsersRound, DollarSign } from 'lucide-react';
 import {
   DialogContent,
@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { useEmailRoles, UserRole } from '@/hooks/useEmailRoles';
 
 interface SignInModalProps {
   onClose: () => void;
@@ -24,10 +25,22 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(null);
+  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
 
   const { signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
   const { toast } = useToast();
+  const { availableRoles, loading: rolesLoading, checkRoles } = useEmailRoles();
+
+  // Check available roles when email changes
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      if (email) {
+        checkRoles(email);
+      }
+    }, 500); // Debounce to avoid too many API calls
+
+    return () => clearTimeout(timeoutId);
+  }, [email, checkRoles]);
   
   const handleRoleNavigation = () => {
     if (selectedRole === 'founder') {
@@ -39,50 +52,18 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
     }
   };
 
-  const handleRoleSelection = async (role: 'founder' | 'cofounder' | 'investor') => {
-    setSelectedRole(role);
-    
-    // If email and password are filled, automatically sign in and navigate
-    if (email && password && !loading) {
-      setLoading(true);
-      
-      try {
-        const result = await signIn(email, password);
-        
-        if (result.error) {
-          toast({
-            title: "Sign-in Issue",
-            description: result.error.message || "Failed to sign in. Please check your credentials.",
-            variant: "destructive",
-            duration: 8000,
-          });
-        } else {
-          toast({
-            title: "Welcome back! 🎉",
-            description: "You have been signed in successfully.",
-          });
-          onClose();
-          
-          // Navigate to the selected role's dashboard
-          if (role === 'founder') {
-            window.location.href = '/founder/dashboard';
-          } else if (role === 'cofounder') {
-            window.location.href = '/cofounder/dashboard';
-          } else if (role === 'investor') {
-            window.location.href = '/investor/dashboard';
-          }
-        }
-      } catch (error) {
-        console.error('Unexpected sign-in error:', error);
-        toast({
-          title: "Error",
-          description: "An unexpected error occurred during sign-in.",
-          variant: "destructive",
-        });
-      } finally {
-        setLoading(false);
-      }
+  const handleRoleSelection = (role: UserRole) => {
+    // Check if this role is available for the email
+    if (!availableRoles.includes(role)) {
+      toast({
+        title: "Role Not Available",
+        description: `You don't have a ${role} account with this email. Please sign up first or try a different email.`,
+        variant: "destructive",
+      });
+      return;
     }
+    
+    setSelectedRole(role);
   };
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
@@ -97,32 +78,78 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       return;
     }
 
+    // Check if email has any available roles
+    if (availableRoles.length === 0 && !rolesLoading) {
+      toast({
+        title: "No Account Found",
+        description: "No account found with this email. Please sign up first or check your email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Check if a role is selected when multiple are available
+    if (availableRoles.length > 1 && !selectedRole) {
+      toast({
+        title: "Select Your Role",
+        description: "You have multiple accounts with this email. Please select which role you want to sign in as.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // If only one role is available, auto-select it
+    const roleToUse = selectedRole || (availableRoles.length === 1 ? availableRoles[0] : null);
+    
+    if (!roleToUse) {
+      toast({
+        title: "Role Selection Required",
+        description: "Please select a role to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {
-      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
+      // Store the selected role for post-signin navigation
+      localStorage.setItem('selectedSignInRole', roleToUse);
+      
+      console.log('Signing in with:', { email, role: roleToUse });
       const result = await signIn(email, password);
 
       if (result.error) {
         console.error('Sign-in error:', result.error);
+        localStorage.removeItem('selectedSignInRole');
         toast({
           title: "Sign-in Issue",
           description: result.error.message || "Failed to sign in. Please check your credentials.",
           variant: "destructive",
-          duration: 8000, // Longer duration for detailed messages
+          duration: 8000,
         });
       } else {
         toast({
           title: "Welcome back! 🎉",
-          description: "You have been signed in successfully.",
+          description: `Signed in as ${roleToUse}`,
         });
         onClose();
-        if (selectedRole) {
-          handleRoleNavigation();
-        }
+        
+        // Navigate to the appropriate dashboard based on selected role
+        setTimeout(() => {
+          if (roleToUse === 'founder') {
+            window.location.href = '/founder/dashboard';
+          } else if (roleToUse === 'cofounder') {
+            window.location.href = '/cofounder/dashboard';
+          } else if (roleToUse === 'investor') {
+            window.location.href = '/investor/dashboard';
+          }
+          localStorage.removeItem('selectedSignInRole');
+        }, 100);
       }
     } catch (error) {
       console.error('Unexpected sign-in error:', error);
+      localStorage.removeItem('selectedSignInRole');
       toast({
         title: "Error",
         description: "An unexpected error occurred during sign-in.",
@@ -235,58 +262,80 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           </div>
 
       {/* Choose your role */}
-            <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
-              Choose your role to get started
-            </label>
-          
-            <div className="flex justify-center gap-4 flex-wrap">
-              {/* Founder */}
-              <div 
-                onClick={() => handleRoleSelection('founder')}
-                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
-                  selectedRole === 'founder' 
-                    ? 'border-blue-400 shadow-md bg-blue-50' 
-                    : 'border-gray-200 hover:border-blue-400 hover:shadow-md'
-                }`}
-              >
-                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
-                  <UserRound className="w-5 h-5" />
-                </div>
-                <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
-              </div>
-          
-              {/* Co-Founder */}
-              <div 
-                onClick={() => handleRoleSelection('cofounder')}
-                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
-                  selectedRole === 'cofounder' 
-                    ? 'border-emerald-400 shadow-md bg-emerald-50' 
-                    : 'border-gray-200 hover:border-emerald-400 hover:shadow-md'
-                }`}
-              >
-                <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
-                  <UsersRound className="w-5 h-5" />
-                </div>
-                <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
-              </div>
-          
-              {/* Investor */}
-              <div 
-                onClick={() => handleRoleSelection('investor')}
-                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
-                  selectedRole === 'investor' 
-                    ? 'border-purple-400 shadow-md bg-purple-50' 
-                    : 'border-gray-200 hover:border-purple-400 hover:shadow-md'
-                }`}
-              >
-                <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
-                  <DollarSign className="w-5 h-5" />
-                </div>
-                <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
-              </div>
+      {email && (
+        <div className="mb-6">
+          {rolesLoading ? (
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-6 w-6 border-2 border-blue-500 border-t-transparent mx-auto mb-2" />
+              <p className="text-sm text-gray-500">Checking available roles...</p>
             </div>
-          </div>
+          ) : availableRoles.length === 0 ? (
+            <div className="text-center p-4 bg-red-50 rounded-lg border border-red-200">
+              <p className="text-sm text-red-600">No account found with this email.</p>
+              <p className="text-xs text-red-500 mt-1">Please sign up first or check your email address.</p>
+            </div>
+          ) : (
+            <>
+              <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
+                {availableRoles.length === 1 
+                  ? `Welcome back! Signing in as ${availableRoles[0]}`
+                  : 'Choose your role to sign in'
+                }
+              </label>
+              
+              <div className="flex justify-center gap-4 flex-wrap">
+                {availableRoles.includes('founder') && (
+                  <div 
+                    onClick={() => handleRoleSelection('founder')}
+                    className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                      selectedRole === 'founder' 
+                        ? 'border-blue-400 shadow-md bg-blue-50' 
+                        : 'border-gray-200 hover:border-blue-400 hover:shadow-md'
+                    }`}
+                  >
+                    <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
+                      <UserRound className="w-5 h-5" />
+                    </div>
+                    <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
+                  </div>
+                )}
+                
+                {availableRoles.includes('cofounder') && (
+                  <div 
+                    onClick={() => handleRoleSelection('cofounder')}
+                    className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                      selectedRole === 'cofounder' 
+                        ? 'border-emerald-400 shadow-md bg-emerald-50' 
+                        : 'border-gray-200 hover:border-emerald-400 hover:shadow-md'
+                    }`}
+                  >
+                    <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
+                      <UsersRound className="w-5 h-5" />
+                    </div>
+                    <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
+                  </div>
+                )}
+                
+                {availableRoles.includes('investor') && (
+                  <div 
+                    onClick={() => handleRoleSelection('investor')}
+                    className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                      selectedRole === 'investor' 
+                        ? 'border-purple-400 shadow-md bg-purple-50' 
+                        : 'border-gray-200 hover:border-purple-400 hover:shadow-md'
+                    }`}
+                  >
+                    <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
+                      <DollarSign className="w-5 h-5" />
+                    </div>
+                    <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
           <Button
             type="submit"
