@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X,UserRound, UsersRound, DollarSign } from 'lucide-react';
+import { X, UserRound, UsersRound, DollarSign, Mail } from 'lucide-react';
 import {
   DialogContent,
   DialogHeader,
@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { useEmailRoles, UserRole } from '@/hooks/useEmailRoles';
 
 interface SignInModalProps {
   onClose: () => void;
@@ -23,17 +24,58 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
+  const [step, setStep] = useState<'email' | 'role' | 'password'>('email');
 
   const { signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
   const { toast } = useToast();
+  const { availableRoles, loading: rolesLoading } = useEmailRoles(email);
 
-  const handleEmailSignIn = async (e: React.FormEvent) => {
+  const handleEmailCheck = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password) {
+    if (!email || !email.includes('@')) {
+      toast({
+        title: "Invalid Email",
+        description: "Please enter a valid email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+    // Wait for roles to load
+    setTimeout(() => {
+      if (availableRoles.length === 0) {
+        toast({
+          title: "No Account Found",
+          description: "No account found with this email. Please sign up first.",
+          variant: "destructive",
+        });
+        setLoading(false);
+      } else if (availableRoles.length === 1) {
+        setSelectedRole(availableRoles[0]);
+        setStep('password');
+        setLoading(false);
+      } else {
+        setStep('role');
+        setLoading(false);
+      }
+    }, 1000);
+  };
+
+  const handleRoleSelection = (role: UserRole) => {
+    setSelectedRole(role);
+    setStep('password');
+  };
+
+  const handlePasswordSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!password || !selectedRole) {
       toast({
         title: "Missing Information",
-        description: "Please enter both email and password.",
+        description: "Please enter your password.",
         variant: "destructive",
       });
       return;
@@ -42,8 +84,8 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
     setLoading(true);
 
     try {
-      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
-      const result = await signIn(email, password);
+      console.log('Signing in with role:', { email, role: selectedRole });
+      const result = await signIn(email, password, selectedRole);
 
       if (result.error) {
         console.error('Sign-in error:', result.error);
@@ -51,7 +93,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           title: "Sign-in Issue",
           description: result.error.message || "Failed to sign in. Please check your credentials.",
           variant: "destructive",
-          duration: 8000, // Longer duration for detailed messages
+          duration: 8000,
         });
       } else {
         toast({
@@ -69,6 +111,39 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleBack = () => {
+    if (step === 'password') {
+      setStep(availableRoles.length > 1 ? 'role' : 'email');
+      setSelectedRole(null);
+      setPassword('');
+    } else if (step === 'role') {
+      setStep('email');
+      setSelectedRole(null);
+    }
+  };
+
+  const getRoleIcon = (role: UserRole) => {
+    switch (role) {
+      case 'founder':
+        return <UserRound className="w-6 h-6" />;
+      case 'cofounder':
+        return <UsersRound className="w-6 h-6" />;
+      case 'investor':
+        return <DollarSign className="w-6 h-6" />;
+    }
+  };
+
+  const getRoleLabel = (role: UserRole) => {
+    switch (role) {
+      case 'founder':
+        return 'Founder';
+      case 'cofounder':
+        return 'Co-Founder';
+      case 'investor':
+        return 'Investor';
     }
   };
 
@@ -145,50 +220,121 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           </div>
         </div>
 
-        {/* Email/Password Form */}
-        <form onSubmit={handleEmailSignIn} className="space-y-5">
-          <div>
-            <Label htmlFor="email"></Label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email Address"
-              className="w-full p-6 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
-              required
-            />
+        {/* Multi-step Form */}
+        {step === 'email' && (
+          <form onSubmit={handleEmailCheck} className="space-y-5">
+            <div>
+              <Label htmlFor="email"></Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email Address"
+                className="w-full p-6 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
+                required
+              />
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading || rolesLoading}
+              className="w-full bg-blue-600 hover:bg-blue-700 h-14 text-white py-4 rounded-5px font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading || rolesLoading ? (
+                <>
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-2" />
+                  Checking...
+                </>
+              ) : (
+                <>
+                  <Mail className="w-5 h-5 mr-2" />
+                  Continue with Email
+                </>
+              )}
+            </Button>
+          </form>
+        )}
+
+        {step === 'role' && (
+          <div className="space-y-5">
+            <div className="text-center mb-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-2">Select Your Role</h3>
+              <p className="text-sm text-gray-600">Choose how you want to sign in to {email}</p>
+            </div>
+            
+            <div className="space-y-3">
+              {availableRoles.map((role) => (
+                <Button
+                  key={role}
+                  onClick={() => handleRoleSelection(role)}
+                  variant="outline"
+                  className="w-full flex items-center justify-start gap-4 p-6 border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 font-medium text-gray-700 shadow-sm hover:shadow-md"
+                >
+                  {getRoleIcon(role)}
+                  <span>Sign in as {getRoleLabel(role)}</span>
+                </Button>
+              ))}
+            </div>
+
+            <Button
+              onClick={handleBack}
+              variant="outline"
+              className="w-full text-gray-600 border-gray-300 hover:bg-gray-50"
+            >
+              ← Back to Email
+            </Button>
           </div>
+        )}
 
-          <div>
-            <Label htmlFor="password"></Label>
-            <Input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="w-full p-6 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
-              required
-            />
-          </div>
+        {step === 'password' && (
+          <form onSubmit={handlePasswordSignIn} className="space-y-5">
+            <div className="text-center mb-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                Sign in as {selectedRole && getRoleLabel(selectedRole)}
+              </h3>
+              <p className="text-sm text-gray-600">{email}</p>
+            </div>
 
+            <div>
+              <Label htmlFor="password"></Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full p-6 border border-gray-300 rounded-5px focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400 text-base"
+                required
+                autoFocus
+              />
+            </div>
 
-          <Button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 h-14 text-white py-4 rounded-5px font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? (
-              <>
-                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-2" />
-                Signing In...
-              </>
-            ) : (
-              'Sign In'
-            )}
-          </Button>
-        </form>
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-blue-600 hover:bg-blue-700 h-14 text-white py-4 rounded-5px font-semibold text-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? (
+                <>
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-2" />
+                  Signing In...
+                </>
+              ) : (
+                'Sign In'
+              )}
+            </Button>
+
+            <Button
+              onClick={handleBack}
+              variant="outline"
+              className="w-full text-gray-600 border-gray-300 hover:bg-gray-50"
+              type="button"
+            >
+              ← Back
+            </Button>
+          </form>
+        )}
 
         {/* Forgot Password Link */}
            <div className="flex items-center justify-between mt-6">
