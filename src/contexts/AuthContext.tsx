@@ -253,9 +253,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // Check if user has selected a role
       if (!onboardingData.role) {
-        // User completed onboarding but no role - redirect to role selection only if not already there
-        if (currentPath !== '/role-selection') {
-          navigate('/role-selection');
+        // Check if role is stored in localStorage (from signup modal)
+        const selectedRole = localStorage.getItem('selectedRole');
+        if (selectedRole) {
+          // Update onboarding data with the role from localStorage
+          await supabase
+            .from('onboarding_data')
+            .update({ role: selectedRole })
+            .eq('user_id', user.id);
+          
+          // Clear localStorage role and continue with the flow
+          localStorage.removeItem('selectedRole');
+          
+          // Navigate to appropriate questionnaire
+          if (selectedRole === 'cofounder' && currentPath !== '/cofounder-questionnaire') {
+            navigate('/cofounder-questionnaire');
+          } else if (selectedRole === 'investor' && currentPath !== '/investor-questionnaire') {
+            navigate('/investor-questionnaire');
+          } else if (selectedRole === 'founder' && currentPath !== '/questionnaire') {
+            navigate('/questionnaire');
+          }
+        } else {
+          // No role selected - redirect to onboarding to start again
+          if (currentPath !== '/onboarding') {
+            navigate('/onboarding');
+          }
         }
         return;
       }

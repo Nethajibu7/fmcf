@@ -11,7 +11,7 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import SignIn from "./pages/SignIn";
 import Onboarding from "./pages/Onboarding";
-import RoleSelection from "./pages/RoleSelection";
+
 import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
 import FounderDashboard from "./pages/FounderDashboard";
@@ -54,14 +54,6 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Onboarding />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/role-selection" 
-              element={
-                <ProtectedRoute>
-                  <RoleSelection />
                 </ProtectedRoute>
               } 
             />

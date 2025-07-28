@@ -1,5 +1,5 @@
-import React from 'react';
-import { X } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Check } from 'lucide-react';
 import {
   DialogContent,
   DialogHeader,
@@ -14,8 +14,91 @@ interface SignupModalProps {
 }
 
 export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSignIn }) => {
+  const [selectedRole, setSelectedRole] = useState<string>('');
+
+  const roles = [
+    {
+      id: 'founder',
+      title: 'Founder',
+      description: 'Build and lead your venture.',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="48" viewBox="0 0 80 100" fill="none">
+          <path d="M47.4455 74.3867C51.3272 73.6766 55.3395 72.3047 59.4822 70.1904C72.155 61.9593 78.581 51.1782 78.581 38.1698V36.7657C78.581 30.6811 76.9175 24.6127 73.574 18.6895C65.3864 6.29438 54.6708 0 41.7044 0H39.7799C33.6473 0 27.4495 1.74306 21.2844 5.24532C9.1009 13.3635 2.91948 23.8702 2.91948 36.4913V38.4603C2.91948 44.4803 4.66461 50.6133 8.13862 56.7624C14.9725 66.7366 23.4373 72.6275 33.3537 74.3706C28.1998 75.1453 23.0459 76.9851 17.892 79.8903C9.29664 85.6198 3.31091 92.3338 0 100H16C21.9205 91.6559 29.7819 87.4919 39.6004 87.4919H40.6605C43.6616 87.4919 46.9562 88.0729 50.3486 89.1704C56.6442 92.011 61.3741 95.6101 64.6035 100H80C79.3639 98.4345 78.581 96.9174 77.7166 95.368C69.6106 83.102 59.4985 76.1459 47.4455 74.4028V74.3867ZM16.5545 37.96V36.9755C16.5545 34.6191 17.0275 31.94 17.9735 28.9703C23.0948 18.6088 30.3853 13.5571 40.2855 13.5571H41.2151C43.6126 13.5571 46.2712 14.009 49.0439 14.8644C59.7431 19.7224 64.946 27.0174 64.946 37.1691V37.6695C64.946 40.7037 64.2936 43.8186 63.0704 46.8367C58.0306 56.4719 50.6911 61.346 41.2151 61.346H40.2855C37.9042 61.346 35.2294 60.9103 32.1142 60.0065C21.6432 54.9387 16.5545 47.7243 16.5545 37.9438V37.96Z" fill="url(#paint0_linear_founder)" />
+          <defs>
+            <linearGradient id="paint0_linear_founder" x1="40" y1="0" x2="40" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3" />
+              <stop offset="1" stopColor="#6734F3" />
+            </linearGradient>
+          </defs>
+        </svg>
+      ),
+      color: 'from-blue-500 to-purple-600',
+      bgColor: 'bg-transparent',
+    },
+    {
+      id: 'cofounder',
+      title: 'Co-Founder',
+      description: 'Join a venture you believe in',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="48" viewBox="0 0 152 100" fill="none">
+          <path d="M47.0791 74.3867C50.9002 73.6766 54.8498 72.3047 58.9278 70.1904C71.4025 61.9593 77.7282 51.1782 77.7282 38.1698V36.7657C77.7282 30.6811 76.0906 24.6127 72.7994 18.6895C64.7397 6.29438 54.1915 0 41.4278 0H39.5333C33.4966 0 27.3956 1.74306 21.3268 5.24532C9.3337 13.3635 3.24887 23.8702 3.24887 36.4913V38.4603C3.24887 44.4803 4.96673 50.6133 8.38645 56.7624C15.1135 66.7366 23.4461 72.6275 33.2076 74.3706C28.1342 75.1453 23.0608 76.9851 17.9874 79.8903C9.52638 85.6198 3.63418 92.3338 0.375 100H16.125C21.953 91.6559 29.6915 87.4919 39.3567 87.4919H40.4002C43.3544 87.4919 46.5975 88.0729 49.9369 89.1704C56.1342 92.011 60.7902 95.6101 63.9691 100H79.125C78.4989 98.4345 77.7282 96.9174 76.8773 95.368C68.8979 83.102 58.9438 76.1459 47.0791 74.4028V74.3867ZM16.6709 37.96V36.9755C16.6709 34.6191 17.1365 31.94 18.0676 28.9703C23.1089 18.6088 30.2856 13.5571 40.031 13.5571H40.9461C43.3062 13.5571 45.9232 14.009 48.6525 14.8644C59.1847 19.7224 64.3062 27.0174 64.3062 37.1691V37.6695C64.3062 40.7037 63.664 43.8186 62.4599 46.8367C57.4989 56.4719 50.2741 61.346 40.9461 61.346H40.031C37.687 61.346 35.0539 60.9103 31.9874 60.0065C21.6801 54.9387 16.6709 47.7243 16.6709 37.9438V37.96Z" fill="url(#paint0_linear_148_11074)"/>
+          <path d="M126.192 79.8295C129.224 79.2703 132.359 78.19 135.595 76.525C145.496 70.043 150.516 61.5528 150.516 51.3087V50.2029C150.516 45.4114 149.217 40.6325 146.605 35.968C140.208 26.2068 131.837 21.25 121.707 21.25H120.203C115.412 21.25 110.57 22.6227 105.753 25.3807C96.2351 31.7737 91.4058 40.0478 91.4058 49.9869V51.5375C91.4058 56.2782 92.7692 61.108 95.4833 65.9504C100.822 73.8051 107.435 78.4442 115.183 79.8168C111.156 80.4269 107.13 81.8758 103.103 84.1636C96.388 88.6756 91.7116 93.9628 89.125 100H101.625C106.25 93.429 112.392 90.1499 120.063 90.1499H120.891C123.236 90.1499 125.81 90.6074 128.46 91.4717C133.378 93.7086 137.074 96.5429 139.596 100H151.625C151.128 98.7671 150.516 97.5724 149.841 96.3523C143.508 86.6928 135.608 81.2149 126.192 79.8422V79.8295ZM102.058 51.1435V50.3682C102.058 48.5125 102.428 46.4027 103.167 44.0641C107.168 35.9044 112.864 31.9262 120.598 31.9262H121.324C123.197 31.9262 125.274 32.2821 127.441 32.9557C135.799 36.7814 139.864 42.5262 139.864 50.5207V50.9147C139.864 53.3041 139.354 55.7571 138.399 58.1339C134.461 65.7216 128.727 69.56 121.324 69.56H120.598C118.738 69.56 116.648 69.2168 114.214 68.5051C106.034 64.5142 102.058 58.8329 102.058 51.1308V51.1435Z" fill="url(#paint1_linear_148_11074)"/>
+          <defs>
+            <linearGradient id="paint0_linear_148_11074" x1="39.75" y1="0" x2="39.75" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint1_linear_148_11074" x1="120.375" y1="21.25" x2="120.375" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      ),
+      color: 'from-green-500 to-blue-600',
+      bgColor: 'bg-transparent',
+    },
+    {
+      id: 'investor',
+      title: 'Investor',
+      description: 'Discover and back ventures',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="48" viewBox="0 0 132 100" fill="none">
+          <path d="M47.0791 74.3867C50.9002 73.6766 54.8498 72.3047 58.9278 70.1904C71.4025 61.9593 77.7282 51.1782 77.7282 38.1698V36.7657C77.7282 30.6811 76.0906 24.6127 72.7994 18.6895C64.7397 6.29438 54.1915 0 41.4278 0H39.5333C33.4966 0 27.3956 1.74306 21.3268 5.24532C9.3337 13.3635 3.24887 23.8702 3.24887 36.4913V38.4603C3.24887 44.4803 4.96673 50.6133 8.38645 56.7624C15.1135 66.7366 23.4461 72.6275 33.2076 74.3706C28.1342 75.1453 23.0608 76.9851 17.9874 79.8903C9.52638 85.6198 3.63418 92.3338 0.375 100H16.125C21.953 91.6559 29.6915 87.4919 39.3567 87.4919H40.4002C43.3544 87.4919 46.5975 88.0729 49.9369 89.1704C56.1342 92.011 60.7902 95.6101 63.9691 100H79.125C78.4989 98.4345 77.7282 96.9174 76.8773 95.368C68.8979 83.102 58.9438 76.1459 47.0791 74.4028V74.3867ZM16.6709 37.96V36.9755C16.6709 34.6191 17.1365 31.94 18.0676 28.9703C23.1089 18.6088 30.2856 13.5571 40.031 13.5571H40.9461C43.3062 13.5571 45.9232 14.009 48.6525 14.8644C59.1847 19.7224 64.3062 27.0174 64.3062 37.1691V37.6695C64.3062 40.7037 63.664 43.8186 62.4599 46.8367C57.4989 56.4719 50.2741 61.346 40.9461 61.346H40.031C37.687 61.346 35.0539 60.9103 31.9874 60.0065C21.6801 54.9387 16.6709 47.7243 16.6709 37.9438V37.96Z" fill="url(#paint0_linear_148_11082)"/>
+          <path d="M121.736 56.3017C118.518 54.5517 115.091 53.2494 111.705 51.8657C109.741 51.0925 107.86 50.1564 106.188 48.8541C102.928 46.2902 103.555 42.1798 107.4 40.552C108.487 40.1043 109.616 39.9415 110.786 39.8601C115.216 39.6159 119.437 40.4299 123.492 42.3019C125.498 43.238 126.166 42.9531 126.835 40.9182C127.546 38.7613 128.131 36.6044 128.8 34.4474C129.218 32.9823 128.716 32.0463 127.295 31.4358C124.704 30.337 122.071 29.5231 119.312 29.1161C115.676 28.5464 115.676 28.5464 115.676 25.0057C115.634 20 115.634 20 110.493 20C109.741 20 108.989 20 108.236 20C105.812 20.0814 105.394 20.4884 105.352 22.8488C105.311 23.9069 105.352 24.965 105.352 26.0231C105.352 29.1568 105.311 29.1161 102.218 30.2149C94.7363 32.8602 90.1388 37.8253 89.6373 45.7612C89.1775 52.761 92.9391 57.5226 98.8741 60.9818C102.51 63.0981 106.564 64.3597 110.41 66.0282C111.914 66.6794 113.335 67.4119 114.631 68.4294C118.351 71.4002 117.682 76.406 113.252 78.278C110.869 79.2954 108.403 79.5396 105.854 79.214C101.883 78.7257 98.1218 77.7083 94.5691 75.9176C92.4794 74.8595 91.8942 75.1443 91.1837 77.342C90.5568 79.2547 90.0134 81.1675 89.4701 83.0803C88.7596 85.6442 89.0104 86.2546 91.5181 87.4755C94.7363 88.9813 98.1636 89.7546 101.674 90.3243C104.433 90.7313 104.516 90.8534 104.558 93.6615C104.558 94.9231 104.558 96.1847 104.6 97.4463C104.6 99.0335 105.394 99.9695 107.066 99.9695C108.989 100.01 110.869 100.01 112.792 99.9695C114.338 99.9288 115.174 99.1148 115.174 97.5684C115.174 95.8591 115.258 94.1091 115.174 92.3998C115.091 90.6499 115.885 89.7546 117.598 89.3069C121.569 88.2488 124.996 86.1732 127.588 83.0803C134.818 74.4118 132.018 61.8772 121.736 56.3017Z" fill="url(#paint1_linear_148_11082)"/>
+          <defs>
+            <linearGradient id="paint0_linear_148_11082" x1="39.75" y1="0" x2="39.75" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+            <linearGradient id="paint1_linear_148_11082" x1="110.375" y1="20" x2="110.375" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#205CD3"/>
+              <stop offset="1" stopColor="#6734F3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      ),
+      color: 'from-purple-500 to-pink-600',
+      bgColor: 'bg-transparent',
+    },
+  ];
+
+  const handleRoleSelect = (roleId: string) => {
+    setSelectedRole(roleId);
+    // Store the selected role in localStorage to be used by onboarding
+    localStorage.setItem('selectedRole', roleId);
+  };
+
+  const handleFormSubmit = () => {
+    // Store the selected role before closing modal
+    if (selectedRole) {
+      localStorage.setItem('selectedRole', selectedRole);
+    }
+    onClose();
+  };
+
   return (
-    <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
+    <DialogContent className="sm:max-w-2xl bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
       <div className="p-8">
         <DialogHeader className="text-center mb-8">
           <DialogTitle className="text-3xl font-bold text-gray-900 mb-2">
@@ -23,47 +106,52 @@ export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSig
           </DialogTitle>
         </DialogHeader>
 
-        <SocialAuthButtons />
-        <SignupForm onSubmitSuccess={onClose} onSwitchToSignIn={onSwitchToSignIn} />
-
         {/* Role Selection Section */}
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
+        <div className="mb-8">
+          <label className="block text-sm font-medium text-gray-600 mb-6 text-center">
             Choose your role to get started
           </label>
           
-          <div className="flex justify-center gap-4 flex-wrap">
-            {/* Founder */}
-            <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
-              <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
-              </div>
-              <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
-            </div>
-        
-            {/* Co-Founder */}
-            <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
-              <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 7h-2.08A1.5 1.5 0 0 0 15.04 8.37L12.5 16H15v6h5zM12.5 11.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5zm0 1c-2.5 0-4.5 2-4.5 4.5V22h9v-5.5c0-2.5-2-4.5-4.5-4.5z"/>
-                </svg>
-              </div>
-              <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
-            </div>
-        
-            {/* Investor */}
-            <div className="w-28 p-3 rounded-lg bg-white border border-gray-200 hover:border-purple-400 hover:shadow-md transition-all flex flex-col items-center cursor-pointer">
-              <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
-                </svg>
-              </div>
-              <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            {roles.map((role) => {
+              const isSelected = selectedRole === role.id;
+              return (
+                <div
+                  key={role.id}
+                  onClick={() => handleRoleSelect(role.id)}
+                  className={`relative p-4 bg-[rgba(32,92,211,0.05)] rounded-2xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 transform active:scale-95 ${
+                    isSelected
+                      ? 'ring-4 ring-blue-500 shadow-xl scale-105 bg-[rgba(32,92,211,0.1)]'
+                      : 'hover:bg-gray-50'
+                  }`}
+                >
+                  {/* Selection indicator */}
+                  {isSelected && (
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center shadow-lg animate-scale-in">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                  
+                  <div className="flex flex-col items-center text-center">
+                    <div className={`mb-4 p-2 rounded-xl ${role.bgColor}`}>
+                      {role.icon}
+                    </div>
+
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                      {role.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                      {role.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
+
+        <SocialAuthButtons />
+        <SignupForm onSubmitSuccess={handleFormSubmit} onSwitchToSignIn={onSwitchToSignIn} />
         
         {/* Switch to Sign In */}
         <div className="mt-6 text-left">
