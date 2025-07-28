@@ -9,8 +9,8 @@ import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
-import { SignInModal } from '@/components/auth/SignInModal';
-import { SignupModal } from '@/components/signup/SignupModal';
+import { RoleBasedSignInModal } from '@/components/auth/RoleBasedSignInModal';
+import { RoleBasedSignUpModal } from '@/components/auth/RoleBasedSignUpModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
 import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
 import { Dialog } from '@/components/ui/dialog';
@@ -165,6 +165,12 @@ const Index: React.FC = () => {
                   </button>
                   <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-lg sm:text-xl md:text-2xl text-white text-center tracking-tight sm:tracking-[-1px] leading-relaxed mt-8 sm:mt-10 md:mt-12">
                     <span className="font-normal">New to FMCF?</span>
+                    <button 
+                      onClick={handleJoinNow}
+                      className="underline underline-offset-4 font-medium hover:text-opacity-80 transition-all cursor-pointer"
+                    >
+                      Join Now
+                    </button>
                   </div>
                 </div>
               </div>
@@ -192,18 +198,15 @@ const Index: React.FC = () => {
       {/* Auth Modals */}
       {!user && (
         <>
-          <Dialog open={isSignInOpen} onOpenChange={closeModals}>
-            <SignInModal 
-              onClose={closeModals} 
-              onSwitchToSignUp={switchToSignUp}
-              onSwitchToForgotPassword={handleSwitchToForgotPassword}
-              onSwitchToRoleSelection={handleSwitchToRoleSelection}
-            />
-          </Dialog>
+          <RoleBasedSignInModal 
+            open={isSignInOpen} 
+            onClose={closeModals}
+          />
           
-          <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-            <SignupModal onClose={closeModals} onSwitchToSignIn={switchToSignIn} />
-          </Dialog>
+          <RoleBasedSignUpModal 
+            open={isSignUpOpen} 
+            onClose={closeModals}
+          />
 
           <Dialog open={isForgotPasswordOpen} onOpenChange={setIsForgotPasswordOpen}>
             <ForgotPasswordModal 

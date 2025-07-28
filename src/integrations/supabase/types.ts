@@ -50,6 +50,42 @@ export type Database = {
         }
         Relationships: []
       }
+      cofounder_profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          full_name: string
+          id: string
+          industry_interest: string | null
+          skills: string[] | null
+          tagline: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          full_name: string
+          id?: string
+          industry_interest?: string | null
+          skills?: string[] | null
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          industry_interest?: string | null
+          skills?: string[] | null
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cofounder_questions: {
         Row: {
           created_at: string
@@ -304,6 +340,42 @@ export type Database = {
         }
         Relationships: []
       }
+      founder_profiles: {
+        Row: {
+          bio: string | null
+          company_name: string | null
+          created_at: string
+          full_name: string
+          id: string
+          industry: string | null
+          tagline: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string | null
+          company_name?: string | null
+          created_at?: string
+          full_name: string
+          id?: string
+          industry?: string | null
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          company_name?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          industry?: string | null
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       founder_questions: {
         Row: {
           created_at: string
@@ -473,6 +545,45 @@ export type Database = {
           mentorship_involvement?: string | null
           portfolio_size?: string | null
           preferred_sectors?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      investor_profiles: {
+        Row: {
+          bio: string | null
+          company_name: string | null
+          created_at: string
+          full_name: string
+          id: string
+          investment_range: string | null
+          sectors_of_interest: string[] | null
+          tagline: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string | null
+          company_name?: string | null
+          created_at?: string
+          full_name: string
+          id?: string
+          investment_range?: string | null
+          sectors_of_interest?: string[] | null
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          company_name?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          investment_range?: string | null
+          sectors_of_interest?: string[] | null
+          tagline?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -1019,6 +1130,13 @@ export type Database = {
           user_name: string
           user_avatar: string
           reply_count: number
+        }[]
+      }
+      get_user_profiles: {
+        Args: { user_uuid: string }
+        Returns: {
+          role: string
+          profile_data: Json
         }[]
       }
       get_user_role: {
