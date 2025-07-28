@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X,UserRound, UsersRound, DollarSign } from 'lucide-react';
 import {
   DialogContent,
@@ -11,7 +11,6 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { useEmailRoles, UserRole } from '@/hooks/useEmailRoles';
 
 interface SignInModalProps {
   onClose: () => void;
@@ -25,27 +24,10 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
-  const [emailChecked, setEmailChecked] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(null);
 
   const { signIn, signInWithGoogle, signInWithLinkedIn } = useAuth();
   const { toast } = useToast();
-  const { availableRoles, loading: rolesLoading, checkRolesForEmail } = useEmailRoles();
-
-  // Check roles when email changes
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      if (email && email.includes('@')) {
-        checkRolesForEmail(email);
-        setEmailChecked(true);
-      } else {
-        setEmailChecked(false);
-        setSelectedRole(null);
-      }
-    }, 500);
-
-    return () => clearTimeout(timeoutId);
-  }, [email, checkRolesForEmail]);
   
   const handleRoleNavigation = () => {
     if (selectedRole === 'founder') {
@@ -57,7 +39,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
     }
   };
 
-  const handleRoleSelection = async (role: UserRole) => {
+  const handleRoleSelection = async (role: 'founder' | 'cofounder' | 'investor') => {
     setSelectedRole(role);
     
     // If email and password are filled, automatically sign in and navigate
@@ -65,7 +47,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       setLoading(true);
       
       try {
-        const result = await signIn(email, password, role);
+        const result = await signIn(email, password);
         
         if (result.error) {
           toast({
@@ -117,19 +99,9 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
 
     setLoading(true);
 
-    if (!selectedRole && emailChecked && availableRoles.length > 0) {
-      toast({
-        title: "Role Required",
-        description: "Please select a role to sign in.",
-        variant: "destructive",
-      });
-      setLoading(false);
-      return;
-    }
-
     try {
-      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]', role: selectedRole });
-      const result = await signIn(email, password, selectedRole || undefined);
+      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
+      const result = await signIn(email, password);
 
       if (result.error) {
         console.error('Sign-in error:', result.error);
@@ -262,85 +234,59 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
             />
           </div>
 
-          {/* Role Selection - Only show if email has been checked */}
-          {emailChecked && (
+      {/* Choose your role */}
             <div className="mb-6">
-              {rolesLoading ? (
-                <div className="flex justify-center items-center py-4">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-blue-500 border-t-transparent"></div>
-                  <span className="ml-2 text-sm text-gray-600">Checking available roles...</span>
+            <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
+              Choose your role to get started
+            </label>
+          
+            <div className="flex justify-center gap-4 flex-wrap">
+              {/* Founder */}
+              <div 
+                onClick={() => handleRoleSelection('founder')}
+                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                  selectedRole === 'founder' 
+                    ? 'border-blue-400 shadow-md bg-blue-50' 
+                    : 'border-gray-200 hover:border-blue-400 hover:shadow-md'
+                }`}
+              >
+                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
+                  <UserRound className="w-5 h-5" />
                 </div>
-              ) : availableRoles.length > 0 ? (
-                <>
-                  <label className="block text-sm font-medium text-gray-600 mb-4 text-center">
-                    Choose your role to sign in
-                  </label>
-                  <div className="flex justify-center gap-4 flex-wrap">
-                    {availableRoles.includes('founder') && (
-                      <div 
-                        onClick={() => handleRoleSelection('founder')}
-                        className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
-                          selectedRole === 'founder' 
-                            ? 'border-blue-400 shadow-md bg-blue-50' 
-                            : 'border-gray-200 hover:border-blue-400 hover:shadow-md'
-                        }`}
-                      >
-                        <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-md flex items-center justify-center mb-2">
-                          <UserRound className="w-5 h-5" />
-                        </div>
-                        <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
-                      </div>
-                    )}
-                
-                    {availableRoles.includes('cofounder') && (
-                      <div 
-                        onClick={() => handleRoleSelection('cofounder')}
-                        className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
-                          selectedRole === 'cofounder' 
-                            ? 'border-emerald-400 shadow-md bg-emerald-50' 
-                            : 'border-gray-200 hover:border-emerald-400 hover:shadow-md'
-                        }`}
-                      >
-                        <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
-                          <UsersRound className="w-5 h-5" />
-                        </div>
-                        <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
-                      </div>
-                    )}
-                
-                    {availableRoles.includes('investor') && (
-                      <div 
-                        onClick={() => handleRoleSelection('investor')}
-                        className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
-                          selectedRole === 'investor' 
-                            ? 'border-purple-400 shadow-md bg-purple-50' 
-                            : 'border-gray-200 hover:border-purple-400 hover:shadow-md'
-                        }`}
-                      >
-                        <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
-                          <DollarSign className="w-5 h-5" />
-                        </div>
-                        <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
-                      </div>
-                    )}
-                  </div>
-                </>
-              ) : (
-                <div className="text-center py-4">
-                  <p className="text-sm text-gray-600 mb-2">
-                    No account found for this email.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onSwitchToSignUp}
-                    className="text-blue-600 hover:text-blue-700 font-semibold text-sm"
-                  >
-                    Create an account instead
-                  </button>
+                <p className="text-sm font-medium text-gray-800 text-center">Founder</p>
+              </div>
+          
+              {/* Co-Founder */}
+              <div 
+                onClick={() => handleRoleSelection('cofounder')}
+                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                  selectedRole === 'cofounder' 
+                    ? 'border-emerald-400 shadow-md bg-emerald-50' 
+                    : 'border-gray-200 hover:border-emerald-400 hover:shadow-md'
+                }`}
+              >
+                <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-md flex items-center justify-center mb-2">
+                  <UsersRound className="w-5 h-5" />
                 </div>
-              )}
+                <p className="text-sm font-medium text-gray-800 text-center">Co-Founder</p>
+              </div>
+          
+              {/* Investor */}
+              <div 
+                onClick={() => handleRoleSelection('investor')}
+                className={`w-28 p-3 rounded-lg bg-white border transition-all flex flex-col items-center cursor-pointer ${
+                  selectedRole === 'investor' 
+                    ? 'border-purple-400 shadow-md bg-purple-50' 
+                    : 'border-gray-200 hover:border-purple-400 hover:shadow-md'
+                }`}
+              >
+                <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-md flex items-center justify-center mb-2">
+                  <DollarSign className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-medium text-gray-800 text-center">Investor</p>
+              </div>
             </div>
-          )}
+          </div>
 
           <Button
             type="submit"
