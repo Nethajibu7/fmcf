@@ -32,11 +32,6 @@ export const FounderLayout: React.FC<FounderLayoutProps> = ({ children, CustomSi
           {children}
         </main>
       </div>
-
-      {/* Fixed UserProfileDropdown - Bottom Left */}
-      <div className="fixed bottom-4 left-4 z-50 animate-fade-in">
-        <UserProfileDropdown />
-      </div>
     </div>
   );
 };
