@@ -12,6 +12,7 @@ import { Footer } from '@/components/Footer';
 import { SignInModal } from '@/components/auth/SignInModal';
 import { SignupModal } from '@/components/signup/SignupModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
+import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
 import { Dialog } from '@/components/ui/dialog';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
@@ -28,6 +29,7 @@ const Index: React.FC = () => {
     switchToSignIn 
   } = useAuthModal();
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
+  const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -113,6 +115,22 @@ const Index: React.FC = () => {
     openSignIn();
   };
 
+  const handleSwitchToRoleSelection = () => {
+    setIsRoleSelectionOpen(true);
+    closeModals();
+  };
+
+  const handleRoleSelect = (role: string) => {
+    setIsRoleSelectionOpen(false);
+    // Store the selected role and redirect to onboarding
+    localStorage.setItem('selectedRole', role);
+    navigate('/onboarding');
+  };
+
+  const handleBackToAuth = () => {
+    setIsRoleSelectionOpen(false);
+    openSignIn();
+  };
 
   return (
     <div className="bg-white overflow-hidden">
@@ -179,6 +197,7 @@ const Index: React.FC = () => {
               onClose={closeModals} 
               onSwitchToSignUp={switchToSignUp}
               onSwitchToForgotPassword={handleSwitchToForgotPassword}
+              onSwitchToRoleSelection={handleSwitchToRoleSelection}
             />
           </Dialog>
           
@@ -193,6 +212,12 @@ const Index: React.FC = () => {
             />
           </Dialog>
 
+          <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
+            <RoleSelectionModal 
+              onRoleSelect={handleRoleSelect}
+              onBackToAuth={handleBackToAuth}
+            />
+          </Dialog>
         </>
       )}
     </div>
