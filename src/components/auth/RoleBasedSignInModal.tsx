@@ -81,10 +81,14 @@ export const RoleBasedSignInModal: React.FC<RoleBasedSignInModalProps> = ({ open
 
   const handleRoleSelect = (role: UserRole) => {
     if (!hasProfile(role)) {
+      // Redirect to create profile for this role
+      localStorage.setItem('pendingRole', role);
+      navigate('/role-selection');
+      onClose();
+      
       toast({
-        title: 'Profile Required',
-        description: `Please complete your ${roleConfig[role].title} profile first.`,
-        variant: 'destructive'
+        title: 'Complete Your Profile',
+        description: `Please complete your ${roleConfig[role].title} profile to continue.`,
       });
       return;
     }

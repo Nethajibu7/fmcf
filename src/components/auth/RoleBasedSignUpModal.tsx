@@ -79,11 +79,20 @@ export const RoleBasedSignUpModal: React.FC<RoleBasedSignUpModalProps> = ({ open
       const { error } = await signUp(signupData.email, signupData.password);
       
       if (error) {
-        toast({
-          title: 'Sign Up Failed',
-          description: error.message,
-          variant: 'destructive'
-        });
+        // Check if error is about existing email
+        if (error.message.includes('User already registered') || error.message.includes('already registered')) {
+          toast({
+            title: 'Account Already Exists',
+            description: 'This email is already registered. Please sign in to add this role to your account.',
+            variant: 'destructive'
+          });
+        } else {
+          toast({
+            title: 'Sign Up Failed',
+            description: error.message,
+            variant: 'destructive'
+          });
+        }
         return;
       }
 

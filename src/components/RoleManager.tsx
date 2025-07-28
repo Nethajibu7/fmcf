@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { UserRole, useUserRoles } from '@/hooks/useUserRoles';
+import React, { useState, useEffect } from 'react';
+import { UserRole, useMultiRoleProfiles } from '@/hooks/useMultiRoleProfiles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Users, Building, TrendingUp, Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const roleConfig = {
   founder: {
@@ -48,6 +49,15 @@ const AddRoleModal: React.FC<AddRoleModalProps> = ({ role, onAdd, trigger }) => 
     bio: ''
   });
   const { toast } = useToast();
+
+  // Check for pending role from localStorage
+  useEffect(() => {
+    const pendingRole = localStorage.getItem('pendingRole');
+    if (pendingRole === role) {
+      setOpen(true);
+      localStorage.removeItem('pendingRole');
+    }
+  }, [role]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -145,11 +155,33 @@ const AddRoleModal: React.FC<AddRoleModalProps> = ({ role, onAdd, trigger }) => 
 };
 
 export const RoleManager: React.FC = () => {
-  const { roles, currentRole, switchRole, addRole, hasRole } = useUserRoles();
+  const { profiles, createProfile, hasProfile } = useMultiRoleProfiles();
+  const navigate = useNavigate();
+  const [currentRole, setCurrentRole] = useState<UserRole | null>(
+    () => localStorage.getItem('selectedRole') as UserRole || null
+  );
+
+  // Get available user roles (ones that have profiles)
+  const userRoles = Object.keys(roleConfig).filter(
+    role => hasProfile(role as UserRole)
+  ) as UserRole[];
 
   const availableRoles = Object.keys(roleConfig).filter(
-    role => !hasRole(role as UserRole)
+    role => !hasProfile(role as UserRole)
   ) as UserRole[];
+
+  const switchRole = (role: UserRole) => {
+    setCurrentRole(role);
+    localStorage.setItem('selectedRole', role);
+    
+    // Navigate to appropriate dashboard
+    const routes = {
+      founder: '/founder-dashboard',
+      cofounder: '/cofounder-dashboard', 
+      investor: '/investor-dashboard'
+    };
+    navigate(routes[role]);
+  };
 
   return (
     <Card>
@@ -161,7 +193,7 @@ export const RoleManager: React.FC = () => {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Current Role Selection */}
-        {roles.length > 0 && (
+        {userRoles.length > 0 && (
           <div>
             <Label htmlFor="current-role">Current Role</Label>
             <Select value={currentRole || ''} onValueChange={(value) => switchRole(value as UserRole)}>
@@ -169,7 +201,7 @@ export const RoleManager: React.FC = () => {
                 <SelectValue placeholder="Select your current role" />
               </SelectTrigger>
               <SelectContent>
-                {roles.map((role) => {
+                {userRoles.map((role) => {
                   const config = roleConfig[role];
                   const Icon = config.icon;
                   return (
@@ -190,8 +222,8 @@ export const RoleManager: React.FC = () => {
         <div>
           <Label>Your Roles</Label>
           <div className="flex flex-wrap gap-2 mt-2">
-            {roles.length > 0 ? (
-              roles.map((role) => {
+            {userRoles.length > 0 ? (
+              userRoles.map((role) => {
                 const config = roleConfig[role];
                 return (
                   <Badge 
@@ -222,7 +254,7 @@ export const RoleManager: React.FC = () => {
                   <AddRoleModal
                     key={role}
                     role={role}
-                    onAdd={addRole}
+                    onAdd={createProfile}
                     trigger={
                       <Button variant="outline" className="justify-start">
                         <Plus className="h-4 w-4 mr-2" />
