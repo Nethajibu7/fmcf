@@ -152,12 +152,12 @@ const Subscription: React.FC = () => {
               {/* Silver Plan */}
               <div className="relative bg-[#52525B] text-white rounded-2xl p-8 shadow-lg overflow-hidden">
                 {/* Background Image */}
-                <div 
+                {/* <div 
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
                   style={{
                     backgroundImage: `url('/lovable-uploads/8dc5dea2-7dc7-44b6-852b-d92bf64034c8.png')`
                   }}
-                />
+                /> */}
                 {/* Semi-transparent overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40" />
                 
@@ -208,7 +208,7 @@ const Subscription: React.FC = () => {
               <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-gray-900 rounded-2xl p-8 shadow-lg overflow-hidden">
                 {/* Background Image */}
                 <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15"
+                  className="absolute inset-0 bg-auto bg-center bg-no-repeat opacity-15"
                   style={{
                     backgroundImage: `url('/lovable-uploads/8dc5dea2-7dc7-44b6-852b-d92bf64034c8.png')`
                   }}
@@ -256,7 +256,7 @@ const Subscription: React.FC = () => {
 
                   <Button
                     onClick={() => handleGetStarted('Gold')}
-                    className="w-full bg-yellow-800 hover:bg-yellow-900 text-yellow-100 font-semibold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"
+                    className="w-full bg-[#CA8A04]hover:bg-yellow-900 text-yellow-100 py-3 rounded-lg transition-all duration-200 transform hover:scale-105 tm-lorg"
                   >
                     Get Started
                   </Button>
