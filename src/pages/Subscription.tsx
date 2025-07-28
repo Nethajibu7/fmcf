@@ -256,7 +256,7 @@ const Subscription: React.FC = () => {
 
                   <Button
                     onClick={() => handleGetStarted('Gold')}
-                    className="w-full bg-[#CA8A04]hover:bg-yellow-900 text-yellow-100 py-3 rounded-lg transition-all duration-200 transform hover:scale-105 tm-lorg"
+                    className="w-full bg-[#CA8A04] hover:bg-yellow-900 text-yellow-100 py-3 rounded-lg transition-all duration-200 transform hover:scale-105 tm-lorg"
                   >
                     Get Started
                   </Button>
