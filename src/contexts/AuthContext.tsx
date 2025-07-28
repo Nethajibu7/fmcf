@@ -8,7 +8,7 @@ interface AuthContextType {
   session: Session | null;
   loading: boolean;
   signUp: (email: string, password: string, fullName?: string) => Promise<{ error: any }>;
-  signIn: (email: string, password: string) => Promise<{ error: any }>;
+  signIn: (email: string, password: string, role?: string) => Promise<{ error: any }>;
   signInWithGoogle: () => Promise<{ error: any }>;
   signInWithLinkedIn: () => Promise<{ error: any }>;
   signOut: () => Promise<{ error: any }>;
@@ -114,8 +114,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { error };
   };
 
-  const signIn = async (email: string, password: string) => {
-    console.log('Attempting sign in for:', email);
+  const signIn = async (email: string, password: string, role?: string) => {
+    console.log('Attempting sign in for:', email, 'with role:', role);
     
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
@@ -141,6 +141,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         };
       }
+    }
+
+    // If sign-in was successful and a role was specified, set it as current role
+    if (!error && data.user && role) {
+      localStorage.setItem('currentRole', role);
     }
 
     return { error };
