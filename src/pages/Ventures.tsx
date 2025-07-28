@@ -6,7 +6,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { VentureBanner } from '@/components/venture/VentureBanner';
+import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { Card, CardContent } from '@/components/ui/card';
+import UserProfileDropdown from '@/components/dashboard/UserProfileDropdown';
 
 interface Venture {
   id: string;
@@ -26,6 +28,7 @@ const Ventures: React.FC = () => {
   const navigate = useNavigate();
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
 
   useEffect(() => {
     const fetchVentures = async () => {
@@ -113,6 +116,14 @@ const Ventures: React.FC = () => {
           </div>
         </div>
 
+        {/* Filters Section */}
+        <div className="px-6 mt-6">
+          <ConnectionsFilters 
+            activeFilter={activeFilter} 
+            onFilterChange={setActiveFilter}
+          />
+        </div>
+
         {/* Content Area */}
         <div className="p-6">
           {ventures.length === 0 ? (
@@ -167,6 +178,13 @@ const Ventures: React.FC = () => {
               ))}
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Sticky User Profile Dropdown */}
+      <div className="fixed bottom-4 left-4 z-50 animate-fade-in">
+        <div className="w-64">
+          <UserProfileDropdown />
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import React from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import UserProfileDropdown from '@/components/dashboard/UserProfileDropdown';
 
 interface FounderLayoutProps {
   children: React.ReactNode;
@@ -30,6 +31,13 @@ export const FounderLayout: React.FC<FounderLayoutProps> = ({ children, CustomSi
         <main className="flex-1 bg-[#F7F5F6]">
           {children}
         </main>
+      </div>
+
+      {/* Sticky User Profile Dropdown */}
+      <div className="fixed bottom-4 left-4 z-50 animate-fade-in">
+        <div className="w-64">
+          <UserProfileDropdown />
+        </div>
       </div>
     </div>
   );

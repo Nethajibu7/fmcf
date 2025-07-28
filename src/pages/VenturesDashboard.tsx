@@ -6,6 +6,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
+import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
+import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
 import { Plus, Lightbulb } from 'lucide-react';
 
 interface Venture {
@@ -26,9 +28,11 @@ const VenturesDashboard: React.FC = () => {
   const { user } = useAuth();
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
-  const [weatherFilter, setWeatherFilter] = useState<string>('all');
+  const [weatherFilter, setWeatherFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [sortBy, setSortBy] = useState('Most Relevant');
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [selectedVenture, setSelectedVenture] = useState<any>(null);
+  const [showDetailedView, setShowDetailedView] = useState(false);
 
   useEffect(() => {
     const fetchVentures = async () => {
@@ -66,8 +70,14 @@ const VenturesDashboard: React.FC = () => {
     return statuses[Math.floor(Math.random() * statuses.length)];
   };
 
-  const handleViewVenture = (ventureId: string) => {
-    window.location.href = `/venture/${ventureId}`;
+  const handleViewVenture = (venture: any) => {
+    setSelectedVenture(venture);
+    setShowDetailedView(true);
+  };
+
+  const handleBackToVentures = () => {
+    setShowDetailedView(false);
+    setSelectedVenture(null);
   };
 
   const handleCreateVenture = () => {
@@ -152,9 +162,18 @@ const VenturesDashboard: React.FC = () => {
     );
   }
 
+  if (showDetailedView && selectedVenture) {
+    return <DetailedVentureView venture={selectedVenture} onBack={handleBackToVentures} />;
+  }
+
   return (
     <FounderLayout>
       <div className="p-6">
+        {/* Filters Section */}
+        <ConnectionsFilters 
+          activeFilter={weatherFilter} 
+          onFilterChange={setWeatherFilter}
+        />
         <div className="grid grid-cols-3 gap-6">
           {/* Create New Venture Card */}
           <Card 
@@ -213,7 +232,7 @@ const VenturesDashboard: React.FC = () => {
                     </h3>
                     
                     <Button 
-                      onClick={() => handleViewVenture(venture.id)}
+                      onClick={() => handleViewVenture(venture)}
                       className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
                     >
                       View Venture
