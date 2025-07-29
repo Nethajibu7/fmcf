@@ -124,8 +124,8 @@ export const CoFounderDashboardSidebar: React.FC = () => {
             variant={isActive('/cofounder/dashboard') ? 'secondary' : 'ghost'}
             className={`w-full justify-start ${
               isActive('/co-founder/dashboard')
-                ? { backgroundColor: '#3467F1' }
-                : {}
+                ? 'text-block hover:opacity-90'
+                : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
               isActive('/co-founder/dashboard')
