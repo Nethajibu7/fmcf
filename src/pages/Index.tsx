@@ -9,8 +9,8 @@ import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { SignupSection } from '@/components/SignupSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
-import { SignInModal } from '@/components/auth/SignInModal';
-import { SignupModal } from '@/components/signup/SignupModal';
+import { RoleBasedSignInModal } from '@/components/auth/RoleBasedSignInModal';
+import { RoleBasedSignUpModal } from '@/components/auth/RoleBasedSignUpModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
 import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
 import { Dialog } from '@/components/ui/dialog';
@@ -198,21 +198,15 @@ const Index: React.FC = () => {
       {/* Auth Modals */}
       {!user && (
         <>
-          <Dialog open={isSignInOpen} onOpenChange={closeModals}>
-            <SignInModal 
-              onClose={closeModals}
-              onSwitchToSignUp={switchToSignUp}
-              onSwitchToForgotPassword={handleSwitchToForgotPassword}
-              onSwitchToRoleSelection={handleSwitchToRoleSelection}
-            />
-          </Dialog>
+          <RoleBasedSignInModal 
+            open={isSignInOpen} 
+            onClose={closeModals}
+          />
           
-          <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-            <SignupModal 
-              onClose={closeModals}
-              onSwitchToSignIn={switchToSignIn}
-            />
-          </Dialog>
+          <RoleBasedSignUpModal 
+            open={isSignUpOpen} 
+            onClose={closeModals}
+          />
 
           <Dialog open={isForgotPasswordOpen} onOpenChange={setIsForgotPasswordOpen}>
             <ForgotPasswordModal 
