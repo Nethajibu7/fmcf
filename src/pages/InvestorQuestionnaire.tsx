@@ -52,16 +52,7 @@ export const InvestorQuestionnaire: React.FC = () => {
       navigate('/auth');
       return;
     }
-
-    if (!locationState?.onboardingData) {
-      toast({
-        title: "Complete Onboarding First",
-        description: "Please complete the onboarding process first.",
-        variant: "destructive",
-      });
-      navigate('/onboarding');
-    }
-  }, [user, navigate, locationState, toast]);
+  }, [user, navigate]);
 
   const handleInputChange = (field: keyof InvestorAnswers, value: string | string[]) => {
     setAnswers(prev => ({ ...prev, [field]: value }));
@@ -78,11 +69,45 @@ export const InvestorQuestionnaire: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !locationState?.onboardingData) return;
+    if (!user) return;
     setIsSubmitting(true);
 
     try {
-      const onboardingData = locationState.onboardingData;
+      // Get onboarding data from location state or fetch from database
+      let onboardingData = locationState?.onboardingData;
+      
+      if (!onboardingData) {
+        const { data: dbOnboardingData, error: onboardingError } = await supabase
+          .from('onboarding_data')
+          .select('*')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        
+        if (onboardingError) throw onboardingError;
+        
+        if (!dbOnboardingData) {
+          toast({
+            title: "Complete Onboarding First",
+            description: "Please complete the onboarding process first.",
+            variant: "destructive",
+          });
+          navigate('/onboarding');
+          return;
+        }
+        
+        onboardingData = dbOnboardingData;
+      }
+
+      // Validate required fields
+      if (!onboardingData.full_name || !onboardingData.email) {
+        toast({
+          title: "Missing Information",
+          description: "Please complete the onboarding form first.",
+          variant: "destructive",
+        });
+        navigate('/onboarding');
+        return;
+      }
 
       const investorData = {
         user_id: user.id,
