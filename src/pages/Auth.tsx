@@ -69,9 +69,9 @@ export const Auth: React.FC = () => {
     try {
       let result;
       if (isSignUp) {
-        result = await signUp(email, password, fullName);
+        result = await signUp(email, password, 'founder');
       } else {
-        result = await signIn(email, password);
+        result = await signIn(email, password, 'founder');
       }
 
       if (result.error) {

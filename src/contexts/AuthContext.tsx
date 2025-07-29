@@ -7,8 +7,8 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string, fullName?: string) => Promise<{ error: any }>;
-  signIn: (email: string, password: string) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => Promise<{ error: any }>;
+  signIn: (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => Promise<{ error: any }>;
   signInWithGoogle: () => Promise<{ error: any }>;
   signInWithLinkedIn: () => Promise<{ error: any }>;
   signOut: () => Promise<{ error: any }>;
@@ -66,89 +66,189 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const signUp = async (email: string, password: string, fullName?: string) => {
-    const redirectUrl = `${window.location.origin}/onboarding`;
-    console.log('SignUp redirect URL:', redirectUrl);
-    
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: redirectUrl,
-        data: fullName ? { full_name: fullName } : undefined
+  const signUp = async (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => {
+    try {
+      console.log('Starting signup process for role:', role, 'email:', email);
+
+      // Check if email already exists in the specific role table
+      let existingUser = null;
+      if (role === 'founder') {
+        const { data } = await supabase
+          .from('founders')
+          .select('email')
+          .eq('email', email)
+          .single();
+        existingUser = data;
+      } else if (role === 'cofounder') {
+        const { data } = await supabase
+          .from('cofounders')
+          .select('email')
+          .eq('email', email)
+          .single();
+        existingUser = data;
+      } else if (role === 'investor') {
+        const { data } = await supabase
+          .from('investors')
+          .select('email')
+          .eq('email', email)
+          .single();
+        existingUser = data;
       }
-    });
 
-    console.log('SignUp response:', { data, error });
-
-    // Enhanced handling for different signup scenarios
-    if (!error && data.user) {
-      if (!data.session && data.user.email_confirmed_at === null) {
-        // User created but needs email confirmation
-        console.log('User created - email confirmation required');
-        return { 
-          error: { 
-            message: '🎉 Account created! Please check your email and click the confirmation link to complete your registration.',
-            needsConfirmation: true 
-          } 
-        };
-      } else if (data.session) {
-        // User created and automatically signed in (email confirmation disabled)
-        console.log('User created and automatically signed in');
-        // Immediately redirect to onboarding after successful signup
-        hasRedirected.current = true;
-        setTimeout(() => {
-          navigate('/onboarding');
-        }, 100);
-        return { error: null };
-      }
-    }
-
-    // Handle specific error cases
-    if (error) {
-      console.error('SignUp error:', error);
-      if (error.message?.includes('already registered')) {
+      if (existingUser) {
         return {
           error: {
-            message: 'This email is already registered. Please try signing in instead, or use a different email address.'
+            message: `An account with this email already exists as a ${role}. Please sign in instead or use a different email.`
           }
         };
       }
-    }
 
-    return { error };
+      // Create the auth user
+      const redirectUrl = `${window.location.origin}/onboarding`;
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: redirectUrl
+        }
+      });
+
+      if (error) {
+        console.error('Auth signup error:', error);
+        return { error };
+      }
+
+      if (data.user) {
+        // Store selected role in localStorage
+        localStorage.setItem('selectedRole', role);
+        
+        // Create role-specific profile entry
+        const roleData = {
+          user_id: data.user.id,
+          email: email,
+          full_name: '', // Will be filled during onboarding
+        };
+
+        let profileError = null;
+        if (role === 'founder') {
+          const { error } = await supabase
+            .from('founders')
+            .insert(roleData);
+          profileError = error;
+        } else if (role === 'cofounder') {
+          const { error } = await supabase
+            .from('cofounders')
+            .insert(roleData);
+          profileError = error;
+        } else if (role === 'investor') {
+          const { error } = await supabase
+            .from('investors')
+            .insert(roleData);
+          profileError = error;
+        }
+
+        if (profileError) {
+          console.error('Error creating role profile:', profileError);
+          return {
+            error: {
+              message: 'Account created but profile setup failed. Please contact support.'
+            }
+          };
+        }
+
+        if (!data.session && data.user.email_confirmed_at === null) {
+          return { 
+            error: { 
+              message: '🎉 Account created! Please check your email and click the confirmation link to complete your registration.',
+              needsConfirmation: true 
+            } 
+          };
+        } else if (data.session) {
+          hasRedirected.current = true;
+          setTimeout(() => {
+            navigate('/onboarding');
+          }, 100);
+          return { error: null };
+        }
+      }
+
+      return { error };
+    } catch (error) {
+      console.error('Unexpected signup error:', error);
+      return { error };
+    }
   };
 
-  const signIn = async (email: string, password: string) => {
-    console.log('Attempting sign in for:', email);
-    
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    console.log('SignIn response:', { data, error });
-
-    if (error) {
-      console.error('Sign in error:', error);
+  const signIn = async (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => {
+    try {
+      console.log('Attempting sign in for:', email, 'with role:', role);
       
-      // Enhanced error handling with more specific messages
-      if (error.message === 'Invalid login credentials') {
-        return { 
-          error: { 
-            message: '🔐 Unable to sign in. This could be because:\n\n• Your email hasn\'t been confirmed yet (check your inbox!)\n• The email or password is incorrect\n• The account doesn\'t exist\n\nTry checking your email for a confirmation link, or contact support if you need help.' 
-          } 
-        };
-      } else if (error.message?.includes('Email not confirmed')) {
+      // First check if the email exists in the selected role table
+      let roleProfile = null;
+      if (role === 'founder') {
+        const { data } = await supabase
+          .from('founders')
+          .select('*')
+          .eq('email', email)
+          .single();
+        roleProfile = data;
+      } else if (role === 'cofounder') {
+        const { data } = await supabase
+          .from('cofounders')
+          .select('*')
+          .eq('email', email)
+          .single();
+        roleProfile = data;
+      } else if (role === 'investor') {
+        const { data } = await supabase
+          .from('investors')
+          .select('*')
+          .eq('email', email)
+          .single();
+        roleProfile = data;
+      }
+
+      if (!roleProfile) {
         return {
           error: {
-            message: '📧 Please check your email and click the confirmation link before signing in.'
+            message: `This role is not registered yet. Please sign up again with the ${role} role.`
           }
         };
       }
-    }
 
-    return { error };
+      // Proceed with authentication
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) {
+        console.error('Sign in error:', error);
+        
+        if (error.message === 'Invalid login credentials') {
+          return { 
+            error: { 
+              message: '🔐 Unable to sign in. Please check your email and password, or make sure your email has been confirmed.' 
+            } 
+          };
+        } else if (error.message?.includes('Email not confirmed')) {
+          return {
+            error: {
+              message: '📧 Please check your email and click the confirmation link before signing in.'
+            }
+          };
+        }
+        return { error };
+      }
+
+      // Store the selected role for navigation
+      localStorage.setItem('currentRole', role);
+      
+      return { error: null };
+    } catch (error) {
+      console.error('Unexpected sign in error:', error);
+      return { error };
+    }
   };
 
   const signInWithGoogle = async () => {

@@ -10,9 +10,10 @@ import { useToast } from '@/hooks/use-toast';
 interface SignupFormProps {
   onSubmitSuccess: () => void;
   onSwitchToSignIn?: () => void;
+  selectedRole: 'founder' | 'cofounder' | 'investor' | null;
 }
 
-export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn }) => {
+export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn, selectedRole }) => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -36,6 +37,14 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
     e.preventDefault();
     
     // Enhanced validation
+    if (!selectedRole) {
+      toast({
+        title: "Missing Information",
+        description: "Please select a role to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     if (!formData.email.trim()) {
       toast({
@@ -75,13 +84,14 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
 
     console.log('Signing up with data:', {
       email: formData.email,
-      password: formData.password ? '[PROVIDED]' : '[MISSING]'
+      password: formData.password ? '[PROVIDED]' : '[MISSING]',
+      role: selectedRole
     });
 
     setLoading(true);
 
     try {
-      const { error } = await signUp(formData.email, formData.password);
+      const { error } = await signUp(formData.email, formData.password, selectedRole);
       
       console.log('Signup result:', { error });
       

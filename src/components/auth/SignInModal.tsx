@@ -47,7 +47,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       setLoading(true);
       
       try {
-        const result = await signIn(email, password);
+        const result = await signIn(email, password, role);
         
         if (result.error) {
           toast({
@@ -97,11 +97,20 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       return;
     }
 
+    if (!selectedRole) {
+      toast({
+        title: "Missing Information",
+        description: "Please select a role to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {
-      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
-      const result = await signIn(email, password);
+      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]', role: selectedRole });
+      const result = await signIn(email, password, selectedRole);
 
       if (result.error) {
         console.error('Sign-in error:', result.error);
@@ -109,7 +118,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
           title: "Sign-in Issue",
           description: result.error.message || "Failed to sign in. Please check your credentials.",
           variant: "destructive",
-          duration: 8000, // Longer duration for detailed messages
+          duration: 8000,
         });
       } else {
         toast({
