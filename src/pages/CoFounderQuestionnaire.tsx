@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -24,6 +27,8 @@ import {
 
 export default function CoFounderQuestionnaire() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const { toast } = useToast();
 
   const [answers, setAnswers] = useState({
     location: "",
@@ -34,21 +39,151 @@ export default function CoFounderQuestionnaire() {
     industries: "",
     ventureStage: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (key: string, value: string) => {
     setAnswers({ ...answers, [key]: value });
   };
 
-  const handleSubmit = () => {
-    const allFilled = Object.values(answers).every((val) => val.trim() !== "");
-    if (!allFilled) {
-      alert("Please fill all the fields before continuing.");
+  const handleSubmit = async () => {
+    if (!user) {
+      toast({
+        title: "Authentication Error",
+        description: "You must be logged in to submit.",
+        variant: "destructive",
+      });
       return;
     }
 
-    console.log("Submitted:", answers);
-    // Save to DB or handle data here if needed
-    navigate("/cofounder/dashboard");
+    const allFilled = Object.values(answers).every((val) => val.trim() !== "");
+    if (!allFilled) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all fields before continuing.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Step 1: Check if onboarding is complete
+      const { data: onboardingData, error: onboardingError } = await supabase
+        .from('onboarding_data')
+        .select('*')
+        .eq('user_id', user.id)
+        .single();
+
+      if (onboardingError || !onboardingData) {
+        toast({
+          title: "Missing Information",
+          description: "Please complete the onboarding form first.",
+          variant: "destructive",
+        });
+        navigate('/onboarding');
+        return;
+      }
+
+      // Step 2: Create cofounder profile
+      const { error: profileError } = await supabase
+        .from('cofounder_profiles')
+        .upsert({
+          user_id: user.id,
+          full_name: onboardingData.full_name,
+          bio: `${answers.currentRole} with ${answers.experienceYears} experience`,
+          skills: answers.topSkills.split(',').map(s => s.trim()),
+          industry_interest: answers.industries,
+          tagline: `Available ${answers.hours} per week for ${answers.ventureStage} stage ventures`
+        });
+
+      if (profileError) {
+        console.error('Error creating cofounder profile:', profileError);
+        toast({
+          title: "Error",
+          description: "Failed to create profile. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Step 3: Insert into cofounders table  
+      const { error: cofounderError } = await supabase
+        .from('cofounders')
+        .upsert({
+          user_id: user.id,
+          full_name: onboardingData.full_name,
+          email: onboardingData.email,
+          phone_number: onboardingData.phone_number,
+          country_code: onboardingData.country_code,
+          location_city: answers.location,
+          industry: answers.industries,
+          tagline: `Available ${answers.hours} per week for ${answers.ventureStage} stage ventures`,
+          bio: `${answers.currentRole} with ${answers.experienceYears} experience`,
+          value_i_add: answers.topSkills.split(',').map(s => s.trim()),
+          venture_status: [answers.ventureStage],
+          remote_preference: answers.hours.includes('40+') ? 'fully_remote' : 'hybrid'
+        });
+
+      if (cofounderError) {
+        console.error('Error creating cofounder record:', cofounderError);
+        toast({
+          title: "Error", 
+          description: "Failed to save cofounder data. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Step 4: Save questionnaire responses
+      const { error: questionnaireError } = await supabase
+        .from('questionnaire_responses')
+        .upsert({
+          user_id: user.id,
+          questionnaire_type: 'cofounder',
+          responses: answers,
+          completed_at: new Date().toISOString()
+        });
+
+      if (questionnaireError) {
+        console.error('Error saving questionnaire:', questionnaireError);
+        // Don't block user flow for this error
+      }
+
+      // Step 5: Update onboarding data with role
+      const { error: roleUpdateError } = await supabase
+        .from('onboarding_data')
+        .update({
+          role: 'cofounder',
+          questionnaire_answers: answers
+        })
+        .eq('user_id', user.id);
+
+      if (roleUpdateError) {
+        console.error('Error updating role:', roleUpdateError);
+      }
+
+      console.log('Co-founder Questionnaire Complete:', answers);
+      
+      toast({
+        title: "Questionnaire Complete! 🎉",
+        description: "Welcome to your co-founder dashboard!",
+        variant: "default",
+      });
+
+      // Navigate to co-founder dashboard
+      navigate('/cofounder/dashboard');
+
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -224,9 +359,10 @@ export default function CoFounderQuestionnaire() {
       <div className="flex justify-center pt-6">
         <button
           onClick={handleSubmit}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-8 rounded-lg shadow-md transition-all duration-200"
+          disabled={isSubmitting}
+          className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-semibold py-2 px-8 rounded-lg shadow-md transition-all duration-200"
         >
-          ✨ Submit
+          {isSubmitting ? 'Saving...' : '✨ Submit'}
         </button>
       </div>
     </div>
