@@ -41,6 +41,48 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
 
   const handleRoleSelection = async (role: 'founder' | 'cofounder' | 'investor') => {
     setSelectedRole(role);
+    
+    // If email and password are filled, automatically sign in and navigate
+    if (email && password && !loading) {
+      setLoading(true);
+      
+      try {
+        const result = await signIn(email, password);
+        
+        if (result.error) {
+          toast({
+            title: "Sign-in Issue",
+            description: result.error.message || "Failed to sign in. Please check your credentials.",
+            variant: "destructive",
+            duration: 8000,
+          });
+        } else {
+          toast({
+            title: "Welcome back! 🎉",
+            description: "You have been signed in successfully.",
+          });
+          onClose();
+          
+          // Navigate to the selected role's dashboard
+          if (role === 'founder') {
+            window.location.href = '/founder/dashboard';
+          } else if (role === 'cofounder') {
+            window.location.href = '/cofounder/dashboard';
+          } else if (role === 'investor') {
+            window.location.href = '/investor/dashboard';
+          }
+        }
+      } catch (error) {
+        console.error('Unexpected sign-in error:', error);
+        toast({
+          title: "Error",
+          description: "An unexpected error occurred during sign-in.",
+          variant: "destructive",
+        });
+      } finally {
+        setLoading(false);
+      }
+    }
   };
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
@@ -55,20 +97,11 @@ export const SignInModal: React.FC<SignInModalProps> = ({ onClose, onSwitchToSig
       return;
     }
 
-    if (!selectedRole) {
-      toast({
-        title: "Role Required",
-        description: "Please select your role before signing in.",
-        variant: "destructive",
-      });
-      return;
-    }
-
     setLoading(true);
 
     try {
-      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]', role: selectedRole });
-      const result = await signIn(email, password, selectedRole);
+      console.log('Signing in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
+      const result = await signIn(email, password);
 
       if (result.error) {
         console.error('Sign-in error:', result.error);

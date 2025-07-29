@@ -7,7 +7,7 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string, role: string) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, fullName?: string) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signInWithGoogle: () => Promise<{ error: any }>;
   signInWithLinkedIn: () => Promise<{ error: any }>;
@@ -66,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const signUp = async (email: string, password: string,role: string) => {
+  const signUp = async (email: string, password: string, fullName?: string) => {
     const redirectUrl = `${window.location.origin}/onboarding`;
     console.log('SignUp redirect URL:', redirectUrl);
     
@@ -75,7 +75,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       password,
       options: {
         emailRedirectTo: redirectUrl,
-       role,
+        data: fullName ? { full_name: fullName } : undefined
       }
     });
 
@@ -95,6 +95,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } else if (data.session) {
         // User created and automatically signed in (email confirmation disabled)
         console.log('User created and automatically signed in');
+        // Immediately redirect to onboarding after successful signup
+        hasRedirected.current = true;
+        setTimeout(() => {
+          navigate('/onboarding');
+        }, 100);
         return { error: null };
       }
     }
@@ -229,6 +234,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const currentPath = window.location.pathname;
       console.log('handleUserRedirect called for path:', currentPath);
       
+      // Skip redirect if user is on specific flows
+      const skipRedirectPaths = ['/onboarding', '/role-selection', '/questionnaire', '/cofounder-questionnaire', '/investor-questionnaire'];
+      if (skipRedirectPaths.some(path => currentPath.includes(path))) {
+        console.log('User on onboarding flow, skipping redirect');
+        return;
+      }
+      
       // If user is already on any dashboard, don't redirect them away
       const dashboardPaths = ['/founder/dashboard', '/cofounder/dashboard', '/investor/dashboard'];
       if (dashboardPaths.some(path => currentPath.includes(path))) {
@@ -236,21 +248,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
       
-      // Check what roles the user has from role-specific tables
+      // Step 1: Check if user has completed onboarding
+      const { data: onboardingData } = await supabase
+        .from('onboarding_data')
+        .select('*')
+        .eq('user_id', user.id)
+        .single();
+
+      if (!onboardingData) {
+        console.log('No onboarding data found, redirecting to onboarding');
+        navigate('/onboarding');
+        return;
+      }
+      
+      // Step 2: Check what roles the user has from role-specific tables
       const { data: userRoles } = await supabase
         .rpc('get_user_roles_from_tables', { user_uuid: user.id });
 
       const roles = userRoles?.map((r: { role: string }) => r.role) || [];
       
-      // If user has no roles, redirect to role selection
+      // Step 3: If user has no roles, redirect to role selection
       if (roles.length === 0) {
-        if (currentPath !== '/role-selection') {
-          navigate('/role-selection');
-        }
+        console.log('No roles found, redirecting to role selection');
+        navigate('/role-selection');
         return;
       }
 
-      // If user has roles, check current role and redirect to appropriate dashboard
+      // Step 4: Check if user has completed questionnaire for their role(s)
       const savedRole = localStorage.getItem('currentRole');
       const currentRole = savedRole && roles.includes(savedRole) ? savedRole : roles[0];
       
@@ -259,21 +283,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localStorage.setItem('currentRole', currentRole);
       }
 
-      // Redirect to appropriate dashboard based on current role
+      // Check if questionnaire is completed for current role
+      const { data: questionnaireData } = await supabase
+        .from('questionnaire_responses')
+        .select('completed_at')
+        .eq('user_id', user.id)
+        .eq('questionnaire_type', currentRole)
+        .single();
+
+      if (!questionnaireData?.completed_at) {
+        console.log(`Questionnaire not completed for ${currentRole}, redirecting to questionnaire`);
+        // Redirect to appropriate questionnaire
+        if (currentRole === 'cofounder') {
+          navigate('/cofounder-questionnaire');
+        } else if (currentRole === 'investor') {
+          navigate('/investor-questionnaire');
+        } else {
+          navigate('/questionnaire');
+        }
+        return;
+      }
+
+      // Step 5: All requirements met, redirect to appropriate dashboard
       const expectedDashboard = currentRole === 'founder' ? '/founder/dashboard' :
                                currentRole === 'cofounder' ? '/cofounder/dashboard' :
                                currentRole === 'investor' ? '/investor/dashboard' : '/dashboard';
       
-      // Only redirect if user is not already on their dashboard
-      if (!currentPath.includes('/dashboard')) {
-        navigate(expectedDashboard);
-      }
+      console.log(`Redirecting to ${expectedDashboard}`);
+      navigate(expectedDashboard);
+      
     } catch (error) {
-      console.error('Error checking user roles:', error);
-      // On error, redirect to role selection if not already in a valid location
+      console.error('Error checking user progress:', error);
+      // On error, redirect to onboarding to start fresh
       const currentPath = window.location.pathname;
-      if (!currentPath.includes('/dashboard') && currentPath !== '/role-selection') {
-        navigate('/role-selection');
+      const skipRedirectPaths = ['/onboarding', '/role-selection', '/questionnaire', '/cofounder-questionnaire', '/investor-questionnaire'];
+      if (!skipRedirectPaths.some(path => currentPath.includes(path)) && !currentPath.includes('/dashboard')) {
+        navigate('/onboarding');
       }
     }
   };
