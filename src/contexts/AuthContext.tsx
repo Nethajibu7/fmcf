@@ -73,10 +73,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      role,
       options: {
         emailRedirectTo: redirectUrl,
-        role,
+       role,
       }
     });
 
