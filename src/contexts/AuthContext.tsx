@@ -66,13 +66,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const signUp = async (email: string, password: string, fullName?: string) => {
+  const signUp = async (email: string, password: string,role: string) => {
     const redirectUrl = `${window.location.origin}/onboarding`;
     console.log('SignUp redirect URL:', redirectUrl);
     
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
+      role,
       options: {
         emailRedirectTo: redirectUrl,
         data: fullName ? { full_name: fullName } : undefined

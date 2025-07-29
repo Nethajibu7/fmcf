@@ -76,7 +76,7 @@ export const RoleBasedSignUpModal: React.FC<RoleBasedSignUpModalProps> = ({ open
     setLoading(true);
 
     try {
-      const { error } = await signUp(signupData.email, signupData.password);
+      const { error } = await signUp(signupData.email, signupData.password,selectedRole );
       
       if (error) {
         // Check if error is about existing email
