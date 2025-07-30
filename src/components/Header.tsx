@@ -93,6 +93,12 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
               >
                 Sign up for free
               </button>
+               <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
+            <RoleSelectionPopup 
+              onRoleSelect={handleRoleSelect}
+              onClose={() => setIsRoleSelectionOpen(false)}
+            />
+          </Dialog>
             </div>
           )}
         </div>
