@@ -1,3 +1,4 @@
+// ModernQuestionCard.tsx
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -36,7 +37,6 @@ export const ModernQuestionCard: React.FC<ModernQuestionCardProps> = ({
 
   return (
     <div className={`max-w-2xl mx-auto ${className}`}>
-      {/* Progress Bar */}
       <div className="mb-8">
         <div className="flex justify-between items-center mb-3">
           <span className="text-sm font-medium text-muted-foreground">
@@ -52,9 +52,7 @@ export const ModernQuestionCard: React.FC<ModernQuestionCardProps> = ({
         />
       </div>
 
-      {/* Question Card */}
       <div className="bg-card/80 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg shadow-primary/5 p-8 animate-fade-in">
-        {/* Header */}
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-foreground mb-2 leading-tight">
             {title}
@@ -66,12 +64,10 @@ export const ModernQuestionCard: React.FC<ModernQuestionCardProps> = ({
           )}
         </div>
 
-        {/* Content */}
         <div className="mb-8">
           {children}
         </div>
 
-        {/* Navigation */}
         <div className="flex justify-between items-center pt-6 border-t border-border/30">
           <Button
             variant="ghost"
