@@ -33,10 +33,10 @@ export const SignIn: React.FC = () => {
       let result;
       if (isSignUp) {
         console.log('Attempting sign up with:', { email, password: password ? '[PROVIDED]' : '[MISSING]', fullName });
-        result = await signUp(email, password, 'founder');
+        result = await signUp(email, password);
       } else {
         console.log('Attempting sign in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
-        result = await signIn(email, password, 'founder');
+        result = await signIn(email, password);
       }
 
       console.log('Auth result:', result);

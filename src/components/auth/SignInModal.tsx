@@ -46,7 +46,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
     setLoading(true);
 
     try {
-      const result = await signIn(email, password, 'founder'); // defaulting to 'founder'
+      const result = await signIn(email, password);
 
       if (result.error) {
         toast({

@@ -7,8 +7,8 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => Promise<{ error: any }>;
-  signIn: (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => Promise<{ error: any }>;
+  signUp: (email: string, password: string) => Promise<{ error: any }>;
+  signIn: (email: string, password: string) => Promise<{ error: any }>;
   signInWithGoogle: () => Promise<{ error: any }>;
   signInWithLinkedIn: () => Promise<{ error: any }>;
   signOut: () => Promise<{ error: any }>;
@@ -66,42 +66,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const signUp = async (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => {
+  const signUp = async (email: string, password: string) => {
     try {
-      console.log('Starting signup process for role:', role, 'email:', email);
-
-      // Check if email already exists in the specific role table
-      let existingUser = null;
-      if (role === 'founder') {
-        const { data } = await supabase
-          .from('founders')
-          .select('email')
-          .eq('email', email)
-          .single();
-        existingUser = data;
-      } else if (role === 'cofounder') {
-        const { data } = await supabase
-          .from('cofounders')
-          .select('email')
-          .eq('email', email)
-          .single();
-        existingUser = data;
-      } else if (role === 'investor') {
-        const { data } = await supabase
-          .from('investors')
-          .select('email')
-          .eq('email', email)
-          .single();
-        existingUser = data;
-      }
-
-      if (existingUser) {
-        return {
-          error: {
-            message: `An account with this email already exists as a ${role}. Please sign in instead or use a different email.`
-          }
-        };
-      }
+      console.log('Starting signup process for email:', email);
 
       // Create the auth user
       const redirectUrl = `${window.location.origin}/onboarding`;
@@ -119,43 +86,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       if (data.user) {
-        // Store selected role in localStorage
-        localStorage.setItem('selectedRole', role);
-        
-        // Create role-specific profile entry
-        const roleData = {
-          user_id: data.user.id,
-          email: email,
-          full_name: '', // Will be filled during onboarding
-        };
-
-        let profileError = null;
-        if (role === 'founder') {
-          const { error } = await supabase
-            .from('founders')
-            .insert(roleData);
-          profileError = error;
-        } else if (role === 'cofounder') {
-          const { error } = await supabase
-            .from('cofounders')
-            .insert(roleData);
-          profileError = error;
-        } else if (role === 'investor') {
-          const { error } = await supabase
-            .from('investors')
-            .insert(roleData);
-          profileError = error;
-        }
-
-        if (profileError) {
-          console.error('Error creating role profile:', profileError);
-          return {
-            error: {
-              message: 'Account created but profile setup failed. Please contact support.'
-            }
-          };
-        }
-
         if (!data.session && data.user.email_confirmed_at === null) {
           return { 
             error: { 
@@ -179,43 +109,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const signIn = async (email: string, password: string, role: 'founder' | 'cofounder' | 'investor') => {
+  const signIn = async (email: string, password: string) => {
     try {
-      console.log('Attempting sign in for:', email, 'with role:', role);
+      console.log('Attempting sign in for:', email);
       
-      // First check if the email exists in the selected role table
-      let roleProfile = null;
-      if (role === 'founder') {
-        const { data } = await supabase
-          .from('founders')
-          .select('*')
-          .eq('email', email)
-          .single();
-        roleProfile = data;
-      } else if (role === 'cofounder') {
-        const { data } = await supabase
-          .from('cofounders')
-          .select('*')
-          .eq('email', email)
-          .single();
-        roleProfile = data;
-      } else if (role === 'investor') {
-        const { data } = await supabase
-          .from('investors')
-          .select('*')
-          .eq('email', email)
-          .single();
-        roleProfile = data;
-      }
-
-      if (!roleProfile) {
-        return {
-          error: {
-            message: `This role is not registered yet. Please sign up again with the ${role} role.`
-          }
-        };
-      }
-
       // Proceed with authentication
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -240,9 +137,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         return { error };
       }
-
-      // Store the selected role for navigation
-      localStorage.setItem('currentRole', role);
       
       return { error: null };
     } catch (error) {

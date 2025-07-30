@@ -56,7 +56,7 @@ export const RoleBasedSignInModal: React.FC<RoleBasedSignInModalProps> = ({ open
     setLoading(true);
 
     try {
-      const { error } = await signIn(email, password, 'founder');
+      const { error } = await signIn(email, password);
       
       if (error) {
         toast({
