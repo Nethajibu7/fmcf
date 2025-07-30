@@ -105,7 +105,20 @@ const Onboarding: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Save initial onboarding data (will be completed later with role and questionnaire)
+      // Get the selected role from localStorage
+      const selectedRole = localStorage.getItem('selectedRole') as 'founder' | 'cofounder' | 'investor';
+      
+      if (!selectedRole) {
+        toast({
+          title: "Role Selection Error",
+          description: "Please restart the signup process to select your role.",
+          variant: "destructive",
+        });
+        navigate('/');
+        return;
+      }
+
+      // Save onboarding data to general table
       const { error: onboardingError } = await supabase
         .from('onboarding_data')
         .upsert({
@@ -114,6 +127,7 @@ const Onboarding: React.FC = () => {
           email: formData.email,
           phone_number: formData.phoneNumber,
           country_code: formData.countryCode,
+          role: selectedRole,
           updated_at: new Date().toISOString()
         });
 
@@ -127,12 +141,53 @@ const Onboarding: React.FC = () => {
         return;
       }
 
-      // Pass the form data to role selection page via URL state
-      navigate('/role-selection', { 
-        state: { 
-          onboardingData: formData 
-        } 
-      });
+      // Update the role-specific table with onboarding details
+      const roleData = {
+        full_name: formData.fullName.trim(),
+        phone_number: formData.phoneNumber,
+        country_code: formData.countryCode,
+        updated_at: new Date().toISOString()
+      };
+
+      let roleUpdateError = null;
+      if (selectedRole === 'founder') {
+        const { error } = await supabase
+          .from('founders')
+          .update(roleData)
+          .eq('user_id', user.id);
+        roleUpdateError = error;
+      } else if (selectedRole === 'cofounder') {
+        const { error } = await supabase
+          .from('cofounders')
+          .update(roleData)
+          .eq('user_id', user.id);
+        roleUpdateError = error;
+      } else if (selectedRole === 'investor') {
+        const { error } = await supabase
+          .from('investors')
+          .update(roleData)
+          .eq('user_id', user.id);
+        roleUpdateError = error;
+      }
+
+      if (roleUpdateError) {
+        console.error('Error updating role profile:', roleUpdateError);
+        toast({
+          title: "Profile Update Error",
+          description: "There was an issue updating your profile. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Navigate to appropriate questionnaire based on role
+      if (selectedRole === 'cofounder') {
+        navigate('/cofounder-questionnaire');
+      } else if (selectedRole === 'investor') {
+        navigate('/investor-questionnaire');
+      } else {
+        navigate('/questionnaire');
+      }
 
       toast({
         title: "Details Confirmed! ✅",
