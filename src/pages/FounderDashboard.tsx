@@ -22,6 +22,8 @@ import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MobileFounderDashboard } from '@/components/founder/MobileFounderDashboard';
+import { ConnectionStatus } from '@/components/ui/connection-status';
+import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
 
 interface UserProfile {
   full_name: string;
@@ -129,7 +131,7 @@ const FounderDashboard: React.FC = () => {
     }
   };
 
-  useRealtimeUpdates({
+  const { isConnected } = useRealtimeUpdates({
     onPitchdeckUpdate: fetchPitchdeckSlides,
     onConfessionUpdate: () => setConfessionRefreshTrigger(prev => prev + 1),
     onWeatherUpdate: fetchWeatherUpdates,
@@ -230,6 +232,10 @@ const FounderDashboard: React.FC = () => {
   return (
     <FounderLayout>
       <div className="p-6">
+        {/* Connection Status */}
+        <div className="flex justify-end mb-4">
+          <ConnectionStatus isConnected={isConnected} showText />
+        </div>
         {showSearchResults && (
           <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
@@ -336,25 +342,30 @@ const FounderDashboard: React.FC = () => {
         </div>
 
         {shouldShowVentures && pitchdeckSlides.length > 0 && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Your Network's Ventures ({pitchdeckSlides.length})
-            </h2>
-            
-            {/* Venture Cards Carousel Container */}
-            <div className="relative">
-              {/* Cards Container with Sliding Animation */}
-              <div 
-                className="overflow-hidden rounded-2xl"
-                style={{ height: 'auto' }}
-              >
-                <VentureCarousel 
-                  slides={pitchdeckSlides}
-                  itemsPerSlide={3}
-                />
+          <SafeComponentWrapper 
+            fallbackTitle="Ventures Section Error"
+            fallbackMessage="Unable to load ventures. Other sections should work normally."
+          >
+            <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                Your Network's Ventures ({pitchdeckSlides.length})
+              </h2>
+              
+              {/* Venture Cards Carousel Container */}
+              <div className="relative">
+                {/* Cards Container with Sliding Animation */}
+                <div 
+                  className="overflow-hidden rounded-2xl"
+                  style={{ height: 'auto' }}
+                >
+                  <VentureCarousel 
+                    slides={pitchdeckSlides}
+                    itemsPerSlide={3}
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          </SafeComponentWrapper>
         )}
 
         {shouldShowConfessions && (
