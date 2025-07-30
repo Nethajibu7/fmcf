@@ -1,8 +1,10 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Dialog } from '@/components/ui/dialog';
+import { RoleSelectionPopup } from '@/components/auth/RoleSelectionPopup';
 
 interface HeaderProps {
   onSignupClick?: () => void;
@@ -11,6 +13,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
