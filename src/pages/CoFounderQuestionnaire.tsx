@@ -68,29 +68,19 @@ export default function CoFounderQuestionnaire() {
     setIsSubmitting(true);
 
     try {
-      // Step 1: Check if onboarding is complete
-      const { data: onboardingData, error: onboardingError } = await supabase
+      // Get onboarding data
+      const { data: onboardingData } = await supabase
         .from('onboarding_data')
         .select('*')
         .eq('user_id', user.id)
-        .single();
+        .maybeSingle();
 
-      if (onboardingError || !onboardingData) {
-        toast({
-          title: "Missing Information",
-          description: "Please complete the onboarding form first.",
-          variant: "destructive",
-        });
-        navigate('/onboarding');
-        return;
-      }
-
-      // Step 2: Create cofounder profile
+      // Create the cofounder profile first
       const { error: profileError } = await supabase
         .from('cofounder_profiles')
         .upsert({
           user_id: user.id,
-          full_name: onboardingData.full_name,
+          full_name: onboardingData?.full_name || user.email || '',
           bio: `${answers.currentRole} with ${answers.experienceYears} experience`,
           skills: answers.topSkills.split(',').map(s => s.trim()),
           industry_interest: answers.industries,
@@ -98,7 +88,7 @@ export default function CoFounderQuestionnaire() {
         });
 
       if (profileError) {
-        console.error('Error creating cofounder profile:', profileError);
+        console.error('Profile creation error:', profileError);
         toast({
           title: "Error",
           description: "Failed to create profile. Please try again.",
@@ -107,35 +97,7 @@ export default function CoFounderQuestionnaire() {
         return;
       }
 
-      // Step 3: Insert into cofounders table  
-      const { error: cofounderError } = await supabase
-        .from('cofounders')
-        .upsert({
-          user_id: user.id,
-          full_name: onboardingData.full_name,
-          email: onboardingData.email,
-          phone_number: onboardingData.phone_number,
-          country_code: onboardingData.country_code,
-          location_city: answers.location,
-          industry: answers.industries,
-          tagline: `Available ${answers.hours} per week for ${answers.ventureStage} stage ventures`,
-          bio: `${answers.currentRole} with ${answers.experienceYears} experience`,
-          value_i_add: answers.topSkills.split(',').map(s => s.trim()),
-          venture_status: [answers.ventureStage],
-          remote_preference: answers.hours.includes('40+') ? 'fully_remote' : 'hybrid'
-        });
-
-      if (cofounderError) {
-        console.error('Error creating cofounder record:', cofounderError);
-        toast({
-          title: "Error", 
-          description: "Failed to save cofounder data. Please try again.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      // Step 4: Save questionnaire responses in cofounder_profile_questions
+      // Save the questionnaire responses
       const { error: questionnaireError } = await supabase
         .from('cofounder_profile_questions')
         .upsert({
@@ -148,32 +110,21 @@ export default function CoFounderQuestionnaire() {
         });
 
       if (questionnaireError) {
-        console.error('Error saving cofounder questions:', questionnaireError);
-        // Don't block user flow for this error
+        console.error('Questionnaire save error:', questionnaireError);
+        toast({
+          title: "Error",
+          description: "Failed to save questionnaire data. Please try again.",
+          variant: "destructive",
+        });
+        return;
       }
 
-      // Step 5: Update onboarding data with role
-      const { error: roleUpdateError } = await supabase
-        .from('onboarding_data')
-        .update({
-          role: 'cofounder',
-          questionnaire_answers: answers
-        })
-        .eq('user_id', user.id);
-
-      if (roleUpdateError) {
-        console.error('Error updating role:', roleUpdateError);
-      }
-
-      console.log('Co-founder Questionnaire Complete:', answers);
-      
       toast({
-        title: "Questionnaire Complete! 🎉",
-        description: "Welcome to your co-founder dashboard!",
+        title: "Success! 🎉",
+        description: "Your cofounder profile has been created!",
         variant: "default",
       });
 
-      // Navigate to co-founder dashboard
       navigate('/cofounder/dashboard');
 
     } catch (error) {
