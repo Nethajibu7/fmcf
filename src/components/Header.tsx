@@ -27,8 +27,14 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
     }
   };
 
-   const handleJoinNow = () => {
+  const handleJoinNow = () => {
     setIsRoleSelectionOpen(true);
+  };
+
+  const handleRoleSelect = (role: 'founder' | 'cofounder' | 'investor') => {
+    setIsRoleSelectionOpen(false);
+    // Handle role selection logic here
+    navigate('/auth');
   };
 
   const handleJoinNowClick = () => {
