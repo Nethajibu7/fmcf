@@ -101,6 +101,15 @@ export const Questionnaire: React.FC = () => {
     e.preventDefault();
     if (!user) return;
 
+    // Check if all required fields are completed
+    if (!isFormValid()) {
+      toast({
+        title: "Please complete all required questions before proceeding.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       // Get onboarding data from state (proper flow) or database (direct navigation)
@@ -184,7 +193,7 @@ export const Questionnaire: React.FC = () => {
       if (responseError) throw responseError;
 
       toast({
-        title: "✨ Profile Complete!",
+        title: "Your responses have been saved. Redirecting you to your dashboard...",
         description: "Welcome to your founder journey!",
       });
 
