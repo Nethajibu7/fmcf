@@ -73,78 +73,60 @@ export const InvestorQuestionnaire: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Get onboarding data from location state or fetch from database
-      let onboardingData = locationState?.onboardingData;
-      
-      if (!onboardingData) {
-        const { data: dbOnboardingData, error: onboardingError } = await supabase
-          .from('onboarding_data')
-          .select('*')
-          .eq('user_id', user.id)
-          .maybeSingle();
-        
-        if (onboardingError) throw onboardingError;
-        
-        if (!dbOnboardingData) {
-          toast({
-            title: "Missing Information",
-            description: "Please complete the onboarding form first.",
-            variant: "destructive",
-          });
-          navigate('/onboarding');
-          return;
-        }
-        
-        onboardingData = dbOnboardingData;
-      }
+      // Get onboarding data
+      const { data: onboardingData } = await supabase
+        .from('onboarding_data')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
 
-      // Validate required fields
-      if (!onboardingData.full_name || !onboardingData.email) {
+      // Create investor profile first
+      const { error: profileError } = await supabase
+        .from('investor_profiles')
+        .upsert({
+          user_id: user.id,
+          full_name: onboardingData?.full_name || user.email || '',
+          bio: `${answers.support_type} investor. Interested in ${answers.preferred_industries.join(', ')}.`,
+          investment_range: answers.cheque_size,
+          sectors_of_interest: answers.preferred_industries,
+          company_name: answers.investor_type,
+          tagline: `${answers.investor_type} investor focused on ${answers.investment_stage} stage`
+        });
+
+      if (profileError) {
+        console.error('Profile creation error:', profileError);
         toast({
-          title: "Missing Information",
-          description: "Please complete the onboarding form first.",
+          title: "Error",
+          description: "Failed to create profile. Please try again.",
           variant: "destructive",
         });
-        navigate('/onboarding');
         return;
       }
 
-      const investorData = {
-        user_id: user.id,
-        full_name: onboardingData.full_name,
-        email: onboardingData.email,
-        location_city: answers.location,
-        tagline: `${answers.investor_type} investor focused on ${answers.investment_stage} stage`,
-        bio: `${answers.support_type} investor. Interested in ${answers.preferred_industries.join(', ')}.`,
-        updated_at: new Date().toISOString()
-      };
+      // Save the questionnaire responses
+      const { error: questionnaireError } = await supabase
+        .from('investor_profile_questions')
+        .upsert({
+          user_id: user.id,
+          preferred_sectors: answers.preferred_industries,
+          funding_range: answers.cheque_size,
+          engagement_level: answers.support_type,
+          investment_stage: answers.investment_stage,
+          geographic_focus: answers.location,
+          decision_timeline: answers.deal_flow,
+          portfolio_size: answers.equity_preference,
+          mentorship_involvement: answers.founder_type
+        });
 
-      const { data: existing } = await supabase.from('investors').select('id').eq('user_id', user.id).maybeSingle();
-      if (existing) {
-        const { error } = await supabase.from('investors').update(investorData).eq('user_id', user.id);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase.from('investors').insert(investorData);
-        if (error) throw error;
+      if (questionnaireError) {
+        console.error('Questionnaire save error:', questionnaireError);
+        toast({
+          title: "Error",
+          description: "Failed to save questionnaire data. Please try again.",
+          variant: "destructive",
+        });
+        return;
       }
-
-      const { error: answersError } = await supabase.from('investor_profile_questions').upsert({
-        user_id: user.id,
-        preferred_sectors: answers.preferred_industries,
-        funding_range: answers.cheque_size,
-        engagement_level: answers.support_type,
-        investment_stage: answers.investment_stage,
-        geographic_focus: answers.location,
-        decision_timeline: answers.deal_flow,
-        portfolio_size: answers.equity_preference,
-        mentorship_involvement: answers.founder_type
-      });
-      if (answersError) throw answersError;
-
-      await supabase.from('onboarding_data').update({
-        role: 'investor',
-        updated_at: new Date().toISOString()
-      }).eq('user_id', user.id);
 
       toast({
         title: "✨ Profile Complete!",
