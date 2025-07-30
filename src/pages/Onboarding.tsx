@@ -21,14 +21,30 @@ const Onboarding: React.FC = () => {
   });
   const [checkingCompletion, setCheckingCompletion] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<string | null>(null);
   
   const { user, signOut } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  // Pre-fill form with user data
+  // Pre-fill form with user data and get selected role
   useEffect(() => {
     if (!user) return;
+
+    // Get selected role from localStorage (set during signup)
+    const storedRole = localStorage.getItem('selectedRole');
+    if (storedRole) {
+      setSelectedRole(storedRole);
+    } else {
+      // Redirect back to signup if no role is selected
+      toast({
+        title: "Role Selection Required",
+        description: "Please complete the signup process with role selection.",
+        variant: "destructive",
+      });
+      navigate('/');
+      return;
+    }
 
     setFormData({
       fullName: user.user_metadata?.full_name || user.user_metadata?.name || '',
@@ -37,7 +53,7 @@ const Onboarding: React.FC = () => {
       countryCode: '+1'
     });
     setCheckingCompletion(false);
-  }, [user]);
+  }, [user, navigate, toast]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -102,41 +118,160 @@ const Onboarding: React.FC = () => {
       return;
     }
 
+    if (!selectedRole) {
+      toast({
+        title: "Role Selection Error",
+        description: "Please complete signup with role selection first.",
+        variant: "destructive",
+      });
+      navigate('/');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      // Save initial onboarding data (will be completed later with role and questionnaire)
-      const { error: onboardingError } = await supabase
-        .from('onboarding_data')
-        .upsert({
-          user_id: user.id,
-          full_name: formData.fullName.trim(),
-          email: formData.email,
-          phone_number: formData.phoneNumber,
-          country_code: formData.countryCode,
-          updated_at: new Date().toISOString()
-        });
+      // Save data to role-specific profile tables and main role tables
+      if (selectedRole === 'founder') {
+        // Save to founder_profiles table
+        const { error: profileError } = await supabase
+          .from('founder_profiles')
+          .upsert({
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          });
 
-      if (onboardingError) {
-        console.error('Error saving onboarding data:', onboardingError);
-        toast({
-          title: "Onboarding Save Error",
-          description: "There was an issue saving your information. Please try again.",
-          variant: "destructive",
-        });
-        return;
+        if (profileError) {
+          console.error('Error saving founder profile:', profileError);
+          toast({
+            title: "Profile Save Error",
+            description: "There was an issue saving your founder profile. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        // Save to founders table
+        const { error: founderError } = await supabase
+          .from('founders')
+          .upsert({
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            email: formData.email,
+            phone_number: formData.phoneNumber,
+            country_code: formData.countryCode,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          });
+
+        if (founderError) {
+          console.error('Error saving founder data:', founderError);
+          toast({
+            title: "Founder Save Error",
+            description: "There was an issue saving your founder data. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+      } else if (selectedRole === 'cofounder') {
+        // Save to cofounder_profiles table
+        const { error: profileError } = await supabase
+          .from('cofounder_profiles')
+          .upsert({
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          });
+
+        if (profileError) {
+          console.error('Error saving cofounder profile:', profileError);
+          toast({
+            title: "Profile Save Error",
+            description: "There was an issue saving your cofounder profile. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        // Save to cofounders table
+        const { error: cofounderError } = await supabase
+          .from('cofounders')
+          .upsert({
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            email: formData.email,
+            phone_number: formData.phoneNumber,
+            country_code: formData.countryCode,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          });
+
+        if (cofounderError) {
+          console.error('Error saving cofounder data:', cofounderError);
+          toast({
+            title: "Cofounder Save Error",
+            description: "There was an issue saving your cofounder data. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+      } else if (selectedRole === 'investor') {
+        // Save to investor_profiles table
+        const { error: profileError } = await supabase
+          .from('investor_profiles')
+          .upsert({
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          });
+
+        if (profileError) {
+          console.error('Error saving investor profile:', profileError);
+          toast({
+            title: "Profile Save Error",
+            description: "There was an issue saving your investor profile. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        // Save to investors table
+        const { error: investorError } = await supabase
+          .from('investors')
+          .upsert({
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            email: formData.email,
+            phone_number: formData.phoneNumber,
+            country_code: formData.countryCode,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          });
+
+        if (investorError) {
+          console.error('Error saving investor data:', investorError);
+          toast({
+            title: "Investor Save Error",
+            description: "There was an issue saving your investor data. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
       }
 
-      // Pass the form data to role selection page via URL state
-      navigate('/role-selection', { 
-        state: { 
-          onboardingData: formData 
-        } 
-      });
+      // Clear the selected role from localStorage
+      localStorage.removeItem('selectedRole');
+
+      // Redirect directly to questionnaire
+      navigate('/questionnaire');
 
       toast({
-        title: "Details Confirmed! ✅",
-        description: "Your information has been saved successfully.",
+        title: "Profile Created! ✅",
+        description: "Your profile has been saved successfully.",
         variant: "default",
       });
 

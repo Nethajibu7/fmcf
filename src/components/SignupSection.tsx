@@ -22,7 +22,7 @@ export const SignupSection: React.FC<SignupSectionProps> = ({
   const isOpen = isModalOpen !== undefined ? isModalOpen : internalIsOpen;
   const setIsOpen = onModalOpenChange || setInternalIsOpen;
 
-  const modalContent = <SignupModal onClose={() => setIsOpen(false)} />;
+  const modalContent = <SignupModal onClose={() => setIsOpen(false)} selectedRole="founder" />;
 
   if (!showTriggerButton) {
     return (

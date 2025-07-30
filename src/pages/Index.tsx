@@ -13,6 +13,7 @@ import { SignInModal } from '@/components/auth/SignInModal';
 import { SignupModal } from '@/components/signup/SignupModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
 import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
+import { RoleSelectionPopup } from '@/components/auth/RoleSelectionPopup';
 import { Dialog } from '@/components/ui/dialog';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
@@ -30,6 +31,8 @@ const Index: React.FC = () => {
   } = useAuthModal();
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
   const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
+  const [isRoleSelectionPopupOpen, setIsRoleSelectionPopupOpen] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(null);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -102,7 +105,17 @@ const Index: React.FC = () => {
   };
 
   const handleJoinNow = () => {
+    setIsRoleSelectionPopupOpen(true);
+  };
+
+  const handleRoleSelectForSignup = (role: 'founder' | 'cofounder' | 'investor') => {
+    setSelectedRole(role);
+    setIsRoleSelectionPopupOpen(false);
     openSignUp();
+  };
+
+  const handleCloseRoleSelectionPopup = () => {
+    setIsRoleSelectionPopupOpen(false);
   };
 
   const handleSwitchToForgotPassword = () => {
@@ -141,7 +154,7 @@ const Index: React.FC = () => {
             className="absolute h-full w-full object-cover inset-0"
             alt="Hero background"
           />
-          <Header onSignupClick={openSignUp} />
+          <Header onSignupClick={handleJoinNow} />
           <main className="w-full max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-8 mt-12 sm:mt-16 md:mt-20 lg:mt-[90px]">
               {/* Left Image - Hidden on mobile, shown on tablet+ */}
@@ -192,7 +205,7 @@ const Index: React.FC = () => {
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
-      <CTASection onSignupClick={openSignUp} />
+      <CTASection onSignupClick={handleJoinNow} />
       <Footer />
       
       {/* Auth Modals */}
@@ -207,10 +220,18 @@ const Index: React.FC = () => {
             />
           </Dialog>
           
+          <Dialog open={isRoleSelectionPopupOpen} onOpenChange={setIsRoleSelectionPopupOpen}>
+            <RoleSelectionPopup 
+              onRoleSelect={handleRoleSelectForSignup}
+              onClose={handleCloseRoleSelectionPopup}
+            />
+          </Dialog>
+
           <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
             <SignupModal 
               onClose={closeModals}
               onSwitchToSignIn={switchToSignIn}
+              selectedRole={selectedRole!}
             />
           </Dialog>
 
