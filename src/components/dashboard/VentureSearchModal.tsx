@@ -59,28 +59,34 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
           <div className="relative">
             <Select onValueChange={(value) => handleInputChange('category', value)}>
               <SelectTrigger className="w-full h-14 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-block-500 focus:border-transparent">
-                <SelectValue placeholder="Category" />
+                <SelectValue placeholder="Stage of Investment" />
                 {/* <ChevronDown className="h-5 w-5 text-gray-400" /> */}
               </SelectTrigger>
               <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg">
-                <SelectItem value="technology">Technology</SelectItem>
-                <SelectItem value="healthcare">Healthcare</SelectItem>
-                <SelectItem value="finance">Finance</SelectItem>
-                <SelectItem value="education">Education</SelectItem>
-                <SelectItem value="ecommerce">E-commerce</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
+                <SelectItem value="technology">Health & Wellness</SelectItem>
+                <SelectItem value="healthcare">Fintech</SelectItem>
+                <SelectItem value="finance">AI / Machine Learning</SelectItem>
+                <SelectItem value="education">E-commerce / D2C</SelectItem>
+                <SelectItem value="ecommerce">Edtech (Education Technology) (Series A+)</SelectItem>
+                <SelectItem value="ecommerce">SaaS (Software as a Service)</SelectItem>
+                <SelectItem value="ecommerce">Sustainability / Climate Tech</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {/* Stage Field */}
-          <Input
-            placeholder="Category"
-            value={formData.stage}
-            onChange={(e) => handleInputChange('stage', e.target.value)}
-            className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-          />
-
+            <select
+              value={formData.stage}
+              onChange={(e) => handleInputChange('stage', e.target.value)}
+              className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            >
+              <option value="" disabled>Select a category</option>
+              <option value="Idea Stage">Idea Stage</option>
+              <option value="Prototype">Prototype</option>
+              <option value="MVP">MVP</option>
+              <option value="Revenue">Revenue</option>
+              <option value="Growth">Growth</option>
+            </select>
           {/* Location Field */}
           <Input
             placeholder="Category"
