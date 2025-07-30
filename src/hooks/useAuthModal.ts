@@ -4,6 +4,7 @@ import { useState } from 'react';
 export const useAuthModal = () => {
   const [isSignInOpen, setIsSignInOpen] = useState(false);
   const [isSignUpOpen, setIsSignUpOpen] = useState(false);
+  const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
 
   const openSignIn = () => {
     setIsSignInOpen(true);
@@ -13,11 +14,19 @@ export const useAuthModal = () => {
   const openSignUp = () => {
     setIsSignUpOpen(true);
     setIsSignInOpen(false);
+    setIsRoleSelectionOpen(false);
+  };
+
+  const openRoleSelection = () => {
+    setIsRoleSelectionOpen(true);
+    setIsSignInOpen(false);
+    setIsSignUpOpen(false);
   };
 
   const closeModals = () => {
     setIsSignInOpen(false);
     setIsSignUpOpen(false);
+    setIsRoleSelectionOpen(false);
   };
 
   const switchToSignUp = () => {
@@ -33,8 +42,10 @@ export const useAuthModal = () => {
   return {
     isSignInOpen,
     isSignUpOpen,
+    isRoleSelectionOpen,
     openSignIn,
     openSignUp,
+    openRoleSelection,
     closeModals,
     switchToSignUp,
     switchToSignIn,
