@@ -8,7 +8,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Building, Globe, Clock, Users, Briefcase, Heart } from 'lucide-react';
-import { ModernQuestionCard } from '@/components/questionnaire/ModernQuestionCard';
+import { SimpleQuestionCard } from '@/components/questionnaire/SimpleQuestionCard';
 
 interface QuestionnaireAnswers {
   [key: string]: string | string[];
@@ -99,6 +99,12 @@ export const Questionnaire: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
+
+    await processSubmission();
+  };
+
+  const processSubmission = async () => {
     if (!user) return;
 
     // Check if all required fields are completed
@@ -271,7 +277,7 @@ export const Questionnaire: React.FC = () => {
     switch (currentStep) {
       case 1:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="Where are you currently based?"
             description="Let us know your location to help you connect with the right co-founders."
             currentStep={currentStep}
@@ -281,21 +287,21 @@ export const Questionnaire: React.FC = () => {
           >
             <div className="space-y-4">
               <div className="relative">
-                <Globe className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Globe className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   placeholder="City, Country"
                   value={answers.location}
                   onChange={(e) => handleInputChange('location', e.target.value)}
-                  className="pl-12 h-14 text-lg rounded-xl border-2 focus:border-primary/60 transition-all duration-200 bg-background/50"
+                  className="pl-10 h-12"
                 />
               </div>
             </div>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       case 2:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="Are you open to working across time zones?"
             description="This helps us match you with co-founders who share similar availability preferences."
             currentStep={currentStep}
@@ -307,7 +313,7 @@ export const Questionnaire: React.FC = () => {
             <RadioGroup 
               value={answers.timeZones} 
               onValueChange={(value) => handleInputChange('timeZones', value)}
-              className="space-y-4"
+              className="space-y-3"
             >
               {[
                 { value: 'Global', icon: '🌍', label: 'Global', desc: 'Open to any time zone' },
@@ -316,16 +322,16 @@ export const Questionnaire: React.FC = () => {
               ].map((option) => (
                 <div 
                   key={option.value}
-                  className={`p-4 rounded-xl border-2 transition-all duration-200 cursor-pointer hover:shadow-md ${
+                  className={`p-4 rounded-lg border cursor-pointer transition-colors ${
                     answers.timeZones === option.value 
-                      ? 'border-primary bg-primary/5 shadow-sm' 
-                      : 'border-border hover:border-primary/40'
+                      ? 'border-primary bg-primary/5' 
+                      : 'border-border hover:border-primary/50'
                   }`}
                   onClick={() => handleInputChange('timeZones', option.value)}
                 >
                   <div className="flex items-center space-x-3">
                     <RadioGroupItem value={option.value} id={option.value} />
-                    <span className="text-2xl">{option.icon}</span>
+                    <span className="text-xl">{option.icon}</span>
                     <div>
                       <Label htmlFor={option.value} className="font-medium cursor-pointer">
                         {option.label}
@@ -336,12 +342,12 @@ export const Questionnaire: React.FC = () => {
                 </div>
               ))}
             </RadioGroup>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       case 3:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="How many hours per week can you realistically commit?"
             description="Be honest about your availability to ensure good co-founder matches."
             currentStep={currentStep}
@@ -351,9 +357,9 @@ export const Questionnaire: React.FC = () => {
             canProceed={canProceed()}
           >
             <div className="relative">
-              <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground z-10" />
+              <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground z-10" />
               <Select value={answers.commitment} onValueChange={(value) => handleInputChange('commitment', value)}>
-                <SelectTrigger className="pl-12 h-14 text-lg rounded-xl border-2 focus:border-primary/60 bg-background/50">
+                <SelectTrigger className="pl-10 h-12">
                   <SelectValue placeholder="Select your commitment level" />
                 </SelectTrigger>
                 <SelectContent>
@@ -364,12 +370,12 @@ export const Questionnaire: React.FC = () => {
                 </SelectContent>
               </Select>
             </div>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       case 4:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="Why are you here today?"
             description="Understanding your goal helps us provide the most relevant co-founder matches."
             currentStep={currentStep}
@@ -379,9 +385,9 @@ export const Questionnaire: React.FC = () => {
             canProceed={canProceed()}
           >
             <div className="relative">
-              <Heart className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground z-10" />
+              <Heart className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground z-10" />
               <Select value={answers.purpose} onValueChange={(value) => handleInputChange('purpose', value)}>
-                <SelectTrigger className="pl-12 h-14 text-lg rounded-xl border-2 focus:border-primary/60 bg-background/50">
+                <SelectTrigger className="pl-10 h-12">
                   <SelectValue placeholder="Select your primary goal" />
                 </SelectTrigger>
                 <SelectContent>
@@ -391,12 +397,12 @@ export const Questionnaire: React.FC = () => {
                 </SelectContent>
               </Select>
             </div>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       case 5:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="Which domains/industries are you most interested in?"
             description="Share the industries or domains that excite you most."
             currentStep={currentStep}
@@ -406,20 +412,20 @@ export const Questionnaire: React.FC = () => {
             canProceed={canProceed()}
           >
             <div className="relative">
-              <Briefcase className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Briefcase className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 placeholder="e.g., FinTech, HealthTech, AI/ML, E-commerce"
                 value={answers.industries}
                 onChange={(e) => handleInputChange('industries', e.target.value)}
-                className="pl-12 h-14 text-lg rounded-xl border-2 focus:border-primary/60 transition-all duration-200 bg-background/50"
+                className="pl-10 h-12"
               />
             </div>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       case 6:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="Which 2–3 skills are you looking for in a co-founder?"
             description="Select the key skills that would complement your own abilities."
             currentStep={currentStep}
@@ -434,10 +440,10 @@ export const Questionnaire: React.FC = () => {
                   <div
                     key={skill}
                     onClick={() => handleSkillToggle(skill)}
-                    className={`p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 hover:scale-[1.02] ${
+                    className={`p-4 rounded-lg border cursor-pointer transition-colors ${
                       answers.skills.includes(skill)
-                        ? 'bg-primary text-primary-foreground border-primary shadow-md'
-                        : 'bg-background/50 hover:bg-muted/50 border-border hover:border-primary/40'
+                        ? 'bg-primary text-primary-foreground border-primary'
+                        : 'bg-card hover:bg-muted/50 border-border hover:border-primary/50'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -455,18 +461,18 @@ export const Questionnaire: React.FC = () => {
                 Selected: {answers.skills.length}/3 skills
               </p>
             </div>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       case 7:
         return (
-          <ModernQuestionCard
+          <SimpleQuestionCard
             title="How much commitment do you expect from a co-founder?"
             description="This is the final step! Let us know your expectations for co-founder commitment."
             currentStep={currentStep}
             totalSteps={totalSteps}
             onPrev={prevStep}
-            onSubmit={() => handleSubmit({} as React.FormEvent)}
+            onSubmit={processSubmission}
             isLastStep={true}
             canProceed={canProceed()}
             isSubmitting={isSubmitting}
@@ -474,7 +480,7 @@ export const Questionnaire: React.FC = () => {
             <RadioGroup 
               value={answers.cofounderCommitment} 
               onValueChange={(value) => handleInputChange('cofounderCommitment', value)}
-              className="space-y-4"
+              className="space-y-3"
             >
               {[
                 { value: 'Full-time', label: 'Full-time', desc: 'Dedicated full-time commitment' },
@@ -483,10 +489,10 @@ export const Questionnaire: React.FC = () => {
               ].map((option) => (
                 <div 
                   key={option.value}
-                  className={`p-4 rounded-xl border-2 transition-all duration-200 cursor-pointer hover:shadow-md ${
+                  className={`p-4 rounded-lg border cursor-pointer transition-colors ${
                     answers.cofounderCommitment === option.value 
-                      ? 'border-primary bg-primary/5 shadow-sm' 
-                      : 'border-border hover:border-primary/40'
+                      ? 'border-primary bg-primary/5' 
+                      : 'border-border hover:border-primary/50'
                   }`}
                   onClick={() => handleInputChange('cofounderCommitment', option.value)}
                 >
@@ -502,7 +508,7 @@ export const Questionnaire: React.FC = () => {
                 </div>
               ))}
             </RadioGroup>
-          </ModernQuestionCard>
+          </SimpleQuestionCard>
         );
 
       default:
@@ -511,19 +517,12 @@ export const Questionnaire: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background/50 to-background p-6">
+    <div className="min-h-screen bg-background p-6">
       <div className="max-w-4xl mx-auto py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <div className="p-3 rounded-full bg-gradient-to-r from-primary to-primary/80 text-primary-foreground shadow-lg">
-              <Building className="h-6 w-6" />
-            </div>
-            <div className="text-left">
-              <h1 className="text-3xl font-bold text-foreground">Founder Questionnaire</h1>
-              <p className="text-muted-foreground">Tell us about your entrepreneurial journey</p>
-            </div>
-          </div>
+        {/* Simple Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-foreground mb-2">Founder Questionnaire</h1>
+          <p className="text-muted-foreground">Tell us about your entrepreneurial journey</p>
         </div>
 
         {/* Question Steps */}
