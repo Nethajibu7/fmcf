@@ -135,18 +135,20 @@ export default function CoFounderQuestionnaire() {
         return;
       }
 
-      // Step 4: Save questionnaire responses
+      // Step 4: Save questionnaire responses in cofounder_profile_questions
       const { error: questionnaireError } = await supabase
-        .from('questionnaire_responses')
+        .from('cofounder_profile_questions')
         .upsert({
           user_id: user.id,
-          questionnaire_type: 'cofounder',
-          responses: answers,
-          completed_at: new Date().toISOString()
+          collaboration_style: answers.currentRole,
+          domain_interest: answers.industries,
+          commitment_level: answers.hours,
+          partnership_expectations: `${answers.experienceYears} experience, seeking ${answers.ventureStage} stage ventures`,
+          communication_preference: answers.topSkills
         });
 
       if (questionnaireError) {
-        console.error('Error saving questionnaire:', questionnaireError);
+        console.error('Error saving cofounder questions:', questionnaireError);
         // Don't block user flow for this error
       }
 

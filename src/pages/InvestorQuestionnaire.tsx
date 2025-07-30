@@ -87,8 +87,8 @@ export const InvestorQuestionnaire: React.FC = () => {
         
         if (!dbOnboardingData) {
           toast({
-            title: "Complete Onboarding First",
-            description: "Please complete the onboarding process first.",
+            title: "Missing Information",
+            description: "Please complete the onboarding form first.",
             variant: "destructive",
           });
           navigate('/onboarding');
@@ -130,7 +130,14 @@ export const InvestorQuestionnaire: React.FC = () => {
 
       const { error: answersError } = await supabase.from('investor_profile_questions').upsert({
         user_id: user.id,
-        ...answers
+        preferred_sectors: answers.preferred_industries,
+        funding_range: answers.cheque_size,
+        engagement_level: answers.support_type,
+        investment_stage: answers.investment_stage,
+        geographic_focus: answers.location,
+        decision_timeline: answers.deal_flow,
+        portfolio_size: answers.equity_preference,
+        mentorship_involvement: answers.founder_type
       });
       if (answersError) throw answersError;
 
