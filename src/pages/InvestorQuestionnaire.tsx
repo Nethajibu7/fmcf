@@ -85,19 +85,19 @@ export const InvestorQuestionnaire: React.FC = () => {
         .from('investor_profiles')
         .upsert({
           user_id: user.id,
-          full_name: onboardingData?.full_name || user.email || '',
-          bio: `${answers.support_type} investor. Interested in ${answers.preferred_industries.join(', ')}.`,
+          full_name: onboardingData?.full_name || user.email?.split('@')[0] || 'Investor',
+          bio: `${answers.support_type} investor interested in ${answers.preferred_industries.join(', ')}.`,
           investment_range: answers.cheque_size,
           sectors_of_interest: answers.preferred_industries,
           company_name: answers.investor_type,
-          tagline: `${answers.investor_type} investor focused on ${answers.investment_stage} stage`
+          tagline: `${answers.investor_type} focused on ${answers.investment_stage} stage companies`
         });
 
       if (profileError) {
         console.error('Profile creation error:', profileError);
         toast({
           title: "Error",
-          description: "Failed to create profile. Please try again.",
+          description: `Profile creation failed: ${profileError.message}`,
           variant: "destructive",
         });
         return;
@@ -121,8 +121,8 @@ export const InvestorQuestionnaire: React.FC = () => {
       if (questionnaireError) {
         console.error('Questionnaire save error:', questionnaireError);
         toast({
-          title: "Error",
-          description: "Failed to save questionnaire data. Please try again.",
+          title: "Error", 
+          description: `Questionnaire save failed: ${questionnaireError.message}`,
           variant: "destructive",
         });
         return;
