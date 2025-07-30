@@ -14,8 +14,7 @@ interface SignupModalProps {
   selectedRole?: 'founder' | 'cofounder' | 'investor' | null;
 }
 
-export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSignIn, selectedRole: propSelectedRole }) => {
-  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(propSelectedRole || null);
+export const SignupModal: React.FC<SignupModalProps> = ({ onClose, onSwitchToSignIn, selectedRole }) => {
 
   return (
     <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-2xl border-0 p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
