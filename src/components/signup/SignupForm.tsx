@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,10 +9,9 @@ import { useToast } from '@/hooks/use-toast';
 interface SignupFormProps {
   onSubmitSuccess: () => void;
   onSwitchToSignIn?: () => void;
-  selectedRole: 'founder' | 'cofounder' | 'investor' | null;
 }
 
-export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn, selectedRole }) => {
+export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitchToSignIn }) => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -35,16 +33,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Enhanced validation
-    if (!selectedRole) {
-      toast({
-        title: "Missing Information",
-        description: "Please select a role to continue.",
-        variant: "destructive",
-      });
-      return;
-    }
 
     if (!formData.email.trim()) {
       toast({
@@ -84,16 +72,13 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
 
     console.log('Signing up with data:', {
       email: formData.email,
-      password: formData.password ? '[PROVIDED]' : '[MISSING]',
-      role: selectedRole
+      password: '[PROVIDED]',
     });
 
     setLoading(true);
 
     try {
-      const { error } = await signUp(formData.email, formData.password, selectedRole);
-      
-      console.log('Signup result:', { error });
+      const { error } = await signUp(formData.email, formData.password);
       
       if (error) {
         console.error('Signup error:', error);
@@ -102,7 +87,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
           toast({
             title: "Account Created! 🎉",
             description: error.message,
-            duration: 10000, // Longer duration for important info
+            duration: 10000,
           });
           onSubmitSuccess();
           setFormData({ email: '', password: '', confirmPassword: '', rememberMe: false });
@@ -146,7 +131,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSubmitSuccess, onSwitc
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-
         <div>
           <Input
             id="email"
