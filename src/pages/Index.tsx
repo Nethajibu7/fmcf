@@ -13,7 +13,6 @@ import { SignInModal } from '@/components/auth/SignInModal';
 import { SignupModal } from '@/components/signup/SignupModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
 import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
-import { RoleSelectionPopup } from '@/components/auth/RoleSelectionPopup';
 import { Dialog } from '@/components/ui/dialog';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
@@ -23,16 +22,14 @@ const Index: React.FC = () => {
   const { 
     isSignInOpen, 
     isSignUpOpen, 
-    isRoleSelectionOpen,
     openSignIn, 
     openSignUp, 
-    openRoleSelection,
     closeModals, 
     switchToSignUp, 
     switchToSignIn 
   } = useAuthModal();
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(null);
+  const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -105,7 +102,7 @@ const Index: React.FC = () => {
   };
 
   const handleJoinNow = () => {
-    openRoleSelection();
+    openSignUp();
   };
 
   const handleSwitchToForgotPassword = () => {
@@ -119,18 +116,19 @@ const Index: React.FC = () => {
   };
 
   const handleSwitchToRoleSelection = () => {
-    openRoleSelection();
+    setIsRoleSelectionOpen(true);
     closeModals();
   };
 
-  const handleRoleSelect = (role: 'founder' | 'cofounder' | 'investor') => {
-    setSelectedRole(role);
-    closeModals();
-    openSignUp();
+  const handleRoleSelect = (role: string) => {
+    setIsRoleSelectionOpen(false);
+    // Store the selected role and redirect to onboarding
+    localStorage.setItem('selectedRole', role);
+    navigate('/onboarding');
   };
 
   const handleBackToAuth = () => {
-    closeModals();
+    setIsRoleSelectionOpen(false);
     openSignIn();
   };
 
@@ -143,7 +141,7 @@ const Index: React.FC = () => {
             className="absolute h-full w-full object-cover inset-0"
             alt="Hero background"
           />
-          <Header onSignupClick={openRoleSelection} />
+          <Header onSignupClick={openSignUp} />
           <main className="w-full max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-8 mt-12 sm:mt-16 md:mt-20 lg:mt-[90px]">
               {/* Left Image - Hidden on mobile, shown on tablet+ */}
@@ -194,7 +192,7 @@ const Index: React.FC = () => {
       </div>
       <HowItWorksSection />
       <WhyChooseSection />
-      <CTASection onSignupClick={openRoleSelection} />
+      <CTASection onSignupClick={openSignUp} />
       <Footer />
       
       {/* Auth Modals */}
@@ -213,14 +211,6 @@ const Index: React.FC = () => {
             <SignupModal 
               onClose={closeModals}
               onSwitchToSignIn={switchToSignIn}
-              selectedRole={selectedRole}
-            />
-          </Dialog>
-
-          <Dialog open={isRoleSelectionOpen} onOpenChange={closeModals}>
-            <RoleSelectionPopup
-              onRoleSelect={handleRoleSelect}
-              onClose={closeModals}
             />
           </Dialog>
 
@@ -228,6 +218,13 @@ const Index: React.FC = () => {
             <ForgotPasswordModal 
               onClose={() => setIsForgotPasswordOpen(false)} 
               onBackToSignIn={handleBackToSignIn}
+            />
+          </Dialog>
+
+          <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
+            <RoleSelectionModal 
+              onRoleSelect={handleRoleSelect}
+              onBackToAuth={handleBackToAuth}
             />
           </Dialog>
         </>

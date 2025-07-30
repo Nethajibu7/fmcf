@@ -84,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
                 Join now
               </button>
               <button 
-                onClick={handleJoinNowClick}
+                onClick={handleAuthClick}
                 className="rounded bg-[#F7F5F6] gap-2.5 text-[#1C1C1C] px-3 sm:px-4 py-2 text-xs sm:text-sm hover:bg-opacity-90 transition-all whitespace-nowrap order-1 sm:order-2"
               >
                 Sign up for free
