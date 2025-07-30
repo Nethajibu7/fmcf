@@ -1,10 +1,8 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Dialog } from '@/components/ui/dialog';
-import { RoleSelectionPopup } from '@/components/auth/RoleSelectionPopup';
 
 interface HeaderProps {
   onSignupClick?: () => void;
@@ -13,7 +11,6 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
-  const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
@@ -25,16 +22,6 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
     } else {
       navigate('/auth');
     }
-  };
-
-  const handleJoinNow = () => {
-    setIsRoleSelectionOpen(true);
-  };
-
-  const handleRoleSelect = (role: 'founder' | 'cofounder' | 'investor') => {
-    setIsRoleSelectionOpen(false);
-    // Handle role selection logic here
-    navigate('/auth');
   };
 
   const handleJoinNowClick = () => {
@@ -97,17 +84,11 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
                 Join now
               </button>
               <button 
-                onClick={handleJoinNow}
+                onClick={handleAuthClick}
                 className="rounded bg-[#F7F5F6] gap-2.5 text-[#1C1C1C] px-3 sm:px-4 py-2 text-xs sm:text-sm hover:bg-opacity-90 transition-all whitespace-nowrap order-1 sm:order-2"
               >
                 Sign up for free
               </button>
-               <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
-            <RoleSelectionPopup 
-              onRoleSelect={handleRoleSelect}
-              onClose={() => setIsRoleSelectionOpen(false)}
-            />
-          </Dialog>
             </div>
           )}
         </div>

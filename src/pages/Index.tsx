@@ -12,7 +12,7 @@ import { Footer } from '@/components/Footer';
 import { SignInModal } from '@/components/auth/SignInModal';
 import { SignupModal } from '@/components/signup/SignupModal';
 import { ForgotPasswordModal } from '@/components/auth/ForgotPasswordModal';
-import { RoleSelectionPopup } from '@/components/auth/RoleSelectionPopup';
+import { RoleSelectionModal } from '@/components/auth/RoleSelectionModal';
 import { Dialog } from '@/components/ui/dialog';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { useAuth } from '@/contexts/AuthContext';
@@ -30,7 +30,6 @@ const Index: React.FC = () => {
   } = useAuthModal();
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
   const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<'founder' | 'cofounder' | 'investor' | null>(null);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [checkingOnboarding, setCheckingOnboarding] = useState(false);
@@ -103,7 +102,7 @@ const Index: React.FC = () => {
   };
 
   const handleJoinNow = () => {
-    setIsRoleSelectionOpen(true);
+    openSignUp();
   };
 
   const handleSwitchToForgotPassword = () => {
@@ -121,10 +120,11 @@ const Index: React.FC = () => {
     closeModals();
   };
 
-  const handleRoleSelect = (role: 'founder' | 'cofounder' | 'investor') => {
-    setSelectedRole(role);
+  const handleRoleSelect = (role: string) => {
     setIsRoleSelectionOpen(false);
-    openSignUp();
+    // Store the selected role and redirect to onboarding
+    localStorage.setItem('selectedRole', role);
+    navigate('/onboarding');
   };
 
   const handleBackToAuth = () => {
@@ -207,15 +207,12 @@ const Index: React.FC = () => {
             />
           </Dialog>
           
-          {selectedRole && (
-            <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
-              <SignupModal 
-                onClose={closeModals}
-                onSwitchToSignIn={switchToSignIn}
-                selectedRole={selectedRole}
-              />
-            </Dialog>
-          )}
+          <Dialog open={isSignUpOpen} onOpenChange={closeModals}>
+            <SignupModal 
+              onClose={closeModals}
+              onSwitchToSignIn={switchToSignIn}
+            />
+          </Dialog>
 
           <Dialog open={isForgotPasswordOpen} onOpenChange={setIsForgotPasswordOpen}>
             <ForgotPasswordModal 
@@ -225,9 +222,9 @@ const Index: React.FC = () => {
           </Dialog>
 
           <Dialog open={isRoleSelectionOpen} onOpenChange={setIsRoleSelectionOpen}>
-            <RoleSelectionPopup 
+            <RoleSelectionModal 
               onRoleSelect={handleRoleSelect}
-              onClose={() => setIsRoleSelectionOpen(false)}
+              onBackToAuth={handleBackToAuth}
             />
           </Dialog>
         </>
