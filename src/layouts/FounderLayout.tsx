@@ -12,7 +12,7 @@ interface FounderLayoutProps {
 export const FounderLayout: React.FC<FounderLayoutProps> = ({ children, CustomSidebar }) => {
   const SidebarComponent = CustomSidebar || DashboardSidebar;
   return (
-    <div className="min-h-screen bg-[#fff] flex">
+    <div className="min-h-screen bg-[#fff] mt-[30px] flex">
       {/* Fixed Left Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-100 shadow-sm z-20">
