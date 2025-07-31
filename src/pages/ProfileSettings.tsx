@@ -283,12 +283,12 @@ const ProfileSettings: React.FC = () => {
         </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Looking For */}
+          {/* Why I'm Here */}
           <Card className="bg-card border border-border rounded-lg shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center space-x-2 text-base font-semibold">
                 <Search className="w-4 h-4 text-primary" />
-                <span>Looking for</span>
+                <span>Why I'm Here</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -297,6 +297,29 @@ const ProfileSettings: React.FC = () => {
                   value={profileData.looking_for}
                   onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
                   placeholder="Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience."
+                  className="min-h-[80px] text-sm resize-none"
+                />
+              ) : (
+                <p className="text-sm text-foreground leading-relaxed">
+                  {profileData.looking_for || 'Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience.'}
+                </p>
+              )}
+            </CardContent>
+
+                        <CardHeader className="pb-3">
+              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
+                <Search className="w-4 h-4 text-primary" />
+                <span>Looking for Co-founder Skills</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {isEditing ? (
+                <Textarea
+                  value={profileData.looking_for}
+                  onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
+                  placeholder="• Strong technical co-founder(s) with domain expertise
+                               • Early customer traction or a compelling MVP
+                               • Clear path to $100M+ market opportunity"
                   className="min-h-[80px] text-sm resize-none"
                 />
               ) : (
