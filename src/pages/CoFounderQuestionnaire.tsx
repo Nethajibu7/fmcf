@@ -68,7 +68,7 @@ export default function CoFounderQuestionnaire() {
     setIsSubmitting(true);
 
     try {
-      // Get onboarding data
+      // Get onboarding data (not required)
       const { data: onboardingData } = await supabase
         .from('onboarding_data')
         .select('*')
@@ -80,7 +80,7 @@ export default function CoFounderQuestionnaire() {
         .from('cofounder_profiles')
         .upsert({
           user_id: user.id,
-          full_name: onboardingData?.full_name || user.email || '',
+          full_name: onboardingData?.full_name || user.email?.split('@')[0] || 'Co-Founder',
           bio: `${answers.currentRole} with ${answers.experienceYears} experience`,
           skills: answers.topSkills.split(',').map(s => s.trim()),
           industry_interest: answers.industries,

@@ -91,7 +91,7 @@ export const InvestorQuestionnaire: React.FC = () => {
           sectors_of_interest: answers.preferred_industries,
           company_name: answers.investor_type,
           tagline: `${answers.investor_type} focused on ${answers.investment_stage} stage companies`
-        });
+        }, { onConflict: 'user_id' });
 
       if (profileError) {
         console.error('Profile creation error:', profileError);
