@@ -18,10 +18,7 @@ import {
   MapPin, 
   ArrowLeft,
   Edit,
-  Save, 
-  Briefcase, 
-  Users, 
-  Rocket,
+  Save,
   X,
   PenTool
 } from 'lucide-react';
@@ -231,44 +228,38 @@ const ProfileSettings: React.FC = () => {
       >
         
         {/* Main Profile Card */}
-      <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Card className="bg-card border border-border shadow-sm">
-              <CardHeader className="pb-2">
-                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                  <Briefcase className="w-4 h-4 text-primary" />
-                  <span>Experience</span>
-                </CardTitle>   
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">10+ years in SaaS and Fintech</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-card border border-border shadow-sm">
-              <CardHeader className="pb-2">
-                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                  <Users className="w-4 h-4 text-primary" />
-                  <span>Network</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">Strong operator and investor network</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-card border border-border shadow-sm">
-              <CardHeader className="pb-2">
-                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                  <Rocket className="w-4 h-4 text-primary" />
-                  <span>Vision</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">Scaling disruptive B2B products</p>
-              </CardContent>
-            </Card>
-          </div>
+        <Card className="mb-6 shadow-lg border border-border bg-card">
+          <CardContent className="p-8">
+            <div className="flex items-start justify-between mb-6">
+              <div className="flex items-center space-x-4">
+                <ProfileImageUpload
+                  currentAvatarUrl={profileData.avatar_url}
+                  fullName={profileData.full_name}
+                  onUploadSuccess={handleImageUploadSuccess}
+                />
+                <div>
+                  <div className="text-sm text-primary font-medium mb-1">My Profile</div>
+                  {isEditing ? (
+                    <Input
+                      value={profileData.full_name}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, full_name: e.target.value }))}
+                      className="text-2xl font-bold bg-transparent border-0 p-0 h-auto"
+                    />
+                  ) : (
+                    <h1 className="text-2xl font-bold text-foreground">{profileData.full_name || 'Your Name'}</h1>
+                  )}
+                  {isEditing ? (
+                    <Input
+                      value={profileData.tagline}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, tagline: e.target.value }))}
+                      placeholder="Your professional tagline"
+                      className="text-muted-foreground bg-transparent border-0 p-0 h-auto mt-1"
+                    />
+                  ) : (
+                    <p className="text-muted-foreground">{profileData.tagline || 'Your professional tagline'}</p>
+                  )}
+                </div>
+              </div>
               
               {!isEditing ? (
                 <Button onClick={() => setIsEditing(true)} className="bg-primary text-primary-foreground hover:bg-primary/90">
