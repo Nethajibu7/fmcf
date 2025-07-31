@@ -119,9 +119,23 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
     calculateProgress();
   }, [user, refreshTrigger]);
 
-  const handleCircleClick = () => {
-    // Only open modal if profile is not complete
-    if (progress < 100) {
+  const handleCircleClick = async () => {
+    // Check if profile is actually complete in the database
+    if (!user) return;
+    
+    try {
+      const { data: extendedData } = await supabase
+        .from('founder_profileprogresscircle')
+        .select('is_complete')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      
+      // Only open modal if profile is not marked as complete in DB
+      if (!extendedData?.is_complete) {
+        setIsModalOpen(true);
+      }
+    } catch (error) {
+      // If there's an error or no data, assume profile is incomplete and open modal
       setIsModalOpen(true);
     }
   };
