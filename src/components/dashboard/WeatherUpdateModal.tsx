@@ -152,7 +152,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
         variant: 'default',
       });
 
-      // Reset form
+      // Reset form and trigger immediate update display
       setSelectedVenture('');
       setCaption('');
       setSelectedWeather('');

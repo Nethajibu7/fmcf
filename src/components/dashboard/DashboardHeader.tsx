@@ -349,7 +349,11 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
             {searchResults.length > 0 && (
               <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
                 {searchResults.map((result) => (
-                  <div key={`${result.type}-${result.id}`} className="p-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 cursor-pointer">
+                <div 
+                  key={`${result.type}-${result.id}`} 
+                  className="p-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 cursor-pointer"
+                  onClick={() => result.type === 'user' && handleViewProfile(result.id)}
+                >
                     <div className="flex items-start space-x-3">
                       <div className="flex-1">
                         <div className="flex items-center space-x-2">

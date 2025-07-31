@@ -4,6 +4,7 @@ import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
+import { ConnectionsGrid } from '@/components/connections/ConnectionsGrid';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
@@ -317,38 +318,37 @@ const Connections: React.FC = () => {
       <div className="flex-1 flex flex-col">
         <DashboardHeader userName={userName ? `${userName} 👋` : "Hello there 👋"} />
         
-        <main className="flex-1 p-8 overflow-y-auto bg-[#F7F5F6]">
-          <div className="mb-4">
-            <p className="text-gray-600">Connections create opportunities.</p>
-          </div>
+        <main className="flex-1 bg-[#F7F5F6]">
+          <div className="p-8 pb-0">
+            <div className="mb-4">
+              <p className="text-gray-600">Connections create opportunities.</p>
+            </div>
 
-          <ConnectionsFilters
-            activeFilter={activeFilter}
-            onFilterChange={setActiveFilter}
-          />
+            <ConnectionsFilters
+              activeFilter={activeFilter}
+              onFilterChange={setActiveFilter}
+            />
+          </div>
           
-          {filteredConnections.length === 0 ? (
-            <div className="text-center py-16">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No connections found</h3>
-              <p className="text-gray-500 text-lg">
-                {activeFilter === 'all' && "Start exploring and building your network!"}
-                {activeFilter === 'recent' && "You haven't made any connections yet."}
-                {activeFilter === 'requested' && "You haven't sent any connection requests yet."}
-                {activeFilter === 'recommended' && "No recommendations available at the moment."}
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
-              {filteredConnections.map((connection) => (
-                <EnhancedConnectionCard
-                  key={connection.id}
-                  connection={connection}
-                  onConnect={handleConnect}
-                  onViewProfile={handleViewProfile}
-                />
-              ))}
-            </div>
-          )}
+          <div className="overflow-y-auto h-[calc(100vh-280px)] px-8">
+            {filteredConnections.length === 0 ? (
+              <div className="text-center py-16">
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">No connections found</h3>
+                <p className="text-gray-500 text-lg">
+                  {activeFilter === 'all' && "Start exploring and building your network!"}
+                  {activeFilter === 'recent' && "You haven't made any connections yet."}
+                  {activeFilter === 'requested' && "You haven't sent any connection requests yet."}
+                  {activeFilter === 'recommended' && "No recommendations available at the moment."}
+                </p>
+              </div>
+            ) : (
+              <ConnectionsGrid 
+                connections={filteredConnections}
+                onConnect={handleConnect}
+                onViewProfile={handleViewProfile}
+              />
+            )}
+          </div>
         </main>
       </div>
     </div>
