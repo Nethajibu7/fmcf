@@ -105,7 +105,7 @@ const UserProfileDropdown: React.FC = () => {
               </div>
             </div>
           </div>
-          <CircleChevronUp className="h-4 w-4 bg-[#F7F5F6] text-muted-foreground" />
+          <CircleChevronUp className="h-4 w-4 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
