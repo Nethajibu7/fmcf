@@ -352,7 +352,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
                 <div 
                   key={`${result.type}-${result.id}`} 
                   className="p-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 cursor-pointer"
-                  onClick={() => result.type === 'user' && handleViewProfile(result.id)}
+                  onClick={() => result.type === 'user' && navigate(`/profile/${result.id}`)}
                 >
                     <div className="flex items-start space-x-3">
                       <div className="flex-1">
