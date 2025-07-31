@@ -123,7 +123,10 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
           ...formData,
         });
 
-      if (profileError) throw profileError;
+      if (profileError) {
+        console.error('Supabase error details:', profileError);
+        throw profileError;
+      }
     } catch (error) {
       console.error('Error saving progress:', error);
     } finally {
@@ -161,7 +164,10 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
           ...formData,
         });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Supabase error details:', error);
+        throw error;
+      }
 
       toast({
         title: "✨ Profile Deep Dive Completed!",
