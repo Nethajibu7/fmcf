@@ -233,9 +233,9 @@ const FounderDashboard: React.FC = () => {
     <FounderLayout>
       <div className="p-6">
         {/* Connection Status */}
-        <div className="flex justify-end mb-4">
+        {/* <div className="flex justify-end mb-4">
           <ConnectionStatus isConnected={isConnected} showText />
-        </div>
+        </div> */}
         {showSearchResults && (
           <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
