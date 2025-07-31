@@ -125,7 +125,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               <Briefcase className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
                 <p className="text-xs text-white/70 mb-1">Category</p>
-                <p className="text-sm font-semibold text-white">{category}</p>
+                <p className="text-sm font-semibold text-white capitalize">{category}</p>
               </div>
             </div>
 
@@ -134,7 +134,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               <BarChart className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
                 <p className="text-xs text-white/70 mb-1">Equity Range</p>
-                <p className="text-sm font-semibold text-white">{ask}</p>
+                <p className="text-sm font-semibold text-white capitalize">{ask}</p>
               </div>
             </div>
 
@@ -143,7 +143,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               <Proportions className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
                 <p className="text-xs text-white/70 mb-1">Funding</p>
-                <p className="text-sm font-semibold text-white">{stage}</p>
+                <p className="text-sm font-semibold text-white capitalize">{stage}</p>
               </div>
             </div>
           </div>
