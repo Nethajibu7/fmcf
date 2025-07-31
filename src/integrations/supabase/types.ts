@@ -340,6 +340,57 @@ export type Database = {
         }
         Relationships: []
       }
+      founder_profileprogresscircle: {
+        Row: {
+          created_at: string
+          equity_split_approach: string | null
+          funding_plans: string | null
+          id: string
+          is_complete: boolean
+          market_tested: string | null
+          open_to_multiple_cofounders: string | null
+          quick_pitch: string | null
+          startup_stage: string | null
+          three_year_vision: string | null
+          updated_at: string
+          user_id: string
+          values_and_dealbreakers: string | null
+          vesting_schedule_preference: string | null
+        }
+        Insert: {
+          created_at?: string
+          equity_split_approach?: string | null
+          funding_plans?: string | null
+          id?: string
+          is_complete?: boolean
+          market_tested?: string | null
+          open_to_multiple_cofounders?: string | null
+          quick_pitch?: string | null
+          startup_stage?: string | null
+          three_year_vision?: string | null
+          updated_at?: string
+          user_id: string
+          values_and_dealbreakers?: string | null
+          vesting_schedule_preference?: string | null
+        }
+        Update: {
+          created_at?: string
+          equity_split_approach?: string | null
+          funding_plans?: string | null
+          id?: string
+          is_complete?: boolean
+          market_tested?: string | null
+          open_to_multiple_cofounders?: string | null
+          quick_pitch?: string | null
+          startup_stage?: string | null
+          three_year_vision?: string | null
+          updated_at?: string
+          user_id?: string
+          values_and_dealbreakers?: string | null
+          vesting_schedule_preference?: string | null
+        }
+        Relationships: []
+      }
       founder_profiles: {
         Row: {
           bio: string | null

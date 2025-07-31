@@ -114,7 +114,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
     setIsSaving(true);
     try {
-      // Save only to founder_profile_extended table
+      // Save to founder_profile_extended table
       const { error: extendedError } = await supabase
         .from('founder_profile_extended')
         .upsert({

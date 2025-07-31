@@ -10,6 +10,7 @@ import { MessageNotificationDropdown } from '@/components/messaging/MessageNotif
 import { ChatWindow } from '@/components/messaging/ChatWindow';
 import { useToast } from '@/hooks/use-toast';
 import { ProfileProgressCircle } from './ProfileProgressCircle';
+import { useNavigate } from 'react-router-dom';
 
 interface DashboardHeaderProps {
   userName?: string;
@@ -36,6 +37,7 @@ interface SearchResult {
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSearchResults }) => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [fullName, setFullName] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [activeChats, setActiveChats] = useState<ActiveChat[]>([]);
