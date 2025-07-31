@@ -127,22 +127,6 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
             </Select>
           </div>
 
-          {/* Location Field */}
-          <Input
-            placeholder="Category"
-            value={formData.location}
-            onChange={(e) => handleInputChange('location', e.target.value)}
-            className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-          />
-
-          {/* Funding Field */}
-          <Input
-            placeholder="Category"
-            value={formData.funding}
-            onChange={(e) => handleInputChange('funding', e.target.value)}
-            className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-          />
-
           {/* Search Button */}
           <div className="flex justify-end pt-4">
             <Button
