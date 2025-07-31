@@ -99,28 +99,12 @@ export class ErrorBoundary extends Component<Props, State> {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
-                  onClick={this.handleReset}
-                  variant="outline"
-                  className="flex items-center gap-2 min-w-[120px]"
-                >
-                  <RefreshCw className="h-4 w-4" />
-                  Try Again
-                </Button>
-                <Button
                   onClick={this.handleGoBack}
                   variant="outline"
                   className="flex items-center gap-2 min-w-[120px]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Go Back
-                </Button>
-                <Button
-                  onClick={this.handleGoHome}
-                  variant="outline"
-                  className="flex items-center gap-2 min-w-[120px]"
-                >
-                  <Home className="h-4 w-4" />
-                  Home
                 </Button>
                 <Button
                   onClick={this.handleReload}
