@@ -55,11 +55,30 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
 
         {/* Form Content */}
         <div className="px-8 pb-8 space-y-4">
+
           {/* Category Field with Dropdown Icon */}
           <div className="relative">
             <Select onValueChange={(value) => handleInputChange('category', value)}>
               <SelectTrigger className="w-full h-14 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-block-500 focus:border-transparent">
                 <SelectValue placeholder="Stage of Investment" />
+                {/* <ChevronDown className="h-5 w-5 text-gray-400" /> */}
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg">
+                <SelectItem value="technology">Idea</SelectItem>
+                <SelectItem value="healthcare">MVP</SelectItem>
+                <SelectItem value="finance">Early Revenue</SelectItem>
+                <SelectItem value="education">Scaling / D2C</SelectItem>
+                <SelectItem value="ecommerce">Growth (Series A+)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          
+          {/* Category Field with Dropdown Icon */}
+          <div className="relative">
+            <Select onValueChange={(value) => handleInputChange('category', value)}>
+              <SelectTrigger className="w-full h-14 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-block-500 focus:border-transparent">
+                <SelectValue placeholder="Preferred Industries" />
                 {/* <ChevronDown className="h-5 w-5 text-gray-400" /> */}
               </SelectTrigger>
               <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg">
