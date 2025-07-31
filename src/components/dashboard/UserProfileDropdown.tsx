@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ChevronUp, Settings, LogOut } from 'lucide-react';
+import { createIcons, Settings, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import RoleSwitcher from './RoleSwitcher';
 
@@ -84,7 +84,7 @@ const UserProfileDropdown: React.FC = () => {
       <DropdownMenuTrigger asChild>
         <Button 
           variant="ghost" 
-          className="w-full flex items-center justify-between p-3 hover:bg-accent/50 rounded-lg transition-colors"
+          className="w-full flex items-center  justify-between p-3 hover:bg-accent/50 rounded-lg transition-colors"
         >
           <div className="flex items-center space-x-3">
             <Avatar className="h-10 w-10 border-2 border-border">
@@ -105,7 +105,7 @@ const UserProfileDropdown: React.FC = () => {
               </div>
             </div>
           </div>
-          <ChevronUp className="h-4 w-4 text-muted-foreground" />
+          <createIcons className="h-4 w-4 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
