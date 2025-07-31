@@ -154,15 +154,33 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   };
 
   const handleComplete = async () => {
+    if (!user) {
+      console.error('No user found');
+      toast({
+        title: "Error",
+        description: "User not authenticated. Please sign in again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    console.log('Form data being saved:', formData);
+    console.log('User ID:', user.id);
+
     try {
       // Mark profile as complete and save final data
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('founder_profileprogresscircle')
         .upsert({
           user_id: user.id,
           is_complete: true,
           ...formData,
-        });
+        }, {
+          onConflict: 'user_id'
+        })
+        .select();
+
+      console.log('Upsert response:', { data, error });
 
       if (error) {
         console.error('Supabase error details:', error);
