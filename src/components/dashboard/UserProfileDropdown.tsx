@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { createIcons, icons, Settings, LogOut } from 'lucide-react';
+import { cCircleChevronUp, Settings, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import RoleSwitcher from './RoleSwitcher';
 
@@ -105,7 +105,7 @@ const UserProfileDropdown: React.FC = () => {
               </div>
             </div>
           </div>
-          <createIcons className="h-4 w-4 text-muted-foreground" />
+          <CircleChevronUp className="h-4 w-4 bg-[#F7F5F6] text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
