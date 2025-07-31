@@ -81,7 +81,7 @@ export const DashboardSidebar: React.FC = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+    <div className="w-64 bg-white flex flex-col">
       {/* Logo */}
       <div className="p-6">
         <div className="flex items-center space-x-3">
