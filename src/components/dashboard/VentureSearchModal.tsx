@@ -93,19 +93,40 @@ export const VentureSearchModal: React.FC<VentureSearchModalProps> = ({
             </Select>
           </div>
 
-          {/* Stage Field */}
-            <select
-              value={formData.stage}
-              onChange={(e) => handleInputChange('stage', e.target.value)}
-              className="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-gray-900 font-medium placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            >
-              <option value="" disabled>Select a category</option>
-              <option value="Idea Stage">Idea Stage</option>
-              <option value="Prototype">Prototype</option>
-              <option value="MVP">MVP</option>
-              <option value="Revenue">Revenue</option>
-              <option value="Growth">Growth</option>
-            </select>
+                    {/* Category Field with Dropdown Icon */}
+          <div className="relative">
+            <Select onValueChange={(value) => handleInputChange('category', value)}>
+              <SelectTrigger className="w-full h-14 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-block-500 focus:border-transparent">
+                <SelectValue placeholder="Preferred Founder Types" />
+                {/* <ChevronDown className="h-5 w-5 text-gray-400" /> */}
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg">
+                <SelectItem value="technology">Solo founder</SelectItem>
+                <SelectItem value="healthcare">Technical founder</SelectItem>
+                <SelectItem value="finance">Domain expert</SelectItem>
+                <SelectItem value="education">Team already formed</SelectItem>
+                <SelectItem value="ecommerce">Open to all</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+
+                    {/* Category Field with Dropdown Icon */}
+          <div className="relative">
+            <Select onValueChange={(value) => handleInputChange('category', value)}>
+              <SelectTrigger className="w-full h-14 bg-gray-70 border border-block-500 rounded-2xl px-4 text-left text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-block-500 focus:border-transparent">
+                <SelectValue placeholder="Equity Stake Preference" />
+                {/* <ChevronDown className="h-5 w-5 text-gray-400" /> */}
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 rounded-xl shadow-lg">
+                <SelectItem value="technology">1–5%</SelectItem>
+                <SelectItem value="healthcare">5–10%</SelectItem>
+                <SelectItem value="finance">10–25%</SelectItem>
+                <SelectItem value="education">Flexible</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
           {/* Location Field */}
           <Input
             placeholder="Category"
