@@ -170,31 +170,15 @@ const FounderDashboard: React.FC = () => {
           setProfileProgress(completeness);
         }
 
-        // Check if profile deep dive is complete
-        const { data: extendedData } = await supabase
-          .from('founder_profile_extended')
-          .select('*')
+        // Check if user has completed profile progress circle
+        const { data: progressData } = await supabase
+          .from('founder_profileprogresscircle')
+          .select('is_complete, startup_stage, quick_pitch, market_tested, funding_plans, equity_split_approach, open_to_multiple_cofounders, vesting_schedule_preference, values_and_dealbreakers, three_year_vision')
           .eq('user_id', user.id)
-          .single();
+          .maybeSingle();
 
-        if (extendedData) {
-          // Check if all required fields are filled
-          const requiredFields = [
-            'startup_stage',
-            'quick_pitch', 
-            'market_tested',
-            'funding_plans',
-            'equity_split_approach',
-            'open_to_multiple_cofounders',
-            'vesting_schedule_preference',
-            'three_year_vision'
-          ];
-          
-          const allFieldsFilled = requiredFields.every(field => 
-            extendedData[field] && extendedData[field].trim() !== ''
-          );
-          
-          setIsProfileComplete(allFieldsFilled);
+        if (progressData?.is_complete) {
+          setIsProfileComplete(true);
         } else {
           setIsProfileComplete(false);
         }

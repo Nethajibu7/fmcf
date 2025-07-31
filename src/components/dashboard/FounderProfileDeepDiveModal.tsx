@@ -71,7 +71,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
     setIsLoading(true);
     try {
       const { data, error } = await supabase
-        .from('founder_profile_extended')
+        .from('founder_profileprogresscircle')
         .select('*')
         .eq('user_id', user.id)
         .maybeSingle();
@@ -114,15 +114,16 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
 
     setIsSaving(true);
     try {
-      // Save to founder_profile_extended table
-      const { error: extendedError } = await supabase
-        .from('founder_profile_extended')
+      // Save to founder_profileprogresscircle table
+      const { error: profileError } = await supabase
+        .from('founder_profileprogresscircle')
         .upsert({
           user_id: user.id,
+          is_complete: false,
           ...formData,
         });
 
-      if (extendedError) throw extendedError;
+      if (profileError) throw profileError;
     } catch (error) {
       console.error('Error saving progress:', error);
     } finally {
@@ -150,14 +151,33 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   };
 
   const handleComplete = async () => {
-    await saveProgress();
-    toast({
-      title: "✨ Profile Deep Dive Completed!",
-      description: "Your responses have been saved successfully.",
-      duration: 3000,
-    });
-    onComplete?.();
-    onClose();
+    try {
+      // Mark profile as complete and save final data
+      const { error } = await supabase
+        .from('founder_profileprogresscircle')
+        .upsert({
+          user_id: user.id,
+          is_complete: true,
+          ...formData,
+        });
+
+      if (error) throw error;
+
+      toast({
+        title: "✨ Profile Deep Dive Completed!",
+        description: "Your responses have been saved successfully.",
+        duration: 3000,
+      });
+      onComplete?.();
+      onClose();
+    } catch (error) {
+      console.error('Error completing profile:', error);
+      toast({
+        title: "Error",
+        description: "Failed to save profile. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   const renderStep1 = () => (

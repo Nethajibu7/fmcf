@@ -49,12 +49,12 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
           .eq('user_id', user.id)
           .single();
 
-        // Check if user has extended profile data
+        // Check if user has profile progress data
         const { data: extendedData } = await supabase
-          .from('founder_profile_extended')
-          .select('startup_stage, quick_pitch, market_tested')
+          .from('founder_profileprogresscircle')
+          .select('startup_stage, quick_pitch, market_tested, is_complete')
           .eq('user_id', user.id)
-          .single();
+          .maybeSingle();
 
         // Count completed fields
         if (profileData?.full_name || onboardingData?.full_name) completedFields++;
@@ -79,14 +79,14 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
         // Base progress: 70% for registration and basic onboarding
         let baseProgress = 70;
         
-        // Additional 30% for questionnaire completion
-        if (questionnaireData?.completed_at) {
+        // Check if profile is marked as complete
+        if (extendedData?.is_complete || questionnaireData?.completed_at) {
           baseProgress = 100;
         }
 
         // Calculate field completion as part of the base 70%
         const fieldCompletionPercentage = (completedFields / totalFields) * 70;
-        const finalProgress = questionnaireData?.completed_at ? 100 : Math.max(fieldCompletionPercentage, 70);
+        const finalProgress = (extendedData?.is_complete || questionnaireData?.completed_at) ? 100 : Math.max(fieldCompletionPercentage, 70);
         
         const newProgress = Math.round(finalProgress);
         
