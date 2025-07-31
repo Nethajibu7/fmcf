@@ -83,7 +83,7 @@ export const DashboardSidebar: React.FC = () => {
   return (
     <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
-      <div className="p-6 border-b border-gray-200">
+      <div className="p-6 border-b">
         <div className="flex items-center space-x-3">
           <div className="w-[215px] h-[81px]">
             <svg xmlns="http://www.w3.org/2000/svg" width="215" height="81" viewBox="0 0 215 81" fill="none">
