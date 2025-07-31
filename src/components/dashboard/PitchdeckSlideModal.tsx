@@ -378,16 +378,14 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-1">
               <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Industry/Domain" />
+                  <SelectValue placeholder="Stage of Investment" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="fintech">FinTech</SelectItem>
-                  <SelectItem value="healthtech">HealthTech</SelectItem>
-                  <SelectItem value="edtech">EdTech</SelectItem>
-                  <SelectItem value="ecommerce">E-commerce</SelectItem>
-                  <SelectItem value="saas">SaaS</SelectItem>
-                  <SelectItem value="ai">AI/ML</SelectItem>
-                  <SelectItem value="blockchain">Blockchain</SelectItem>
+                  <SelectItem value="fintech">Idea</SelectItem>
+                  <SelectItem value="healthtech">MVP</SelectItem>
+                  <SelectItem value="edtech">Early Revenue</SelectItem>
+                  <SelectItem value="ecommerce">Scaling</SelectItem>
+                  <SelectItem value="saas">Growth (Series A+)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -396,15 +394,14 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             <div className="md:col-span-1">
               <Select value={formData.stage} onValueChange={(value) => handleInputChange('stage', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
-                  <SelectValue placeholder="Select Funding Status" />
+                  <SelectValue placeholder="Preferred Founder Types" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ideation">Ideation</SelectItem>
-                  <SelectItem value="pre-seed">Pre-Seed</SelectItem>
-                  <SelectItem value="seed">Seed</SelectItem>
-                  <SelectItem value="series-a">Series A</SelectItem>
-                  <SelectItem value="series-b">Series B</SelectItem>
-                  <SelectItem value="growth">Growth</SelectItem>
+                  <SelectItem value="ideation">Solo founder</SelectItem>
+                  <SelectItem value="pre-seed">Technical founder</SelectItem>
+                  <SelectItem value="seed">Domain expert</SelectItem>
+                  <SelectItem value="series-a">Team already formed</SelectItem>
+                  <SelectItem value="growth">Open to all</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -412,7 +409,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
 
           {/* Equity range you're offering Radio Options */}
           <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-gray-900">Equity range you're offering</h3>
+            <h3 className="text-xl font-semibold text-gray-900">Equity Stake Preference</h3>
             <RadioGroup 
               value={formData.priorityLevel} 
               onValueChange={(value) => handleInputChange('priorityLevel', value)}
@@ -420,19 +417,19 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="urgent" id="urgent" />
-                <Label htmlFor="urgent" className="text-lg">10-20%</Label>
+                <Label htmlFor="urgent" className="text-lg">1–5%</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="high" id="high" />
-                <Label htmlFor="high" className="text-lg">20-40%</Label>
+                <Label htmlFor="high" className="text-lg">5–10%</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="medium" id="medium" />
-                <Label htmlFor="medium" className="text-lg">40%+</Label>
+                <Label htmlFor="medium" className="text-lg">10–25%</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="low" id="low" />
-                <Label htmlFor="low" className="text-lg">Open to negotiation</Label>
+                <Label htmlFor="low" className="text-lg">Flexible</Label>
               </div>
             </RadioGroup>
           </div>
