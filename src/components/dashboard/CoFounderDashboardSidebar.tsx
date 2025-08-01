@@ -123,7 +123,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           <Button
             variant={isActive('/cofounder/dashboard') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-              isActive('/co-founder/dashboard')
+              isActive('/cofounder/dashboard')
                 ? 'text-white hover:opacity-90'
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
@@ -193,26 +193,30 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
         </nav>
 
-        {/* Status Boxes */}
-        <div className="mt-8 space-y-4">
-          <div className="p-4 border border-gray-200 rounded-lg">
-            <div className="text-center mb-2">
-              <div className="text-sm font-medium text-gray-900">Connected Founders 0/3</div>
+         {/* New Progress Section Design */}
+        <div className="mt-8 space-y-3">
+          {/* Connected Founder - Light Style */}
+          <div className="px-4 py-3 border border-gray-300 rounded-xl bg-transparent hover:bg-gray-50 transition-colors cursor-pointer">
+            <div className="text-center">
+              <div className="text-sm font-medium text-gray-900">
+                Connected Founder 0/10
+              </div>
             </div>
           </div>
           
-          <div className="p-4 border border-gray-200 rounded-lg">
-            <div className="mb-3">
-              <div className="flex justify-between text-sm text-gray-600 mb-1">
-                <span>Ventures Matched</span>
-                <span>0/25</span>
+          {/* Ventures Matched - Bold Style */}
+          <div className="px-4 py-3 bg-black rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">
+            <div className="text-center">
+              <div className="text-sm font-medium text-white">
+                Ventures Matched 0/25
               </div>
-              <Progress value={0} className="h-2" />
             </div>
-            <p className="text-xs text-gray-500 text-center">
-              Upgrade your plan for more founders/ventures
-            </p>
           </div>
+          
+          {/* Upgrade Message */}
+          <p className="text-xs text-gray-500 text-center italic px-2">
+            Upgrade your plan for more founders/ventures
+          </p>
         </div>
       </div>
 
