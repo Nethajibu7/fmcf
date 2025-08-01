@@ -244,11 +244,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex space-x-4 gap-5">
+        <div className="flex space-x-4">
           <Button
             variant="outline"
             onClick={onCelebrate}
-            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
+            className="bg-transparent border-2 border-white gap-0 border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <IceCreamCone className="h-4 w-4 mr-2" />
             Celebrate
@@ -256,7 +256,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           <Button
             variant="outline"
             onClick={handleConnect}
-            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
+            className="bg-transparent border-2 border-white border-opacity-40 gap-0 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             <Handshake className="h-4 w-4 mr-2" />
             ({connectionCount}) Connect
