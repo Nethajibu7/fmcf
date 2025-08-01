@@ -11,16 +11,16 @@ import { ProfileImageUpload } from '@/components/ProfileImageUpload';
 import { ProfileSettingsLayout } from '@/layouts/ProfileSettingsLayout';
 import { 
   Search, 
-  Globe, 
+  CalendarClock, 
   Eye, 
-  Plus, 
+  Globe, 
   Star, 
   MapPin, 
   ArrowLeft,
   Edit,
   Save,
   X,
-  PenTool
+  QrCode
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -287,7 +287,7 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-4">
               <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100">
-                <Plus className="h-6 w-6 text-blue-600" />
+                <Globe className="h-6 w-6 text-blue-600" />
               </div>
               <div>
                 <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
@@ -299,17 +299,17 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-3 mb-2">
               <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600">
-                <Globe className="h-5 w-5 text-white" />
+                <CalendarClock className="h-5 w-5 text-white" />
               </div>
               <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
-              <p className="text-xs text-gray-600">Share progress insights</p>
             </div>
+            <p className="text-xs text-gray-600">Share progress insights</p>
           </div>
           
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-3 mb-2">
               <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600">
-                <PenTool className="h-5 w-5 text-white" />
+                <QrCode className="h-5 w-5 text-white" />
               </div>
               <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
             </div>
