@@ -244,7 +244,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex space-x-4">
+        <div className="flex space-x-4 gap-5">
           <Button
             variant="outline"
             onClick={onCelebrate}
