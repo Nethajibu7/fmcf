@@ -59,7 +59,7 @@ export const ConnectionsGrid: React.FC<ConnectionsGridProps> = ({
             variant="outline"
             className="px-8 py-3 rounded-xl bg-white hover:bg-gray-50 border-2 border-gray-200 text-gray-700 font-semibold transition-all duration-200 hover:border-blue-500 hover:text-blue-600"
           >
-            See More ({connections.length - visibleCount} remaining)
+            See More
           </Button>
         </div>
       )}
