@@ -223,7 +223,8 @@ const ProfileSettings: React.FC = () => {
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'centre',
           borderRadius: '1rem',
-          padding: '2rem'
+          padding: '2rem',
+          backgroundColor: '#000000c9'
         }}
       >
         
