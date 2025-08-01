@@ -210,7 +210,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           <h3 className="text-2xl font-bold text-white opacity-90">
             {creatorName}
           </h3>
-          <p className="text-sm text-white opacity-75">
+          <p className="text-sm text-white pt-[6px] opacity-75">
             {formatTimestamp(timestamp)}
           </p>
         </div>
