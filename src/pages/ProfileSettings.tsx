@@ -651,15 +651,6 @@ const ProfileSettings: React.FC = () => {
         </div>
         </div>
 
-        {/* Bottom Section - 1 Full Width Card */}
-        <div className="grid grid-cols-1 gap-6">
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardContent className="p-8">
-              <h3 className="text-xl font-semibold mb-4 text-foreground">Additional Information</h3>
-              <p className="text-foreground">This section can be used for additional profile information, achievements, or other relevant details.</p>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </ProfileSettingsLayout>
   );
