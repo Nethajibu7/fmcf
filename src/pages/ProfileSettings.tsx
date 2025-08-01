@@ -11,7 +11,9 @@ import { ProfileImageUpload } from '@/components/ProfileImageUpload';
 import { ProfileSettingsLayout } from '@/layouts/ProfileSettingsLayout';
 import { 
   Search, 
-  Globe, 
+  Globe,
+  Earth,
+  CalendarClock,
   Eye,  
   Star, 
   MapPin, 
@@ -299,7 +301,7 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-3 mb-2">
               <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600">
-                <Globe className="h-5 w-5 text-white" />
+                <Earth className="h-5 w-5 text-white" />
               </div>
               <div>
                 <h3 className="font-semibold mb-1 text-sm text-gray-900">Time Zone Flexibility</h3>
@@ -311,7 +313,7 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-3 mb-2">
               <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600">
-                <PenTool className="h-5 w-5 text-white" />
+                <CalendarClock className="h-5 w-5 text-white" />
               </div>
               <div>
                  <h3 className="font-semibold mb-1 text-sm text-gray-900">Weekly Commitment</h3>
