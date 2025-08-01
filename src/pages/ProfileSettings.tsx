@@ -302,8 +302,8 @@ const ProfileSettings: React.FC = () => {
                 <Globe className="h-5 w-5 text-white" />
               </div>
               <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
+              <p className="text-xs text-gray-600">Share progress insights</p>
             </div>
-            <p className="text-xs text-gray-600">Share progress insights</p>
           </div>
           
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
