@@ -367,47 +367,7 @@ const ProfileSettings: React.FC = () => {
           </Card>
 
           {/* Current Venture Status */}
-          <div className="max-w-[75%] mx-auto">
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Globe className="w-4 h-4 text-primary" />
-                <span>Current venture status</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    {profileData.venture_status.map((status, index) => (
-                      <Badge 
-                        key={index} 
-                        variant="secondary" 
-                        className="cursor-pointer hover:bg-destructive/10"
-                        onClick={() => removeListItem('venture_status', index)}
-                      >
-                        {status} ×
-                      </Badge>
-                    ))}
-                  </div>
-                  <Input
-                    placeholder="Add location/status..."
-                    onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
-                        addListItem('venture_status', e.currentTarget.value);
-                        e.currentTarget.value = '';
-                      }
-                    }}
-                  />
-                </div>
-              ) : (
-                <p className="text-sm text-foreground leading-relaxed">
-                  {profileData.venture_status.join(', ') || 'North America, Europe'}
-                </p>
-              )}
-            </CardContent>
-          </Card>
-
+          <div className="max-w-[100%] mx-auto">
           {/* What I Look For */}
           <Card className="bg-card border border-border rounded-lg shadow-sm">
             <CardHeader className="pb-3">
