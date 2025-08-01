@@ -13,7 +13,7 @@ import {
   Search, 
   Globe, 
   Eye, 
-  Globe, 
+  Plus, 
   Star, 
   MapPin, 
   ArrowLeft,
