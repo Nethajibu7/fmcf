@@ -287,7 +287,7 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-4">
               <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100">
-                <Globe className="h-6 w-6 text-blue-600" />
+                <Plus className="h-6 w-6 text-blue-600" />
               </div>
               <div>
                 <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
