@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { RefreshCw, Globe } from 'lucide-react';
+import { IceCreamCone, Handshake } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -250,7 +250,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             onClick={onCelebrate}
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
-            <RefreshCw className="h-4 w-4 mr-2" />
+            <IceCreamCone className="h-4 w-4 mr-2" />
             Celebrate
           </Button>
           <Button
@@ -258,7 +258,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             onClick={handleConnect}
             className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
-            <Globe className="h-4 w-4 mr-2" />
+            <Handshake className="h-4 w-4 mr-2" />
             ({connectionCount}) Connect
           </Button>
         </div>
