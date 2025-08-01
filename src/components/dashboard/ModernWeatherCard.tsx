@@ -178,7 +178,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       <CardContent className="p-8 relative">
         {/* Weather Icon - Top Right */}
         <div className="absolute top-6 right-6">
-          <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+          <div className="w-16 h-16 bg-opacity-20 rounded-full flex items-center items-baseline justify-center backdrop-blur-sm">
             <span className="text-3xl animate-pulse">{weatherIcon}</span>
           </div>
         </div>
