@@ -205,10 +205,15 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               </div>
             )}
           </div>
-          {/* User Name */}
+          {/* User Name and Timestamp */}
+        <div className="flex items-center justify-between">
           <h3 className="text-2xl font-bold text-white opacity-90">
             {creatorName}
           </h3>
+          <p className="text-sm text-white opacity-75">
+            {formatTimestamp(timestamp)}
+          </p>
+        </div>
         </div>
 
         {/* Weather Title with Added By Founder Tag */}
@@ -225,11 +230,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
         {/* Timestamp */}
-        <div className="mb-6">
+        {/* <div className="mb-6">
           <p className="text-sm text-white opacity-75">
             {formatTimestamp(timestamp)}
           </p>
-        </div>
+        </div> */}
 
         {/* Weather Description */}
         <div className="mb-8">
