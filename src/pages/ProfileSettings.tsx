@@ -11,7 +11,7 @@ import { ProfileImageUpload } from '@/components/ProfileImageUpload';
 import { ProfileSettingsLayout } from '@/layouts/ProfileSettingsLayout';
 import { 
   Search, 
-  CalendarClock, 
+  Globe, 
   Eye, 
   Globe, 
   Star, 
@@ -20,7 +20,7 @@ import {
   Edit,
   Save,
   X,
-  QrCode
+  PenTool
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -299,7 +299,7 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-3 mb-2">
               <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600">
-                <CalendarClock className="h-5 w-5 text-white" />
+                <Globe className="h-5 w-5 text-white" />
               </div>
               <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
             </div>
@@ -309,7 +309,7 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
             <div className="flex items-center space-x-3 mb-2">
               <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600">
-                <QrCode className="h-5 w-5 text-white" />
+                <PenTool className="h-5 w-5 text-white" />
               </div>
               <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
             </div>
