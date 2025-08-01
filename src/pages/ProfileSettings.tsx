@@ -366,97 +366,6 @@ const ProfileSettings: React.FC = () => {
             </CardContent>
           </Card>
 
-
-           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          {/* Why I'm Here */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Search className="w-4 h-4 text-primary" />
-                <span>Why I'm Here</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isEditing ? (
-                <Textarea
-                  value={profileData.looking_for}
-                  onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
-                  placeholder="Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience."
-                  className="min-h-[80px] text-sm resize-none"
-                />
-              ) : (
-                <p className="text-sm text-foreground leading-relaxed">
-                  {profileData.looking_for || 'Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience.'}
-                </p>
-              )}
-            </CardContent>
-             {/* Looking for Co-founder Skills */}
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Search className="w-4 h-4 text-primary" />
-                <span>Looking for Co-founder Skills</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isEditing ? (
-                <Textarea
-                  value={profileData.looking_for}
-                  onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
-                  placeholder="• Strong technical co-founder(s) with domain expertise
-                               • Early customer traction or a compelling MVP
-                               • Clear path to $100M+ market opportunity"
-                  className="min-h-[80px] text-sm resize-none"
-                />
-              ) : (
-                <p className="text-sm text-foreground leading-relaxed">
-                  {profileData.looking_for || 'Seeking a technical co-founder (ML/AI focus) and early-stag investors with logistics or SaaS experience.'}
-                </p>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Current Venture Status */}
-          <div className="max-w-[100%] mx-auto">
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Globe className="w-4 h-4 text-primary" />
-                <span>Current venture status</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    {profileData.venture_status.map((status, index) => (
-                      <Badge 
-                        key={index} 
-                        variant="secondary" 
-                        className="cursor-pointer hover:bg-destructive/10"
-                        onClick={() => removeListItem('venture_status', index)}
-                      >
-                        {status} ×
-                      </Badge>
-                    ))}
-                  </div>
-                  <Input
-                    placeholder="Add location/status..."
-                    onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
-                        addListItem('venture_status', e.currentTarget.value);
-                        e.currentTarget.value = '';
-                      }
-                    }}
-                  />
-                </div>
-              ) : (
-                <p className="text-sm text-foreground leading-relaxed">
-                  {profileData.venture_status.join(', ') || 'North America, Europe'}
-                </p>
-              )}
-            </CardContent>
-          </Card>
-
           {/* Current Venture Status */}
           <div className="max-w-[100%] mx-auto">
           {/* What I Look For */}
@@ -564,84 +473,8 @@ const ProfileSettings: React.FC = () => {
           </Card>
         </div>
 
-        {/* Bottom section with remaining cards */}
-        <div className="mt-4 space-y-4">
-          {/* Portfolio Highlights */}
-          <Card className="bg-card border border-border rounded-lg shadow-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Star className="w-4 h-4 text-primary" />
-                <span>Portfolio Highlights</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isEditing ? (
-                <div className="space-y-3">
-                  <div className="space-y-2">
-                    {profileData.portfolio_highlights.map((item, index) => (
-                      <div key={index} className="flex items-center justify-between text-sm">
-                        <span>• {item.title} – {item.subtitle}</span>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setProfileData(prev => ({
-                            ...prev,
-                            portfolio_highlights: prev.portfolio_highlights.filter((_, i) => i !== index)
-                          }))}
-                          className="text-destructive hover:text-destructive/80 h-auto p-1"
-                        >
-                          ×
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    <Input
-                      placeholder="Company/Project name"
-                      id="portfolio-title"
-                      className="text-sm"
-                    />
-                    <Input
-                      placeholder="Description"
-                      id="portfolio-subtitle"
-                      className="text-sm"
-                    />
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      const title = (document.getElementById('portfolio-title') as HTMLInputElement)?.value;
-                      const subtitle = (document.getElementById('portfolio-subtitle') as HTMLInputElement)?.value;
-                      if (title) {
-                        addPortfolioItem(title, subtitle);
-                        (document.getElementById('portfolio-title') as HTMLInputElement).value = '';
-                        (document.getElementById('portfolio-subtitle') as HTMLInputElement).value = '';
-                      }
-                    }}
-                  >
-                    Add Portfolio Item
-                  </Button>
-                </div>
-              ) : (
-                <ul className="space-y-1 text-sm text-foreground">
-                  {profileData.portfolio_highlights.length > 0 ? profileData.portfolio_highlights.map((item, index) => (
-                    <li key={index}>• {item.title} – {item.subtitle}</li>
-                  )) : (
-                    <>
-                      <li>• Synthex AI – AI-powered document automation (Acquired by Dropbox)</li>
-                      <li>• RelayPay – Real-time B2B payments platform</li>
-                      <li>• TaskMint – Enterprise productivity SaaS (YC W22)</li>
-                      <li>• ForgeFleet – Smart logistics and fleet management</li>
-                    </>
-                  )}
-                </ul>
-              )}
-            </CardContent>
-          </Card>
-
           {/* Bottom row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Equity Expectations */}
             <Card className="bg-card border border-border rounded-lg shadow-sm">
               <CardHeader className="pb-3">
@@ -698,19 +531,25 @@ const ProfileSettings: React.FC = () => {
                 )}
               </CardContent>
             </Card>
+            <Card className="bg-card border border-border rounded-lg shadow-sm">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Additional Information</h3>
+              <p className="text-foreground">This section can be used for additional profile information, achievements, or other relevant details.</p>
+            </CardContent>
+          </Card>
           </div>
         </div>
         </div>
 
         {/* Bottom Section - 1 Full Width Card */}
-        <div className="grid grid-cols-1 gap-6">
+        {/* <div className="grid grid-cols-1 gap-6">
           <Card className="bg-card border border-border rounded-lg shadow-sm">
             <CardContent className="p-8">
               <h3 className="text-xl font-semibold mb-4 text-foreground">Additional Information</h3>
               <p className="text-foreground">This section can be used for additional profile information, achievements, or other relevant details.</p>
             </CardContent>
           </Card>
-        </div>
+        </div> */}
       </div>
     </ProfileSettingsLayout>
   );
