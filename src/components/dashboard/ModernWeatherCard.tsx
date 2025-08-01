@@ -212,7 +212,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
         {/* Weather Title with Added By Founder Tag */}
-        <div className="mb-4 flex">
+        <div className="mb-4 flex gap-[20px]">
           <h2 className="text-3xl font-bold text-white leading-tight mb-2">
             {location}
           </h2>
