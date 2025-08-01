@@ -472,10 +472,78 @@ const ProfileSettings: React.FC = () => {
             </CardContent>
           </Card>
         </div>
+
+          {/* Bottom row */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {/* Equity Expectations */}
+            <Card className="bg-card border border-border rounded-lg shadow-sm">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
+                  <span>💎</span>
+                  <span>Equity Expectations</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {isEditing ? (
+                  <Input
+                    value={profileData.equity_expectations}
+                    onChange={(e) => setProfileData(prev => ({ ...prev, equity_expectations: e.target.value }))}
+                    placeholder="Open, based on stage and responsibilities"
+                    className="text-sm"
+                  />
+                ) : (
+                  <p className="text-sm text-foreground leading-relaxed">
+                    {profileData.equity_expectations || 'Open, based on stage and responsibilities'}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Location Flexibility */}
+            <Card className="bg-card border border-border rounded-lg shadow-sm">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center space-x-2 text-base font-semibold">
+                  <MapPin className="w-4 h-4 text-primary" />
+                  <span>Location Flexibility</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {isEditing ? (
+                  <div className="space-y-3">
+                    <Input
+                      value={profileData.location_city}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, location_city: e.target.value }))}
+                      placeholder="Based in: Austin, TX"
+                      className="text-sm"
+                    />
+                    <Input
+                      value={profileData.remote_preference}
+                      onChange={(e) => setProfileData(prev => ({ ...prev, remote_preference: e.target.value }))}
+                      placeholder="Remote Work: Open to remote or hybrid teams"
+                      className="text-sm"
+                    />
+                  </div>
+                ) : (
+                  <div className="text-sm text-foreground space-y-1">
+                    <p><strong>Based in:</strong> {profileData.location_city || 'Austin, TX'}</p>
+                    <p><strong>Remote Work:</strong> {profileData.remote_preference || 'Open to remote or hybrid teams'}</p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
         </div>
         </div>
 
-
+        {/* Bottom Section - 1 Full Width Card */}
+        <div className="grid grid-cols-1 gap-6">
+          <Card className="bg-card border border-border rounded-lg shadow-sm">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Additional Information</h3>
+              <p className="text-foreground">This section can be used for additional profile information, achievements, or other relevant details.</p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ProfileSettingsLayout>
   );
