@@ -333,15 +333,15 @@ const FounderDashboard: React.FC = () => {
 
         {/* Main Action Cards*/}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
-          <Card 
-            className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
-              isProfileComplete 
-                ? 'hover:shadow-xl cursor-pointer group' 
-                : 'opacity-60 cursor-not-allowed'
-            }`}
-             onClick={() => handleClick(() => setCreateVentureModalOpen(true))}
-      >
-            <CardContent className="p-6">
+      {/* Create New Venture */}
+      <Card 
+        className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+          isProfileComplete 
+            ? 'hover:shadow-xl cursor-pointer group' 
+            : 'opacity-60 cursor-not-allowed'
+        }`}
+        onClick={() => handleClick(() => setCreateVentureModalOpen(true))}
+      >   <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className={`p-3 rounded-xl transition-colors ${
                   isProfileComplete 
@@ -364,14 +364,15 @@ const FounderDashboard: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card 
-            className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
-              isProfileComplete 
-                ? 'hover:shadow-xl cursor-pointer group' 
-                : 'opacity-60 cursor-not-allowed'
-            }`}
-            onClick={isProfileComplete ? () => setWeatherUpdateModalOpen(true) : undefined}
-          >
+      {/* Post Weather Report */}
+      <Card 
+        className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+          isProfileComplete 
+            ? 'hover:shadow-xl cursor-pointer group' 
+            : 'opacity-60 cursor-not-allowed'
+        }`}
+        onClick={() => handleClick(() => setWeatherUpdateModalOpen(true))}
+      >
             <CardContent className="p-6 flex flex-col justify-center h-full">
               <div className="flex items-center space-x-3 mb-2">
                 <div className={`p-2 rounded-xl transition-colors ${
@@ -391,14 +392,15 @@ const FounderDashboard: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card 
-            className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
-              isProfileComplete 
-                ? 'hover:shadow-xl cursor-pointer group' 
-                : 'opacity-60 cursor-not-allowed'
-            }`}
-            onClick={isProfileComplete ? () => setConfessionModalOpen(true) : undefined}
-          >
+      {/* Share Confession */}
+      <Card 
+        className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+          isProfileComplete 
+            ? 'hover:shadow-xl cursor-pointer group' 
+            : 'opacity-60 cursor-not-allowed'
+        }`}
+        onClick={() => handleClick(() => setConfessionModalOpen(true))}
+      >
             <CardContent className="p-6 flex flex-col justify-center h-full">
               <div className="flex items-center space-x-3 mb-2">
                 <div className={`p-2 rounded-xl transition-colors ${
