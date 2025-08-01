@@ -15,6 +15,7 @@ import { useNavigate } from 'react-router-dom';
 interface DashboardHeaderProps {
   userName?: string;
   onSearchResults?: (results: any[]) => void;
+  onProfileComplete?: () => void;
 }
 
 interface ActiveChat {
@@ -34,7 +35,7 @@ interface SearchResult {
   message?: string;
 }
 
-export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSearchResults }) => {
+export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSearchResults, onProfileComplete }) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -390,7 +391,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
 
           <div className="flex items-center space-x-4">
             <div className="group">
-              <ProfileProgressCircle size={48} strokeWidth={3} />
+              <ProfileProgressCircle size={48} strokeWidth={3} onComplete={onProfileComplete} />
             </div>
             <MessageNotificationDropdown onOpenChat={handleOpenChat} />
             <NotificationDropdown unreadCount={unreadCount} />

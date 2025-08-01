@@ -178,24 +178,26 @@ const FounderDashboard: React.FC = () => {
           .eq('user_id', user.id)
           .maybeSingle();
 
-        // Profile is complete if progressData exists AND is_complete is true
-        if (progressData?.is_complete) {
+        // Check localStorage for permanent completion status
+        const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
+        
+        // Profile is permanently complete if marked as complete OR if data exists with all required fields
+        const hasAllRequiredFields = progressData && 
+          progressData.startup_stage && 
+          progressData.quick_pitch && 
+          progressData.market_tested;
+          
+        if (progressData?.is_complete || storedCompletion === 'true' || hasAllRequiredFields) {
           setIsProfileComplete(true);
-          // Store completion status in localStorage for persistence
+          // Ensure completion status is stored permanently
           localStorage.setItem(`profile_complete_${user.id}`, 'true');
         } else {
-          // Check localStorage for persistence across reloads
-          const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
-          if (storedCompletion === 'true' && progressData) {
-            setIsProfileComplete(true);
-          } else {
-            setIsProfileComplete(false);
-            // Show reminder for new users who haven't completed profile
-            const hasVisitedBefore = localStorage.getItem(`visited_dashboard_${user.id}`);
-            if (!hasVisitedBefore) {
-              setShowProfileReminder(true);
-              localStorage.setItem(`visited_dashboard_${user.id}`, 'true');
-            }
+          setIsProfileComplete(false);
+          // Show reminder for new users who haven't completed profile
+          const hasVisitedBefore = localStorage.getItem(`visited_dashboard_${user.id}`);
+          if (!hasVisitedBefore) {
+            setShowProfileReminder(true);
+            localStorage.setItem(`visited_dashboard_${user.id}`, 'true');
           }
         }
       } catch (error) {
@@ -235,6 +237,12 @@ const FounderDashboard: React.FC = () => {
     setActiveFilters(filters);
   };
 
+  const handleProfileComplete = () => {
+    setIsProfileComplete(true);
+    localStorage.setItem(`profile_complete_${user?.id}`, 'true');
+    setShowProfileReminder(false);
+  };
+
 
   const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
@@ -261,7 +269,7 @@ const FounderDashboard: React.FC = () => {
   const firstName = userProfile?.full_name?.split(' ')[0] || 'Founder';
 
   return (
-    <FounderLayout>
+    <FounderLayout onProfileComplete={handleProfileComplete}>
       <div className="p-6">
         {/* Connection Status */}
         {/* <div className="flex justify-end mb-4">

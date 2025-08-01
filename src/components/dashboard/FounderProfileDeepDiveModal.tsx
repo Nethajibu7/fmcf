@@ -187,6 +187,9 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         throw error;
       }
 
+      // Store permanent completion status in localStorage
+      localStorage.setItem(`profile_complete_${user.id}`, 'true');
+      
       toast({
         title: "✨ Profile Deep Dive Completed!",
         description: "Your responses have been saved successfully.",

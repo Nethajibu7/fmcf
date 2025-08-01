@@ -9,11 +9,13 @@ import { FounderProfileDeepDiveModal } from './FounderProfileDeepDiveModal';
 interface ProfileProgressCircleProps {
   size?: number;
   strokeWidth?: number;
+  onComplete?: () => void;
 }
 
 export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   size = 50,
-  strokeWidth = 3
+  strokeWidth = 3,
+  onComplete
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -76,17 +78,26 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
           .eq('questionnaire_type', 'onboarding')
           .single();
 
+        // Check localStorage for permanent completion
+        const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
+        
+        // Check if profile has required fields completed
+        const hasRequiredFields = extendedData && 
+          extendedData.startup_stage && 
+          extendedData.quick_pitch && 
+          extendedData.market_tested;
+        
         // Base progress: 70% for registration and basic onboarding
         let baseProgress = 70;
         
         // Check if profile is marked as complete
-        if (extendedData?.is_complete || questionnaireData?.completed_at) {
+        if (extendedData?.is_complete || questionnaireData?.completed_at || storedCompletion === 'true' || hasRequiredFields) {
           baseProgress = 100;
         }
 
         // Calculate field completion as part of the base 70%
         const fieldCompletionPercentage = (completedFields / totalFields) * 70;
-        const finalProgress = (extendedData?.is_complete || questionnaireData?.completed_at) ? 100 : Math.max(fieldCompletionPercentage, 70);
+        const finalProgress = (extendedData?.is_complete || questionnaireData?.completed_at || storedCompletion === 'true' || hasRequiredFields) ? 100 : Math.max(fieldCompletionPercentage, 70);
         
         const newProgress = Math.round(finalProgress);
         
@@ -130,8 +141,11 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
         .eq('user_id', user.id)
         .maybeSingle();
       
-      // Only open modal if profile is not marked as complete in DB
-      if (!extendedData?.is_complete) {
+      // Check localStorage for permanent completion
+      const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
+      
+      // Only open modal if profile is not marked as complete in DB or localStorage
+      if (!extendedData?.is_complete && storedCompletion !== 'true') {
         setIsModalOpen(true);
       }
     } catch (error) {
@@ -143,8 +157,9 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-  // Hide the circle completely if profile is 100% complete
-  if (progress === 100) {
+  // Check localStorage for permanent completion and hide circle
+  const storedCompletion = localStorage.getItem(`profile_complete_${user?.id}`);
+  if (progress === 100 || storedCompletion === 'true') {
     return null;
   }
 
@@ -224,7 +239,15 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
     <FounderProfileDeepDiveModal
       isOpen={isModalOpen}
       onClose={() => setIsModalOpen(false)}
-      onComplete={() => setRefreshTrigger(prev => prev + 1)}
+      onComplete={() => {
+        setRefreshTrigger(prev => prev + 1);
+        // Store completion status in localStorage for permanent persistence
+        if (user) {
+          localStorage.setItem(`profile_complete_${user.id}`, 'true');
+        }
+        // Call the parent callback to update dashboard
+        onComplete?.();
+      }}
     />
   </>
   );

@@ -36,7 +36,7 @@ export const DetailedVentureView: React.FC<DetailedVentureViewProps> = ({ ventur
   };
 
   return (
-    <FounderLayout>
+    <div className="min-h-screen bg-gray-50">
       <div className="p-6">
         {/* Hero Section with Banner */}
         <div className="relative mb-8">
@@ -362,6 +362,6 @@ export const DetailedVentureView: React.FC<DetailedVentureViewProps> = ({ ventur
           </TabsContent>
         </Tabs>
       </div>
-    </FounderLayout>
+    </div>
   );
 };
