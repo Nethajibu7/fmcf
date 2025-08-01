@@ -380,7 +380,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
             )}
           </div>
 
-          <div className="flex-1 text-left">
+          <div className="flex-1 text-center">
             <h2 className="text-xl font-semibold text-gray-900">
               Hello, {loading ? '...' : displayName}
             </h2>
