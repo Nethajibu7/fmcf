@@ -290,7 +290,7 @@ const ProfileSettings: React.FC = () => {
                 <Plus className="h-6 w-6 text-blue-600" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
+                <h3 className="font-semibold mb-1 text-gray-900">Location</h3>
                 <p className="text-sm text-gray-600">Launch your innovative new venture</p>
               </div>
             </div>
@@ -301,7 +301,7 @@ const ProfileSettings: React.FC = () => {
               <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600">
                 <Globe className="h-5 w-5 text-white" />
               </div>
-              <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
+              <h3 className="font-semibold text-sm text-gray-900">Time Zone Flexibility</h3>
             </div>
             <p className="text-xs text-gray-600">Share progress insights</p>
           </div>
@@ -311,7 +311,7 @@ const ProfileSettings: React.FC = () => {
               <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600">
                 <PenTool className="h-5 w-5 text-white" />
               </div>
-              <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
+              <h3 className="font-semibold text-sm text-gray-900">Weekly Commitment</h3>
             </div>
             <p className="text-xs text-gray-600">Honest reflections</p>
           </div>
