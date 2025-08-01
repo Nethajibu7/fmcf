@@ -206,7 +206,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             )}
           </div>
           {/* User Name and Timestamp */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-5">
           <h3 className="text-2xl font-bold text-white opacity-90">
             {creatorName}
           </h3>
