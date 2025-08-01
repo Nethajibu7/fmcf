@@ -297,25 +297,28 @@ const ProfileSettings: React.FC = () => {
           </div>
           
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
-            <div className="flex items-center space-x-3 mb-2">
-              <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600">
-                <Globe className="h-5 w-5 text-white" />
+             <div className="flex items-center space-x-4">
+              <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100">
+                <Plus className="h-6 w-6 text-blue-600" />
               </div>
-              <h3 className="font-semibold text-sm text-gray-900">Time Zone Flexibility</h3>
+              <div>
+                <h3 className="font-semibold mb-1 text-gray-900">Location</h3>
+                <p className="text-sm text-gray-600">Launch your innovative new venture</p>
+              </div>
             </div>
-            <p className="text-xs text-gray-600">Share progress insights</p>
           </div>
           
           <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
-            <div className="flex items-center space-x-3 mb-2">
-              <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600">
-                <PenTool className="h-5 w-5 text-white" />
+            <div className="flex items-center space-x-4">
+              <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100">
+                <Plus className="h-6 w-6 text-blue-600" />
               </div>
-              <h3 className="font-semibold text-sm text-gray-900">Weekly Commitment</h3>
+              <div>
+                <h3 className="font-semibold mb-1 text-gray-900">Location</h3>
+                <p className="text-sm text-gray-600">Launch your innovative new venture</p>
+              </div>
             </div>
-            <p className="text-xs text-gray-600">Honest reflections</p>
           </div>
-        </div>
 
         {/* Middle Section - 2 Medium Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
