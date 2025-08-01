@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { FounderLayout } from '@/layouts/FounderLayout';
+import { VenturesLayout } from '@/layouts/VenturesLayout';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
@@ -151,14 +151,14 @@ const VenturesDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <FounderLayout>
+      <VenturesLayout>
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
             <p className="text-gray-600">Loading ventures...</p>
           </div>
         </div>
-      </FounderLayout>
+      </VenturesLayout>
     );
   }
 
@@ -167,7 +167,7 @@ const VenturesDashboard: React.FC = () => {
   }
 
   return (
-    <FounderLayout>
+    <VenturesLayout>
       <div className="p-6">
         {/* Filters Section */}
         <ConnectionsFilters 
@@ -251,7 +251,7 @@ const VenturesDashboard: React.FC = () => {
         onOpenChange={setCreateModalOpen}
         onVentureCreated={handleVentureCreated}
       />
-    </FounderLayout>
+    </VenturesLayout>
   );
 };
 

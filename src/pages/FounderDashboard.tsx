@@ -82,6 +82,7 @@ const FounderDashboard: React.FC = () => {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [isProfileComplete, setIsProfileComplete] = useState(false);
+  const [showProfileReminder, setShowProfileReminder] = useState(false);
   
 
   const fetchPitchdeckSlides = async () => {
@@ -177,10 +178,25 @@ const FounderDashboard: React.FC = () => {
           .eq('user_id', user.id)
           .maybeSingle();
 
+        // Profile is complete if progressData exists AND is_complete is true
         if (progressData?.is_complete) {
           setIsProfileComplete(true);
+          // Store completion status in localStorage for persistence
+          localStorage.setItem(`profile_complete_${user.id}`, 'true');
         } else {
-          setIsProfileComplete(false);
+          // Check localStorage for persistence across reloads
+          const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
+          if (storedCompletion === 'true' && progressData) {
+            setIsProfileComplete(true);
+          } else {
+            setIsProfileComplete(false);
+            // Show reminder for new users who haven't completed profile
+            const hasVisitedBefore = localStorage.getItem(`visited_dashboard_${user.id}`);
+            if (!hasVisitedBefore) {
+              setShowProfileReminder(true);
+              localStorage.setItem(`visited_dashboard_${user.id}`, 'true');
+            }
+          }
         }
       } catch (error) {
         console.error('Error:', error);
@@ -251,6 +267,28 @@ const FounderDashboard: React.FC = () => {
         {/* <div className="flex justify-end mb-4">
           <ConnectionStatus isConnected={isConnected} showText />
         </div> */}
+        {/* Profile Completion Reminder */}
+        {showProfileReminder && !isProfileComplete && (
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-8 animate-fade-in">
+            <div className="flex items-center space-x-4">
+              <div className="p-3 bg-blue-100 rounded-full">
+                <span className="text-2xl">🎯</span>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Hi there! Please complete your profile to unlock your dashboard features.</h3>
+                <p className="text-gray-600">Click the progress circle in the top right to get started!</p>
+              </div>
+              <Button 
+                variant="outline"
+                onClick={() => setShowProfileReminder(false)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                Dismiss
+              </Button>
+            </div>
+          </div>
+        )}
+
         {showSearchResults && (
           <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>

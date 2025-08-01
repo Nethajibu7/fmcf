@@ -54,6 +54,8 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   userId,
   allVentureCards = [],
 }) => {
+  // Always show the default pitch deck data - making it visible for all users
+  const shouldShowCard = true;
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const handleCardClick = () => {
@@ -68,6 +70,11 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
     console.log('Connect clicked for venture:', ventureName);
     // Add your connect logic here
   };
+
+  // Don't render if card should not be shown
+  if (!shouldShowCard) {
+    return null;
+  }
 
   return (
     <>

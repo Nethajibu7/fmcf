@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ProfileImageUpload } from '@/components/ProfileImageUpload';
-import { FounderLayout } from '@/layouts/FounderLayout';
+import { ProfileSettingsLayout } from '@/layouts/ProfileSettingsLayout';
 import { 
   Search, 
   Globe, 
@@ -203,16 +203,16 @@ const ProfileSettings: React.FC = () => {
 
   if (loading) {
     return (
-      <FounderLayout>
+      <ProfileSettingsLayout>
         <div className="flex items-center justify-center h-96">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
         </div>
-      </FounderLayout>
+      </ProfileSettingsLayout>
     );
   }
 
   return (
-    <FounderLayout>
+    <ProfileSettingsLayout>
       {/* Content Container */}
       <div
         className="mx-auto px-6 relative z-10"
@@ -226,6 +226,41 @@ const ProfileSettings: React.FC = () => {
           padding: '2rem'
         }}
       >
+        
+        {/* Top Section - 3 Cards (from Step 1) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
+            <div className="flex items-center space-x-4">
+              <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100">
+                <Plus className="h-6 w-6 text-blue-600" />
+              </div>
+              <div>
+                <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
+                <p className="text-sm text-gray-600">Launch your innovative new venture</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600">
+                <Globe className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
+            </div>
+            <p className="text-xs text-gray-600">Share progress insights</p>
+          </div>
+          
+          <div className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group p-6">
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600">
+                <PenTool className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
+            </div>
+            <p className="text-xs text-gray-600">Honest reflections</p>
+          </div>
+        </div>
         
         {/* Main Profile Card */}
         <Card className="mb-6 shadow-lg border border-border bg-card">
@@ -282,7 +317,8 @@ const ProfileSettings: React.FC = () => {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Middle Section - 2 Medium Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Why I'm Here */}
           <Card className="bg-card border border-border rounded-lg shadow-sm">
             <CardHeader className="pb-3">
@@ -613,9 +649,19 @@ const ProfileSettings: React.FC = () => {
             </Card>
           </div>
         </div>
+        </div>
+
+        {/* Bottom Section - 1 Full Width Card */}
+        <div className="grid grid-cols-1 gap-6">
+          <Card className="bg-card border border-border rounded-lg shadow-sm">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Additional Information</h3>
+              <p className="text-foreground">This section can be used for additional profile information, achievements, or other relevant details.</p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
-    </div>
-    </FounderLayout>
+    </ProfileSettingsLayout>
   );
 };
 

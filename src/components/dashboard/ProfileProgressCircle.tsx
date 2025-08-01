@@ -143,6 +143,11 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
+  // Hide the circle completely if profile is 100% complete
+  if (progress === 100) {
+    return null;
+  }
+
   return (
     <>
       <TooltipProvider>
