@@ -121,10 +121,10 @@ export const CoFounderDashboardSidebar: React.FC = () => {
       <div className="flex-1 p-6">
         <nav className="space-y-2">
           <Button
-            variant={isActive('/cofounder/dashboard') ? 'secondary' : 'ghost'}
+            variant={isActive('/cofounder/dashboard') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
               isActive('/co-founder/dashboard')
-                ? 'text-block hover:opacity-90'
+                ? 'text-white hover:opacity-90'
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
