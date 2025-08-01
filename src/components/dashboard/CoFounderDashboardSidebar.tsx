@@ -83,7 +83,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
   return (
     <div className="w-64 bg-white flex flex-col">
       {/* Logo */}
-      <div className="p-6 border-b border-gray-200">
+      <div className="p-6">
         <div className="flex items-center space-x-3">
           <div className="w-[215px] h-[81px]">
             <svg xmlns="http://www.w3.org/2000/svg" width="215" height="81" viewBox="0 0 215 81" fill="none">
@@ -217,7 +217,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
       </div>
 
       {/* User Profile */}
-      <div className="p-6 border-t border-gray-200">
+      <div className="p-6">
         <UserProfileDropdown />
       </div>
     </div>
