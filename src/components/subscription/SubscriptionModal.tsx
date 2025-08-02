@@ -79,10 +79,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           <div className="grid grid-cols-2 gap-4 mb-6">
             {/* Silver Plan */}
             <div 
-              className="bg-gray-800/80 backdrop-blur-sm rounded-[7px] p-4 border border-cyan-400/50 cursor-pointer hover:border-cyan-400 transition-colors"
+              className="bg-transparent backdrop-blur-sm rounded-[7px] p-4 border border-cyan-400/50 cursor-pointer hover:border-cyan-400 transition-colors"
               onClick={() => handleSubscribe('silver')}
             >
-              <div className="flex text-cyan-400 font-semibold text-sm mb-2">SILVER</div>
+              <div className="flex text-white font-semibold text-sm mb-2">SILVER</div>
               <div className="text-white text-left font-bold text-lg">$33.99 /month</div>
             </div>
 
@@ -99,7 +99,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 className="backdrop-blur-sm rounded-[7px] p-4 border border-white-400/70 cursor-pointer hover:border-yellow-400 transition-colors relative"
                 onClick={() => handleSubscribe('gold')}
               >
-                <div className="text-yellow-200 font-semibold text-sm mb-2 text-left">GOLD</div>
+                <div className="text-white font-semibold text-sm mb-2 text-left">GOLD</div>
                 <div className="flex items-center space-x-1 text-white">
                   <span className="font-bold text-lg">$55.99 /year</span>
                 </div>
@@ -107,7 +107,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 
                 {/* -25% badge positioned at bottom-right */}
                 <div className="absolute bottom-2 right-2">
-                  <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-[7px] absolute right-[-7px] bottom-[-9px]">
+                  <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-[7px] absolute right-[-9px] bottom-[-8px]">
                     -25%
                   </div>
                 </div>
