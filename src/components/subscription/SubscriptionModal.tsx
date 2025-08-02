@@ -79,7 +79,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           <div className="grid grid-cols-2 gap-4 mb-6">
             {/* Silver Plan */}
             <div 
-              className="bg-transparent backdrop-blur-sm rounded-[7px] p-4 border border-cyan-400/50 cursor-pointer hover:border-cyan-400 transition-colors"
+              className="bg-transparent backdrop-blur-sm rounded-[7px] p-4 border border-white-400/50 cursor-pointer hover:border-white-400 transition-colors"
               onClick={() => handleSubscribe('silver')}
             >
               <div className="flex text-white font-semibold text-sm mb-2">SILVER</div>
