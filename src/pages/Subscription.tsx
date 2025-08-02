@@ -139,12 +139,12 @@ const Subscription: React.FC = () => {
       {/* RIGHT SIDE */}
           <div className="text-right space-y-1">
             <div className="flex justify-lrft items-center gap-2">
-              <TicketCheck className="w-5 h-5 text-gray-900" />
-              <p className="text-xl font-semibold text-gray-400">10 monthly connections to your network</p>
+              <TicketCheck className="w-5 h-5 text-gray-500" />
+              <p className="text-base font-semibold text-gray-500">10 monthly connections to your network</p>
             </div>
             <div className="flex justify-left items-center gap-2">
-              <TicketCheck className="w-5 h-5 text-gray-600" />
-              <p className="text-xl font-semibold text-gray-400">Basic profile view</p>
+              <TicketCheck className="w-5 h-5 text-gray-500" />
+              <p className="text-base font-semibold text-gray-500">Basic profile view</p>
           </div>
         </div>
       </div>
@@ -260,7 +260,7 @@ const Subscription: React.FC = () => {
 
                   <Button
                     onClick={() => handleGetStarted('Gold')}
-                    className="w-full bg-[#CA8A04] hover:bg-yellow-900 text-yellow-100 py-3 rounded-lg transition-all duration-200 transform hover:scale-105 tm-lorg"
+                    className="w-full bg-[#CA8A04] hover:bg-white-900 text-yellow-100 py-5 px-[25px] rounded-lg transition-all duration-200 transform hover:scale-105 tm-lorg"
                   >
                     Get Started
                   </Button>
@@ -269,7 +269,7 @@ const Subscription: React.FC = () => {
             </div>
 
             {/* Button to reopen modal */}
-            <div className="text-center mt-8">
+            {/* <div className="text-center mt-8">
               <Button
                 onClick={() => setIsModalOpen(true)}
                 variant="outline"
@@ -277,7 +277,7 @@ const Subscription: React.FC = () => {
               >
                 View Special Offer
               </Button>
-            </div>
+            </div> */}
           </div>
         </main>
       </div>
