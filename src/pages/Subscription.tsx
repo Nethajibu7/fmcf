@@ -188,7 +188,7 @@ const Subscription: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="border-t border-gray-700 pt-6 mb-8">
+                  <div className="border-t border-white-700 pt-6 mb-8">
                     <div className="space-y-4">
                       {silverFeatures.map((feature, index) => (
                         <div key={index} className="flex items-center space-x-3">
