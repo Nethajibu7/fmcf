@@ -63,9 +63,9 @@ const Subscription: React.FC = () => {
           <div className="max-w-6xl mx-auto">
             {/* Header */}
             <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">
                 Find Your Perfect Plan
-              </h1>
+              </h2>
               <p className="text-lg text-gray-600">
                 Discover the ideal plan to fuel your growth.
               </p>
@@ -99,10 +99,13 @@ const Subscription: React.FC = () => {
 
             {/* Current Plan Section */}
             <div className="mb-12">
-              <div className="bg-white rounded-lg p-6 shadow-sm border mx-auto" style={{ maxWidth: '63rem' }}>
-                <div className="flex flex-col items-center gap-4 py-4">
-                  <div className="flex items-center gap-3">
-                    {/* SVG Icon */}
+  <div className="bg-white rounded-lg p-6 shadow-sm border mx-auto" style={{ maxWidth: '63rem' }}>
+    <div className="flex justify-between items-center gap-4 py-4">
+
+      {/* LEFT SIDE */}
+      <div className="flex flex-col items-start gap-4">
+        <div className="flex items-center gap-3">
+          {/* SVG ICON */}
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 52 24" fill="none">
                       <path d="M11.1856 17.7395C12.0993 17.5724 13.0465 17.2418 14.0234 16.7403C17.0096 14.7773 18.5251 12.2108 18.5251 9.11117V8.77502C18.5251 7.32459 18.1314 5.87972 17.3458 4.46829C15.4162 1.51542 12.8886 0.0185547 9.83362 0.0185547H9.38047C7.93561 0.0185547 6.47403 0.436414 5.01988 1.26656C2.14501 3.19986 0.689002 5.7033 0.689002 8.71002V9.17988C0.689002 10.6136 1.09943 12.0752 1.92029 13.5405C3.5323 15.9158 5.52688 17.3198 7.86504 17.7376C6.65232 17.9234 5.43588 18.3579 4.21945 19.0506C2.19144 20.4156 0.781861 22.0165 0 23.8402H3.77373C5.17217 21.8531 7.02189 20.8614 9.33776 20.8614H9.58662C10.296 20.8614 11.0686 20.9988 11.8709 21.2625C13.3529 21.9385 14.4691 22.7984 15.2305 23.8421H18.8594C18.7089 23.4688 18.5251 23.1067 18.3208 22.7389C16.4098 19.8158 14.0233 18.1574 11.1838 17.7414L11.1856 17.7395ZM3.90559 9.06103V8.82702C3.90559 8.26616 4.01888 7.62545 4.24173 6.92159C5.44888 4.45157 7.1686 3.25 9.50119 3.25H9.71847C10.283 3.25 10.9126 3.35957 11.5626 3.56386C14.0865 4.71901 15.3122 6.4573 15.3122 8.87902V8.99603C15.3122 9.71846 15.1599 10.4613 14.8702 11.1819C13.6835 13.4773 11.9489 14.6399 9.71847 14.6399H9.50119C8.93847 14.6399 8.3089 14.5359 7.57718 14.3205C5.10902 13.1133 3.90745 11.3936 3.90745 9.06288L3.90559 9.06103Z" fill="url(#paint0_linear)"/>
                       <path d="M51.0724 22.7371C49.1614 19.8139 46.7749 18.1555 43.9316 17.7395C44.8453 17.5724 45.7925 17.2418 46.7694 16.7403C49.7557 14.7773 51.2711 12.2108 51.2711 9.11117V8.77502C51.2711 7.32459 50.8774 5.88158 50.0918 4.46829C48.1622 1.51542 45.6346 0.0185547 42.5796 0.0185547H42.1265C40.6816 0.0185547 39.22 0.436414 37.7659 1.26656C34.891 3.19986 33.435 5.7033 33.435 8.71002V9.17988C33.435 10.6136 33.8454 12.0752 34.6663 13.5405C36.2783 15.9158 38.2729 17.3198 40.6092 17.7376C39.3965 17.9234 38.18 18.3579 36.9692 19.0506C34.9356 20.4156 33.5316 22.0165 32.7441 23.8402H36.5179C37.9163 21.8531 39.7716 20.8614 42.0819 20.8614H42.3308C43.0458 20.8614 43.8128 20.9988 44.6206 21.2625C46.1026 21.9385 47.2188 22.7984 47.9802 23.8421H51.6091C51.4512 23.4688 51.2748 23.1067 51.0705 22.7389L51.0724 22.7371ZM36.6497 9.06103V8.82702C36.6497 8.26802 36.763 7.6273 36.9859 6.92159C38.193 4.45157 39.9146 3.25 42.2453 3.25H42.4626C43.0272 3.25 43.6568 3.35957 44.3068 3.56386C46.8288 4.71901 48.0564 6.45916 48.0564 8.87902V8.99603C48.0564 9.71846 47.9041 10.4613 47.6144 11.1819C46.4276 13.4773 44.6931 14.6399 42.4626 14.6399H42.2453C41.6826 14.6399 41.053 14.5359 40.3213 14.3205C37.8532 13.1133 36.6516 11.3936 36.6516 9.06288L36.6497 9.06103Z" fill="url(#paint1_linear)"/>
@@ -124,28 +127,34 @@ const Subscription: React.FC = () => {
                     </svg>
 
                     {/* Badge */}
-                    <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
-                      Current Plan
-                    </Badge>
-                  </div>
+          <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
+            Current Plan
+          </Badge>
+        </div>
 
-                  {/* Plan Title */}
-                  <div className="text-center">
-                    <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
-                  </div>
+        {/* Plan Title */}
+        <h3 className="text-xl font-bold text-gray-900">Basic Plan - FREE Forever</h3>
+      </div>
 
-                  {/* Features */}
-                  <div className="grid gap-4 mt-4">
-                    {currentPlanFeatures.map((feature, index) => (
-                      <div key={index} className="flex items-center space-x-3">
-                        <TicketCheck className="w-5 h-5 text-gray-900" />
-                        <span className="text-gray-700">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* RIGHT SIDE */}
+      <div className="text-right">
+        <p className="text-xl font-semibold text-gray-900">₹10 / Monthly</p>
+        <p className="text-gray-600 text-sm mt-1">Basic</p>
+      </div>
+
+    </div>
+
+    {/* Features List */}
+    <div className="grid gap-4 mt-4">
+      {currentPlanFeatures.map((feature, index) => (
+        <div key={index} className="flex items-center space-x-3">
+          <TicketCheck className="w-5 h-5 text-gray-900" />
+          <span className="text-gray-700">{feature}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
 
             {/* Subscription Plans */}
             <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
