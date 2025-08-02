@@ -220,10 +220,6 @@ const Subscription: React.FC = () => {
                 {/* Semi-transparent overlay for better text contrast */}
                 <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 via-transparent to-yellow-600/20" />
                 
-                <Badge className="absolute top-4 right-4 bg-yellow-800 text-yellow-100 hover:bg-yellow-800 z-20">
-                  Best value
-                </Badge>
-                
                 {/* Content */}
                 <div className="relative z-10">
                   <div className="mb-6">
@@ -234,7 +230,12 @@ const Subscription: React.FC = () => {
                       className="w-16 h-6"
                     />
                   </div>
-                    <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
+                    <div>
+                            <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
+                      <Badge variant="secondary" className="bg-blue-50 text-sm text-blue-700 border-blue-200">
+           Best value
+          </Badge>
+                    </div>
                     <p className="text-yellow-800 mb-6">Scale your connections and grow faster</p>
                     
                     <div className="mb-6">
