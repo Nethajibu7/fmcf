@@ -104,12 +104,11 @@ export const ReportModal: React.FC<ReportModalProps> = ({
         <div className="space-y-4">
           <div className="bg-gray-50 p-3 rounded-lg">
             <p className="text-sm text-gray-600 line-clamp-3">
-              "{messageContent}"
+             Why are you reporting this message?
             </p>
           </div>
           
           <AnimatedTextarea
-            label="Why are you reporting this message?"
             value={reportReason}
             onChange={(e) => setReportReason(e.target.value)}
             placeholder="Please describe why this message violates our community guidelines..."
