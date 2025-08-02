@@ -209,7 +209,7 @@ const Subscription: React.FC = () => {
               </div>
 
               {/* Gold Plan */}
-              <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-gray-900 rounded-2xl p-8 shadow-lg overflow-hidden">
+              <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-gray-900 rounded-[30px] p-8 shadow-lg overflow-hidden">
                 {/* Background Image */}
                 <div 
                   className="absolute inset-0 bg-auto bg-center bg-no-repeat opacity-15"
