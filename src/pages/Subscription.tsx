@@ -163,7 +163,7 @@ const Subscription: React.FC = () => {
                   }}
                 /> */}
                 {/* Semi-transparent overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40" />
+                <div className="absolute inset-0" />
                 
                 {/* Content */}
                 <div className="relative z-10">
