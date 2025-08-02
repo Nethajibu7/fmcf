@@ -435,49 +435,7 @@ const FounderDashboard: React.FC = () => {
         </div>
 
         {/* User's Ventures Section - Always Show */}
-        <SafeComponentWrapper 
-          fallbackTitle="My Ventures Section Error"
-          fallbackMessage="Unable to load your ventures. Other sections should work normally."
-        >
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8 animate-fade-in">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">My Ventures</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {userVentures.length > 0 ? (
-                userVentures.map((slide) => (
-                  <PitchdeckVentureCard
-                    key={slide.id}
-                    id={slide.id}
-                    ventureName={slide.venture_name}
-                    logoUrl={slide.logo_url}
-                    category={slide.category}
-                    description={slide.description}
-                    marketShare={slide.market_share}
-                    stage={slide.stage}
-                    ask={slide.ask}
-                    backgroundColor={slide.background_color}
-                    createdAt={slide.created_at}
-                    userId={slide.user_id}
-                    allVentureCards={userVentures}
-                  />
-                ))
-              ) : (
-                <div className="col-span-full text-center py-12">
-                  <div className="text-gray-400 mb-4">
-                    <LayoutDashboard className="h-16 w-16 mx-auto" />
-                  </div>
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">No ventures yet</h3>
-                  <p className="text-gray-500 mb-4">Create your first venture to get started!</p>
-                  <Button 
-                    onClick={() => setCreateVentureModalOpen(true)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white"
-                  >
-                    Create New Venture
-                  </Button>
-                </div>
-              )}
-            </div>
-          </div>
-        </SafeComponentWrapper>
+  
 
         {shouldShowVentures && pitchdeckSlides.length > 0 && (
           <SafeComponentWrapper 
