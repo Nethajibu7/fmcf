@@ -232,7 +232,7 @@ const Subscription: React.FC = () => {
                   </div>
                     <div className="flex gap-5">
                       <h3 className="text-2xl font-bold mb-2 text-yellow-900">Gold</h3>
-                      <Badge variant="secondary" className=" text-sm text-white-700 rounded-[10px] border-blue-200">
+                      <Badge variant="secondary" className=" text-sm text-white-700 rounded-[10px] border-blue-200 bg-transparent h-8">
                          Best value
                       </Badge>
                     </div>
