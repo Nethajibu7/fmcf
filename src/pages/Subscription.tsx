@@ -201,7 +201,7 @@ const Subscription: React.FC = () => {
 
                   <Button
                     onClick={() => handleGetStarted('Silver')}
-                    className="w-full bg-[#A1A1AA] hover:bg-gray-500 text-white font-[inter] py-3 h-[50px] border-[10px] border-white text-[21px] font-normal leading-[40px] rounded-[20px] transition-all duration-200 transform hover:scale-105 "
+                    className="w-full bg-[#A1A1AA] hover:bg-gray-500 text-white font-[inter] py-3 h-[50px] border-[1px] border-white text-[21px] font-normal leading-[40px] rounded-[20px] transition-all duration-200 transform hover:scale-105 "
                   >
                     Get Started
                   </Button>
@@ -258,10 +258,10 @@ const Subscription: React.FC = () => {
                       ))}
                     </div>
                   </div>
-
+                  
                   <Button
                     onClick={() => handleGetStarted('Gold')}
-                    className="w-full bg-[#CA8A04] hover:bg-white-900 text-white-100 py-5 px-[25px] rounded-full transition-all duration-200 transform hover:scale-105 tm-lorg"
+                    className="w-full bg-[#CA8A04] hover:bg-white-900 text-white font-[inter]  h-[50px] text-[21px] font-normal py-5 px-[25px] rounded-[20] transition-all duration-200 transform hover:scale-105 tm-lorg"
                   >
                     Get Started
                   </Button>
