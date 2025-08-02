@@ -137,21 +137,16 @@ const Subscription: React.FC = () => {
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="text-right">
-        <p className="text-xl font-semibold text-gray-900">₹10 / Monthly</p>
-        <p className="text-gray-600 text-sm mt-1">Basic</p>
-      </div>
-
-    </div>
-
-    {/* Features List */}
-    <div className="grid gap-4 mt-4">
-      {currentPlanFeatures.map((feature, index) => (
-        <div key={index} className="flex items-center space-x-3">
+      <div className="text-right space-y-1">
+        <div className="flex justify-end items-center gap-2">
           <TicketCheck className="w-5 h-5 text-gray-900" />
-          <span className="text-gray-700">{feature}</span>
+          <p className="text-xl font-semibold text-gray-900">10 monthly connections to your network</p>
         </div>
-      ))}
+        <div className="flex justify-end items-center gap-2">
+          <TicketCheck className="w-4 h-4 text-gray-600" />
+          <p className="text-gray-600 text-sm">Basic profile view</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
