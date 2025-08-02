@@ -73,7 +73,7 @@ const Subscription: React.FC = () => {
 
             {/* Billing Toggle */}
             <div className="flex justify-center mb-12">
-              <div className="bg-white rounded-lg p-1 shadow-sm border">
+              <div className="bg-white rounded-[10px] p-2 shadow-sm border">
                 <button
                   onClick={() => setBillingCycle('monthly')}
                   className={`px-6 py-2 rounded-md font-medium transition-all ${
@@ -99,7 +99,7 @@ const Subscription: React.FC = () => {
 
             {/* Current Plan Section */}
             <div className="mb-12">
-  <div className="bg-white rounded-lg py-5 px-[25px] shadow-sm border mx-auto rounded-[30px]" style={{ maxWidth: '63rem' }}>
+  <div className="bg-white py-5 px-[25px] shadow-sm border mx-auto rounded-[30px]" style={{ maxWidth: '63rem' }}>
     <div className="flex justify-between items-center gap-4">
 
       {/* LEFT SIDE */}
