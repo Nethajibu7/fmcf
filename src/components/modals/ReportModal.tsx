@@ -102,9 +102,6 @@ export const ReportModal: React.FC<ReportModalProps> = ({
         </DialogHeader>
         
         <div className="space-y-4">
-          <div className="bg-gray-50 p-3 rounded-lg">
-          </div>
-          
           <AnimatedTextarea
             label="Why are you reporting this message?"
             value={reportReason}
