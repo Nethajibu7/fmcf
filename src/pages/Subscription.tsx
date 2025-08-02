@@ -154,7 +154,7 @@ const Subscription: React.FC = () => {
             {/* Subscription Plans */}
             <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {/* Silver Plan */}
-              <div className="relative bg-[#52525B] text-white rounded-2xl p-8 shadow-lg overflow-hidden">
+              <div className="relative bg-[#52525B] text-white rounded-[30px] p-8 shadow-lg overflow-hidden">
                 {/* Background Image */}
                 {/* <div 
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
