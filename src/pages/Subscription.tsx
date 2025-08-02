@@ -201,7 +201,7 @@ const Subscription: React.FC = () => {
 
                   <Button
                     onClick={() => handleGetStarted('Silver')}
-                    className="w-full bg-gray-600 hover:bg-gray-500 text-white font-semibold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"
+                    className="w-full bg-[#A1A1AA] hover:bg-gray-500 text-white font-[inter] py-3 h-[50px] border-[10px] border-white text-[21px] font-normal leading-[40px] rounded-[20px] transition-all duration-200 transform hover:scale-105 "
                   >
                     Get Started
                   </Button>
