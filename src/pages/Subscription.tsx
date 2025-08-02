@@ -62,10 +62,10 @@ const Subscription: React.FC = () => {
         <main className="flex-1 bg-gray-50 py-12 px-6">
           <div className="max-w-6xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-8">
+              <h3 className="text-4xl font-bold text-gray-900 mb-4">
                 Find Your Perfect Plan
-              </h2>
+              </h3>
               <p className="text-lg text-gray-600">
                 Discover the ideal plan to fuel your growth.
               </p>
@@ -140,11 +140,11 @@ const Subscription: React.FC = () => {
           <div className="text-right space-y-1">
             <div className="flex justify-lrft items-center gap-2">
               <TicketCheck className="w-5 h-5 text-gray-900" />
-              <p className="text-xl font-semibold text-gray-600">10 monthly connections to your network</p>
+              <p className="text-xl font-semibold text-gray-400">10 monthly connections to your network</p>
             </div>
             <div className="flex justify-left items-center gap-2">
               <TicketCheck className="w-5 h-5 text-gray-600" />
-              <p className="text-xl font-semibold text-gray-600">Basic profile view</p>
+              <p className="text-xl font-semibold text-gray-400">Basic profile view</p>
           </div>
         </div>
       </div>
