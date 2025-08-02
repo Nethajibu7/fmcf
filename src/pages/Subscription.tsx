@@ -99,7 +99,7 @@ const Subscription: React.FC = () => {
 
             {/* Current Plan Section */}
             <div className="mb-12">
-  <div className="bg-white rounded-lg py-5 px-[25px] shadow-sm border mx-auto" style={{ maxWidth: '63rem' }}>
+  <div className="bg-white rounded-lg py-5 px-[25px] shadow-sm border mx-auto rounded-[30px]" style={{ maxWidth: '63rem' }}>
     <div className="flex justify-between items-center gap-4">
 
       {/* LEFT SIDE */}
