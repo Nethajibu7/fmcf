@@ -7,8 +7,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 
+interface PitchdeckSlide {
+  id: string;
+  venture_name: string;
+  logo_url?: string;
+}
+
 const ViewVenture: React.FC = () => {
   const navigate = useNavigate();
+   const [ventures, setVentures] = useState<PitchdeckSlide[]>([]);
   const { id } = useParams();
 
   // Mock data - replace with actual venture data fetching
@@ -70,11 +77,12 @@ const ViewVenture: React.FC = () => {
                 <div className="w-24 h-24 bg-card rounded-2xl flex items-center justify-center shadow-lg">
                   {venture.logo ? (
                     <img 
-                      src={venture.logo} 
-                      alt={venture.name}
-                      className="w-16 h-16 object-contain"
+                      src={venture.logo_url} 
+                      alt={venture.venture_name}
+                      className="w-full h-full object-contain"
                     />
                   ) : (
+      
                     <span className="text-2xl font-bold text-primary">
                       {venture.name.charAt(0)}
                     </span>
