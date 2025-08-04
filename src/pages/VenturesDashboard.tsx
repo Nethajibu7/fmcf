@@ -205,18 +205,20 @@ const VenturesDashboard: React.FC = () => {
                     
                     {/* Card Content */}
                     <div className="p-6">
+                      <div>
+                         <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                          {venture.stage}
+                        </span>
+                      </div>
                       <div className="flex items-center justify-between mb-4">
                         <h3 className="font-semibold text-gray-900 text-lg">
                           {venture.venture_name}
                         </h3>
-                        <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-                          {venture.stage}
-                        </span>
                       </div>
                       
-                      <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                      {/* <p className="text-sm text-gray-600 mb-4 line-clamp-2">
                         {venture.description || 'No description available'}
-                      </p>
+                      </p> */}
                       
                       <Button 
                         onClick={() => handleViewVenture(venture)}
