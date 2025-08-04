@@ -181,12 +181,13 @@ const VenturesDashboard: React.FC = () => {
                 <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-0">
                     {/* Card Header with Logo */}
-                    <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-t-2xl p-6 h-32 flex items-center justify-center">
+                 
+                    <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px] p-6 h-32 flex items-center justify-center">
                       {venture.logo_url ? (
                         <img 
                           src={venture.logo_url} 
                           alt={venture.venture_name}
-                          className="w-16 h-16 object-contain rounded-lg"
+                          className="w-full h-full object-cover"
                         />
                       ) : (
                         <div className="text-center">
