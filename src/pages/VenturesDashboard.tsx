@@ -165,7 +165,7 @@ const VenturesDashboard: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
               {/* Create New Venture Card */}
               <Card 
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
+                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
                 onClick={handleCreateVenture}
               >
                 <CardContent className="p-8 text-center">
@@ -182,7 +182,7 @@ const VenturesDashboard: React.FC = () => {
                   <CardContent className="p-0">
                     {/* Card Header with Logo */}
                  
-                    <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px] p-6 h-32 flex items-center justify-center">
+                    <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px] flex items-center justify-center">
                       {venture.logo_url ? (
                         <img 
                           src={venture.logo_url} 
