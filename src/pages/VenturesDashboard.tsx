@@ -182,7 +182,7 @@ const VenturesDashboard: React.FC = () => {
                   <CardContent className="p-0">
                     {/* Card Header with Logo */}
                  
-                    <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px] flex items-center justify-center">
+                    <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-t-[15px] flex items-center justify-center">
                       {venture.logo_url ? (
                         <img 
                           src={venture.logo_url} 
