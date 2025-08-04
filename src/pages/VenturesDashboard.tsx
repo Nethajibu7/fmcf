@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,6 +23,7 @@ interface PitchdeckSlide {
 
 const VenturesDashboard: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [ventures, setVentures] = useState<PitchdeckSlide[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
@@ -56,8 +58,7 @@ const VenturesDashboard: React.FC = () => {
   }, [user]);
 
   const handleViewVenture = (venture: any) => {
-    setSelectedVenture(venture);
-    setShowDetailedView(true);
+    navigate(`/dashboard/ventures/viewventure/${venture.id}`);
   };
 
   const handleBackToVentures = () => {
