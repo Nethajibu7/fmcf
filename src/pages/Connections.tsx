@@ -320,10 +320,6 @@ const Connections: React.FC = () => {
         
         <main className="flex-1 bg-[#F7F5F6]">
           <div className="p-8 pb-0">
-            <div className="mb-4">
-              <p className="text-gray-600">Connections create opportunities.</p>
-            </div>
-
             <ConnectionsFilters
               activeFilter={activeFilter}
               onFilterChange={setActiveFilter}

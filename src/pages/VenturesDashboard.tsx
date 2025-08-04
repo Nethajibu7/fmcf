@@ -167,17 +167,21 @@ const VenturesDashboard: React.FC = () => {
   }
 
   return (
-    <VenturesLayout>
+  <VenturesLayout>
+    <div className="flex-1 flex flex-col">
+      <DashboardHeader userName={userName ? `${userName} 👋` : "Hello there 👋"} />
+
       <div className="p-6">
         {/* Filters Section */}
         <ConnectionsFilters 
           activeFilter={weatherFilter} 
           onFilterChange={setWeatherFilter}
         />
+        
         <div className="grid grid-cols-3 gap-6">
           {/* Create New Venture Card */}
           <Card 
-            className="bg-blue-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200 "
+            className="bg-blue-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200"
             onClick={handleCreateVenture}
           >
             <CardContent className="p-0">
@@ -189,15 +193,6 @@ const VenturesDashboard: React.FC = () => {
                   <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
                 </div>
               </div>
-              
-              {/* <div className="p-6">
-                <div className="flex items-center justify-center">
-                  <div className="flex items-center space-x-2 text-gray-500 group-hover:text-blue-600 transition-colors duration-300">
-                    <Lightbulb className="h-4 w-4" />
-                    <span className="text-sm">Launch your innovative idea</span>
-                  </div>
-                </div>
-              </div> */}
             </CardContent>
           </Card>
 
@@ -244,15 +239,14 @@ const VenturesDashboard: React.FC = () => {
           })}
         </div>
       </div>
+    </div>
 
-      {/* Create Venture Modal */}
-      <CreateVentureModal 
-        open={createModalOpen} 
-        onOpenChange={setCreateModalOpen}
-        onVentureCreated={handleVentureCreated}
-      />
-    </VenturesLayout>
-  );
-};
-
+    {/* Create Venture Modal */}
+    <CreateVentureModal 
+      open={createModalOpen} 
+      onOpenChange={setCreateModalOpen}
+      onVentureCreated={handleVentureCreated}
+    />
+  </VenturesLayout>
+);
 export default VenturesDashboard;
