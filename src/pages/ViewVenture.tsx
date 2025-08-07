@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
 import { ArrowLeft, Edit2, TrendingUp, Target, BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,46 +7,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 
-interface PitchdeckSlide {
-  id: string;
-  venture_name: string;
-  logo_url?: string;
-}
-
 const ViewVenture: React.FC = () => {
   const navigate = useNavigate();
-  const [ventures, setVentures] = useState<PitchdeckSlide[]>([]);
-  const [venture, setVenture] = useState<any>(null);
   const { id } = useParams();
 
-  // Fetch actual venture data
-  useEffect(() => {
-    const fetchVenture = async () => {
-      if (!id) return;
-      
-      try {
-        const { data, error } = await supabase
-          .from('pitchdeck_slides')
-          .select('*')
-          .eq('id', id)
-          .single();
-          
-        if (error) {
-          console.error('Error fetching venture:', error);
-          return;
-        }
-        
-        setVenture(data);
-      } catch (error) {
-        console.error('Error:', error);
-      }
-    };
-    
-    fetchVenture();
-  }, [id]);
-
-  // Fallback data if no venture is found
-  const displayVenture = venture || {
+  // Mock data - replace with actual venture data fetching
+  const venture = {
     name: "Agroptima",
     tagline: "Smart Roots. Stronger Harvests.",
     logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
@@ -102,37 +67,37 @@ const ViewVenture: React.FC = () => {
             <div className="relative z-10 flex flex-col lg:flex-row items-start justify-between gap-8">
               {/* Left Side - Venture Info */}
               <div className="flex items-center gap-6 flex-1">
-                 <div className="w-24 h-24 bg-card rounded-2xl flex items-center justify-center shadow-lg">
-                   {displayVenture.logo_url ? (
-                     <img 
-                       src={displayVenture.logo_url} 
-                       alt={displayVenture.venture_name || displayVenture.name}
-                       className="w-full h-full object-contain"
-                     />
-                   ) : (
-                     <span className="text-2xl font-bold text-primary">
-                       {(displayVenture.venture_name || displayVenture.name).charAt(0)}
-                     </span>
-                   )}
+                <div className="w-24 h-24 bg-card rounded-2xl flex items-center justify-center shadow-lg">
+                  {venture.logo ? (
+                    <img 
+                      src={venture.logo} 
+                      alt={venture.name}
+                      className="w-16 h-16 object-contain"
+                    />
+                  ) : (
+                    <span className="text-2xl font-bold text-primary">
+                      {venture.name.charAt(0)}
+                    </span>
+                  )}
                 </div>
                 
-                 <div>
-                   <div className="text-sm text-muted-foreground mb-1">{displayVenture.category}</div>
-                   <h1 className="text-4xl font-bold text-foreground mb-2">{displayVenture.venture_name || displayVenture.name}</h1>
-                   <p className="text-lg text-muted-foreground">{displayVenture.description || displayVenture.tagline}</p>
-                 </div>
+                <div>
+                  <div className="text-sm text-muted-foreground mb-1">{venture.category}</div>
+                  <h1 className="text-4xl font-bold text-foreground mb-2">{venture.name}</h1>
+                  <p className="text-lg text-muted-foreground">{venture.tagline}</p>
+                </div>
               </div>
 
               {/* Right Side - Funding Cards */}
               <div className="flex gap-4">
-                 <Card className="bg-primary text-primary-foreground min-w-48">
-                   <CardContent className="p-6">
-                     <div className="text-sm opacity-90 mb-1">Raising {displayVenture.ask || displayVenture.fundingGoal}</div>
-                     <div className="text-sm opacity-90 mb-2">{displayVenture.stage} stage venture</div>
-                     <div className="text-sm opacity-90">Current Status:</div>
-                     <div className="text-3xl font-bold">{displayVenture.stage}</div>
-                   </CardContent>
-                 </Card>
+                <Card className="bg-primary text-primary-foreground min-w-48">
+                  <CardContent className="p-6">
+                    <div className="text-sm opacity-90 mb-1">Raising {venture.fundingGoal}</div>
+                    <div className="text-sm opacity-90 mb-2">{venture.stage} to scale opsand enhance AI capabilities.</div>
+                    <div className="text-sm opacity-90">Amount Raised:</div>
+                    <div className="text-3xl font-bold">{venture.amountRaised}</div>
+                  </CardContent>
+                </Card>
 
                 <Button 
                   size="lg"
