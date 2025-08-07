@@ -55,7 +55,7 @@ const Index: React.FC = () => {
             return;
           }
 
-          if (onboardingData && onboardingData.role) {
+          if (onboardingData?.full_name && onboardingData?.email && onboardingData?.role) {
             // User has completed full onboarding including role selection, redirect to dashboard
             if (onboardingData.role === 'founder') {
               navigate('/founder/dashboard');
@@ -67,7 +67,7 @@ const Index: React.FC = () => {
               navigate('/dashboard');
             }
           } else {
-            // User hasn't completed onboarding, redirect to onboarding
+            // User hasn't completed full onboarding, redirect to onboarding
             navigate('/onboarding');
           }
         } catch (error) {

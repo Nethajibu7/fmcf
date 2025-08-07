@@ -61,7 +61,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
           description: 'You have been signed in successfully.',
         });
         onClose();
-        window.location.href = '/dashboard';
+        // Let AuthContext handle the redirect to appropriate dashboard
       }
     } catch (error) {
       toast({
