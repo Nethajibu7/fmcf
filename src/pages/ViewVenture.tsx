@@ -71,10 +71,19 @@ const ViewVenture: React.FC = () => {
           </Button>
 
           {/* Hero */}
-          <div className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-3xl p-8 mb-8 overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-bl from-primary/20 to-transparent rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
-            </div>
+      <div
+          className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-3xl p-8 mb-8 overflow-hidden"
+          style={{
+            backgroundImage: "url('/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-bl from-primary/20 to-transparent rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
+          </div>
+        </div>
 
             <div className="relative z-10 flex flex-col lg:flex-row items-start justify-between gap-8">
               {/* Venture Info */}
