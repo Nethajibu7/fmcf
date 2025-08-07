@@ -6,12 +6,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { formatDistanceToNow } from 'date-fns';
 
 const ViewVenture: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  // Mock data - replace with actual venture data fetching
+  // Sample venture data
   const venture = {
     name: "Agroptima",
     tagline: "Smart Roots. Stronger Harvests.",
@@ -29,13 +30,26 @@ const ViewVenture: React.FC = () => {
     }
   };
 
+  // Mock creator data
+  const [creatorName] = useState('Nethaji');
+  const [userId] = useState('nethaji-id-123');
+  const [userProfileData] = useState<any>({
+    avatar_url: '', // If avatar URL is empty, dicebear will be used
+  });
+  const [timestamp] = useState('2025-08-06T14:00:00Z');
+
+  const formatTimestamp = (timeString: string) => {
+    const date = new Date(timeString);
+    return formatDistanceToNow(date, { addSuffix: true });
+  };
+
   const handleBack = () => {
     navigate('/dashboard/ventures');
   };
 
   return (
     <div className="min-h-screen bg-background flex">
-      {/* Left Sidebar */}
+      {/* Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-card border-r border-border shadow-sm z-20">
           <DashboardSidebar />
@@ -45,7 +59,6 @@ const ViewVenture: React.FC = () => {
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
         <DashboardHeader />
-        
         <div className="p-6">
           {/* Back Button */}
           <Button 
@@ -57,15 +70,14 @@ const ViewVenture: React.FC = () => {
             Back to Ventures
           </Button>
 
-          {/* Hero Section */}
+          {/* Hero */}
           <div className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-3xl p-8 mb-8 overflow-hidden">
-            {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10">
               <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-bl from-primary/20 to-transparent rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
             </div>
-            
+
             <div className="relative z-10 flex flex-col lg:flex-row items-start justify-between gap-8">
-              {/* Left Side - Venture Info */}
+              {/* Venture Info */}
               <div className="flex items-center gap-6 flex-1">
                 <div className="w-24 h-24 bg-card rounded-2xl flex items-center justify-center shadow-lg">
                   {venture.logo ? (
@@ -88,12 +100,12 @@ const ViewVenture: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Side - Funding Cards */}
+              {/* Funding Info */}
               <div className="flex gap-4">
                 <Card className="bg-primary text-primary-foreground min-w-48">
                   <CardContent className="p-6">
                     <div className="text-sm opacity-90 mb-1">Raising {venture.fundingGoal}</div>
-                    <div className="text-sm opacity-90 mb-2">{venture.stage} to scale opsand enhance AI capabilities.</div>
+                    <div className="text-sm opacity-90 mb-2">{venture.stage} to scale ops and enhance AI capabilities.</div>
                     <div className="text-sm opacity-90">Amount Raised:</div>
                     <div className="text-3xl font-bold">{venture.amountRaised}</div>
                   </CardContent>
@@ -110,7 +122,7 @@ const ViewVenture: React.FC = () => {
             </div>
           </div>
 
-          {/* Content Tabs */}
+          {/* Tabs */}
           <Tabs defaultValue="overview" className="space-y-6">
             <TabsList className="grid w-full grid-cols-3 max-w-md">
               <TabsTrigger value="overview" className="flex items-center gap-2">
@@ -211,6 +223,33 @@ const ViewVenture: React.FC = () => {
               </div>
             </TabsContent>
           </Tabs>
+
+          {/* ✅ Bottom Profile Avatar Section */}
+          <div className="mt-10 border-t pt-6 flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-full overflow-hidden bg-muted border">
+              {userProfileData?.avatar_url ? (
+                <img
+                  src={userProfileData.avatar_url}
+                  alt={`${creatorName}'s avatar`}
+                  className="w-full h-full object-cover"
+                />
+              ) : userId ? (
+                <img
+                  src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${userId}`}
+                  alt={`${creatorName}'s avatar`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-muted text-xl font-bold">
+                  {creatorName.charAt(0).toUpperCase()}
+                </div>
+              )}
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-foreground">{creatorName}</h3>
+              <p className="text-sm text-muted-foreground">{formatTimestamp(timestamp)}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
