@@ -817,32 +817,34 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          {confession.user_id === user?.id ? (
-                            <>
-                              <DropdownMenuItem>
-                                <Edit2 className="mr-2 h-4 w-4" />
-                                Edit
-                              </DropdownMenuItem>
-                              <DropdownMenuItem className="text-red-600">
-                                <Trash2 className="mr-2 h-4 w-4" />
-                                Delete
-                              </DropdownMenuItem>
-                            </>
-                          ) : (
-                            connections.includes(confession.user_id) && (
-                              <DropdownMenuItem 
-                                onClick={() => {
-                                  setSelectedConfessionForReport(confession);
-                                  setReportModalOpen(true);
-                                }}
-                              >
-                                <Flag className="mr-2 h-4 w-4" />
-                                Report
-                              </DropdownMenuItem>
-                            )
-                          )}
-                        </DropdownMenuContent>
+                         <DropdownMenuContent align="end" className="bg-card border border-border shadow-lg z-50">
+                           {confession.user_id === user?.id ? (
+                             <>
+                                <DropdownMenuItem 
+                                  onClick={() => handleEditConfession(confession.id, confession.message)}
+                                >
+                                  <Edit2 className="mr-2 h-4 w-4" />
+                                  Edit
+                                </DropdownMenuItem>
+                                <DropdownMenuItem 
+                                  className="text-red-600"
+                                  onClick={() => handleDeleteConfession(confession.id)}
+                                >
+                                  <Trash2 className="mr-2 h-4 w-4" />
+                                  Delete
+                                </DropdownMenuItem>
+                             </>
+                           ) : null}
+                           <DropdownMenuItem 
+                             onClick={() => {
+                               setSelectedConfessionForReport(confession);
+                               setReportModalOpen(true);
+                             }}
+                           >
+                             <Flag className="mr-2 h-4 w-4" />
+                             Report
+                           </DropdownMenuItem>
+                         </DropdownMenuContent>
                       </DropdownMenu>
                </div>
 

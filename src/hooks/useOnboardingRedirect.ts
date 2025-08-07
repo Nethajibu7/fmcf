@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 
 export const useOnboardingRedirect = () => {
   const { user } = useAuth();
@@ -7,13 +8,25 @@ export const useOnboardingRedirect = () => {
   useEffect(() => {
     if (!user) return;
 
-    // Mark that user has visited dashboard at least once
-    // This prevents redirection to onboarding after initial visit
-    const hasVisitedDashboard = localStorage.getItem(`dashboard_visited_${user.id}`);
-    
-    if (!hasVisitedDashboard) {
-      localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
-    }
+    // Check if user has completed onboarding
+    const checkOnboardingStatus = async () => {
+      try {
+        const { data } = await supabase
+          .from('onboarding_data')
+          .select('full_name, email, phone_number, role')
+          .eq('user_id', user.id)
+          .single();
+          
+        // If user has basic profile data, mark dashboard as visited
+        if (data && data.full_name && data.email) {
+          localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
+        }
+      } catch (error) {
+        console.error('Error checking onboarding status:', error);
+      }
+    };
+
+    checkOnboardingStatus();
   }, [user]);
 
   const shouldRedirectToOnboarding = () => {
