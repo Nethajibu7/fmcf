@@ -127,14 +127,16 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
     try {
       const selectedVentureData = ventures.find(v => v.id === selectedVenture);
       
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('venture_weather_updates')
         .insert({
           user_id: user.id,
           venture_name: selectedVentureData?.venture_name || '',
           caption,
           weather_status: selectedWeather,
-        });
+          created_at: new Date().toISOString(),
+        })
+        .select();
 
       if (error) {
         console.error('Error posting weather update:', error);
@@ -146,9 +148,13 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
         return;
       }
 
+      const weatherEmoji = selectedWeather === 'rainy' ? '🌧️' : 
+                          selectedWeather === 'sunny' ? '☀️' : 
+                          selectedWeather === 'cloudy' ? '☁️' : '⛈️';
+
       toast({
-        title: 'Weather Update Posted! 🌤️',
-        description: 'Your venture weather update has been shared successfully.',
+        title: `Weather Update Posted! ${weatherEmoji}`,
+        description: `Your ${selectedWeather} weather update has been shared successfully.`,
         variant: 'default',
       });
 
