@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,7 +10,7 @@ import { formatDistanceToNow } from 'date-fns';
 interface ModernWeatherCardProps {
   userName: string;
   location: string;
-  timestamp: string;
+  timestamp: string | number | null; // updated type for flexibility
   description: string;
   temperature: number;
   humidity: number;
@@ -43,6 +42,28 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [userProfileData, setUserProfileData] = useState<any>(null);
   const [connectionCount, setConnectionCount] = useState<number>(0);
 
+  // --- Safe date parser ---
+  const parseToDate = (value: string | number | null | undefined): Date | null => {
+    if (value == null) return null;
+
+    let d: Date;
+    if (typeof value === 'number') {
+      // detect seconds vs milliseconds
+      d = value < 1e12 ? new Date(value * 1000) : new Date(value);
+    } else {
+      d = new Date(value);
+    }
+
+    return isNaN(d.getTime()) ? null : d;
+  };
+
+  // --- Safe formatter ---
+  const formatTimestamp = (value: string | number | null | undefined) => {
+    const date = parseToDate(value);
+    if (!date) return 'N/A';
+    return formatDistanceToNow(date, { addSuffix: true });
+  };
+
   // Fetch the creator's name and profile data from Supabase
   useEffect(() => {
     const fetchCreatorData = async () => {
@@ -52,8 +73,8 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       }
 
       try {
-        // First try to get name from onboarding_data table
-        const { data: onboardingData, error: onboardingError } = await supabase
+        // Get name from onboarding_data
+        const { data: onboardingData } = await supabase
           .from('onboarding_data')
           .select('full_name')
           .eq('user_id', userId)
@@ -63,8 +84,8 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           setCreatorName(onboardingData.full_name);
         }
 
-        // Fetch profile data including avatar
-        const { data: profileData, error: profileError } = await supabase
+        // Fetch profile data
+        const { data: profileData } = await supabase
           .from('profiles')
           .select('full_name, avatar_url')
           .eq('id', userId)
@@ -95,11 +116,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
     fetchCreatorData();
   }, [userId]);
-
-  const formatTimestamp = (timeString: string) => {
-    const date = new Date(timeString);
-    return formatDistanceToNow(date, { addSuffix: true });
-  };
 
   const getWeatherTheme = (status: 'sunny' | 'cloudy' | 'stormy' | 'rainy') => {
     switch (status) {
@@ -206,14 +222,14 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             )}
           </div>
           {/* User Name and Timestamp */}
-        <div className="flex items-center justify-between gap-5">
-          <h3 className="text-2xl font-bold text-white opacity-90">
-            {creatorName}
-          </h3>
-          <p className="text-sm text-white pt-[6px] opacity-75">
-            {formatTimestamp(timestamp)}
-          </p>
-        </div>
+          <div className="flex items-center justify-between gap-5">
+            <h3 className="text-2xl font-bold text-white opacity-90">
+              {creatorName}
+            </h3>
+            <p className="text-sm text-white pt-[6px] opacity-75">
+              {formatTimestamp(timestamp)}
+            </p>
+          </div>
         </div>
 
         {/* Weather Title with Added By Founder Tag */}
@@ -228,13 +244,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             <span>Added by {creatorName}</span>
           </span>
         </div>
-
-        {/* Timestamp */}
-        {/* <div className="mb-6">
-          <p className="text-sm text-white opacity-75">
-            {formatTimestamp(timestamp)}
-          </p>
-        </div> */}
 
         {/* Weather Description */}
         <div className="mb-8">
