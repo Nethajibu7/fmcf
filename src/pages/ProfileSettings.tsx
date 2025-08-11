@@ -526,6 +526,12 @@ const ProfileSettings: React.FC = () => {
                         </div>
                       </div>  
                       <h3 className="font-semibold text-gray-900 mb-2">{venture.venture_name}</h3>
+                                            <Button 
+                        onClick={() => handleViewVenture(venture)}
+                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
+                      >
+                        View Venture
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
