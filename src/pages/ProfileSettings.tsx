@@ -45,10 +45,14 @@ interface ProfileData {
 interface Venture {
   id: string;
   venture_name: string;
-  industry?: string;
-  description?: string;
-  funding_stage?: string;
-  team_size?: number;
+  category: string;
+  description: string;
+  logo_url?: string;
+  market_share: string;
+  stage: string;
+  ask: string;
+  background_color: string;
+  created_at: string;
 }
 
 const ProfileSettings: React.FC = () => {
@@ -59,6 +63,7 @@ const ProfileSettings: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [ventures, setVentures] = useState<Venture[]>([]);
+  const [questionnaireData, setQuestionnaireData] = useState<any>(null);
   const [profileData, setProfileData] = useState<ProfileData>({
     full_name: '',
     tagline: '',
@@ -90,14 +95,26 @@ const ProfileSettings: React.FC = () => {
           return;
         }
 
-        // Fetch user ventures
+        // Fetch user ventures from pitchdeck_slides
         const { data: venturesData, error: venturesError } = await supabase
-          .from('ventures')
+          .from('pitchdeck_slides')
           .select('*')
           .eq('user_id', user.id);
 
         if (!venturesError && venturesData) {
           setVentures(venturesData);
+        }
+
+        // Fetch questionnaire data
+        const { data: questionnaireResponse, error: questionnaireError } = await supabase
+          .from('questionnaire_responses')
+          .select('*')
+          .eq('user_id', user.id)
+          .eq('questionnaire_type', 'onboarding')
+          .maybeSingle();
+
+        if (!questionnaireError && questionnaireResponse) {
+          setQuestionnaireData(questionnaireResponse.responses);
         }
 
         if (data) {
@@ -318,7 +335,7 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Location</h3>
-                  <p className="text-sm text-muted-foreground">{profileData.location_city || 'San Francisco, USA'}</p>
+                  <p className="text-sm text-muted-foreground">{questionnaireData?.location || profileData.location_city || 'San Francisco, USA'}</p>
                 </div>
               </div>
             </CardContent>
@@ -332,7 +349,7 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Time Zone Flexibility</h3>
-                  <p className="text-sm text-muted-foreground">Regional</p>
+                  <p className="text-sm text-muted-foreground">{questionnaireData?.timeZones || 'Regional'}</p>
                 </div>
               </div>
             </CardContent>
@@ -346,7 +363,7 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Weekly Commitment</h3>
-                  <p className="text-sm text-muted-foreground">40+ hrs (All-in)</p>
+                  <p className="text-sm text-muted-foreground">{questionnaireData?.commitment || '40+ hrs (All-in)'}</p>
                 </div>
               </div>
             </CardContent>
@@ -485,39 +502,56 @@ const ProfileSettings: React.FC = () => {
           </CardHeader>
           <CardContent>
             {ventures.length > 0 ? (
-              <div className="bg-gray-900 rounded-lg p-4 relative overflow-hidden">
-                {/* Carousel controls placeholder */}
-                <div className="absolute bottom-4 right-4 flex space-x-2">
-                  <button className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
-                    <ArrowLeft className="w-4 h-4" />
-                  </button>
-                  <button className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
-                    <ArrowLeft className="w-4 h-4 rotate-180" />
-                  </button>
-                </div>
-                
-                {/* Display first venture */}
-                <div className="text-white">
-                  <h3 className="text-lg font-semibold mb-2">{ventures[0].venture_name}</h3>
-                  {ventures[0].industry && (
-                    <p className="text-sm text-gray-300 mb-2">{ventures[0].industry}</p>
-                  )}
-                  {ventures[0].funding_stage && (
-                    <div className="inline-block bg-blue-600 text-white text-xs px-2 py-1 rounded-full mb-2">
-                      {ventures[0].funding_stage}
-                    </div>
-                  )}
-                  {ventures[0].team_size && (
-                    <p className="text-sm text-gray-300">Team size: {ventures[0].team_size}</p>
-                  )}
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {ventures.map((venture) => (
+                  <Card 
+                    key={venture.id} 
+                    className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                    onClick={() => navigate(`/ventures/${venture.id}`)}
+                  >
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                          {venture.logo_url ? (
+                            <img 
+                              src={venture.logo_url} 
+                              alt={venture.venture_name}
+                              className="w-full h-full object-cover rounded-full"
+                            />
+                          ) : (
+                            <span className="text-gray-400 text-lg font-semibold">
+                              {venture.venture_name.charAt(0)}
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                          {venture.stage}
+                        </span>
+                      </div>
+                      
+                      <h3 className="font-semibold text-gray-900 mb-2">{venture.venture_name}</h3>
+                      <p className="text-sm text-gray-600 mb-3">{venture.category}</p>
+                      <p className="text-xs text-gray-500 line-clamp-2">{venture.description}</p>
+                      
+                      <div className="mt-4 pt-4 border-t border-gray-100">
+                        <span className="text-xs text-gray-500">Ask: {venture.ask}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             ) : (
-              <div className="bg-gray-900 rounded-lg p-6 text-center text-white">
-                <Briefcase className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-semibold mb-2">No Ventures Yet</h3>
-                <p className="text-gray-300 text-sm">Create your first venture to showcase your projects here.</p>
-              </div>
+              <Card className="bg-white rounded-2xl shadow-sm border-0">
+                <CardContent className="p-12 text-center">
+                  <div className="text-gray-400 mb-4">
+                    <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H3m0 0h2M7 3h10" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No ventures yet</h3>
+                  <p className="text-gray-600">Create your first venture to get started with your portfolio.</p>
+                </CardContent>
+              </Card>
             )}
           </CardContent>
         </Card>
