@@ -511,7 +511,7 @@ const ProfileSettings: React.FC = () => {
                   >
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-4">
-                        <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                        <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-t-[15px] flex items-center justify-center">
                           {venture.logo_url ? (
                             <img 
                               src={venture.logo_url} 
