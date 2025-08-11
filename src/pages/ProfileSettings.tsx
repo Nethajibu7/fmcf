@@ -524,18 +524,8 @@ const ProfileSettings: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-                          {venture.stage}
-                        </span>
-                      </div>
-                      
+                      </div>  
                       <h3 className="font-semibold text-gray-900 mb-2">{venture.venture_name}</h3>
-                      <p className="text-sm text-gray-600 mb-3">{venture.category}</p>
-                      <p className="text-xs text-gray-500 line-clamp-2">{venture.description}</p>
-                      
-                      <div className="mt-4 pt-4 border-t border-gray-100">
-                        <span className="text-xs text-gray-500">Ask: {venture.ask}</span>
-                      </div>
                     </CardContent>
                   </Card>
                 ))}
