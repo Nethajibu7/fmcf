@@ -502,7 +502,7 @@ const ProfileSettings: React.FC = () => {
           </CardHeader>
           <CardContent>
             {ventures.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 shadow-sm md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {ventures.map((venture) => (
                   <Card 
                     key={venture.id} 
@@ -516,7 +516,7 @@ const ProfileSettings: React.FC = () => {
                             <img 
                               src={venture.logo_url} 
                               alt={venture.venture_name}
-                              className="w-full h-full object-cover rounded-full"
+                              className="w-full h-full object-cover"
                             />
                           ) : (
                             <span className="text-gray-400 text-lg font-semibold">
