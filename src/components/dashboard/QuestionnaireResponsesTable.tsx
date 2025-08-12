@@ -14,30 +14,41 @@ interface QuestionnaireResponse {
 }
 
 export const QuestionnaireResponsesTable: React.FC = () => {
-   const { user } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
-  const [responses, setResponses] = useState<any>({});
+  const [responses, setResponses] = useState<QuestionnaireResponse[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!user) return;
+
     const fetchResponses = async () => {
-      if (!user) return;
+      try {
+        const { data, error } = await supabase
+          .from('questionnaire_responses')
+          .select('id, responses')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false });
 
-      const { data, error } = await supabase
-        .from("questionnaire_responses")
-        .select("responses")
-        .eq("user_id", user.id) // ✅ Only current user's data
-        .single();
+        if (error) {
+          console.error('Error fetching responses:', error);
+          toast({
+            title: "Error",
+            description: "Failed to fetch questionnaire responses",
+            variant: "destructive",
+          });
+          return;
+        }
 
-      if (error) {
-        console.error("Error fetching responses:", error);
-      } else {
-        setResponses(data?.responses || {});
+        if (data) {
+          setResponses(data);
+        }
+      } catch (err) {
+        console.error('Unexpected error:', err);
+      } finally {
+        setLoading(false);
       }
     };
-
-    fetchResponses();
-  }, [user]);
 
     fetchResponses();
 
@@ -123,9 +134,9 @@ export const QuestionnaireResponsesTable: React.FC = () => {
                 {responses.map((response) => (
                   <TableRow key={response.id} className="hover:bg-muted/50">
                <TableCell>
-                  <p className="text-sm text-foreground">
-                    {field} : '{responses[field] || "N/A"}'
-                  </p>
+                <p className="text-sm text-foreground">
+                  location : '{response.responses?.location || "N/A"}'
+                </p>
               </TableCell>
                   </TableRow>
                 ))}
