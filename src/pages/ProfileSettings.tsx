@@ -349,8 +349,8 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Location</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {locationFromQuestionnaire || questionnaireData?.location || profileData.location_city || 'Location not set'}
+                   <p className="text-sm text-foreground">
+                    location : '{response.responses?.location || "N/A"}'
                   </p>
                 </div>
               </div>
