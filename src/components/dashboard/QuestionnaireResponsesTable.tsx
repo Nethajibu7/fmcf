@@ -148,6 +148,10 @@ export const QuestionnaireResponsesTable: React.FC = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[100px]">Type</TableHead>
+                  <TableHead className="w-[300px]">Responses</TableHead>
+                  <TableHead className="w-[150px]">Created</TableHead>
+                  <TableHead className="w-[150px]">Completed</TableHead>
+                  <TableHead className="w-[150px]">Last Updated</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -156,6 +160,32 @@ export const QuestionnaireResponsesTable: React.FC = () => {
                     <TableCell className="max-w-[300px]">
                       <div className="text-sm text-foreground truncate">
                         {formatResponses(response.responses)}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center space-x-1 text-sm text-muted-foreground">
+                        <Clock className="w-3 h-3" />
+                        <span>{formatDate(response.created_at)}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center space-x-1 text-sm">
+                        {response.completed_at ? (
+                          <>
+                            <Eye className="w-3 h-3 text-green-600" />
+                            <span className="text-green-600">{formatDate(response.completed_at)}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Clock className="w-3 h-3 text-amber-600" />
+                            <span className="text-amber-600">Pending</span>
+                          </>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="text-sm text-muted-foreground">
+                        {formatDate(response.updated_at)}
                       </div>
                     </TableCell>
                   </TableRow>
