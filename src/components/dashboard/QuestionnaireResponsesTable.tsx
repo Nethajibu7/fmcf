@@ -80,13 +80,6 @@ export const QuestionnaireResponsesTable: React.FC = () => {
     };
   }, [user, toast]);
 
-  const formatResponses = (responses: any) => {
-    if (!responses || typeof responses !== 'object') return 'No responses';
-    return Object.entries(responses)
-      .map(([key, value]) => `${key}: ${String(value)}`)
-      .join(', ');
-  };
-
   if (loading) {
     return (
       <Card className="bg-card border border-border rounded-xl shadow-sm">
@@ -127,8 +120,8 @@ export const QuestionnaireResponsesTable: React.FC = () => {
               <TableBody>
                 {responses.map((response) => (
                   <TableRow key={response.id} className="hover:bg-muted/50">
-                    <TableCell className="text-sm text-foreground">
-                      {formatResponses(response.responses)}
+                    <TableCell className="text-sm font-mono whitespace-pre-wrap break-words">
+                      {JSON.stringify(response.responses)}
                     </TableCell>
                   </TableRow>
                 ))}
