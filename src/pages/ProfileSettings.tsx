@@ -108,7 +108,7 @@ const ProfileSettings: React.FC = () => {
         // Fetch questionnaire data
         const { data: questionnaireResponse, error: questionnaireError } = await supabase
           .from('questionnaire_responses')
-          .select('*')
+          .select('responses')
           .eq('user_id', user.id)
           .eq('questionnaire_type', 'onboarding')
           .maybeSingle();
