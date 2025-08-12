@@ -133,9 +133,11 @@ export const QuestionnaireResponsesTable: React.FC = () => {
               <TableBody>
                 {responses.map((response) => (
                   <TableRow key={response.id} className="hover:bg-muted/50">
-                    <TableCell>
-                      {renderSelectedFields(response.responses)}
-                    </TableCell>
+               <TableCell>
+                <p className="text-sm text-foreground">
+                  location : '{response.responses?.location || "N/A"}'
+                </p>
+              </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
