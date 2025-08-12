@@ -64,6 +64,7 @@ const ProfileSettings: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [questionnaireData, setQuestionnaireData] = useState<any>(null);
+  const [locationFromQuestionnaire, setLocationFromQuestionnaire] = useState<string>('');
   const [profileData, setProfileData] = useState<ProfileData>({
     full_name: '',
     tagline: '',
@@ -105,7 +106,7 @@ const ProfileSettings: React.FC = () => {
           setVentures(venturesData);
         }
 
-        // Fetch questionnaire data
+        // Fetch questionnaire data specifically for location
         const { data: questionnaireResponse, error: questionnaireError } = await supabase
           .from('questionnaire_responses')
           .select('responses')
@@ -113,8 +114,20 @@ const ProfileSettings: React.FC = () => {
           .eq('questionnaire_type', 'onboarding')
           .maybeSingle();
 
-        if (!questionnaireError && questionnaireResponse) {
+        console.log('Questionnaire response:', questionnaireResponse);
+        console.log('Questionnaire error:', questionnaireError);
+
+        if (!questionnaireError && questionnaireResponse?.responses) {
           setQuestionnaireData(questionnaireResponse.responses);
+          
+          // Extract location specifically with proper type checking
+          const responses = questionnaireResponse.responses as any;
+          if (responses && typeof responses === 'object' && responses.location) {
+            setLocationFromQuestionnaire(responses.location as string);
+            console.log('Location from questionnaire:', responses.location);
+          }
+        } else if (questionnaireError) {
+          console.error('Error fetching questionnaire data:', questionnaireError);
         }
 
         if (data) {
@@ -335,7 +348,9 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Location</h3>
-                  <p className="text-sm text-muted-foreground">{questionnaireData?.location || profileData.location_city || 'San Francisco, USA'}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {locationFromQuestionnaire || questionnaireData?.location || profileData.location_city || 'Location not set'}
+                  </p>
                 </div>
               </div>
             </CardContent>
