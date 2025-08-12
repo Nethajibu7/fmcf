@@ -6,17 +6,11 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { Database, Eye, Clock, User } from 'lucide-react';
-import { format } from 'date-fns';
+import { Database } from 'lucide-react';
 
 interface QuestionnaireResponse {
   id: string;
-  user_id: string;
   responses: any;
-  completed_at: string | null;
-  created_at: string;
-  updated_at: string;
-  questionnaire_type: string;
 }
 
 export const QuestionnaireResponsesTable: React.FC = () => {
@@ -26,19 +20,18 @@ export const QuestionnaireResponsesTable: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchQuestionnaireResponses = async () => {
-      if (!user) return;
+    if (!user) return;
 
+    const fetchResponses = async () => {
       try {
-        // Fetch all questionnaire responses for the current user
         const { data, error } = await supabase
           .from('questionnaire_responses')
-          .select('*')
+          .select('id, responses') // only fetch these columns
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
         if (error) {
-          console.error('Error fetching questionnaire responses:', error);
+          console.error('Error fetching responses:', error);
           toast({
             title: "Error",
             description: "Failed to fetch questionnaire responses",
@@ -49,18 +42,17 @@ export const QuestionnaireResponsesTable: React.FC = () => {
 
         if (data) {
           setResponses(data);
-          console.log('Fetched questionnaire responses:', data);
         }
-      } catch (error) {
-        console.error('Error:', error);
+      } catch (err) {
+        console.error('Unexpected error:', err);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchQuestionnaireResponses();
+    fetchResponses();
 
-    // Set up real-time subscription for questionnaire_responses
+    // Real-time subscription
     const channel = supabase
       .channel('questionnaire_responses_changes')
       .on(
@@ -72,18 +64,12 @@ export const QuestionnaireResponsesTable: React.FC = () => {
           filter: `user_id=eq.${user?.id}`
         },
         (payload) => {
-          console.log('Real-time update:', payload);
-          
           if (payload.eventType === 'INSERT') {
             setResponses(prev => [payload.new as QuestionnaireResponse, ...prev]);
           } else if (payload.eventType === 'UPDATE') {
-            setResponses(prev => prev.map(response => 
-              response.id === payload.new.id 
-                ? payload.new as QuestionnaireResponse 
-                : response
-            ));
+            setResponses(prev => prev.map(r => r.id === payload.new.id ? payload.new as QuestionnaireResponse : r));
           } else if (payload.eventType === 'DELETE') {
-            setResponses(prev => prev.filter(response => response.id !== payload.old.id));
+            setResponses(prev => prev.filter(r => r.id !== payload.old.id));
           }
         }
       )
@@ -94,31 +80,19 @@ export const QuestionnaireResponsesTable: React.FC = () => {
     };
   }, [user, toast]);
 
-  const formatDate = (dateString: string | null) => {
-    if (!dateString) return 'Not completed';
-    return format(new Date(dateString), 'MMM dd, yyyy HH:mm');
-  };
-
   const formatResponses = (responses: any) => {
     if (!responses || typeof responses !== 'object') return 'No responses';
-    
-    const responseCount = Object.keys(responses).length;
-    const responsePreview = Object.entries(responses)
-      .slice(0, 2)
-      .map(([key, value]) => `${key}: ${String(value).substring(0, 20)}${String(value).length > 20 ? '...' : ''}`)
+    return Object.entries(responses)
+      .map(([key, value]) => `${key}: ${String(value)}`)
       .join(', ');
-    
-    return `${responseCount} fields - ${responsePreview}`;
   };
 
   if (loading) {
     return (
       <Card className="bg-card border border-border rounded-xl shadow-sm">
-        <CardContent className="p-8">
-          <div className="flex items-center justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-            <span className="ml-2 text-muted-foreground">Loading questionnaire responses...</span>
-          </div>
+        <CardContent className="p-8 text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-2"></div>
+          <span className="text-muted-foreground">Loading questionnaire responses...</span>
         </CardContent>
       </Card>
     );
@@ -147,46 +121,14 @@ export const QuestionnaireResponsesTable: React.FC = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[100px]">Type</TableHead>
-                  <TableHead className="w-[300px]">Responses</TableHead>
-                  <TableHead className="w-[150px]">Created</TableHead>
-                  <TableHead className="w-[150px]">Completed</TableHead>
-                  <TableHead className="w-[150px]">Last Updated</TableHead>
+                  <TableHead>Responses</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {responses.map((response) => (
                   <TableRow key={response.id} className="hover:bg-muted/50">
-                    <TableCell className="max-w-[300px]">
-                      <div className="text-sm text-foreground truncate">
-                        {formatResponses(response.responses)}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center space-x-1 text-sm text-muted-foreground">
-                        <Clock className="w-3 h-3" />
-                        <span>{formatDate(response.created_at)}</span>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center space-x-1 text-sm">
-                        {response.completed_at ? (
-                          <>
-                            <Eye className="w-3 h-3 text-green-600" />
-                            <span className="text-green-600">{formatDate(response.completed_at)}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Clock className="w-3 h-3 text-amber-600" />
-                            <span className="text-amber-600">Pending</span>
-                          </>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="text-sm text-muted-foreground">
-                        {formatDate(response.updated_at)}
-                      </div>
+                    <TableCell className="text-sm text-foreground">
+                      {formatResponses(response.responses)}
                     </TableCell>
                   </TableRow>
                 ))}
