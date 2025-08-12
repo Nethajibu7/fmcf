@@ -26,7 +26,7 @@ export const QuestionnaireResponsesTable: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('questionnaire_responses')
-          .select('id, responses') // only fetch these columns
+          .select('id, responses')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
@@ -80,13 +80,15 @@ export const QuestionnaireResponsesTable: React.FC = () => {
     };
   }, [user, toast]);
 
+  // Keys you want to show
   const keysToShow = ["location", "timeZones", "commitment", "industries", "cofounderCommitment"];
 
+  // HTML-style rendering
   const renderSelectedFields = (responses: any) => {
     if (!responses || typeof responses !== "object") return <p>No responses</p>;
     return keysToShow.map((key) => (
       <p key={key} className="text-sm text-foreground">
-        {key} : {responses[key] || "N/A"}
+        {key} : backend data '{responses[key] || "N/A"}'
       </p>
     ));
   };
