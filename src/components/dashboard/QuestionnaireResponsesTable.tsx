@@ -148,10 +148,6 @@ export const QuestionnaireResponsesTable: React.FC = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[100px]">Type</TableHead>
-                  <TableHead className="w-[300px]">Responses</TableHead>
-                  <TableHead className="w-[150px]">Created</TableHead>
-                  <TableHead className="w-[150px]">Completed</TableHead>
-                  <TableHead className="w-[150px]">Last Updated</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
