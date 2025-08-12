@@ -162,32 +162,6 @@ export const QuestionnaireResponsesTable: React.FC = () => {
                         {formatResponses(response.responses)}
                       </div>
                     </TableCell>
-                    <TableCell>
-                      <div className="flex items-center space-x-1 text-sm text-muted-foreground">
-                        <Clock className="w-3 h-3" />
-                        <span>{formatDate(response.created_at)}</span>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center space-x-1 text-sm">
-                        {response.completed_at ? (
-                          <>
-                            <Eye className="w-3 h-3 text-green-600" />
-                            <span className="text-green-600">{formatDate(response.completed_at)}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Clock className="w-3 h-3 text-amber-600" />
-                            <span className="text-amber-600">Pending</span>
-                          </>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="text-sm text-muted-foreground">
-                        {formatDate(response.updated_at)}
-                      </div>
-                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
