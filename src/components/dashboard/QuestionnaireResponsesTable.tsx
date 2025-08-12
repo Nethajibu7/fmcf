@@ -80,6 +80,17 @@ export const QuestionnaireResponsesTable: React.FC = () => {
     };
   }, [user, toast]);
 
+  const keysToShow = ["location", "timeZones", "commitment", "industries", "cofounderCommitment"];
+
+  const renderSelectedFields = (responses: any) => {
+    if (!responses || typeof responses !== "object") return <p>No responses</p>;
+    return keysToShow.map((key) => (
+      <p key={key} className="text-sm text-foreground">
+        {key} : {responses[key] || "N/A"}
+      </p>
+    ));
+  };
+
   if (loading) {
     return (
       <Card className="bg-card border border-border rounded-xl shadow-sm">
@@ -120,8 +131,8 @@ export const QuestionnaireResponsesTable: React.FC = () => {
               <TableBody>
                 {responses.map((response) => (
                   <TableRow key={response.id} className="hover:bg-muted/50">
-                    <TableCell className="text-sm font-mono whitespace-pre-wrap break-words">
-                      {JSON.stringify(response.responses)}
+                    <TableCell>
+                      {renderSelectedFields(response.responses)}
                     </TableCell>
                   </TableRow>
                 ))}
