@@ -157,14 +157,6 @@ export const QuestionnaireResponsesTable: React.FC = () => {
               <TableBody>
                 {responses.map((response) => (
                   <TableRow key={response.id} className="hover:bg-muted/50">
-                    <TableCell>
-                      <Badge 
-                        variant={response.questionnaire_type === 'onboarding' ? 'default' : 'secondary'}
-                        className="text-xs"
-                      >
-                        {response.questionnaire_type}
-                      </Badge>
-                    </TableCell>
                     <TableCell className="max-w-[300px]">
                       <div className="text-sm text-foreground truncate">
                         {formatResponses(response.responses)}
