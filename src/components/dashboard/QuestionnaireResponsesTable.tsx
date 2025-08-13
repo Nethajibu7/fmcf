@@ -6,11 +6,14 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { Database } from 'lucide-react';
+import { Database, FileText } from 'lucide-react';
 
 interface QuestionnaireResponse {
   id: string;
   responses: any;
+  questionnaire_type: string;
+  completed_at: string | null;
+  created_at: string;
 }
 
 export const QuestionnaireResponsesTable: React.FC = () => {
@@ -26,7 +29,7 @@ export const QuestionnaireResponsesTable: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('questionnaire_responses')
-          .select('id, responses')
+          .select('id, responses, questionnaire_type, completed_at, created_at')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
@@ -41,7 +44,7 @@ export const QuestionnaireResponsesTable: React.FC = () => {
         }
 
         if (data) {
-          setResponses(data);
+          setResponses(data as QuestionnaireResponse[]);
         }
       } catch (err) {
         console.error('Unexpected error:', err);
@@ -80,17 +83,34 @@ export const QuestionnaireResponsesTable: React.FC = () => {
     };
   }, [user, toast]);
 
-  // Keys you want to show
-  const keysToShow = ["location", "timeZones", "commitment", "industries", "cofounderCommitment"];
+  // Format JSON responses for display
+  const formatResponseData = (responses: any): Array<{ key: string; value: any }> => {
+    if (!responses || typeof responses !== "object") return [];
+    
+    return Object.entries(responses).map(([key, value]) => {
+      let displayValue = value;
+      
+      // Handle different data types
+      if (Array.isArray(value)) {
+        displayValue = value.join(', ');
+      } else if (typeof value === 'object' && value !== null) {
+        displayValue = JSON.stringify(value, null, 2);
+      } else if (typeof value === 'boolean') {
+        displayValue = value ? 'Yes' : 'No';
+      }
+      
+      return { key: key.charAt(0).toUpperCase() + key.slice(1), value: displayValue };
+    });
+  };
 
-  // HTML-style rendering
-  const renderSelectedFields = (responses: any) => {
-    if (!responses || typeof responses !== "object") return <p>No responses</p>;
-    return keysToShow.map((key) => (
-      <p key={key} className="text-sm text-foreground">
-        {key} : backend data '{responses[key] || "N/A"}'
-      </p>
-    ));
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   if (loading) {
@@ -108,41 +128,72 @@ export const QuestionnaireResponsesTable: React.FC = () => {
     <Card className="bg-card border border-border rounded-xl shadow-sm">
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-          <Database className="w-4 h-4 text-blue-600" />
+          <FileText className="w-4 h-4 text-blue-600" />
           <span>Questionnaire Responses</span>
           <Badge variant="secondary" className="text-xs">
-            {responses.length} total
+            {responses.length} {responses.length === 1 ? 'response' : 'responses'}
           </Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>
         {responses.length === 0 ? (
-          <div className="text-center py-8">
-            <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-            <h3 className="text-lg font-medium text-foreground mb-2">No Questionnaire Responses</h3>
-            <p className="text-muted-foreground">You haven't completed any questionnaires yet.</p>
+          <div className="text-center py-12">
+            <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4 opacity-50" />
+            <h3 className="text-lg font-semibold text-foreground mb-2">No responses found</h3>
+            <p className="text-muted-foreground max-w-sm mx-auto">
+              You haven't completed any questionnaires yet. Complete a questionnaire to see your responses here.
+            </p>
           </div>
         ) : (
-          <ScrollArea className="h-[400px] w-full">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Responses</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {responses.map((response) => (
-                  <TableRow key={response.id} className="hover:bg-muted/50">
-               <TableCell>
-                <p className="text-sm text-foreground">
-                  location : '{response.responses?.location || "N/A"}'
-                </p>
-              </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </ScrollArea>
+          <div className="space-y-6">
+            {responses.map((response, index) => (
+              <div key={response.id} className="border border-border rounded-lg p-4 bg-muted/20">
+                {/* Response Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 space-y-2 sm:space-y-0">
+                  <div className="flex items-center space-x-2">
+                    <Badge variant="outline" className="text-xs">
+                      #{index + 1}
+                    </Badge>
+                    <span className="text-sm font-medium text-foreground">
+                      {response.questionnaire_type || 'General'} Questionnaire
+                    </span>
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {response.completed_at ? 
+                      `Completed: ${formatDate(response.completed_at)}` : 
+                      `Created: ${formatDate(response.created_at)}`
+                    }
+                  </div>
+                </div>
+
+                {/* Response Data */}
+                <ScrollArea className="max-h-80 w-full">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {formatResponseData(response.responses).length === 0 ? (
+                      <div className="col-span-full text-center py-4">
+                        <span className="text-muted-foreground italic">No response data available</span>
+                      </div>
+                    ) : (
+                      formatResponseData(response.responses).map(({ key, value }, idx) => (
+                        <div key={idx} className="bg-card rounded-md p-3 border border-border/50">
+                          <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            {key.replace(/([A-Z])/g, ' $1').trim()}
+                          </div>
+                          <div className="text-sm text-foreground break-words">
+                            {value === null || value === undefined || value === '' ? (
+                              <span className="text-muted-foreground italic">Not provided</span>
+                            ) : (
+                              <span>{String(value)}</span>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </ScrollArea>
+              </div>
+            ))}
+          </div>
         )}
       </CardContent>
     </Card>
