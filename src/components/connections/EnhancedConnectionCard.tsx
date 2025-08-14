@@ -175,7 +175,10 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
           {/* Right - Name, Country, Bio */}
           <div className="text-left flex-1 space-y-1">
-            <h3 className="font-bold text-xl text-gray-900 group-hover:text-blue-600 transition-colors duration-200">
+            <h3 
+              className="font-bold text-xl text-gray-900 hover:text-blue-600 transition-colors duration-200 cursor-pointer select-none"
+              onClick={() => navigate(`/profile/${connection.userId}`)}
+            >
               {connection.name}
             </h3>
             <p className="text-sm font-medium text-gray-500">{connection.country}</p>
