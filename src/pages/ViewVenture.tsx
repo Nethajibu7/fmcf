@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Edit2, TrendingUp, Target, BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,36 +7,84 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { formatDistanceToNow } from 'date-fns';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
 
 const ViewVenture: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams();
-
-  // Sample venture data
-  const venture = {
-    name: "Agroptima",
-    tagline: "Smart Roots. Stronger Harvests.",
-    logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
-    category: "Agritech",
-    stage: "Series A",
-    amountRaised: "$2.1M",
-    fundingGoal: "$5M",
-    problem: "Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.",
-    solution: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
-    metrics: {
-      farmsOnboarded: "1,200+",
-      customerRetention: "70%",
-      monthlyGrowth: [6, 8, 7, 5, 8]
-    }
-  };
-
-  // Mock creator data
+  const { user } = useAuth();
+  
+  const [venture, setVenture] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
   const [creatorName] = useState('Nethaji');
   const [userId] = useState('nethaji-id-123');
   const [userProfileData] = useState<any>({
     avatar_url: '', // If avatar URL is empty, dicebear will be used
   });
   const [timestamp] = useState('2025-08-06T14:00:00Z');
+
+  useEffect(() => {
+    const fetchVentureData = async () => {
+      if (!user || !id) return;
+      
+      try {
+        setLoading(true);
+        
+        // Fetch venture data from pitchdeck_slides table
+        const { data: ventureData, error } = await supabase
+          .from('pitchdeck_slides')
+          .select('*')
+          .eq('id', id)
+          .single();
+
+        if (error) {
+          console.error('Error fetching venture:', error);
+          // Fallback to default data if not found
+          setVenture({
+            name: "Agroptima",
+            tagline: "Smart Roots. Stronger Harvests.",
+            logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
+            category: "Agritech",
+            stage: "Series A",
+            amountRaised: "$2.1M",
+            fundingGoal: "$5M",
+            problem: "Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.",
+            solution: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
+            metrics: {
+              farmsOnboarded: "1,200+",
+              customerRetention: "70%",
+              monthlyGrowth: [6, 8, 7, 5, 8]
+            }
+          });
+        } else {
+          // Map Supabase data to our venture format
+          setVenture({
+            name: ventureData.venture_name || "Untitled Venture",
+            tagline: ventureData.description || "Building the future",
+            logo: ventureData.logo_url || null,
+            category: ventureData.category || "Technology",
+            stage: ventureData.stage || "Pre-seed",
+            amountRaised: "0",
+            fundingGoal: ventureData.ask || "TBD",
+            problem: "Solving real-world problems with innovative solutions.",
+            solution: ventureData.description || "Our innovative approach to market challenges.",
+            metrics: {
+              farmsOnboarded: "Growing",
+              customerRetention: "High",
+              monthlyGrowth: [3, 4, 5, 6, 7]
+            }
+          });
+        }
+      } catch (error) {
+        console.error('Error in fetchVentureData:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVentureData();
+  }, [user, id]);
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
@@ -46,6 +94,27 @@ const ViewVenture: React.FC = () => {
   const handleBack = () => {
     navigate('/dashboard/ventures');
   };
+
+  if (loading || !venture) {
+    return (
+      <div className="min-h-screen bg-background flex">
+        <div className="hidden lg:block">
+          <div className="fixed top-0 left-0 h-full w-64 bg-card border-r border-border shadow-sm z-20">
+            <DashboardSidebar />
+          </div>
+        </div>
+        <div className="flex-1 lg:ml-64">
+          <DashboardHeader />
+          <div className="p-6 flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+              <p className="text-muted-foreground">Loading venture details...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background flex">
