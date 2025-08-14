@@ -8,6 +8,8 @@ import {
   Proportions,
   X,
   Link,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 interface VentureCard {
@@ -87,6 +89,22 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
     }
   };
 
+  const handlePreviousCard = () => {
+    if (!isTransitioning && displayCards.length > 1) {
+      setIsTransitioning(true);
+      setCurrentCardIndex((prev) => (prev - 1 + displayCards.length) % displayCards.length);
+      setTimeout(() => setIsTransitioning(false), 600);
+    }
+  };
+
+  const handleNextCard = () => {
+    if (!isTransitioning && displayCards.length > 1) {
+      setIsTransitioning(true);
+      setCurrentCardIndex((prev) => (prev + 1) % displayCards.length);
+      setTimeout(() => setIsTransitioning(false), 600);
+    }
+  };
+
   const currentCard = displayCards[currentCardIndex] || displayCards[0];
   const stackCards = displayCards.slice(0, Math.min(4, displayCards.length));
 
@@ -143,6 +161,31 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
           );
         })}
       </div>
+
+      {/* Navigation Arrow Buttons */}
+      {displayCards.length > 1 && (
+        <>
+          {/* Left Arrow Button */}
+          <button
+            onClick={handlePreviousCard}
+            disabled={isTransitioning}
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 md:w-14 md:h-14 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20 group disabled:opacity-50 disabled:cursor-not-allowed animate-fade-in"
+            style={{ animationDelay: "1.3s" }}
+          >
+            <ChevronLeft className="h-6 w-6 md:h-7 md:w-7 group-hover:-translate-x-0.5 transition-transform duration-200" />
+          </button>
+
+          {/* Right Arrow Button */}
+          <button
+            onClick={handleNextCard}
+            disabled={isTransitioning}
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 md:w-14 md:h-14 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20 group disabled:opacity-50 disabled:cursor-not-allowed animate-fade-in"
+            style={{ animationDelay: "1.3s" }}
+          >
+            <ChevronRight className="h-6 w-6 md:h-7 md:w-7 group-hover:translate-x-0.5 transition-transform duration-200" />
+          </button>
+        </>
+      )}
 
       {/* Main Card with Enhanced Stack Animation */}
       <div 
