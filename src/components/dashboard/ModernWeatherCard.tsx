@@ -284,7 +284,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               </>
             ) : weatherStatus === 'cloudy' ? (
               <>
-                <RefreshCw className="h-4 w-4 mr-2" />
+                <RefreshCcw className="h-4 w-4 mr-2" />
                 Advice
               </>
             ) : (
