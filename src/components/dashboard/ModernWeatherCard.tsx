@@ -238,7 +238,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           {location}
         </h2>
       
-        <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-md border-2 border-white/40 text-white text-sm font-medium hover:bg-white/10 hover:shadow-lg transition-all duration-200 hover:border-white/60">
+        <span className="inline-flex items-center h-[30px] space-x-2 px-3 py-1 rounded-md border-2 border-white/40 text-white text-sm font-medium hover:bg-white/10 hover:shadow-lg transition-all duration-200 hover:border-white/60">
           {weatherStatus === "sunny" && (
             <div className="flex items-center gap-2">
               <Trophy className="w-4 h-4" />
