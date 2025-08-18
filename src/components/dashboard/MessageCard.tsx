@@ -834,16 +834,17 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                                   Delete
                                 </DropdownMenuItem>
                              </>
-                           ) : null}
-                           <DropdownMenuItem 
-                             onClick={() => {
-                               setSelectedConfessionForReport(confession);
-                               setReportModalOpen(true);
-                             }}
-                           >
-                             <Flag className="mr-2 h-4 w-4" />
-                             Report
-                           </DropdownMenuItem>
+                           ) : (
+                             <DropdownMenuItem 
+                               onClick={() => {
+                                 setSelectedConfessionForReport(confession);
+                                 setReportModalOpen(true);
+                               }}
+                             >
+                               <Flag className="mr-2 h-4 w-4" />
+                               Report
+                             </DropdownMenuItem>
+                           )}
                          </DropdownMenuContent>
                       </DropdownMenu>
                </div>
