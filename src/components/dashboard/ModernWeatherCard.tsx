@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { IceCreamCone, Handshake, Lightbulb } from 'lucide-react';
+import { IceCreamCone, Handshake, Lightbulb, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -241,7 +241,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
             </svg>
-            <span>{weatherStatus === 'sunny' ? 'Goal Achieved' : `Added by ${creatorName}`}</span>
+            <span>{weatherStatus === 'sunny' ? 'Goal Achieved' : weatherStatus === 'cloudy' ? 'Goal Pushed' : `Added by ${creatorName}`}</span>
           </span>
         </div>
 
@@ -263,6 +263,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               <>
                 <IceCreamCone className="h-4 w-4 mr-2" />
                 Celebrate
+              </>
+            ) : weatherStatus === 'cloudy' ? (
+              <>
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Advice
               </>
             ) : (
               <>
