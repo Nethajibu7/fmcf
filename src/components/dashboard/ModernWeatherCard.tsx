@@ -253,6 +253,10 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             </div>
           )}
       
+          {weatherStatus !== "sunny" && weatherStatus !== "cloudy" && (
+            <div className="flex items-center gap-2">
+            </div>
+          )}
         </span>
       </div>
 
