@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { IceCreamCone, Handshake, Lightbulb, RefreshCcw, Trophy } from 'lucide-react';
+import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -232,36 +232,45 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </div>
         </div>
 
-        {/* Weather Title with Added By Founder Tag */}
-        <div className="mb-4 flex gap-[20px]">
-          <h2 className="text-3xl font-bold text-white leading-tight mb-2">
-            {location}
-          </h2>
-          <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-md border-2 border-white/40 text-white text-sm font-medium hover:bg-white/10 hover:shadow-lg transition-all duration-200 hover:border-white/60">
-            {weatherStatus === "sunny" ? (
-              <>
-                <Trophy className="w-4 h-4" />
-                <span>Goal Achieved</span>
-              </>
-            ) : weatherStatus === "cloudy" ? (
-              <>
-                <RefreshCcw className="w-4 h-4" />
-                <span>Goal Pushed</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path
-                    fillRule="evenodd"
-                    d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>Added by {creatorName}</span>
-              </>
-            )}
-          </span>
-        </div>
+      {/* Weather Title with Added By Founder Tag */}
+      <div className="mb-4 flex gap-[20px]">
+        <h2 className="text-3xl font-bold text-white leading-tight mb-2">
+          {location}
+        </h2>
+      
+        <span className="inline-flex items-center space-x-2 px-3 py-1 rounded-md border-2 border-white/40 text-white text-sm font-medium hover:bg-white/10 hover:shadow-lg transition-all duration-200 hover:border-white/60">
+          {weatherStatus === "sunny" && (
+            <div className="flex items-center gap-2">
+              <Trophy className="w-4 h-4" />
+              <span>Goal Achieved</span>
+            </div>
+          )}
+      
+          {weatherStatus === "cloudy" && (
+            <div className="flex items-center gap-2">
+              <RefreshCcw className="w-4 h-4" />
+              <span>Goal Pushed</span>
+            </div>
+          )}
+      
+          {weatherStatus !== "sunny" && weatherStatus !== "cloudy" && (
+            <div className="flex items-center gap-2">
+              <svg
+                className="w-4 h-4"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <span>Added by {creatorName}</span>
+            </div>
+          )}
+        </span>
+      </div>
 
         {/* Weather Description */}
         <div className="mb-8">
