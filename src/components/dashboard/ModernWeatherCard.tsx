@@ -254,22 +254,20 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           )}
       
           {weatherStatus !== "sunny" && weatherStatus !== "cloudy" && (
-      <div className="flex items-center gap-2">
-               <svg
-                 className="w-4 h-4"
-                 fill="currentColor"
-                 viewBox="0 0 20 20"
-               >
-                 <path
-                   fillRule="evenodd"
-                   d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-                   clipRule="evenodd"
-                 />
-               </svg>
-               <span>Added by {creatorName}</span>
-             </div>
-            <div className="flex items-center gap-2">
-            </div>
+            // <div className="flex items-center gap-2">
+            //   <svg
+            //     className="w-4 h-4"
+            //     fill="currentColor"
+            //     viewBox="0 0 20 20"
+            //   >
+            //     <path
+            //       fillRule="evenodd"
+            //       d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+            //       clipRule="evenodd"
+            //     />
+            //   </svg>
+            //   <span>Added by {creatorName}</span>
+            // </div>
           )}
         </span>
       </div>
