@@ -261,12 +261,12 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           >
             {weatherStatus === 'sunny' ? (
               <>
-                <Lightbulb className="h-4 w-4 mr-2" />
+                <IceCreamCone className="h-4 w-4 mr-2" />
                 Celebrate
               </>
             ) : (
               <>
-                <IceCreamCone className="h-4 w-4 mr-2" />
+                <Lightbulb className="h-4 w-4 mr-2" />
                 Advice
               </>
             )}
