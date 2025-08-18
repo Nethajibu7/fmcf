@@ -253,8 +253,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             </div>
           )}
       
-          {weatherStatus !== "sunny" && weatherStatus !== "cloudy" && (
-          )}
         </span>
       </div>
 
