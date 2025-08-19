@@ -116,7 +116,7 @@ const ViewVenture: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-100 flex">
       {/* Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
@@ -125,173 +125,204 @@ const ViewVenture: React.FC = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 lg:ml-64 p-8">
-        {/* Header Section */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm border">
-              {venture.logo ? (
-                <img 
-                  src={venture.logo} 
-                  alt={venture.name}
-                  className="w-12 h-12 object-contain"
-                />
-              ) : (
-                <span className="text-xl font-bold text-primary">
-                  {venture.name.charAt(0)}
-                </span>
-              )}
-            </div>
-            <div>
-              <div className="text-sm text-gray-500 mb-1">{venture.category}</div>
-              <h1 className="text-2xl font-bold text-gray-900">{venture.name}</h1>
-              <p className="text-gray-600">{venture.tagline}</p>
-            </div>
-          </div>
-          
-          <Button 
-            className="bg-gray-900 text-white hover:bg-gray-800 px-6"
-          >
-            Edit Venture
-          </Button>
+      <div className="flex-1 lg:ml-64">
+        {/* Full-width Banner */}
+        <div 
+          className="h-64 w-full bg-cover bg-center relative"
+          style={{ 
+            backgroundImage: "url('/lovable-uploads/0c2eff67-a3a6-485e-9627-df265c1fdf2c.png')"
+          }}
+        >
+          <div className="absolute inset-0 bg-black/20"></div>
         </div>
 
-        {/* Navigation Tabs */}
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="bg-white border border-gray-200 p-1 rounded-lg">
-            <TabsTrigger value="overview" className="data-[state=active]:bg-gray-100">
-              Overview
-            </TabsTrigger>
-            <TabsTrigger value="progress" className="data-[state=active]:bg-gray-100">
-              Progress Trends
-            </TabsTrigger>
-            <TabsTrigger value="makers" className="data-[state=active]:bg-gray-100">
-              Makers & Backers
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="space-y-6">
-            {/* Status Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-gray-900 mb-2">Pre-seed</div>
-                  <div className="text-sm text-gray-500">Funding Status</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-gray-900 mb-2">Live</div>
-                  <div className="text-sm text-gray-500">Stage of Venture</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-gray-900 mb-2">10 - 20%</div>
-                  <div className="text-sm text-gray-500">Equity Offered</div>
-                </CardContent>
-              </Card>
+        {/* Content Container */}
+        <div className="bg-white rounded-t-3xl -mt-8 relative z-10 min-h-[calc(100vh-16rem)]">
+          <div className="p-8">
+            {/* Venture Info Section */}
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-4">
+                <div className="w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
+                  {venture.logo ? (
+                    <img 
+                      src={venture.logo} 
+                      alt={venture.name}
+                      className="w-14 h-14 object-contain"
+                    />
+                  ) : (
+                    <span className="text-2xl font-bold text-white">
+                      {venture.name.charAt(0)}
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <div className="text-sm text-blue-600 mb-1 font-medium">{venture.category}</div>
+                  <h1 className="text-3xl font-bold text-gray-900 mb-1">{venture.name}</h1>
+                  <p className="text-gray-600 text-lg">{venture.tagline}</p>
+                </div>
+              </div>
+              
+              <Button 
+                className="bg-gray-900 text-white hover:bg-gray-800 px-6 py-3 rounded-full font-medium"
+              >
+                <Edit2 className="h-4 w-4 mr-2" />
+                Edit Venture
+              </Button>
             </div>
 
-            {/* Elevator Pitch */}
-            <Card className="bg-white border border-gray-200">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <Target className="h-5 w-5 text-blue-600" />
-                  <h3 className="text-lg font-semibold text-gray-900">Elevator Pitch</h3>
-                </div>
-                <p className="text-gray-600 leading-relaxed">
-                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Metrics Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-gray-900 mb-2">&lt;10</div>
-                  <div className="text-sm text-gray-500">Current Team Size</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-gray-900 mb-2">$10K-50K</div>
-                  <div className="text-sm text-gray-500">Revenue (if applicable)</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-gray-900 mb-2">Full time</div>
-                  <div className="text-sm text-gray-500">Commitment level</div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Company Values */}
-            <Card className="bg-white border border-gray-200">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <BarChart3 className="h-5 w-5 text-blue-600" />
-                  <h3 className="text-lg font-semibold text-gray-900">Company Values / Deal Breakers</h3>
-                </div>
-                <p className="text-gray-600 leading-relaxed">
-                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
-                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="progress" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-semibold mb-4">{venture.metrics.farmsOnboarded} paying farms onboarded across the U.S.</h3>
-                  <div className="flex items-end gap-2 h-40 mb-4">
-                    {venture.metrics.monthlyGrowth.map((value, index) => (
-                      <div key={index} className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: `${value * 15}%` }}></div>
-                    ))}
+            {/* Navigation Tabs */}
+            <Tabs defaultValue="overview" className="space-y-8">
+              <TabsList className="bg-gray-100 border-0 p-1 rounded-lg h-12">
+                <TabsTrigger 
+                  value="overview" 
+                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 rounded-lg font-medium flex items-center gap-2"
+                >
+                  <div className="w-1 h-1 bg-blue-600 rounded-full"></div>
+                  Overview
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="progress" 
+                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 rounded-lg font-medium flex items-center gap-2"
+                >
+                  <TrendingUp className="h-4 w-4" />
+                  Progress Trends
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="makers" 
+                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 rounded-lg font-medium flex items-center gap-2"
+                >
+                  <div className="w-4 h-4 flex items-center">
+                    <div className="w-2 h-2 bg-gray-600 rounded-full mr-1"></div>
+                    <div className="w-2 h-2 bg-gray-600 rounded-full"></div>
                   </div>
-                  <div className="flex justify-between text-sm text-gray-500">
-                    {['Dec2', 'Dec3', 'Dec4', 'Dec5', 'Dec6'].map((month) => (
-                      <span key={month}>{month}</span>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                  Makers & Backers
+                </TabsTrigger>
+              </TabsList>
 
-              <Card className="bg-white border border-gray-200">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-semibold mb-4">{venture.metrics.customerRetention} customer retention rate.</h3>
-                  <div className="flex items-center justify-center h-40">
-                    <div className="w-32 h-32 bg-blue-600 rounded-full flex items-center justify-center">
-                      <span className="text-2xl font-bold text-white">{venture.metrics.customerRetention}</span>
+              <TabsContent value="overview" className="space-y-8">
+                {/* Status Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</div>
+                      <div className="text-sm text-gray-500 font-medium">Funding Status</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Live</div>
+                      <div className="text-sm text-gray-500 font-medium">Stage of Venture</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">10 - 20%</div>
+                      <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Elevator Pitch */}
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-2 mb-6">
+                      <Target className="h-5 w-5 text-blue-600" />
+                      <h3 className="text-xl font-bold text-gray-900">Elevator Pitch</h3>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
+                    <p className="text-gray-700 leading-relaxed text-lg">
+                      Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S
+                    </p>
+                  </CardContent>
+                </Card>
 
-          <TabsContent value="makers" className="space-y-6">
-            <Card className="bg-white border border-gray-200">
-              <CardContent className="p-6">
-                <h3 className="text-lg font-semibold mb-4">Team & Investors</h3>
-                <p className="text-gray-600">Information about makers and backers will be displayed here.</p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+                {/* Metrics Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">&lt;10</div>
+                      <div className="text-sm text-gray-500 font-medium">Current Team Size</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">$10K-50K</div>
+                      <div className="text-sm text-gray-500 font-medium">Revenue (if applicable)</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Full time</div>
+                      <div className="text-sm text-gray-500 font-medium">Commitment level</div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Company Values */}
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-2 mb-6">
+                      <BarChart3 className="h-5 w-5 text-blue-600" />
+                      <h3 className="text-xl font-bold text-gray-900">Company Values / Deal Breakers</h3>
+                    </div>
+                    <p className="text-gray-700 leading-relaxed text-lg">
+                      Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                      experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S
+                    </p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="progress" className="space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8">
+                      <h3 className="text-lg font-semibold mb-4">{venture.metrics.farmsOnboarded} paying farms onboarded across the U.S.</h3>
+                      <div className="flex items-end gap-2 h-40 mb-4">
+                        {venture.metrics.monthlyGrowth.map((value, index) => (
+                          <div key={index} className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: `${value * 15}%` }}></div>
+                        ))}
+                      </div>
+                      <div className="flex justify-between text-sm text-gray-500">
+                        {['Dec2', 'Dec3', 'Dec4', 'Dec5', 'Dec6'].map((month) => (
+                          <span key={month}>{month}</span>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8">
+                      <h3 className="text-lg font-semibold mb-4">{venture.metrics.customerRetention} customer retention rate.</h3>
+                      <div className="flex items-center justify-center h-40">
+                        <div className="w-32 h-32 bg-blue-600 rounded-full flex items-center justify-center">
+                          <span className="text-2xl font-bold text-white">{venture.metrics.customerRetention}</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="makers" className="space-y-6">
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8">
+                    <h3 className="text-xl font-bold mb-4">Team & Investors</h3>
+                    <p className="text-gray-700 text-lg">Information about makers and backers will be displayed here.</p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
       </div>
     </div>
   );
