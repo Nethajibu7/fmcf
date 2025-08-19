@@ -116,211 +116,182 @@ const ViewVenture: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
       <div className="hidden lg:block">
-        <div className="fixed top-0 left-0 h-full w-64 bg-card border-r border-border shadow-sm z-20">
+        <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
           <DashboardSidebar />
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 lg:ml-64">
-        <div className="p-6">
-          {/* Back Button */}
-          <Button 
-            variant="ghost" 
-            onClick={handleBack}
-            className="mb-6 text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Ventures
-          </Button>
-
-          {/* Hero */}
-          <div
-            className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-3xl p-8 mb-8 overflow-hidden"
-            style={{ backgroundImage: "url('/lovable-uploads/207f36f8-441a-46d0-8efc-1cab80bfe8ad.png')" }}
-          >
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-bl from-primary/20 to-transparent rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
-            </div>
-
-            <div className="relative z-10 flex flex-col lg:flex-row items-start justify-between gap-8">
-              {/* Venture Info */}
-              <div className="flex items-center gap-6 flex-1">
-                <div className="w-24 h-24 bg-card rounded-2xl flex items-center justify-center shadow-lg">
-                  {venture.logo ? (
-                    <img 
-                      src={venture.logo} 
-                      alt={venture.name}
-                      className="w-16 h-16 object-contain"
-                    />
-                  ) : (
-                    <span className="text-2xl font-bold text-primary">
-                      {venture.name.charAt(0)}
-                    </span>
-                  )}
-                </div>
-                
-                <div>
-                  <div className="text-sm text-muted-foreground mb-1">{venture.category}</div>
-                  <h1 className="text-4xl font-bold text-foreground mb-2">{venture.name}</h1>
-                  <p className="text-lg text-muted-foreground">{venture.tagline}</p>
-                </div>
-              </div>
-
-              {/* Funding Info */}
-              <div className="flex gap-4">
-                <Card className="bg-primary text-primary-foreground min-w-48">
-                  <CardContent className="p-6">
-                    <div className="text-sm opacity-90 mb-1">Raising {venture.fundingGoal}</div>
-                    <div className="text-sm opacity-90 mb-2">{venture.stage} to scale ops and enhance AI capabilities.</div>
-                    <div className="text-sm opacity-90">Amount Raised:</div>
-                    <div className="text-3xl font-bold">{venture.amountRaised}</div>
-                  </CardContent>
-                </Card>
-
-                <Button 
-                  size="lg"
-                  className="bg-foreground text-background hover:bg-foreground/90 px-8"
-                >
-                  <Edit2 className="h-4 w-4 mr-2" />
-                  Edit Venture
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Tabs */}
-          <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3 max-w-md">
-              <TabsTrigger value="overview" className="flex items-center gap-2">
-                <Target className="h-4 w-4" />
-                Overview
-              </TabsTrigger>
-              <TabsTrigger value="progress" className="flex items-center gap-2">
-                <TrendingUp className="h-4 w-4" />
-                Progress Trends
-              </TabsTrigger>
-              <TabsTrigger value="metrics" className="flex items-center gap-2">
-                <BarChart3 className="h-4 w-4" />
-                Performance Metrics
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="overview" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Problem */}
-                <Card>
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="w-2 h-2 bg-primary rounded-full"></div>
-                      <h3 className="text-lg font-semibold">Problem:</h3>
-                    </div>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {venture.problem}
-                    </p>
-                  </CardContent>
-                </Card>
-
-                {/* Solution */}
-                <Card>
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <h3 className="text-lg font-semibold">Solution</h3>
-                    </div>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {venture.solution}
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="progress" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-semibold mb-4">{venture.metrics.farmsOnboarded} paying farms onboarded across the U.S.</h3>
-                    <div className="flex items-end gap-2 h-40 mb-4">
-                      {venture.metrics.monthlyGrowth.map((value, index) => (
-                        <div key={index} className="flex-1 bg-primary rounded-t-lg" style={{ height: `${value * 15}%` }}></div>
-                      ))}
-                    </div>
-                    <div className="flex justify-between text-sm text-muted-foreground">
-                      {['Dec2', 'Dec3', 'Dec4', 'Dec5', 'Dec6'].map((month) => (
-                        <span key={month}>{month}</span>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-semibold mb-4">{venture.metrics.customerRetention} customer retention rate.</h3>
-                    <div className="flex items-center justify-center h-40">
-                      <div className="w-32 h-32 bg-primary rounded-full flex items-center justify-center">
-                        <span className="text-2xl font-bold text-primary-foreground">{venture.metrics.customerRetention}</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="metrics" className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card>
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-primary mb-2">{venture.metrics.farmsOnboarded}</div>
-                    <div className="text-sm text-muted-foreground">Farms Onboarded</div>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-green-600 mb-2">{venture.metrics.customerRetention}</div>
-                    <div className="text-sm text-muted-foreground">Customer Retention</div>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-2">30%</div>
-                    <div className="text-sm text-muted-foreground">Yield Increase</div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-          </Tabs>
-
-          {/* ✅ Bottom Profile Avatar Section */}
-          <div className="mt-10 border-t pt-6 flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-full overflow-hidden bg-muted border">
-              {userProfileData?.avatar_url ? (
-                <img
-                  src={userProfileData.avatar_url}
-                  alt={`${creatorName}'s avatar`}
-                  className="w-full h-full object-cover"
-                />
-              ) : userId ? (
-                <img
-                  src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${userId}`}
-                  alt={`${creatorName}'s avatar`}
-                  className="w-full h-full object-cover"
+      <div className="flex-1 lg:ml-64 p-8">
+        {/* Header Section */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm border">
+              {venture.logo ? (
+                <img 
+                  src={venture.logo} 
+                  alt={venture.name}
+                  className="w-12 h-12 object-contain"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-muted text-xl font-bold">
-                  {creatorName.charAt(0).toUpperCase()}
-                </div>
+                <span className="text-xl font-bold text-primary">
+                  {venture.name.charAt(0)}
+                </span>
               )}
             </div>
             <div>
-              <h3 className="text-xl font-bold text-foreground">{creatorName}</h3>
-              <p className="text-sm text-muted-foreground">{formatTimestamp(timestamp)}</p>
+              <div className="text-sm text-gray-500 mb-1">{venture.category}</div>
+              <h1 className="text-2xl font-bold text-gray-900">{venture.name}</h1>
+              <p className="text-gray-600">{venture.tagline}</p>
             </div>
           </div>
+          
+          <Button 
+            className="bg-gray-900 text-white hover:bg-gray-800 px-6"
+          >
+            Edit Venture
+          </Button>
         </div>
+
+        {/* Navigation Tabs */}
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList className="bg-white border border-gray-200 p-1 rounded-lg">
+            <TabsTrigger value="overview" className="data-[state=active]:bg-gray-100">
+              Overview
+            </TabsTrigger>
+            <TabsTrigger value="progress" className="data-[state=active]:bg-gray-100">
+              Progress Trends
+            </TabsTrigger>
+            <TabsTrigger value="makers" className="data-[state=active]:bg-gray-100">
+              Makers & Backers
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="overview" className="space-y-6">
+            {/* Status Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-gray-900 mb-2">Pre-seed</div>
+                  <div className="text-sm text-gray-500">Funding Status</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-gray-900 mb-2">Live</div>
+                  <div className="text-sm text-gray-500">Stage of Venture</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-gray-900 mb-2">10 - 20%</div>
+                  <div className="text-sm text-gray-500">Equity Offered</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Elevator Pitch */}
+            <Card className="bg-white border border-gray-200">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <Target className="h-5 w-5 text-blue-600" />
+                  <h3 className="text-lg font-semibold text-gray-900">Elevator Pitch</h3>
+                </div>
+                <p className="text-gray-600 leading-relaxed">
+                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Metrics Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-gray-900 mb-2">&lt;10</div>
+                  <div className="text-sm text-gray-500">Current Team Size</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-gray-900 mb-2">$10K-50K</div>
+                  <div className="text-sm text-gray-500">Revenue (if applicable)</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-gray-900 mb-2">Full time</div>
+                  <div className="text-sm text-gray-500">Commitment level</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Company Values */}
+            <Card className="bg-white border border-gray-200">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <BarChart3 className="h-5 w-5 text-blue-600" />
+                  <h3 className="text-lg font-semibold text-gray-900">Company Values / Deal Breakers</h3>
+                </div>
+                <p className="text-gray-600 leading-relaxed">
+                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS 
+                  experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S
+                </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="progress" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-semibold mb-4">{venture.metrics.farmsOnboarded} paying farms onboarded across the U.S.</h3>
+                  <div className="flex items-end gap-2 h-40 mb-4">
+                    {venture.metrics.monthlyGrowth.map((value, index) => (
+                      <div key={index} className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: `${value * 15}%` }}></div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between text-sm text-gray-500">
+                    {['Dec2', 'Dec3', 'Dec4', 'Dec5', 'Dec6'].map((month) => (
+                      <span key={month}>{month}</span>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border border-gray-200">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-semibold mb-4">{venture.metrics.customerRetention} customer retention rate.</h3>
+                  <div className="flex items-center justify-center h-40">
+                    <div className="w-32 h-32 bg-blue-600 rounded-full flex items-center justify-center">
+                      <span className="text-2xl font-bold text-white">{venture.metrics.customerRetention}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="makers" className="space-y-6">
+            <Card className="bg-white border border-gray-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-semibold mb-4">Team & Investors</h3>
+                <p className="text-gray-600">Information about makers and backers will be displayed here.</p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
