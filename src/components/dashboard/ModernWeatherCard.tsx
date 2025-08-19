@@ -401,12 +401,12 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               isLikeAnimating ? 'animate-pulse scale-110' : ''
             }`}
           >
-            <Heart 
+            <div 
               className={`h-4 w-4 mr-1 transition-all duration-300 ${
                 isLiked ? 'fill-red-500 text-red-500 animate-bounce' : ''
               } ${isLikeAnimating ? 'animate-ping' : ''}`} 
             />
-            Like ({likeCount}) 
+            ({likeCount}) 
             <Handshake className="h-4 w-4 ml-1 mr-1" />
             ({connectionCount}) Connect
           </Button>
