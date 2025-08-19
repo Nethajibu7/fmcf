@@ -415,7 +415,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               isLikeAnimating ? 'animate-pulse scale-110' : ''
             }`}
           >
-            <Handshake className="h-4 w-4 ml-1 mr-1" />
             Connect
           </Button>
         </div>
