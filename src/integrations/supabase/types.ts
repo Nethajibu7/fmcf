@@ -1167,6 +1167,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_delete_user: {
+        Args: { user_uuid: string }
+        Returns: boolean
+      }
       get_comment_thread: {
         Args: { confession_uuid: string }
         Returns: {
