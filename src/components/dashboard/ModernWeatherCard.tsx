@@ -362,13 +362,13 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
       <div className="w-full p-4 flex justify-start gap-5">
       {/* Left Button with Ice Icon */}
-      <button className="flex items-center gap-2 px-4 py-2 text-white rounded-xl">
+      <button className="flex items-center gap-2 text-white rounded-xl">
         <IceCreamCone size={20} />
         {likeCount}
       </button>
 
       {/* Right Button with Handshake Icon */}
-      <button className="flex items-center gap-2 px-4 py-2 text-white rounded-xl">
+      <button className="flex items-center gap-2 text-white rounded-xl">
         <Handshake size={20} />
         {connectionCount}
       </button>
@@ -388,15 +388,15 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           >
             {weatherStatus === 'sunny' ? (
               <>
-                ({likeCount}) Celebrate
+                Celebrate
               </>
             ) : weatherStatus === 'cloudy' ? (
               <>
-                ({likeCount}) Advice
+                Advice
               </>
             ) : (
               <>
-                ({likeCount}) Advice
+              Advice
               </>
             )}
           </Button>
