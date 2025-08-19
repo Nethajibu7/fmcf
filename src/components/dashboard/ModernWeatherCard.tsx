@@ -372,22 +372,22 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               isLikeAnimating ? 'animate-pulse scale-110' : ''
             }`}
           >
-            <Heart 
+            <Lightbulb 
               className={`h-4 w-4 mr-2 transition-all duration-300 ${
                 isLiked ? 'fill-red-500 text-red-500 animate-bounce' : ''
               } ${isLikeAnimating ? 'animate-ping' : ''}`} 
             />
             {weatherStatus === 'sunny' ? (
               <>
-                Like ({likeCount}) Celebrate
+                ({likeCount}) Celebrate
               </>
             ) : weatherStatus === 'cloudy' ? (
               <>
-                Like ({likeCount}) Advice
+                ({likeCount}) Advice
               </>
             ) : (
               <>
-                Like ({likeCount}) Advice
+                ({likeCount}) Advice
               </>
             )}
           </Button>
