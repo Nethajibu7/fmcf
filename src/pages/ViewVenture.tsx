@@ -104,7 +104,6 @@ const ViewVenture: React.FC = () => {
           </div>
         </div>
         <div className="flex-1 lg:ml-64">
-          <DashboardHeader />
           <div className="p-6 flex items-center justify-center min-h-[400px]">
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
@@ -127,7 +126,6 @@ const ViewVenture: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
-        <DashboardHeader />
         <div className="p-6">
           {/* Back Button */}
           <Button 

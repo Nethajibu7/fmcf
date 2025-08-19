@@ -27,7 +27,7 @@ import {
   Building
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { QuestionnaireResponsesTable } from '@/components/dashboard/QuestionnaireResponsesTable';
+
 
 interface ProfileData {
   full_name: string;
@@ -566,10 +566,6 @@ const ProfileSettings: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Questionnaire Responses Table */}
-        <div className="mt-6">
-          <QuestionnaireResponsesTable />
-        </div>
       </div>
     </ProfileSettingsLayout>
   );
