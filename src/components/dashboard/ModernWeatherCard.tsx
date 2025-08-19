@@ -360,6 +360,20 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </p>
         </div>
 
+      <div className="flex justify-between w-full p-4">
+      {/* Left Button with Ice Icon */}
+      <button className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-xl hover:bg-blue-600">
+        <IceCreamCone size={20} />
+        Left
+      </button>
+
+      {/* Right Button with Handshake Icon */}
+      <button className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-xl hover:bg-green-600">
+        <Handshake size={20} />
+        ({connectionCount})
+      </button>
+    </div>
+
         {/* Action Buttons */}
         <div className="flex space-x-4">
           <Button
@@ -397,7 +411,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             }`}
           >
             <Handshake className="h-4 w-4 ml-1 mr-1" />
-            ({connectionCount}) Connect
+            Connect
           </Button>
         </div>
       </CardContent>
