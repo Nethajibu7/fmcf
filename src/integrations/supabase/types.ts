@@ -7,7 +7,7 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "12.2.3 (519615d)"
@@ -1141,6 +1141,27 @@ export type Database = {
         }
         Relationships: []
       }
+      weather_update_likes: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          weather_update_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          weather_update_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          weather_update_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -1149,16 +1170,16 @@ export type Database = {
       get_comment_thread: {
         Args: { confession_uuid: string }
         Returns: {
-          id: string
-          user_id: string
           confession_id: string
-          parent_comment_id: string
-          message: string
           created_at: string
-          updated_at: string
-          user_name: string
-          user_avatar: string
+          id: string
+          message: string
+          parent_comment_id: string
           reply_count: number
+          updated_at: string
+          user_avatar: string
+          user_id: string
+          user_name: string
         }[]
       }
       get_roles_for_email: {
@@ -1171,23 +1192,23 @@ export type Database = {
       get_threaded_comments: {
         Args: { confession_uuid: string }
         Returns: {
-          id: string
-          user_id: string
           confession_id: string
-          parent_comment_id: string
-          message: string
           created_at: string
-          updated_at: string
-          user_name: string
-          user_avatar: string
+          id: string
+          message: string
+          parent_comment_id: string
           reply_count: number
+          updated_at: string
+          user_avatar: string
+          user_id: string
+          user_name: string
         }[]
       }
       get_user_profiles: {
         Args: { user_uuid: string }
         Returns: {
-          role: string
           profile_data: Json
+          role: string
         }[]
       }
       get_user_role: {

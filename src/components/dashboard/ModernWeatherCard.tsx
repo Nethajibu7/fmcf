@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw } from 'lucide-react';
+import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw, Heart } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
 
 interface ModernWeatherCardProps {
+  id?: string; // Add ID for weather update
   userName: string;
   location: string;
   timestamp: string | number | null; // updated type for flexibility
@@ -23,6 +24,7 @@ interface ModernWeatherCardProps {
 }
 
 export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
+  id,
   userName,
   location,
   timestamp,
@@ -41,6 +43,9 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [creatorName, setCreatorName] = useState<string>('Founder');
   const [userProfileData, setUserProfileData] = useState<any>(null);
   const [connectionCount, setConnectionCount] = useState<number>(0);
+  const [likeCount, setLikeCount] = useState<number>(0);
+  const [isLiked, setIsLiked] = useState<boolean>(false);
+  const [isLikeAnimating, setIsLikeAnimating] = useState<boolean>(false);
 
   // --- Safe date parser ---
   const parseToDate = (value: string | number | null | undefined): Date | null => {
@@ -116,6 +121,82 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
     fetchCreatorData();
   }, [userId]);
+
+  // Fetch like data for the weather update
+  useEffect(() => {
+    const fetchLikeData = async () => {
+      if (!id) return;
+
+      try {
+        // Get total like count
+        const { data: likes, error: likesError } = await supabase
+          .from('weather_update_likes')
+          .select('id', { count: 'exact' })
+          .eq('weather_update_id', id);
+
+        if (!likesError && likes) {
+          setLikeCount(likes.length);
+        }
+
+        // Check if current user has liked this update
+        if (user) {
+          const { data: userLike } = await supabase
+            .from('weather_update_likes')
+            .select('id')
+            .eq('weather_update_id', id)
+            .eq('user_id', user.id)
+            .single();
+
+          setIsLiked(!!userLike);
+        }
+      } catch (error) {
+        console.error('Error fetching like data:', error);
+      }
+    };
+
+    fetchLikeData();
+  }, [id, user]);
+
+  // Handle like/unlike functionality
+  const handleLike = async () => {
+    if (!user || !id) return;
+
+    setIsLikeAnimating(true);
+    
+    try {
+      if (isLiked) {
+        // Unlike
+        await supabase
+          .from('weather_update_likes')
+          .delete()
+          .eq('weather_update_id', id)
+          .eq('user_id', user.id);
+
+        setIsLiked(false);
+        setLikeCount(prev => prev - 1);
+      } else {
+        // Like
+        await supabase
+          .from('weather_update_likes')
+          .insert({
+            weather_update_id: id,
+            user_id: user.id
+          });
+
+        setIsLiked(true);
+        setLikeCount(prev => prev + 1);
+      }
+    } catch (error) {
+      console.error('Error handling like:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to update like. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setTimeout(() => setIsLikeAnimating(false), 300);
+    }
+  };
 
   const getWeatherTheme = (status: 'sunny' | 'cloudy' | 'stormy' | 'rainy') => {
     switch (status) {
@@ -283,32 +364,50 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         <div className="flex space-x-4">
           <Button
             variant="outline"
-            onClick={onCelebrate}
-            className="bg-transparent border-2 border-white gap-0 border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
+            onClick={() => {
+              handleLike();
+              if (onCelebrate) onCelebrate();
+            }}
+            className={`bg-transparent border-2 border-white gap-0 border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 ${
+              isLikeAnimating ? 'animate-pulse scale-110' : ''
+            }`}
           >
+            <Heart 
+              className={`h-4 w-4 mr-2 transition-all duration-300 ${
+                isLiked ? 'fill-red-500 text-red-500 animate-bounce' : ''
+              } ${isLikeAnimating ? 'animate-ping' : ''}`} 
+            />
             {weatherStatus === 'sunny' ? (
               <>
-                <IceCreamCone className="h-4 w-4 mr-2" />
-                Celebrate
+                Like ({likeCount}) Celebrate
               </>
             ) : weatherStatus === 'cloudy' ? (
               <>
-                <Lightbulb className="h-4 w-4 mr-2" />
-                Advice
+                Like ({likeCount}) Advice
               </>
             ) : (
               <>
-                <Lightbulb className="h-4 w-4 mr-2" />
-                Advice
+                Like ({likeCount}) Advice
               </>
             )}
           </Button>
           <Button
             variant="outline"
-            onClick={handleConnect}
-            className="bg-transparent border-2 border-white border-opacity-40 gap-0 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
+            onClick={() => {
+              handleLike();
+              handleConnect();
+            }}
+            className={`bg-transparent border-2 border-white border-opacity-40 gap-0 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 ${
+              isLikeAnimating ? 'animate-pulse scale-110' : ''
+            }`}
           >
-            <Handshake className="h-4 w-4 mr-2" />
+            <Heart 
+              className={`h-4 w-4 mr-1 transition-all duration-300 ${
+                isLiked ? 'fill-red-500 text-red-500 animate-bounce' : ''
+              } ${isLikeAnimating ? 'animate-ping' : ''}`} 
+            />
+            Like ({likeCount}) 
+            <Handshake className="h-4 w-4 ml-1 mr-1" />
             ({connectionCount}) Connect
           </Button>
         </div>
