@@ -65,7 +65,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   // --- Safe formatter ---
   const formatTimestamp = (value: string | number | null | undefined) => {
     const date = parseToDate(value);
-    if (!date) return 'N/A';
+    if (!date) return 'just now';
     return formatDistanceToNow(date, { addSuffix: true });
   };
 
@@ -362,8 +362,13 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
       <div className="w-full p-4 flex justify-start gap-5">
       {/* Left Button with Ice Icon */}
-      <button className="flex items-center gap-2 text-white rounded-xl">
-        <IceCreamCone size={20} />
+      <button 
+        onClick={handleLike}
+        className={`flex items-center gap-2 text-white rounded-xl transition-all duration-300 ${
+          isLikeAnimating ? 'animate-pulse scale-110' : ''
+        } ${isLiked ? 'text-red-400' : 'text-white'}`}
+      >
+        <Heart size={20} fill={isLiked ? 'currentColor' : 'none'} />
         {likeCount}
       </button>
 
