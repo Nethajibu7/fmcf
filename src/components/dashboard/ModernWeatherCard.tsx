@@ -354,7 +354,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       </div>
 
         {/* Weather Description */}
-        <div className="mb-8">
+        <div className="mb-0">
           <p className="text-lg text-white opacity-90 leading-relaxed">
             {description}
           </p>
