@@ -66,8 +66,8 @@ export const QuestionnaireResponsesCard: React.FC = () => {
 
       return (
         <div key={key}>
-          <p className="text-xs text-white/70 mb-1">{key}</p>
-          <p className="text-sm font-semibold text-white capitalize">{displayValue}</p>
+          <p className="text-xs text-block/70 mb-1">{key}</p>
+          <p className="text-sm font-semibold text-block capitalize">{displayValue}</p>
         </div>
       );
     });
