@@ -339,6 +339,41 @@ const ProfileSettings: React.FC = () => {
           </CardContent>
         </Card>
 
+        {/* Questionnaire Responses Section */}
+        {questionnaireData && (
+          <Card className="mb-6 bg-card border border-border rounded-xl shadow-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
+                <PenTool className="w-4 h-4 text-blue-600" />
+                <span>Questionnaire Responses</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {questionnaireData.skills && (
+                <p className="text-sm"><strong>Skills:</strong> {Array.isArray(questionnaireData.skills) ? questionnaireData.skills.join(', ') : questionnaireData.skills}</p>
+              )}
+              {questionnaireData.purpose && (
+                <p className="text-sm"><strong>Purpose:</strong> {questionnaireData.purpose}</p>
+              )}
+              {questionnaireData.location && (
+                <p className="text-sm"><strong>Location:</strong> {questionnaireData.location}</p>
+              )}
+              {questionnaireData.timeZones && (
+                <p className="text-sm"><strong>Time Zones:</strong> {questionnaireData.timeZones}</p>
+              )}
+              {questionnaireData.commitment && (
+                <p className="text-sm"><strong>Commitment:</strong> {questionnaireData.commitment}</p>
+              )}
+              {questionnaireData.industries && (
+                <p className="text-sm"><strong>Industries:</strong> {questionnaireData.industries}</p>
+              )}
+              {questionnaireData.cofounderCommitment && (
+                <p className="text-sm"><strong>Cofounder Commitment:</strong> {questionnaireData.cofounderCommitment}</p>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
         {/* Top Section - 3 Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <Card className="bg-card border border-border rounded-xl shadow-sm hover:shadow-md transition-shadow">
