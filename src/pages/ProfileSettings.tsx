@@ -383,7 +383,7 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Weekly Commitment</h3>
-                  <p className="text-sm text-muted-foreground">{questionnaireData?.commitment || '40+ hrs (All-in)'}</p>
+                  <p className="text-sm text-muted-foreground">{questionnaireData?.commitment}</p>
                 </div>
               </div>
             </CardContent>
