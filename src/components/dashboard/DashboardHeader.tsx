@@ -390,7 +390,9 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
           </div>
 
           <div className="flex items-center space-x-4">
-            <ProfileProgressCircle size={48} strokeWidth={3} onComplete={onProfileComplete} />
+            <div className="group">
+              <ProfileProgressCircle size={48} strokeWidth={3} onComplete={onProfileComplete} />
+            </div>
             <MessageNotificationDropdown onOpenChat={handleOpenChat} />
             <NotificationDropdown unreadCount={unreadCount} />
           </div>

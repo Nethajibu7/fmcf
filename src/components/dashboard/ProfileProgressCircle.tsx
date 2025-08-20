@@ -139,11 +139,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-  // Check if profile is complete - if so, don't render the component
-  const storedCompletion = localStorage.getItem(`profile_complete_${user?.id}`);
-  if (progress === 100 || storedCompletion === 'true') {
-    return null;
-  }
+  // Always show the circle, don't hide it when complete
 
   return (
     <>
