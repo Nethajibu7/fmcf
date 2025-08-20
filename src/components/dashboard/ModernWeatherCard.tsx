@@ -334,7 +334,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
               {creatorName}
             </h3>
             <p className="text-sm text-white pt-[6px] opacity-75">
-              {formatTimestamp(timestamp)}
+               {formatDistanceToNow(new Date(confession.created_at), { addSuffix: true })}
             </p>
           </div>
         </div>
