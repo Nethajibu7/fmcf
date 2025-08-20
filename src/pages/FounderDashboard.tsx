@@ -363,57 +363,71 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* Main Action Cards - Only Visible After Profile Completion */}
-        {isProfileComplete && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
-              onClick={() => setCreateVentureModalOpen(true)}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100 transition-colors">
-                    <Plus className="h-6 w-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
-                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
-                  </div>
+        {/* Main Action Cards - Always Visible */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
+          <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
+            onClick={() => setCreateVentureModalOpen(true)}
+          >
+            <CardContent className="p-6">
+              <div className="flex items-center space-x-4">
+                <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100 transition-colors">
+                  <Plus className="h-6 w-6 text-blue-600" />
                 </div>
-              </CardContent>
-            </Card>
+                <div>
+                  <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
+                  <p className="text-sm text-gray-600">Launch your innovative new venture</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
-              onClick={() => setWeatherUpdateModalOpen(true)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600 transition-colors">
-                    <CloudSun className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
+          <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
+            onClick={() => setWeatherUpdateModalOpen(true)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 rounded-xl bg-orange-500 group-hover:bg-orange-600 transition-colors">
+                  <CloudSun className="h-5 w-5 text-white" />
                 </div>
-                <p className="text-xs text-gray-600">Share progress insights</p>
-              </CardContent>
-            </Card>
+                <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
+              </div>
+              <p className="text-xs text-gray-600">Share progress insights</p>
+            </CardContent>
+          </Card>
 
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
-              onClick={() => setConfessionModalOpen(true)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600 transition-colors">
-                    <MessageSquare className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
+          <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
+            onClick={() => setConfessionModalOpen(true)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 rounded-xl bg-purple-500 group-hover:bg-purple-600 transition-colors">
+                  <MessageSquare className="h-5 w-5 text-white" />
                 </div>
-                <p className="text-xs text-gray-600">Honest reflections</p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+                <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
+              </div>
+              <p className="text-xs text-gray-600">Honest reflections</p>
+            </CardContent>
+          </Card>
+
+
+          {/* <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setShowFilterPanel(!showFilterPanel)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
+                  <Filter className="h-5 w-5 text-white" />
+                </div>
+                <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
+              </div>
+              <p className="text-xs text-gray-600">Refine your view</p>
+            </CardContent>
+          </Card> */}
+        </div>
 
         {/* Filter Section - Full Width Below Action Cards */}
         <div className="mb-8 animate-fade-in">
