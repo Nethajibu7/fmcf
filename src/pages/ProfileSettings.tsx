@@ -361,12 +361,17 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Location</h3>
-                  <p className="text-sm text-muted-foreground">
+                  {/* <p className="text-sm text-muted-foreground">
                     {(locationFromQuestionnaire && locationFromQuestionnaire.trim()) || 
                      (questionnaireData?.location && questionnaireData.location.trim()) || 
                      (profileData.location_city && profileData.location_city.trim()) || 
                      'Location not set'}
-                  </p>
+                  </p> */}
+                  <p className="text-sm text-muted-foreground">
+  {locationFromQuestionnaire || 
+   profileData.location_city || 
+   'Location not set'}
+</p>
                 </div>
               </div>
             </CardContent>
