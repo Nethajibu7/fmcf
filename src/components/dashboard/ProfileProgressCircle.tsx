@@ -131,37 +131,15 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   }, [user, refreshTrigger]);
 
   const handleCircleClick = async () => {
-    // Check if profile is actually complete in the database
+    // Always open modal when clicked, regardless of completion status
     if (!user) return;
-    
-    try {
-      const { data: extendedData } = await supabase
-        .from('founder_profileprogresscircle')
-        .select('is_complete')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      
-      // Check localStorage for permanent completion
-      const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
-      
-      // Only open modal if profile is not marked as complete in DB or localStorage
-      if (!extendedData?.is_complete && storedCompletion !== 'true') {
-        setIsModalOpen(true);
-      }
-    } catch (error) {
-      // If there's an error or no data, assume profile is incomplete and open modal
-      setIsModalOpen(true);
-    }
+    setIsModalOpen(true);
   };
 
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-  // Check localStorage for permanent completion and hide circle
-  const storedCompletion = localStorage.getItem(`profile_complete_${user?.id}`);
-  if (progress === 100 || storedCompletion === 'true') {
-    return null;
-  }
+  // Always show the circle, don't hide it when complete
 
   return (
     <>

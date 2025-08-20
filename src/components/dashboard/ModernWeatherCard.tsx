@@ -185,6 +185,12 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
         setIsLiked(true);
         setLikeCount(prev => prev + 1);
+
+        // Show success toast like in MessageCard
+        toast({
+          title: 'Support sent! 💞',
+          description: 'Your encouragement has been delivered!',
+        });
       }
     } catch (error) {
       console.error('Error handling like:', error);
@@ -195,6 +201,26 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       });
     } finally {
       setTimeout(() => setIsLikeAnimating(false), 300);
+    }
+  };
+
+  // Handle advice/celebrate with like functionality
+  const handleAdviceOrCelebrate = async (action: 'advice' | 'celebrate') => {
+    if (!user) {
+      toast({
+        title: 'Authentication Required',
+        description: 'Please sign in to interact with posts.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    // Trigger like functionality
+    await handleLike();
+    
+    // Call original callback if provided
+    if (action === 'celebrate' && onCelebrate) {
+      onCelebrate();
     }
   };
 
@@ -383,10 +409,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         <div className="flex space-x-4">
           <Button
             variant="outline"
-            onClick={() => {
-              handleLike();
-              if (onCelebrate) onCelebrate();
-            }}
+            onClick={() => handleAdviceOrCelebrate(weatherStatus === 'sunny' ? 'celebrate' : 'advice')}
             className={`bg-transparent border-2 border-white gap-0 border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 ${
               isLikeAnimating ? 'animate-pulse scale-110' : ''
             }`}
@@ -407,13 +430,8 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </Button>
           <Button
             variant="outline"
-            onClick={() => {
-              handleLike();
-              handleConnect();
-            }}
-            className={`bg-transparent border-2 border-white border-opacity-40 gap-0 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 ${
-              isLikeAnimating ? 'animate-pulse scale-110' : ''
-            }`}
+            onClick={handleConnect}
+            className="bg-transparent border-2 border-white border-opacity-40 gap-0 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
           >
             Connect
           </Button>
