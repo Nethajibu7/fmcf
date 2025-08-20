@@ -97,6 +97,40 @@ export default function CoFounderQuestionnaire() {
         return;
       }
 
+      // Create entry in cofounders table for role-based access
+      const cofounderData = {
+        user_id: user.id,
+        full_name: onboardingData?.full_name || user.email?.split('@')[0] || 'Co-Founder',
+        email: onboardingData?.email || user.email,
+        phone_number: onboardingData?.phone_number || '',
+        country_code: onboardingData?.country_code || '+1',
+        company_name: '', // Will be filled later if they join a company
+        industry: answers.industries,
+        location_city: answers.location,
+        tagline: `Available ${answers.hours} per week for ${answers.ventureStage} stage ventures`,
+        bio: `${answers.currentRole} with ${answers.experienceYears} experience`,
+        equity_expectations: 'Flexible',
+        venture_status: [answers.ventureStage],
+        value_i_add: [answers.topSkills],
+        what_i_look_for: [answers.industries],
+        remote_preference: 'Flexible',
+        updated_at: new Date().toISOString()
+      };
+
+      const { error: cofounderError } = await supabase
+        .from('cofounders')
+        .upsert(cofounderData, { onConflict: 'user_id' });
+
+      if (cofounderError) {
+        console.error('Cofounder creation error:', cofounderError);
+        toast({
+          title: "Error",
+          description: `Cofounder profile creation failed: ${cofounderError.message}`,
+          variant: "destructive",
+        });
+        return;
+      }
+
       // Save the questionnaire responses
       const { error: questionnaireError } = await supabase
         .from('cofounder_profile_questions')
@@ -117,6 +151,21 @@ export default function CoFounderQuestionnaire() {
           variant: "destructive",
         });
         return;
+      }
+
+      // Store completion in questionnaire_responses table
+      const { error: responseError } = await supabase
+        .from('questionnaire_responses')
+        .upsert({
+          user_id: user.id,
+          questionnaire_type: 'cofounder',
+          responses: answers as any,
+          completed_at: new Date().toISOString()
+        });
+
+      if (responseError) {
+        console.error('Response tracking error:', responseError);
+        // Don't return error here as the main functionality is complete
       }
 
       toast({

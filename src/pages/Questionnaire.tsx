@@ -191,7 +191,7 @@ export const Questionnaire: React.FC = () => {
         .from('questionnaire_responses')
         .upsert({
           user_id: user.id,
-          questionnaire_type: 'onboarding',
+          questionnaire_type: 'founder',
           responses: answers,
           completed_at: new Date().toISOString()
         });

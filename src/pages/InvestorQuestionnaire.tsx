@@ -103,6 +103,38 @@ export const InvestorQuestionnaire: React.FC = () => {
         return;
       }
 
+      // Create entry in investors table for role-based access
+      const investorData = {
+        user_id: user.id,
+        full_name: onboardingData?.full_name || user.email?.split('@')[0] || 'Investor',
+        email: onboardingData?.email || user.email,
+        phone_number: onboardingData?.phone_number || '',
+        country_code: onboardingData?.country_code || '+1',
+        company_name: answers.investor_type,
+        investment_range: answers.cheque_size,
+        location_city: answers.location,
+        tagline: `${answers.investor_type} focused on ${answers.investment_stage} stage companies`,
+        bio: `${answers.support_type} investor interested in ${answers.preferred_industries.join(', ')}.`,
+        sectors_of_interest: answers.preferred_industries,
+        investment_stage_preference: [answers.investment_stage],
+        remote_preference: 'Flexible',
+        updated_at: new Date().toISOString()
+      };
+
+      const { error: investorError } = await supabase
+        .from('investors')
+        .upsert(investorData, { onConflict: 'user_id' });
+
+      if (investorError) {
+        console.error('Investor creation error:', investorError);
+        toast({
+          title: "Error",
+          description: `Investor profile creation failed: ${investorError.message}`,
+          variant: "destructive",
+        });
+        return;
+      }
+
       // Save the questionnaire responses
       const { error: questionnaireError } = await supabase
         .from('investor_profile_questions')
@@ -126,6 +158,21 @@ export const InvestorQuestionnaire: React.FC = () => {
           variant: "destructive",
         });
         return;
+      }
+
+      // Store completion in questionnaire_responses table
+      const { error: responseError } = await supabase
+        .from('questionnaire_responses')
+        .upsert({
+          user_id: user.id,
+          questionnaire_type: 'investor',
+          responses: answers as any,
+          completed_at: new Date().toISOString()
+        });
+
+      if (responseError) {
+        console.error('Response tracking error:', responseError);
+        // Don't return error here as the main functionality is complete
       }
 
       toast({

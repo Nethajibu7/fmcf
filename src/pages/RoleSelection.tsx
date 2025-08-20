@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { RoleManager } from '@/components/RoleManager';
@@ -122,6 +123,34 @@ const RoleSelection: React.FC = () => {
     setIsSubmitting(true);
 
     try {
+      // Save role to onboarding_data and auth metadata first
+      const { error: onboardingError } = await supabase
+        .from('onboarding_data')
+        .update({
+          role: roleId,
+          updated_at: new Date().toISOString()
+        })
+        .eq('user_id', user.id);
+
+      if (onboardingError) {
+        console.error('Error saving role:', onboardingError);
+        toast({
+          title: "Error Saving Role",
+          description: "Failed to save your role selection. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Update auth metadata
+      const { error: metadataError } = await supabase.auth.updateUser({
+        data: { role: roleId }
+      });
+
+      if (metadataError) {
+        console.error('Error updating metadata:', metadataError);
+      }
+
       // Navigate to role-specific questionnaire pages
       if (roleId === 'cofounder') {
         navigate('/cofounder-questionnaire', { 
@@ -146,6 +175,11 @@ const RoleSelection: React.FC = () => {
           } 
         });
       }
+
+      toast({
+        title: "Role Selected!",
+        description: `You've selected ${roleId}. Let's complete your profile.`,
+      });
 
     } catch (error) {
       console.error('Unexpected error:', error);
