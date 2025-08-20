@@ -122,11 +122,19 @@ const ProfileSettings: React.FC = () => {
         if (!questionnaireError && questionnaireResponse?.responses) {
           setQuestionnaireData(questionnaireResponse.responses);
           
-          // Extract location specifically with proper type checking
+          // Extract location with proper type checking and multiple field checks
           const responses = questionnaireResponse.responses as any;
-          if (responses && typeof responses === 'object' && responses.location) {
-            setLocationFromQuestionnaire(responses.location as string);
-            console.log('Location from questionnaire:', responses.location);
+          if (responses && typeof responses === 'object') {
+            // Check multiple possible location fields from questionnaire
+            const locationValue = responses.location || 
+                                responses['Where are you currently based?'] || 
+                                responses.currentLocation ||
+                                responses.baseLocation;
+            
+            if (locationValue && typeof locationValue === 'string' && locationValue.trim()) {
+              setLocationFromQuestionnaire(locationValue.trim());
+              console.log('Location from questionnaire:', locationValue);
+            }
           }
         } else if (questionnaireError) {
           console.error('Error fetching questionnaire data:', questionnaireError);
@@ -354,7 +362,10 @@ const ProfileSettings: React.FC = () => {
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Location</h3>
                   <p className="text-sm text-muted-foreground">
-                    {locationFromQuestionnaire || questionnaireData?.location || profileData.location_city || 'Location not set'}
+                    {(locationFromQuestionnaire && locationFromQuestionnaire.trim()) || 
+                     (questionnaireData?.location && questionnaireData.location.trim()) || 
+                     (profileData.location_city && profileData.location_city.trim()) || 
+                     'Location not set'}
                   </p>
                 </div>
               </div>
