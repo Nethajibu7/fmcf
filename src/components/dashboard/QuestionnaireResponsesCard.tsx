@@ -61,19 +61,14 @@ export const QuestionnaireResponsesCard: React.FC = () => {
     return Object.entries(questionnaireData).map(([key, value]) => {
       if (!value) return null;
       
-      // Format the key to be more readable
-      const formattedKey = key
-        .replace(/([A-Z])/g, ' $1')
-        .replace(/^./, str => str.toUpperCase())
-        .trim();
-
       // Handle array values
       const displayValue = Array.isArray(value) ? value.join(', ') : String(value);
 
       return (
-        <p key={key} className="text-sm">
-          <strong>{formattedKey}:</strong> {displayValue}
-        </p>
+        <div key={key}>
+          <p className="text-xs text-white/70 mb-1">{key}</p>
+          <p className="text-sm font-semibold text-white capitalize">{displayValue}</p>
+        </div>
       );
     });
   };
