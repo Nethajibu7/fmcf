@@ -69,7 +69,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
   const businessModelOptions = [
     'Just an idea',
     'Prototype',
-    'B2B2C (Business to Business to Consumer)',
     'Live',
     'Revenue-generating',
   ];
