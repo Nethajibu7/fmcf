@@ -187,15 +187,9 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
             
             {/* Center content */}
             <div className="absolute inset-0 flex items-center justify-center">
-              {progress === 100 ? (
-                <div className="flex items-center justify-center w-6 h-6 bg-[#4876F2] rounded-full animate-scale-in">
-                  <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                </div>
-              ) : (
-                <span className="text-xs font-semibold text-gray-700">
-                  {progress}%
-                </span>
-              )}
+              <span className="text-xs font-semibold text-gray-700">
+                {progress}%
+              </span>
             </div>
           </div>
         </TooltipTrigger>
