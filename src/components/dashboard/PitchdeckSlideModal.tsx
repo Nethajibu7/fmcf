@@ -298,9 +298,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                     
                     {/* Predefined colors */}
                     <div className="grid grid-cols-6 gap-2">
-                      {[
-                        '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD',
-                        '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9', '#F8C471', '#82E0AA',
+                      {[ 
                         '#F1948A', '#85C1E9', '#F4D03F', '#A569BD', '#5DADE2', '#58D68D'
                       ].map((color) => (
                         <button
