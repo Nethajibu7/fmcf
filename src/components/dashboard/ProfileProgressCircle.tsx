@@ -131,15 +131,18 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   }, [user, refreshTrigger]);
 
   const handleCircleClick = async () => {
-    // Always open modal when clicked, regardless of completion status
-    if (!user) return;
+    // Only open modal if profile is not complete
+    if (!user || progress >= 100) return;
     setIsModalOpen(true);
   };
 
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-  // Always show the circle, don't hide it when complete
+  // Hide the circle when profile is complete
+  if (progress >= 100) {
+    return null;
+  }
 
   return (
     <>
