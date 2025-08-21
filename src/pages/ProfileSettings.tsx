@@ -395,7 +395,9 @@ const ProfileSettings: React.FC = () => {
                      'Location not set'}
                   </p> */}
                    <p className="text-sm text-muted-foreground">
-  {questionnaireData?.purpose || questionnaireData?.location || 'No questionnaire data yet'}
+
+                     
+              {questionnaireData?.location || 'No questionnaire data yet'}
 </p>
                 </div>
               </div>
