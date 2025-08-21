@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw, Heart } from 'lucide-react';
+import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw, Heart, Sparkles } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -46,6 +46,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [likeCount, setLikeCount] = useState<number>(0);
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isLikeAnimating, setIsLikeAnimating] = useState<boolean>(false);
+  const [showBurstAnimation, setShowBurstAnimation] = useState<boolean>(false);
 
   // --- Safe date parser ---
   const parseToDate = (value: string | number | null | undefined): Date | null => {
@@ -215,6 +216,10 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       return;
     }
 
+    // Trigger burst animation
+    setShowBurstAnimation(true);
+    setTimeout(() => setShowBurstAnimation(false), 1000);
+
     // Trigger like functionality
     await handleLike();
     
@@ -299,6 +304,48 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   return (
     <Card className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white`}>
       <CardContent className="p-8 relative">
+        {/* Burst Animation Overlay */}
+        {showBurstAnimation && (
+          <div className="absolute inset-0 pointer-events-none z-50 flex items-center justify-center">
+            {/* Central burst effect */}
+            <div className="relative">
+              {/* Main heart animation */}
+              <Heart 
+                size={60} 
+                className="text-red-400 animate-[scale-in_0.3s_ease-out,fade-out_0.7s_ease-out_0.3s] fill-current" 
+              />
+              
+              {/* Sparkle burst effects */}
+              {[...Array(8)].map((_, i) => (
+                <Sparkles
+                  key={i}
+                  size={16}
+                  className={`absolute text-yellow-300 animate-[scale-in_0.2s_ease-out,fade-out_0.8s_ease-out_0.2s]`}
+                  style={{
+                    top: `${20 * Math.cos(i * Math.PI / 4)}px`,
+                    left: `${20 * Math.sin(i * Math.PI / 4)}px`,
+                    animationDelay: `${i * 0.05}s`,
+                  }}
+                />
+              ))}
+              
+              {/* Secondary smaller hearts */}
+              {[...Array(6)].map((_, i) => (
+                <Heart
+                  key={`heart-${i}`}
+                  size={20}
+                  className={`absolute text-pink-300 animate-[scale-in_0.4s_ease-out,fade-out_0.6s_ease-out_0.4s] fill-current`}
+                  style={{
+                    top: `${40 * Math.cos(i * Math.PI / 3)}px`,
+                    left: `${40 * Math.sin(i * Math.PI / 3)}px`,
+                    animationDelay: `${0.1 + i * 0.08}s`,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Weather Icon - Top Right */}
         <div className="absolute top-6 right-6">
           <div className="w-16 h-16 bg-opacity-20 rounded-full flex items-center items-baseline justify-center backdrop-blur-sm">
