@@ -440,7 +440,7 @@ const ProfileSettings: React.FC = () => {
             <CardHeader className="pb-4">
               <CardTitle className="flex items-center space-x-2 text-base font-semibold">
                 <Search className="w-4 h-4 text-blue-600" />
-                <span>Why I'm Here</span>
+                <span>Why You’re Here</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -453,9 +453,9 @@ const ProfileSettings: React.FC = () => {
                 />
               ) : (
                 <div className="space-y-3 text-sm text-foreground leading-relaxed">
-                  <p>10+ years scaling go-to-market at early-stage startups</p>
-                  <p>Deep network in fintech and enterprise SaaS operators</p>
-                  <p>Access to early hires through a curated talent bench</p>
+                <p className="text-sm text-muted-foreground">
+                {questionnaireData?.purpose || 'No questionnaire data yet'}
+                </p>
                 </div>
               )}
               
