@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
 import {
   Building2,
@@ -11,6 +11,9 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 interface VentureCard {
   id: string;
@@ -39,6 +42,7 @@ interface VentureCardPopupProps {
   onClose: () => void;
   onConnect: () => void;
   ventureCards?: VentureCard[];
+  userId?: string;
 }
 
 export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
@@ -51,12 +55,96 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   stage,
   ask,
   backgroundColor,
+  createdAt,
   isOpen,
   onClose,
   onConnect,
   ventureCards = [],
+  userId,
 }) => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [hasConnection, setHasConnection] = useState<boolean>(false);
+  const [connectionStatus, setConnectionStatus] = useState<'none' | 'pending' | 'accepted'>('none');
   const [isTransitioning, setIsTransitioning] = React.useState(false);
+
+  // Check connection status
+  useEffect(() => {
+    const checkConnectionStatus = async () => {
+      if (!user || !userId || user.id === userId) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('connections')
+          .select('status')
+          .or(`and(requester_id.eq.${user.id},recipient_id.eq.${userId}),and(requester_id.eq.${userId},recipient_id.eq.${user.id})`)
+          .single();
+
+        if (error && error.code !== 'PGRST116') {
+          console.error('Error checking connection:', error);
+          return;
+        }
+
+        if (data) {
+          const status = data.status as 'none' | 'pending' | 'accepted';
+          setConnectionStatus(status);
+          setHasConnection(status === 'accepted');
+        } else {
+          setConnectionStatus('none');
+          setHasConnection(false);
+        }
+      } catch (error) {
+        console.error('Error checking connection status:', error);
+      }
+    };
+
+    if (isOpen) {
+      checkConnectionStatus();
+    }
+  }, [user, userId, isOpen]);
+
+  const handleConnect = async () => {
+    if (!user || !userId || user.id === userId) {
+      onConnect();
+      return;
+    }
+
+    try {
+      const { error } = await supabase
+        .from('connections')
+        .insert({
+          requester_id: user.id,
+          recipient_id: userId,
+          status: 'pending',
+        });
+
+      if (error) {
+        console.error('Error sending connection request:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to send connection request. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      setConnectionStatus('pending');
+      toast({
+        title: 'Connection Request Sent! 🤝',
+        description: 'Your connection request has been sent.',
+        variant: 'default',
+      });
+      
+      onConnect();
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -284,16 +372,19 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <X className="h-5 w-5 group-hover:rotate-90 transition-transform duration-200" />
               </button>
               
-           <button
-  onClick={onConnect}
-  className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20 group"
->
-  <svg xmlns="http://www.w3.org/2000/svg" width="38" height="18" viewBox="0 0 38 18" fill="none" className="h-5 w-5 group-hover:rotate-12 transition-transform duration-200">
-    <path d="M8.30525 13.2517C8.9702 13.1289 9.65751 12.8917 10.3672 12.5261C12.538 11.1028 13.6388 9.23853 13.6388 6.98916V6.74636C13.6388 5.69424 13.3539 4.64491 12.7811 3.6207C11.3786 1.47738 9.54296 0.388977 7.32179 0.388977H6.99211C5.9416 0.388977 4.8799 0.690381 3.8238 1.29598C1.73674 2.69974 0.677848 4.51653 0.677848 6.69892V7.0394C0.677848 8.08035 0.976793 9.14085 1.5719 10.2041C2.74255 11.9288 4.1926 12.9475 5.8913 13.2489C5.00843 13.3828 4.12554 13.701 3.24267 14.2033C1.77027 15.194 0.7449 16.355 0.177734 17.6806H2.91857C3.93276 16.2378 5.27943 15.5178 6.96137 15.5178H7.14297C7.65706 15.5178 8.22143 15.6182 8.80256 15.808C9.88102 16.2992 10.6913 16.9215 11.2445 17.6806H13.8819C13.7729 17.4099 13.6388 17.1476 13.4908 16.8797C12.1022 14.7587 10.37 13.5559 8.30525 13.2545V13.2517ZM3.01356 6.95288V6.78264C3.01356 6.37519 3.09458 5.91192 3.25663 5.39842C4.13392 3.60674 5.38281 2.73323 7.07872 2.73323H7.23797C7.64867 2.73323 8.10409 2.81137 8.57905 2.95928C10.4119 3.7993 11.3031 5.06074 11.3031 6.81613V6.90265C11.3031 7.42731 11.1914 7.96593 10.9818 8.48781C10.1185 10.1539 8.86123 10.9967 7.23797 10.9967H7.07872C6.67081 10.9967 6.2126 10.9214 5.67896 10.7651C3.88527 9.88878 3.01356 8.6413 3.01356 6.95009V6.95288Z" fill="white"/>
-    <path d="M37.2846 16.8794C35.896 14.7585 34.1638 13.5556 32.0963 13.2542C32.7612 13.1314 33.4485 12.8942 34.1582 12.5286C36.3291 11.1053 37.4299 9.24109 37.4299 6.99172V6.74893C37.4299 5.6968 37.1449 4.64747 36.5721 3.62326C35.1696 1.47994 33.334 0.391541 31.1156 0.391541H30.7859C29.7354 0.391541 28.6737 0.692944 27.6176 1.29854C25.5306 2.7023 24.4717 4.5191 24.4717 6.70148V7.04196C24.4717 8.08292 24.7706 9.14341 25.3657 10.2067C26.5364 11.9314 27.9864 12.95 29.6851 13.2514C28.8022 13.3854 27.9194 13.7035 27.0393 14.2059C25.5613 15.1966 24.5415 16.3576 23.9688 17.6832H26.7096C27.7238 16.2404 29.0732 15.5203 30.7524 15.5203H30.934C31.4537 15.5203 32.0125 15.6208 32.5992 15.8106C33.6776 16.3018 34.4879 16.9241 35.0411 17.6832H37.6785C37.564 17.4125 37.4354 17.1501 37.2874 16.8822L37.2846 16.8794ZM26.8074 6.95265V6.78242C26.8074 6.37775 26.8884 5.91169 27.0504 5.39819C27.9277 3.60651 29.1766 2.733 30.8725 2.733H31.0318C31.4425 2.733 31.9007 2.81114 32.3729 2.95905C34.2057 3.79908 35.0969 5.06051 35.0969 6.81591V6.90242C35.0969 7.42709 34.9852 7.96571 34.7756 8.48758C33.9123 10.1537 32.655 10.9965 31.0318 10.9965H30.8725C30.4646 10.9965 30.0064 10.9211 29.4728 10.7649C27.6791 9.88855 26.8074 8.64107 26.8074 6.94986V6.95265Z" fill="white"/>
-    <path d="M24.5915 11.2004C24.7479 11.1139 24.8066 10.9185 24.72 10.7595L24.0411 9.512C23.9992 9.43665 23.9293 9.38083 23.8483 9.35572C23.7645 9.3306 23.6779 9.33897 23.5996 9.38362L17.6123 12.7381V2.73321H23.6918C23.8204 2.73321 23.8986 2.65506 23.8986 2.53227V0.561982C23.8986 0.525702 23.8846 0.402908 23.7086 0.375H15.4414C15.338 0.375 15.2626 0.436397 15.2402 0.561982V17.5913C15.2402 17.7169 15.3157 17.7922 15.4414 17.7922H17.4111C17.5368 17.7922 17.6123 17.7169 17.6123 17.5913V15.1019L24.5915 11.2004Z" fill="white"/>
-  </svg>
-</button>
+               {/* Conditionally render connect button based on connection status */}
+               {connectionStatus === 'none' && user && userId && user.id !== userId && (
+                 <button
+                   onClick={handleConnect}
+                   className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 border border-white/20 group"
+                 >
+                   <svg xmlns="http://www.w3.org/2000/svg" width="38" height="18" viewBox="0 0 38 18" fill="none" className="h-5 w-5 group-hover:rotate-12 transition-transform duration-200">
+                     <path d="M8.30525 13.2517C8.9702 13.1289 9.65751 12.8917 10.3672 12.5261C12.538 11.1028 13.6388 9.23853 13.6388 6.98916V6.74636C13.6388 5.69424 13.3539 4.64491 12.7811 3.6207C11.3786 1.47738 9.54296 0.388977 7.32179 0.388977H6.99211C5.9416 0.388977 4.8799 0.690381 3.8238 1.29598C1.73674 2.69974 0.677848 4.51653 0.677848 6.69892V7.0394C0.677848 8.08035 0.976793 9.14085 1.5719 10.2041C2.74255 11.9288 4.1926 12.9475 5.8913 13.2489C5.00843 13.3828 4.12554 13.701 3.24267 14.2033C1.77027 15.194 0.7449 16.355 0.177734 17.6806H2.91857C3.93276 16.2378 5.27943 15.5178 6.96137 15.5178H7.14297C7.65706 15.5178 8.22143 15.6182 8.80256 15.808C9.88102 16.2992 10.6913 16.9215 11.2445 17.6806H13.8819C13.7729 17.4099 13.6388 17.1476 13.4908 16.8797C12.1022 14.7587 10.37 13.5559 8.30525 13.2545V13.2517ZM3.01356 6.95288V6.78264C3.01356 6.37519 3.09458 5.91192 3.25663 5.39842C4.13392 3.60674 5.38281 2.73323 7.07872 2.73323H7.23797C7.64867 2.73323 8.10409 2.81137 8.57905 2.95928C10.4119 3.7993 11.3031 5.06074 11.3031 6.81613V6.90265C11.3031 7.42731 11.1914 7.96593 10.9818 8.48781C10.1185 10.1539 8.86123 10.9967 7.23797 10.9967H7.07872C6.67081 10.9967 6.2126 10.9214 5.67896 10.7651C3.88527 9.88878 3.01356 8.6413 3.01356 6.95009V6.95288Z" fill="white"/>
+                     <path d="M37.2846 16.8794C35.896 14.7585 34.1638 13.5556 32.0963 13.2542C32.7612 13.1314 33.4485 12.8942 34.1582 12.5286C36.3291 11.1053 37.4299 9.24109 37.4299 6.99172V6.74893C37.4299 5.6968 37.1449 4.64747 36.5721 3.62326C35.1696 1.47994 33.334 0.391541 31.1156 0.391541H30.7859C29.7354 0.391541 28.6737 0.692944 27.6176 1.29854C25.5306 2.7023 24.4717 4.5191 24.4717 6.70148V7.04196C24.4717 8.08292 24.7706 9.14341 25.3657 10.2067C26.5364 11.9314 27.9864 12.95 29.6851 13.2514C28.8022 13.3854 27.9194 13.7035 27.0393 14.2059C25.5613 15.1966 24.5415 16.3576 23.9688 17.6832H26.7096C27.7238 16.2404 29.0732 15.5203 30.7524 15.5203H30.934C31.4537 15.5203 32.0125 15.6208 32.5992 15.8106C33.6776 16.3018 34.4879 16.9241 35.0411 17.6832H37.6785C37.564 17.4125 37.4354 17.1501 37.2874 16.8822L37.2846 16.8794ZM26.8074 6.95265V6.78242C26.8074 6.37775 26.8884 5.91169 27.0504 5.39819C27.9277 3.60651 29.1766 2.733 30.8725 2.733H31.0318C31.4425 2.733 31.9007 2.81114 32.3729 2.95905C34.2057 3.79908 35.0969 5.06051 35.0969 6.81591V6.90242C35.0969 7.42709 34.9852 7.96571 34.7756 8.48758C33.9123 10.1537 32.655 10.9965 31.0318 10.9965H30.8725C30.4646 10.9965 30.0064 10.9211 29.4728 10.7649C27.6791 9.88855 26.8074 8.64107 26.8074 6.94986V6.95265Z" fill="white"/>
+                     <path d="M24.5915 11.2004C24.7479 11.1139 24.8066 10.9185 24.72 10.7595L24.0411 9.512C23.9992 9.43665 23.9293 9.38083 23.8483 9.35572C23.7645 9.3306 23.6779 9.33897 23.5996 9.38362L17.6123 12.7381V2.73321H23.6918C23.8204 2.73321 23.8986 2.65506 23.8986 2.53227V0.561982C23.8986 0.525702 23.8846 0.402908 23.7086 0.375H15.4414C15.338 0.375 15.2626 0.436397 15.2402 0.561982V17.5913C15.2402 17.7169 15.3157 17.7922 15.4414 17.7922H17.4111C17.5368 17.7922 17.6123 17.7169 17.6123 17.5913V15.1019L24.5915 11.2004Z" fill="white"/>
+                   </svg>
+                 </button>
+               )}
             </div>
           </div>
         </div>

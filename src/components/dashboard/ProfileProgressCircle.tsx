@@ -3,8 +3,8 @@ import { Check } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { FounderProfileDeepDiveModal } from './FounderProfileDeepDiveModal';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface ProfileProgressCircleProps {
   size?: number;
@@ -130,9 +130,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
     calculateProgress();
   }, [user, refreshTrigger]);
 
-  const handleCircleClick = async () => {
-    // Only open modal if profile is not complete
-    if (!user || progress >= 100) return;
+  const handleCircleClick = () => {
     setIsModalOpen(true);
   };
 

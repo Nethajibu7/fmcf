@@ -1144,6 +1144,27 @@ export type Database = {
         }
         Relationships: []
       }
+      weather_card_likes: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          weather_update_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          weather_update_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          weather_update_id?: string
+        }
+        Relationships: []
+      }
       weather_update_likes: {
         Row: {
           created_at: string
