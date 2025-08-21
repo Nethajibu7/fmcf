@@ -363,89 +363,121 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* Main Action Cards - Show only when profile is complete */}
-        {isProfileComplete && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
-              onClick={() => setCreateVentureModalOpen(true)}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-blue-50 group-hover:bg-blue-100 rounded-xl transition-colors">
-                    <Plus className="h-6 w-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
-                    <p className="text-sm text-gray-600">Launch your innovative new venture</p>
-                  </div>
+        {/* Main Action Cards - Always Visible */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
+          <Card 
+            className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+              !isProfileComplete 
+                ? 'opacity-50 cursor-not-allowed' 
+                : 'hover:shadow-xl cursor-pointer group'
+            }`}
+            onClick={isProfileComplete ? () => setCreateVentureModalOpen(true) : undefined}
+          >
+            <CardContent className="p-6">
+              <div className="flex items-center space-x-4">
+                <div className={`p-3 rounded-xl transition-colors ${
+                  !isProfileComplete 
+                    ? 'bg-gray-100' 
+                    : 'bg-blue-50 group-hover:bg-blue-100'
+                }`}>
+                  <Plus className={`h-6 w-6 ${
+                    !isProfileComplete ? 'text-gray-400' : 'text-blue-600'
+                  }`} />
                 </div>
-              </CardContent>
-            </Card>
+                <div>
+                  <h3 className={`font-semibold mb-1 ${
+                    !isProfileComplete ? 'text-gray-400' : 'text-gray-900'
+                  }`}>Create New Venture</h3>
+                  <p className={`text-sm ${
+                    !isProfileComplete ? 'text-gray-400' : 'text-gray-600'
+                  }`}>Launch your innovative new venture</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
-              onClick={() => setWeatherUpdateModalOpen(true)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-orange-500 group-hover:bg-orange-600 rounded-xl transition-colors">
-                    <CloudSun className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
+          <Card 
+            className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+              !isProfileComplete 
+                ? 'opacity-50 cursor-not-allowed' 
+                : 'hover:shadow-xl cursor-pointer group'
+            }`}
+            onClick={isProfileComplete ? () => setWeatherUpdateModalOpen(true) : undefined}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className={`p-2 rounded-xl transition-colors ${
+                  !isProfileComplete 
+                    ? 'bg-gray-100' 
+                    : 'bg-orange-500 group-hover:bg-orange-600'
+                }`}>
+                  <CloudSun className={`h-5 w-5 ${
+                    !isProfileComplete ? 'text-gray-400' : 'text-white'
+                  }`} />
                 </div>
-                <p className="text-xs text-gray-600">Share progress insights</p>
-              </CardContent>
-            </Card>
+                <h3 className={`font-semibold text-sm ${
+                  !isProfileComplete ? 'text-gray-400' : 'text-gray-900'
+                }`}>Post Weather Report</h3>
+              </div>
+              <p className={`text-xs ${
+                !isProfileComplete ? 'text-gray-400' : 'text-gray-600'
+              }`}>Share progress insights</p>
+            </CardContent>
+          </Card>
 
-            <Card 
-              className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
-              onClick={() => setConfessionModalOpen(true)}
-            >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-purple-500 group-hover:bg-purple-600 rounded-xl transition-colors">
-                    <MessageSquare className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
+          <Card 
+            className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+              !isProfileComplete 
+                ? 'opacity-50 cursor-not-allowed' 
+                : 'hover:shadow-xl cursor-pointer group'
+            }`}
+            onClick={isProfileComplete ? () => setConfessionModalOpen(true) : undefined}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className={`p-2 rounded-xl transition-colors ${
+                  !isProfileComplete 
+                    ? 'bg-gray-100' 
+                    : 'bg-purple-500 group-hover:bg-purple-600'
+                }`}>
+                  <MessageSquare className={`h-5 w-5 ${
+                    !isProfileComplete ? 'text-gray-400' : 'text-white'
+                  }`} />
                 </div>
-                <p className="text-xs text-gray-600">Honest reflections</p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+                <h3 className={`font-semibold text-sm ${
+                  !isProfileComplete ? 'text-gray-400' : 'text-gray-900'
+                }`}>Share Confession</h3>
+              </div>
+              <p className={`text-xs ${
+                !isProfileComplete ? 'text-gray-400' : 'text-gray-600'
+              }`}>Honest reflections</p>
+            </CardContent>
+          </Card>
+
+
+          {/* <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setShowFilterPanel(!showFilterPanel)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 bg-gray-500 rounded-xl group-hover:bg-gray-600 transition-colors">
+                  <Filter className="h-5 w-5 text-white" />
+                </div>
+                <h3 className="font-semibold text-gray-900 text-sm">Filter</h3>
+              </div>
+              <p className="text-xs text-gray-600">Refine your view</p>
+            </CardContent>
+          </Card> */}
+        </div>
 
         {/* Filter Section - Full Width Below Action Cards */}
         <div className="mb-8 animate-fade-in">
           <FilterSection onFilterChange={handleFilterChange} />
         </div>
 
-        {/* User's Ventures Section - Show user's own ventures first */}
-        {userVentures.length > 0 && (
-          <div className="mb-8 animate-fade-in">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Your Ventures ({userVentures.length})
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {userVentures.map((venture) => (
-                <PitchdeckVentureCard 
-                  key={venture.id}
-                  id={venture.id}
-                  ventureName={venture.venture_name}
-                  logoUrl={venture.logo_url}
-                  category={venture.category}
-                  description={venture.description}
-                  marketShare={venture.market_share}
-                  stage={venture.stage}
-                  ask={venture.ask}
-                  backgroundColor={venture.background_color}
-                  createdAt={venture.created_at}
-                  userId={venture.user_id}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        {/* User's Ventures Section - Always Show */}
+  
 
         {shouldShowVentures && pitchdeckSlides.length > 0 && (
           <SafeComponentWrapper 
@@ -556,6 +588,7 @@ const FounderDashboard: React.FC = () => {
           handleProfileComplete();
         }}
       />
+
     </FounderLayout>
   );
 };
