@@ -53,7 +53,8 @@ const Connections: React.FC = () => {
       
       const { data, error } = await supabase
         .from('profiles')
-        .select('*');
+        .select('id, full_name, avatar_url, role, created_at')
+        .not('full_name', 'is', null); // Only get profiles with names
 
       console.log('Profiles query result:', { data, error, count: data?.length });
 
