@@ -193,16 +193,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   };
 
   // Handle action functionality (celebrate or advice)
-  const handleAction = async (actionType: 'celebrate' | 'advice') => {
-    if (!user || !id) {
-      toast({
-        title: 'Authentication Required',
-        description: 'Please sign in to interact with posts.',
-        variant: 'destructive',
-      });
-      return;
-    }
-
+  const handleAction = (actionType: 'celebrate' | 'advice') => {
     // Show animation
     if (actionType === 'celebrate') {
       setShowCelebrateAnimation(true);
@@ -212,63 +203,16 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       setTimeout(() => setShowAdviceAnimation(false), 600);
     }
 
-    const isCurrentlyLiked = actionType === 'celebrate' ? userCelebrateStatus : userAdviceStatus;
+    // Update state - always increment
+    if (actionType === 'celebrate') {
+      setCelebrateCount(prev => prev + 1);
+    } else {
+      setAdviceCount(prev => prev + 1);
+    }
 
-    try {
-      if (isCurrentlyLiked) {
-        // Unlike - remove from database
-        await supabase
-          .from('weather_update_likes')
-          .delete()
-          .eq('weather_update_id', id)
-          .eq('user_id', user.id)
-          .eq('action_type', actionType);
-
-        // Update state
-        if (actionType === 'celebrate') {
-          setUserCelebrateStatus(false);
-          setCelebrateCount(prev => prev - 1);
-        } else {
-          setUserAdviceStatus(false);
-          setAdviceCount(prev => prev - 1);
-        }
-      } else {
-        // Like - add to database
-        await supabase
-          .from('weather_update_likes')
-          .insert({
-            weather_update_id: id,
-            user_id: user.id,
-            action_type: actionType
-          });
-
-        // Update state
-        if (actionType === 'celebrate') {
-          setUserCelebrateStatus(true);
-          setCelebrateCount(prev => prev + 1);
-        } else {
-          setUserAdviceStatus(true);
-          setAdviceCount(prev => prev + 1);
-        }
-
-        // Show success toast
-        toast({
-          title: actionType === 'celebrate' ? 'Celebration sent! 🎉' : 'Advice sent! 💡',
-          description: 'Your support has been delivered!',
-        });
-      }
-
-      // Call original callback if provided
-      if (actionType === 'celebrate' && onCelebrate) {
-        onCelebrate();
-      }
-    } catch (error) {
-      console.error(`Error handling ${actionType}:`, error);
-      toast({
-        title: 'Error',
-        description: `Failed to update ${actionType}. Please try again.`,
-        variant: 'destructive',
-      });
+    // Call original callback if provided
+    if (actionType === 'celebrate' && onCelebrate) {
+      onCelebrate();
     }
   };
 
