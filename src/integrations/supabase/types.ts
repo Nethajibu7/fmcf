@@ -1167,18 +1167,21 @@ export type Database = {
       }
       weather_update_likes: {
         Row: {
+          action_type: string
           created_at: string
           id: string
           user_id: string
           weather_update_id: string
         }
         Insert: {
+          action_type?: string
           created_at?: string
           id?: string
           user_id: string
           weather_update_id: string
         }
         Update: {
+          action_type?: string
           created_at?: string
           id?: string
           user_id?: string

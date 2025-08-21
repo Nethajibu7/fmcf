@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw, Heart, Sparkles } from 'lucide-react';
+import { IceCreamCone, Handshake, Lightbulb, Trophy, RefreshCcw, Heart, Sparkles, ThumbsUp } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -43,10 +43,12 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [creatorName, setCreatorName] = useState<string>('Founder');
   const [userProfileData, setUserProfileData] = useState<any>(null);
   const [connectionCount, setConnectionCount] = useState<number>(0);
-  const [likeCount, setLikeCount] = useState<number>(0);
-  const [isLiked, setIsLiked] = useState<boolean>(false);
-  const [isLikeAnimating, setIsLikeAnimating] = useState<boolean>(false);
-  const [showBurstAnimation, setShowBurstAnimation] = useState<boolean>(false);
+  const [celebrateCount, setCelebrateCount] = useState<number>(0);
+  const [adviceCount, setAdviceCount] = useState<number>(0);
+  const [userCelebrateStatus, setUserCelebrateStatus] = useState<boolean>(false);
+  const [userAdviceStatus, setUserAdviceStatus] = useState<boolean>(false);
+  const [showCelebrateAnimation, setShowCelebrateAnimation] = useState<boolean>(false);
+  const [showAdviceAnimation, setShowAdviceAnimation] = useState<boolean>(false);
 
   // --- Safe date parser ---
   const parseToDate = (value: string | number | null | undefined): Date | null => {
@@ -123,91 +125,76 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     fetchCreatorData();
   }, [userId]);
 
-  // Fetch like data for the weather update
+  // Fetch action counts for the weather update
   useEffect(() => {
-    const fetchLikeData = async () => {
+    const fetchActionData = async () => {
       if (!id) return;
 
       try {
-        // Get total like count
-        const { data: likes, error: likesError } = await supabase
+        // Get celebrate count
+        const { data: celebrates, error: celebratesError } = await supabase
           .from('weather_update_likes')
           .select('id', { count: 'exact' })
-          .eq('weather_update_id', id);
+          .eq('weather_update_id', id)
+          .eq('action_type', 'celebrate');
 
-        if (!likesError && likes) {
-          setLikeCount(likes.length);
+        if (!celebratesError && celebrates) {
+          setCelebrateCount(celebrates.length);
+        }
+
+        // Get advice count
+        const { data: advice, error: adviceError } = await supabase
+          .from('weather_update_likes')
+          .select('id', { count: 'exact' })
+          .eq('weather_update_id', id)
+          .eq('action_type', 'advice');
+
+        if (!adviceError && advice) {
+          setAdviceCount(advice.length);
         }
 
         // Check if current user has liked this update
         if (user) {
-          const { data: userLike } = await supabase
+          const { data: userCelebrate } = await supabase
             .from('weather_update_likes')
             .select('id')
             .eq('weather_update_id', id)
             .eq('user_id', user.id)
+            .eq('action_type', 'celebrate')
             .single();
 
-          setIsLiked(!!userLike);
+          const { data: userAdvice } = await supabase
+            .from('weather_update_likes')
+            .select('id')
+            .eq('weather_update_id', id)
+            .eq('user_id', user.id)
+            .eq('action_type', 'advice')
+            .single();
+
+          setUserCelebrateStatus(!!userCelebrate);
+          setUserAdviceStatus(!!userAdvice);
         }
       } catch (error) {
-        console.error('Error fetching like data:', error);
+        console.error('Error fetching action data:', error);
       }
     };
 
-    fetchLikeData();
+    fetchActionData();
   }, [id, user]);
 
-  // Handle like/unlike functionality
-  const handleLike = async () => {
-    if (!user || !id) return;
-
-    setIsLikeAnimating(true);
-    
-    try {
-      if (isLiked) {
-        // Unlike
-        await supabase
-          .from('weather_update_likes')
-          .delete()
-          .eq('weather_update_id', id)
-          .eq('user_id', user.id);
-
-        setIsLiked(false);
-        setLikeCount(prev => prev - 1);
-      } else {
-        // Like
-        await supabase
-          .from('weather_update_likes')
-          .insert({
-            weather_update_id: id,
-            user_id: user.id
-          });
-
-        setIsLiked(true);
-        setLikeCount(prev => prev + 1);
-
-        // Show success toast like in MessageCard
-        toast({
-          title: 'Support sent! 💞',
-          description: 'Your encouragement has been delivered!',
-        });
-      }
-    } catch (error) {
-      console.error('Error handling like:', error);
-      toast({
-        title: 'Error',
-        description: 'Failed to update like. Please try again.',
-        variant: 'destructive',
-      });
-    } finally {
-      setTimeout(() => setIsLikeAnimating(false), 300);
+  // Format number to short form (1k, 10k, etc.)
+  const formatCount = (count: number): string => {
+    if (count >= 1000000) {
+      return `${(count / 1000000).toFixed(1)}M`;
+    } else if (count >= 1000) {
+      return `${(count / 1000).toFixed(count >= 10000 ? 0 : 1)}k`;
     }
+    return count.toString();
   };
 
-  // Handle advice/celebrate with like functionality
-  const handleAdviceOrCelebrate = async (action: 'advice' | 'celebrate') => {
-    if (!user) {
+  // Handle action functionality (celebrate or advice)
+  const handleAction = async (actionType: 'celebrate' | 'advice') => {
+    if (!user || !id) {
       toast({
         title: 'Authentication Required',
         description: 'Please sign in to interact with posts.',
@@ -216,16 +203,72 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       return;
     }
 
-    // Trigger burst animation
-    setShowBurstAnimation(true);
-    setTimeout(() => setShowBurstAnimation(false), 1000);
+    // Show animation
+    if (actionType === 'celebrate') {
+      setShowCelebrateAnimation(true);
+      setTimeout(() => setShowCelebrateAnimation(false), 600);
+    } else {
+      setShowAdviceAnimation(true);
+      setTimeout(() => setShowAdviceAnimation(false), 600);
+    }
 
-    // Trigger like functionality
-    await handleLike();
-    
-    // Call original callback if provided
-    if (action === 'celebrate' && onCelebrate) {
-      onCelebrate();
+    const isCurrentlyLiked = actionType === 'celebrate' ? userCelebrateStatus : userAdviceStatus;
+
+    try {
+      if (isCurrentlyLiked) {
+        // Unlike - remove from database
+        await supabase
+          .from('weather_update_likes')
+          .delete()
+          .eq('weather_update_id', id)
+          .eq('user_id', user.id)
+          .eq('action_type', actionType);
+
+        // Update state
+        if (actionType === 'celebrate') {
+          setUserCelebrateStatus(false);
+          setCelebrateCount(prev => prev - 1);
+        } else {
+          setUserAdviceStatus(false);
+          setAdviceCount(prev => prev - 1);
+        }
+      } else {
+        // Like - add to database
+        await supabase
+          .from('weather_update_likes')
+          .insert({
+            weather_update_id: id,
+            user_id: user.id,
+            action_type: actionType
+          });
+
+        // Update state
+        if (actionType === 'celebrate') {
+          setUserCelebrateStatus(true);
+          setCelebrateCount(prev => prev + 1);
+        } else {
+          setUserAdviceStatus(true);
+          setAdviceCount(prev => prev + 1);
+        }
+
+        // Show success toast
+        toast({
+          title: actionType === 'celebrate' ? 'Celebration sent! 🎉' : 'Advice sent! 💡',
+          description: 'Your support has been delivered!',
+        });
+      }
+
+      // Call original callback if provided
+      if (actionType === 'celebrate' && onCelebrate) {
+        onCelebrate();
+      }
+    } catch (error) {
+      console.error(`Error handling ${actionType}:`, error);
+      toast({
+        title: 'Error',
+        description: `Failed to update ${actionType}. Please try again.`,
+        variant: 'destructive',
+      });
     }
   };
 
@@ -304,45 +347,23 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   return (
     <Card className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white`}>
       <CardContent className="p-8 relative">
-        {/* Burst Animation Overlay */}
-        {showBurstAnimation && (
+        {/* Celebrate Animation */}
+        {showCelebrateAnimation && (
           <div className="absolute inset-0 pointer-events-none z-50 flex items-center justify-center">
-            {/* Central burst effect */}
-            <div className="relative">
-              {/* Main heart animation */}
-              <Heart 
-                size={60} 
-                className="text-red-400 animate-[scale-in_0.3s_ease-out,fade-out_0.7s_ease-out_0.3s] fill-current" 
-              />
-              
-              {/* Sparkle burst effects */}
-              {[...Array(8)].map((_, i) => (
-                <Sparkles
-                  key={i}
-                  size={16}
-                  className={`absolute text-yellow-300 animate-[scale-in_0.2s_ease-out,fade-out_0.8s_ease-out_0.2s]`}
-                  style={{
-                    top: `${20 * Math.cos(i * Math.PI / 4)}px`,
-                    left: `${20 * Math.sin(i * Math.PI / 4)}px`,
-                    animationDelay: `${i * 0.05}s`,
-                  }}
-                />
-              ))}
-              
-              {/* Secondary smaller hearts */}
-              {[...Array(6)].map((_, i) => (
-                <Heart
-                  key={`heart-${i}`}
-                  size={20}
-                  className={`absolute text-pink-300 animate-[scale-in_0.4s_ease-out,fade-out_0.6s_ease-out_0.4s] fill-current`}
-                  style={{
-                    top: `${40 * Math.cos(i * Math.PI / 3)}px`,
-                    left: `${40 * Math.sin(i * Math.PI / 3)}px`,
-                    animationDelay: `${0.1 + i * 0.08}s`,
-                  }}
-                />
-              ))}
-            </div>
+            <Heart 
+              size={40} 
+              className="text-red-400 fill-current animate-[scale-in_0.2s_ease-out,fade-out_0.4s_ease-out_0.2s]" 
+            />
+          </div>
+        )}
+
+        {/* Advice Animation */}
+        {showAdviceAnimation && (
+          <div className="absolute inset-0 pointer-events-none z-50 flex items-center justify-center">
+            <ThumbsUp 
+              size={40} 
+              className="text-blue-400 fill-current animate-[scale-in_0.2s_ease-out,fade-out_0.4s_ease-out_0.2s]" 
+            />
           </div>
         )}
 
@@ -427,60 +448,48 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
       </div>
 
         {/* Weather Description */}
-        <div className="mb-0">
+        <div className="mb-6">
           <p className="text-lg text-white opacity-90 leading-relaxed">
             {description}
           </p>
         </div>
 
-      <div className="w-full p-4 flex justify-start gap-5">
-      {/* Left Button with Ice Icon */}
-      <button 
-        onClick={handleLike}
-        className={`flex items-center gap-2 text-white rounded-xl transition-all duration-300 ${
-          isLikeAnimating ? 'animate-pulse scale-110' : ''
-        } ${isLiked ? 'text-red-400' : 'text-white'}`}
-      >
-        <Heart size={20} fill={isLiked ? 'currentColor' : 'none'} />
-        {likeCount}
-      </button>
-
-      {/* Right Button with Handshake Icon */}
-      <button className="flex items-center gap-2 text-white rounded-xl">
-        <Handshake size={20} />
-        {connectionCount}
-      </button>
-    </div>
-
-        {/* Action Buttons */}
-        <div className="flex space-x-4">
+        {/* Action Buttons with Counters */}
+        <div className="flex space-x-4 relative">
           <Button
             variant="outline"
-            onClick={() => handleAdviceOrCelebrate(weatherStatus === 'sunny' ? 'celebrate' : 'advice')}
-            className={`bg-transparent border-2 border-white gap-0 border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 ${
-              isLikeAnimating ? 'animate-pulse scale-110' : ''
-            }`}
+            onClick={() => handleAction(weatherStatus === 'sunny' ? 'celebrate' : 'advice')}
+            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 flex items-center gap-2"
           >
             {weatherStatus === 'sunny' ? (
               <>
+                <Heart size={16} fill={userCelebrateStatus ? 'currentColor' : 'none'} />
                 Celebrate
-              </>
-            ) : weatherStatus === 'cloudy' ? (
-              <>
-                Advice
+                <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                  {formatCount(celebrateCount)}
+                </span>
               </>
             ) : (
               <>
-              Advice
+                <ThumbsUp size={16} fill={userAdviceStatus ? 'currentColor' : 'none'} />
+                Advice
+                <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                  {formatCount(adviceCount)}
+                </span>
               </>
             )}
           </Button>
+          
           <Button
             variant="outline"
             onClick={handleConnect}
-            className="bg-transparent border-2 border-white border-opacity-40 gap-0 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200"
+            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 flex items-center gap-2"
           >
+            <Handshake size={16} />
             Connect
+            <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+              {formatCount(connectionCount)}
+            </span>
           </Button>
         </div>
       </CardContent>
