@@ -67,6 +67,7 @@ const ProfileSettings: React.FC = () => {
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [questionnaireData, setQuestionnaireData] = useState<any>(null);
   const [locationFromQuestionnaire, setLocationFromQuestionnaire] = useState<string>('');
+  const [questionnaireValue, setQuestionnaireValue] = useState<string>('');
   const [profileData, setProfileData] = useState<ProfileData>({
     full_name: '',
     tagline: '',
@@ -108,12 +109,13 @@ const ProfileSettings: React.FC = () => {
           setVentures(venturesData);
         }
 
-        // Fetch questionnaire data specifically for location
+        // Fetch questionnaire data from all questionnaire types
         const { data: questionnaireResponse, error: questionnaireError } = await supabase
           .from('questionnaire_responses')
-          .select('responses')
+          .select('responses, questionnaire_type')
           .eq('user_id', user.id)
-          .eq('questionnaire_type', 'onboarding')
+          .order('updated_at', { ascending: false })
+          .limit(1)
           .maybeSingle();
 
         console.log('Questionnaire response:', questionnaireResponse);
@@ -134,6 +136,12 @@ const ProfileSettings: React.FC = () => {
             if (locationValue && typeof locationValue === 'string' && locationValue.trim()) {
               setLocationFromQuestionnaire(locationValue.trim());
               console.log('Location from questionnaire:', locationValue);
+            }
+
+            // Get the first questionnaire response value for display
+            const firstResponse = Object.values(responses)[0];
+            if (firstResponse && typeof firstResponse === 'string') {
+              setQuestionnaireValue(firstResponse);
             }
           }
         } else if (questionnaireError) {
@@ -180,6 +188,29 @@ const ProfileSettings: React.FC = () => {
     };
 
     fetchProfileData();
+
+    // Set up real-time updates for questionnaire data
+    const channel = supabase
+      .channel('questionnaire-updates')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'questionnaire_responses',
+          filter: `user_id=eq.${user?.id}`
+        },
+        (payload) => {
+          console.log('Questionnaire updated:', payload);
+          // Refetch profile data when questionnaire changes
+          fetchProfileData();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [user]);
 
   const handleSave = async () => {
@@ -367,10 +398,8 @@ const ProfileSettings: React.FC = () => {
                      (profileData.location_city && profileData.location_city.trim()) || 
                      'Location not set'}
                   </p> */}
-                  <p className="text-sm text-muted-foreground">
-  {locationFromQuestionnaire || 
-   profileData.location_city || 
-   'Location not set'}
+                   <p className="text-sm text-muted-foreground">
+  {questionnaireValue || 'No questionnaire data yet'}
 </p>
                 </div>
               </div>

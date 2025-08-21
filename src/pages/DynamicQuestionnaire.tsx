@@ -102,11 +102,27 @@ const DynamicQuestionnaire: React.FC = () => {
     return roleConfig[currentRole];
   };
 
-  const handleAnswerChange = (questionId: string, value: any) => {
+  const handleAnswerChange = async (questionId: string, value: any) => {
     setAnswers(prev => ({
       ...prev,
       [questionId]: value
     }));
+
+    // Auto-save to Supabase whenever an answer changes
+    if (user && value) {
+      try {
+        await supabase
+          .from('questionnaire_responses')
+          .upsert({
+            user_id: user.id,
+            questionnaire_type: currentRole,
+            responses: { ...answers, [questionId]: value },
+            updated_at: new Date().toISOString()
+          });
+      } catch (error) {
+        console.error('Error auto-saving questionnaire:', error);
+      }
+    }
   };
 
   const handleSubmit = async () => {
@@ -114,6 +130,21 @@ const DynamicQuestionnaire: React.FC = () => {
 
     setIsSubmitting(true);
     try {
+      // Save questionnaire responses to Supabase
+      const { error } = await supabase
+        .from('questionnaire_responses')
+        .upsert({
+          user_id: user.id,
+          questionnaire_type: currentRole,
+          responses: answers,
+          completed_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        });
+
+      if (error) {
+        throw error;
+      }
+
       toast({
         title: "Success! 🎉",
         description: "Your questionnaire has been submitted successfully.",
@@ -127,6 +158,7 @@ const DynamicQuestionnaire: React.FC = () => {
       
       navigate(dashboardRoutes[currentRole]);
     } catch (error: any) {
+      console.error('Error saving questionnaire:', error);
       toast({
         title: "Error",
         description: "Failed to submit questionnaire. Please try again.",
