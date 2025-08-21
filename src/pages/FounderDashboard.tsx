@@ -420,31 +420,6 @@ const FounderDashboard: React.FC = () => {
         </div>
 
         {/* User's Ventures Section - Show user's own ventures first */}
-        {userVentures.length > 0 && (
-          // <div className="mb-8 animate-fade-in">
-          //   <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          //     Your Ventures ({userVentures.length})
-          //   </h2>
-          //   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          //     {userVentures.map((venture) => (
-          //       <PitchdeckVentureCard 
-          //         key={venture.id}
-          //         id={venture.id}
-          //         ventureName={venture.venture_name}
-          //         logoUrl={venture.logo_url}
-          //         category={venture.category}
-          //         description={venture.description}
-          //         marketShare={venture.market_share}
-          //         stage={venture.stage}
-          //         ask={venture.ask}
-          //         backgroundColor={venture.background_color}
-          //         createdAt={venture.created_at}
-          //         userId={venture.user_id}
-          //       />
-          //     ))}
-          //   </div>
-          // </div>
-        )}
 
         {shouldShowVentures && pitchdeckSlides.length > 0 && (
           <SafeComponentWrapper 
