@@ -139,10 +139,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-  // Hide the circle when profile is complete
-  if (progress >= 100) {
-    return null;
-  }
+  // Always show the circle - remove the hiding logic
 
   return (
     <>

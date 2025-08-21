@@ -363,9 +363,8 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* Main Action Cards - Show only when profile is complete */}
-        {isProfileComplete && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
+        {/* Main Action Cards - Always visible */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
             <Card 
               className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
               onClick={() => setCreateVentureModalOpen(true)}
@@ -412,8 +411,8 @@ const FounderDashboard: React.FC = () => {
                 <p className="text-xs text-gray-600">Honest reflections</p>
               </CardContent>
             </Card>
-          </div>
-        )}
+        </div>
+
 
         {/* Filter Section - Full Width Below Action Cards */}
         <div className="mb-8 animate-fade-in">
