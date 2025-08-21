@@ -496,29 +496,13 @@ const ProfileSettings: React.FC = () => {
             <CardHeader className="pb-4">
               <CardTitle className="flex items-center space-x-2 text-base font-semibold">
                 <Building className="w-4 h-4 text-blue-600" />
-                <span>Partnership Preferences</span>
+                <span>Preferred Domains</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div>
-                <h4 className="text-sm font-medium text-foreground mb-2">Equity Split Approach</h4>
-                <p className="text-sm text-muted-foreground">• Based on role/contribution</p>
-              </div>
-              
-              <div>
-                <h4 className="text-sm font-medium text-foreground mb-2">Multiple Co-founders</h4>
-                <p className="text-sm text-muted-foreground">• Yes</p>
-              </div>
-              
-              <div>
-                <h4 className="text-sm font-medium text-foreground mb-2">Vesting Schedule</h4>
-                <p className="text-sm text-muted-foreground">• Yes</p>
-              </div>
-              
-              <div>
-                <h4 className="text-sm font-medium text-foreground mb-2">Expected Commitment</h4>
-                <p className="text-sm text-muted-foreground">• Full-time</p>
-              </div>
+            
+                <p className="text-sm text-muted-foreground">{questionnaireData?.industries}</p>   
+    
               
               <div>
                 <h4 className="flex items-center space-x-2 text-sm font-medium text-foreground mb-2">
