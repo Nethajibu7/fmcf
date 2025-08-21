@@ -13,9 +13,15 @@ import { useNavigate } from 'react-router-dom';
 interface Profile {
   id: string;
   full_name: string | null;
-  email: string | null;
   avatar_url: string | null;
-  created_at: string | null;
+  tagline: string | null;
+  role: string | null;
+  location_city: string | null;
+  venture_status: string[] | null;
+  what_i_look_for: string[] | null;
+  value_i_add: string[] | null;
+  equity_expectations: string | null;
+  remote_preference: string | null;
 }
 
 interface Connection {
@@ -50,7 +56,7 @@ const CoFounderConnections: React.FC = () => {
       
       const { data, error } = await supabase
         .from('profiles')
-        .select('*');
+        .select('id, full_name, avatar_url, tagline, role, location_city, venture_status, what_i_look_for, value_i_add, equity_expectations, remote_preference');
 
       console.log('Profiles query result:', { data, error, count: data?.length });
 
@@ -101,7 +107,7 @@ const CoFounderConnections: React.FC = () => {
     
     const connection = {
       id: profile.id,
-      name: profile.full_name || profile.email || 'Unknown User',
+      name: profile.full_name || 'Unknown User',
       country: 'USA', // You might want to add this to profiles table
       bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
       role: 'Co-Founder' as const, // You might want to get this from onboarding_data
