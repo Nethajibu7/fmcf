@@ -26,7 +26,7 @@ export const QuestionnaireResponsesCard: React.FC = () => {
         }
 
         if (data?.responses) {
-          setQuestionnaireData(data.responses);
+          setQuestionnaireData(data);
         }
       } catch (error) {
         console.error('Error:', error);
@@ -58,7 +58,9 @@ export const QuestionnaireResponsesCard: React.FC = () => {
 
   // Dynamically render all response fields
   const renderResponses = () => {
-    return Object.entries(questionnaireData).map(([key, value]) => {
+    if (!questionnaireData?.responses) return null;
+    
+    return Object.entries(questionnaireData.responses).map(([key, value]) => {
       if (!value) return null;
       
       // Handle array values
@@ -66,8 +68,8 @@ export const QuestionnaireResponsesCard: React.FC = () => {
 
       return (
         <div key={key}>
-          <p className="text-xs text-block/70 mb-1">{key}</p>
-          <p className="text-sm font-semibold text-block capitalize">{displayValue}</p>
+          <p className="text-xs text-muted-foreground mb-1">{key}</p>
+          <p className="text-sm font-semibold text-foreground capitalize">{displayValue}</p>
         </div>
       );
     });
