@@ -67,7 +67,6 @@ const ProfileSettings: React.FC = () => {
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [questionnaireData, setQuestionnaireData] = useState<any>(null);
   const [locationFromQuestionnaire, setLocationFromQuestionnaire] = useState<string>('');
-  const [questionnaireValue, setQuestionnaireValue] = useState<string>('');
   const [profileData, setProfileData] = useState<ProfileData>({
     full_name: '',
     tagline: '',
@@ -138,11 +137,6 @@ const ProfileSettings: React.FC = () => {
               console.log('Location from questionnaire:', locationValue);
             }
 
-            // Get the first questionnaire response value for display
-            const firstResponse = Object.values(responses)[0];
-            if (firstResponse && typeof firstResponse === 'string') {
-              setQuestionnaireValue(firstResponse);
-            }
           }
         } else if (questionnaireError) {
           console.error('Error fetching questionnaire data:', questionnaireError);
@@ -200,10 +194,12 @@ const ProfileSettings: React.FC = () => {
           table: 'questionnaire_responses',
           filter: `user_id=eq.${user?.id}`
         },
-        (payload) => {
+        async (payload) => {
           console.log('Questionnaire updated:', payload);
-          // Refetch profile data when questionnaire changes
-          fetchProfileData();
+          // Update questionnaire data when it changes
+          if (payload.new && (payload.new as any).responses) {
+            setQuestionnaireData((payload.new as any).responses);
+          }
         }
       )
       .subscribe();
@@ -399,7 +395,7 @@ const ProfileSettings: React.FC = () => {
                      'Location not set'}
                   </p> */}
                    <p className="text-sm text-muted-foreground">
-  {questionnaireValue || 'No questionnaire data yet'}
+  {questionnaireData?.purpose || questionnaireData?.location || 'No questionnaire data yet'}
 </p>
                 </div>
               </div>
