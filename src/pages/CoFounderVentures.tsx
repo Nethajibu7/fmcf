@@ -44,7 +44,7 @@ const CoFounderVentures: React.FC = () => {
 
   const handleViewVenture = (venture: any) => {
     const ventureSlug = slugify(venture.venture_name || 'untitled-venture');
-    navigate(`/cofounder-dashboard/ventures/view-venture/${ventureSlug}`);
+    navigate(`/cofounder/ventures/view-venture/${ventureSlug}`);
   };
 
   const fetchVentures = async () => {

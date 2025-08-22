@@ -188,6 +188,16 @@ const App = () => (
               } 
             />
             <Route 
+              path="/cofounder/ventures/view-venture/:ventureSlug" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="cofounder">
+                    <ViewVenture />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
               path="/cofounder/connection" 
               element={
                 <ProtectedRoute>
