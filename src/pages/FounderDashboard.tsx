@@ -392,8 +392,8 @@ const FounderDashboard: React.FC = () => {
                     <CloudSun className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                  <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
-                <p className="text-xs text-gray-600">Share progress insights</p>
+                  <h3 className="font-semibold mb-1 text-sm text-gray-900">Post Weather Report</h3>
+                  <p className="text-sm text-gray-600">Share progress insights</p>
                   </div>
                   </div>
               </CardContent>
@@ -408,9 +408,11 @@ const FounderDashboard: React.FC = () => {
                   <div className="p-2 bg-purple-500 group-hover:bg-purple-600 rounded-xl transition-colors">
                     <MessageSquare className="h-5 w-5 text-white" />
                   </div>
-                  <h3 className="font-semibold text-sm text-gray-900">Share Confession</h3>
-                </div>
-                <p className="text-xs text-gray-600">Honest reflections</p>
+                  <div>
+                   <h3 className="font-semibold mb-1 text-sm text-gray-900">Share Confession</h3>
+                   <p className="text-sm text-gray-600">Honest reflections</p>
+                   </div>
+                   </div>
               </CardContent>
             </Card>
         </div>
