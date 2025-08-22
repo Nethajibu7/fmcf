@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
-import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { CoFounderHeader } from '@/components/cofounder/CoFounderHeader';
 import { Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -109,7 +109,7 @@ const CoFounderVentures: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
-        <DashboardHeader />
+        <CoFounderHeader />
         <div className="p-6">
           {loading ? (
             <div className="flex items-center justify-center min-h-[60vh]">
