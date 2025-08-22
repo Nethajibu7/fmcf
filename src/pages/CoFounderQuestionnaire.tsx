@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  User,
+  Users,
   MapPin,
   Clock,
   Briefcase,
@@ -191,10 +191,13 @@ export default function CoFounderQuestionnaire() {
   return (
     <div className="max-w-3xl mx-auto space-y-6 py-10">
       <div className="flex items-center gap-3 pb-6">
-        <User className="h-6 w-6 text-emerald-600" />
+        <Users className="h-6 w-6 text-emerald-600" />
         <h2 className="text-2xl font-semibold tracking-tight">
-          Co Founder Module!
+          Co Founder Questionnaire
         </h2>
+        <p>
+          Tell us about your entrepreneurial journey
+        </p>
       </div>
 
       {/* Location */}
