@@ -57,6 +57,13 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
     priorityLevel: '',
   });
 
+  // Check if all required fields are filled
+  const isFormValid = formData.ventureName && 
+                      formData.category && 
+                      formData.stage && 
+                      formData.priorityLevel && 
+                      formData.logo;
+
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
       ...prev,
@@ -459,7 +466,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           <div className="flex justify-end pt-4">
             <Button
               onClick={handleCreateSlide}
-              disabled={loading || !formData.logo}
+              disabled={loading || !isFormValid}
               className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Creating...' : 'Create Slide'}

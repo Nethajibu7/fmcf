@@ -16,6 +16,7 @@ interface CreateVentureModalProps {
   onOpenChange: (open: boolean) => void;
   onSlideCreated?: () => void;
   onVentureCreated?: () => void;
+  hidePitchDeckSlide?: boolean;
 }
 
 export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
@@ -23,6 +24,7 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
   onOpenChange,
   onSlideCreated,
   onVentureCreated,
+  hidePitchDeckSlide = false,
 }) => {
   const [pitchdeckModalOpen, setPitchdeckModalOpen] = useState(false);
   const [ventureCreationModalOpen, setVentureCreationModalOpen] = useState(false);
@@ -95,26 +97,28 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
             </Card>
 
             {/* Pitch Deck Slide Option */}
-            <Card 
-              className="border-0 shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group bg-gradient-to-br from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100"
-              onClick={handlePitchDeckClick}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                      <FileText className="h-6 w-6 text-white" />
+            {!hidePitchDeckSlide && (
+              <Card 
+                className="border-0 shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group bg-gradient-to-br from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100"
+                onClick={handlePitchDeckClick}
+              >
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex-shrink-0">
+                      <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                        <FileText className="h-6 w-6 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
+                        Pitch Deck Slide
+                      </h3>
+                      <p className="text-sm text-gray-600 mt-1">Create a visual pitch slide</p>
                     </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
-                      Pitch Deck Slide
-                    </h3>
-                    <p className="text-sm text-gray-600 mt-1">Create a visual pitch slide</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
           </div>
         </DialogContent>
       </Dialog>
