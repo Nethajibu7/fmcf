@@ -403,9 +403,9 @@ const FounderDashboard: React.FC = () => {
               className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
               onClick={() => setConfessionModalOpen(true)}
             >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-purple-500 group-hover:bg-purple-600 rounded-xl transition-colors">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-purple-500 group-hover:bg-purple-600 rounded-xl transition-colors">
                     <MessageSquare className="h-5 w-5 text-white" />
                   </div>
                   <div>
