@@ -331,7 +331,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
       <header className="bg-[#F7F5F6] px-6 py-4 border border-[#EFF6FF]">
         <div className="flex items-center justify-between">
           <div className="relative">
-            <form onSubmit={handleSearchSubmit} className="bg-white border-blue-50 border flex items-center items-stretch gap-7 text-base text-gray-600 font-normal px-[30px] rounded-[100px] border-solid max-md:px-5">
+            <form onSubmit={handleSearchSubmit} className="bg-white border-blue-50 border flex items-center gap-7 text-base text-gray-600 font-normal px-[30px] rounded-[100px] border-solid max-md:px-5">
               <Search className="h-5 w-5 text-purple-600" />
               <label htmlFor="search-input" className="sr-only">Search venture/connections</label>
               <input
