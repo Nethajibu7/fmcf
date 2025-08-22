@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
+import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Plus } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 
 interface WeatherStatus {
   status: 'sunny' | 'rainy' | 'cloudy';
@@ -12,7 +15,10 @@ interface WeatherStatus {
 }
 
 const CoFounderVentures: React.FC = () => {
+  const { user } = useAuth();
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [ventures, setVentures] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const getWeatherStatus = (): WeatherStatus => {
     // Mock weather status for demonstration
@@ -29,8 +35,35 @@ const CoFounderVentures: React.FC = () => {
   };
 
   const handleVentureCreated = () => {
-    // Modal closes automatically after venture creation
+    // Refresh ventures after creation
+    fetchVentures();
   };
+
+  const fetchVentures = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching ventures:', error);
+      } else {
+        setVentures(data || []);
+      }
+    } catch (error) {
+      console.error('Error fetching ventures:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchVentures();
+  }, [user]);
 
   // Mock empty ventures for layout (no actual data will be shown)
   const mockVentures = [
@@ -68,43 +101,73 @@ const CoFounderVentures: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
+        <DashboardHeader />
         <div className="p-6">
-          <div className="grid grid-cols-3 gap-6">
-            {/* Create New Venture Card */}
-            <Card 
-              className="bg-blue-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-gray-200"
-              onClick={handleCreateVenture}
-            >
-              <CardContent className="p-0">
-                <div className="h-32 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 rounded-t-2xl group-hover:from-blue-100 transition-all duration-300">
-                  <div className="text-center">
-                    <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
-                      <Plus className="h-6 w-6 text-white" />
-                    </div>
-                    <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
+          {loading ? (
+            <div className="flex items-center justify-center min-h-[60vh]">
+              <div className="text-center">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                <p className="text-gray-600">Loading ventures...</p>
+              </div>
+            </div>
+          ) : ventures.length === 0 ? (
+            <div className="grid grid-cols-1 gap-6">
+              {/* Create New Venture Card - Single card when no ventures */}
+              <Card 
+                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200 max-w-md mx-auto"
+                onClick={handleCreateVenture}
+              >
+                <CardContent className="p-12 text-center">
+                  <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 transition-colors duration-300">
+                    <Plus className="h-8 w-8 text-white" />
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Create Your First Venture</h3>
+                  <p className="text-gray-600 mb-4">Start building your venture portfolio by creating your first pitch deck slide.</p>
+                  <div className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">
+                    Get Started →
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Create New Venture Card */}
+              <Card 
+                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
+                onClick={handleCreateVenture}
+              >
+                <CardContent className="p-8 text-center">
+                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
+                    <Plus className="h-6 w-6 text-white" />
+                  </div>
+                  <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
+                </CardContent>
+              </Card>
 
-            {/* Mock Venture Cards (layout only, no real data) */}
-            {mockVentures.map((venture, index) => {
-              const weather = getWeatherStatus();
-              return (
+              {/* Real Venture Cards */}
+              {ventures.map((venture) => (
                 <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-0">
                     {/* Card Header with Logo */}
-                    <div className="relative bg-black rounded-t-2xl p-6 h-32 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="text-blue-400 text-2xl font-bold mb-2">Agroptima</div>
-                        <div className="flex items-center justify-center">
-                          <div className="w-12 h-1 bg-yellow-400 rounded"></div>
+                    <div className="relative w-full h-48 bg-gradient-to-br from-blue-600 to-purple-600 rounded-t-2xl flex items-center justify-center">
+                      {venture.logo_url ? (
+                        <img 
+                          src={venture.logo_url} 
+                          alt={venture.venture_name}
+                          className="w-full h-full object-cover rounded-t-2xl"
+                        />
+                      ) : (
+                        <div className="text-center">
+                          <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span className="text-white text-xl font-bold">
+                              {venture.venture_name.charAt(0)}
+                            </span>
+                          </div>
+                          <div className="text-white/80 text-sm font-medium">
+                            {venture.venture_name}
+                          </div>
                         </div>
-                      </div>
-                      {/* Weather Status Icon */}
-                      <div className="absolute top-4 right-4 bg-white rounded-full p-2">
-                        <span className="text-lg">{weather.icon}</span>
-                      </div>
+                      )}
                     </div>
                     
                     {/* Card Content */}
@@ -119,16 +182,15 @@ const CoFounderVentures: React.FC = () => {
                       
                       <Button 
                         className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
-                        disabled
                       >
                         View Venture
                       </Button>
                     </div>
                   </CardContent>
                 </Card>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Create Venture Modal */}

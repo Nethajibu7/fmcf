@@ -172,7 +172,23 @@ export default function CoFounderQuestionnaire() {
         return;
       }
 
-      // Store completion in questionnaire_responses table
+      // Store responses in cofounder_questions table
+      const { error: cofounderQuestionsError } = await supabase
+        .from('cofounder_questions')
+        .upsert({
+          question_text: 'CoFounder Profile Questions',
+          question_type: 'profile_data',
+          question_category: 'general',
+          options: answers as any,
+          order_sequence: 1,
+          is_required: true
+        });
+
+      if (cofounderQuestionsError) {
+        console.error('Cofounder questions save error:', cofounderQuestionsError);
+      }
+
+      // Also store completion in questionnaire_responses table
       const { error: responseError } = await supabase
         .from('questionnaire_responses')
         .upsert({
