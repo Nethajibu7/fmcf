@@ -128,7 +128,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/cofounder/dashboard')
+              isActive('/co-founder/dashboard')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }

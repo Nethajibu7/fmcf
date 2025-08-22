@@ -15,7 +15,6 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
 import {
   Users,
   MapPin,
@@ -24,10 +23,6 @@ import {
   Star,
   Layers,
   Rocket,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Sparkles,
 } from "lucide-react";
 
 export default function CoFounderQuestionnaire() {
@@ -45,20 +40,6 @@ export default function CoFounderQuestionnaire() {
     ventureStage: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [currentStep, setCurrentStep] = useState(0);
-
-  const questions = [
-    { key: 'location', title: 'Location (City & Timezone)', icon: MapPin },
-    { key: 'hours', title: 'Hours per week commitment', icon: Clock },
-    { key: 'currentRole', title: 'Current role description', icon: Briefcase },
-    { key: 'topSkills', title: 'Top 2-3 skill areas', icon: Star },
-    { key: 'experienceYears', title: 'Years of experience', icon: Layers },
-    { key: 'industries', title: 'Preferred domains/industries', icon: Briefcase },
-    { key: 'ventureStage', title: 'Venture stage', icon: Rocket },
-  ];
-
-  const progress = ((currentStep + 1) / questions.length) * 100;
-  const isLastStep = currentStep === questions.length - 1;
 
   const handleChange = (key: string, value: string) => {
     setAnswers({ ...answers, [key]: value });
@@ -208,115 +189,43 @@ export default function CoFounderQuestionnaire() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100 p-4 sm:p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <div className="p-3 rounded-full bg-gradient-to-r from-blue-500 to-cyan-600 text-white shadow-lg" style={{ background: '#3467F1' }}>
-              <Users className="h-6 w-6" />
-            </div>
-            <div className="text-left">
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Co-Founder</h1>
-              <p className="text-gray-600">Collaborative Builder</p>
-            </div>
-          </div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">Tell us about your skills and collaboration style</p>
-        </div>
-
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-sm font-medium text-gray-600">
-              Question {currentStep + 1} of {questions.length}
-            </span>
-            <span className="text-sm font-medium text-gray-600">
-              {Math.round(progress)}% Complete
-            </span>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="h-2 rounded-full transition-all duration-300" 
-              style={{ 
-                width: `${progress}%`,
-                backgroundColor: '#3467F1'
-              }}
-            />
-          </div>
-        </div>
-
-        <Card className="mb-8 shadow-xl border-0">
-          <CardHeader className="pb-6">
-            <div className="flex items-center justify-center mb-4">
-              <Sparkles className="h-6 w-6" style={{ color: '#3467F1' }} />
-            </div>
-          </CardHeader>
-          <CardContent className="px-6 pb-8">{renderCurrentQuestion()}</CardContent>
-        </Card>
-
-        <div className="flex items-center justify-between">
-          <Button
-            variant="outline"
-            onClick={() => setCurrentStep(prev => Math.max(prev - 1, 0))}
-            disabled={currentStep === 0}
-            className="flex items-center gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Previous
-          </Button>
-
-          {isLastStep ? (
-            <Button
-              onClick={handleSubmit}
-              disabled={isSubmitting}
-              className="text-white flex items-center gap-2 px-6 py-3"
-              style={{ backgroundColor: '#3467F1' }}
-            >
-              {isSubmitting ? (
-                <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  <Check className="h-4 w-4" />
-                  Complete Journey
-                </>
-              )}
-            </Button>
-          ) : (
-            <Button
-              onClick={() => setCurrentStep(prev => Math.min(prev + 1, questions.length - 1))}
-              className="flex items-center gap-2"
-              style={{ backgroundColor: '#3467F1', color: 'white' }}
-            >
-              Next
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
+    <div className="max-w-3xl mx-auto space-y-6 py-10">
+      <div className="flex items-center gap-3 pb-6">
+        <Users className="h-6 w-6 text-emerald-600" />
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Co Founder Questionnaire
+        </h2>
+        <p>
+          Tell us about your entrepreneurial journey
+        </p>
       </div>
-    </div>
-  );
 
-  function renderCurrentQuestion() {
-    const question = questions[currentStep];
-    const IconComponent = question.icon;
-
-    return (
-      <div className="space-y-6">
-        <CardTitle className="flex items-center gap-2 text-xl">
-          <IconComponent className="h-5 w-5 text-gray-500" />
-          {question.title}
-        </CardTitle>
-
-        {currentStep === 0 && (
+      {/* Location */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-gray-500" />
+            Location (City & Timezone)
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <Input
             placeholder="e.g., Chennai, India (IST)"
             value={answers.location}
             onChange={(e) => handleChange("location", e.target.value)}
           />
-        )}
+        </CardContent>
+      </Card>
 
-        {currentStep === 1 && (
+      {/* Hours per week */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Clock className="h-4 w-4 text-gray-500" />
+            How many hours per week can you realistically commit?
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <RadioGroup
             value={answers.hours}
             onValueChange={(value) => handleChange("hours", value)}
@@ -339,9 +248,18 @@ export default function CoFounderQuestionnaire() {
               <Label htmlFor="r4">40+ hrs (Full-time)</Label>
             </div>
           </RadioGroup>
-        )}
+        </CardContent>
+      </Card>
 
-        {currentStep === 2 && (
+      {/* Current Role */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Briefcase className="h-4 w-4 text-gray-500" />
+            What best describes your current role?
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <RadioGroup
             value={answers.currentRole}
             onValueChange={(value) => handleChange("currentRole", value)}
@@ -364,34 +282,70 @@ export default function CoFounderQuestionnaire() {
               <Label htmlFor="c4">Unavailable</Label>
             </div>
           </RadioGroup>
-        )}
+        </CardContent>
+      </Card>
 
-        {currentStep === 3 && (
+      {/* Top Skills */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Star className="h-4 w-4 text-gray-500" />
+            What are your top 2–3 skill areas?
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <Input
             placeholder="e.g., Product Management, UI/UX Design, AI Engineering"
             value={answers.topSkills}
             onChange={(e) => handleChange("topSkills", e.target.value)}
           />
-        )}
+        </CardContent>
+      </Card>
 
-        {currentStep === 4 && (
+      {/* Experience Years */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Layers className="h-4 w-4 text-gray-500" />
+            How many years of experience do you have?
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <Input
             placeholder="e.g., 3 years"
             value={answers.experienceYears}
             onChange={(e) => handleChange("experienceYears", e.target.value)}
           />
-        )}
+        </CardContent>
+      </Card>
 
-        {currentStep === 5 && (
+      {/* Preferred Domains/Industries */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Briefcase className="h-4 w-4 text-gray-500" />
+            Which domains/industries are you most interested in?
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <Textarea
             placeholder="e.g., HealthTech, FinTech, EdTech"
             value={answers.industries}
             onChange={(e) => handleChange("industries", e.target.value)}
           />
-        )}
+        </CardContent>
+      </Card>
 
-        {currentStep === 6 && (
-          <Select onValueChange={(value) => handleChange("ventureStage", value)} value={answers.ventureStage}>
+      {/* Venture Stage */}
+      <Card className="shadow-md border border-gray-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Rocket className="h-4 w-4 text-gray-500" />
+            What stage is your venture currently in?
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Select onValueChange={(value) => handleChange("ventureStage", value)}>
             <SelectTrigger>
               <SelectValue placeholder="Select stage" />
             </SelectTrigger>
@@ -403,8 +357,19 @@ export default function CoFounderQuestionnaire() {
               <SelectItem value="Scaling">Scaling</SelectItem>
             </SelectContent>
           </Select>
-        )}
+        </CardContent>
+      </Card>
+
+      {/* Submit Button */}
+      <div className="flex justify-center pt-6">
+        <button
+          onClick={handleSubmit}
+          disabled={isSubmitting}
+          className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-semibold py-2 px-8 rounded-lg shadow-md transition-all duration-200"
+        >
+          {isSubmitting ? 'Saving...' : '✨ Submit'}
+        </button>
       </div>
-    );
-  }
+    </div>
+  );
 }
