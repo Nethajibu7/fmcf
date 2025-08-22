@@ -340,7 +340,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search venture/connections..."
-                className="border-blue-50 basis-auto grow shrink border-solid bg-transparent outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-w-[350px]"
+                className="border-blue-50 basis-auto grow shrink border-solid bg-transparent outline-none focus:ring-2 focus:border-transparent min-w-[350px]"
                 aria-label="Search ventures and connections"
                 disabled={isSearching}
               />
