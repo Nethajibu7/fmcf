@@ -1,26 +1,424 @@
-import React from 'react';
-import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
-import { CoFounderHeader } from '@/components/cofounder/CoFounderHeader';
 
-export default function CoFounderDashboard() {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <CoFounderDashboardSidebar />
-      
-      <div className="flex-1 lg:ml-64">
-        <CoFounderHeader />
-        
-        <div className="p-6">
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Bell, MessageCircle, Users, Heart, MessageSquare, UserPlus, Lightbulb, Filter, Search, Plus, CloudSun, LayoutDashboard } from 'lucide-react';
+import { NotificationCard } from '@/components/dashboard/NotificationCard';
+import { MessageCard } from '@/components/dashboard/MessageCard';
+import { VentureCard } from '@/components/dashboard/VentureCard';
+import { PitchdeckVentureCard } from '@/components/dashboard/PitchdeckVentureCard';
+import { VentureCarousel } from '@/components/dashboard/VentureCarousel';
+import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
+import { ConfessionModal } from '@/components/dashboard/ConfessionModal';
+import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
+import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
+import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
+import { FilterSection } from '@/components/dashboard/FilterSection';
+import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
+
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
+import { FounderLayout } from '@/layouts/FounderLayout';
+import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
+
+interface UserProfile {
+  full_name: string;
+  email: string;
+  phone_number?: string;
+  role?: string;
+}
+
+interface PitchdeckSlide {
+  id: string;
+  venture_name: string;
+  logo_url?: string;
+  category: string;
+  description?: string;
+  market_share: string;
+  stage: string;
+  ask: string;
+  background_color: string;
+  created_at: string;
+  user_id: string;
+}
+
+interface WeatherUpdate {
+  id: string;
+  venture_name: string;
+  caption: string;
+  weather_status: 'sunny' | 'cloudy' | 'stormy';
+  created_at: string;
+  user_id: string;
+}
+
+interface SearchResult {
+  id: string;
+  type: 'venture' | 'user' | 'confession';
+  title: string;
+  description?: string;
+  venture_name?: string;
+  full_name?: string;
+  message?: string;
+}
+
+const CoFounderDashboard: React.FC = () => {
+  const { user } = useAuth();
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [pitchdeckSlides, setPitchdeckSlides] = useState<PitchdeckSlide[]>([]);
+  const [weatherUpdates, setWeatherUpdates] = useState<WeatherUpdate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [profileProgress, setProfileProgress] = useState(65);
+  const [createVentureModalOpen, setCreateVentureModalOpen] = useState(false);
+  const [confessionModalOpen, setConfessionModalOpen] = useState(false);
+  const [weatherUpdateModalOpen, setWeatherUpdateModalOpen] = useState(false);
+  const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
+  const [showFilterPanel, setShowFilterPanel] = useState(false);
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [showSearchResults, setShowSearchResults] = useState(false);
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
+  
+
+  const fetchPitchdeckSlides = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching pitchdeck slides:', error);
+        return;
+      }
+
+      console.log('Fetched pitchdeck slides (including connected users):', data?.length || 0);
+      setPitchdeckSlides(data || []);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  const fetchWeatherUpdates = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('venture_weather_updates')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching weather updates:', error);
+        return;
+      }
+
+      console.log('Fetched weather updates (including connected users):', data?.length || 0);
+      const typedWeatherUpdates: WeatherUpdate[] = (data || []).map(update => ({
+        ...update,
+        weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy',
+        user_id: update.user_id
+      }));
+
+      setWeatherUpdates(typedWeatherUpdates);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  useRealtimeUpdates({
+    onPitchdeckUpdate: fetchPitchdeckSlides,
+    onConfessionUpdate: () => setConfessionRefreshTrigger(prev => prev + 1),
+    onWeatherUpdate: fetchWeatherUpdates,
+    onConnectionUpdate: () => {
+      fetchPitchdeckSlides();
+      fetchWeatherUpdates();
+      setConfessionRefreshTrigger(prev => prev + 1);
+    }
+  });
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('onboarding_data')
+          .select('*')
+          .eq('user_id', user.id)
+          .single();
+
+        if (error) {
+          console.error('Error fetching user profile:', error);
+          return;
+        }
+
+        if (data) {
+          setUserProfile(data);
+          let completeness = 0;
+          if (data.full_name) completeness += 25;
+          if (data.email) completeness += 25;
+          if (data.phone_number) completeness += 25;
+          if (data.role) completeness += 25;
+          setProfileProgress(completeness);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserProfile();
+    fetchPitchdeckSlides();
+    fetchWeatherUpdates();
+  }, [user]);
+
+  const handleSlideCreated = () => {
+    fetchPitchdeckSlides();
+  };
+
+  const handleVentureCreated = () => {
+    console.log('Venture created successfully');
+  };
+
+  const handleConfessionSubmitted = () => {
+    setConfessionRefreshTrigger(prev => prev + 1);
+  };
+
+  const handleWeatherUpdatePosted = () => {
+    fetchWeatherUpdates();
+  };
+
+  const handleSearchResults = (results: SearchResult[]) => {
+    setSearchResults(results);
+    setShowSearchResults(results.length > 0);
+  };
+
+  const handleFilterChange = (filters: string[]) => {
+    setActiveFilters(filters);
+  };
+
+
+  const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
+  const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
+  const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
+
+  if (loading) {
+    return (
+      <FounderLayout CustomSidebar={CoFounderDashboardSidebar}>
+        <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">
-              Co-Founder Dashboard
-            </h1>
-            <p className="text-gray-600">
-              Welcome to your co-founder dashboard. This is your central hub for managing your journey.
-            </p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading your co-founder dashboard...</p>
           </div>
         </div>
+      </FounderLayout>
+    );
+  }
+
+  const firstName = userProfile?.full_name?.split(' ')[0] || 'Co-Founder';
+
+  return (
+    <FounderLayout CustomSidebar={CoFounderDashboardSidebar}>
+      <div className="p-6">
+        {showSearchResults && (
+          <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {searchResults.map((result) => (
+                <Card key={`${result.type}-${result.id}`} className="hover:shadow-md transition-shadow cursor-pointer">
+                  <CardContent className="p-4">
+                    <div className="flex items-start justify-between mb-2">
+                      <h4 className="font-medium text-gray-900">{result.title}</h4>
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        result.type === 'venture' ? 'bg-blue-100 text-blue-700' :
+                        result.type === 'user' ? 'bg-green-100 text-green-700' :
+                        'bg-purple-100 text-purple-700'
+                      }`}>
+                        {result.type}
+                      </span>
+                    </div>
+                    {result.description && (
+                      <p className="text-sm text-gray-600">{result.description}</p>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <Button 
+              variant="ghost" 
+              onClick={() => setShowSearchResults(false)}
+              className="mt-4"
+            >
+              Hide Results
+            </Button>
+          </div>
+        )}
+
+        {/* Main Action Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
+          <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setVentureSearchModalOpen(true)}
+          >
+            <CardContent className="p-6">
+              <div className="flex items-center space-x-4">
+                <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
+                  <Search className="h-6 w-6 text-blue-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-1">Browse Venture Opportunities</h3>
+                  <p className="text-sm text-gray-600">Look for potential ventures</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setWeatherUpdateModalOpen(true)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
+                  <CloudSun className="h-5 w-5 text-white" />
+                </div>
+                <h3 className="font-semibold text-gray-900 text-sm">Post Weather Report</h3>
+              </div>
+              <p className="text-xs text-gray-600">Share progress insights</p>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            onClick={() => setConfessionModalOpen(true)}
+          >
+            <CardContent className="p-6 flex flex-col justify-center h-full">
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
+                  <MessageSquare className="h-5 w-5 text-white" />
+                </div>
+                <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
+              </div>
+              <p className="text-xs text-gray-600">Honest reflections</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Filter Section - Full Width Below Action Cards */}
+        <div className="mb-8 animate-fade-in">
+          <FilterSection onFilterChange={handleFilterChange} />
+        </div>
+
+        {shouldShowVentures && pitchdeckSlides.length > 0 && (
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Your Network's Ventures ({pitchdeckSlides.length})
+            </h2>
+            
+            {/* Venture Cards Carousel Container */}
+            <div className="relative">
+              {/* Cards Container with Sliding Animation */}
+              <div 
+                className="overflow-hidden rounded-2xl"
+                style={{ height: 'auto' }}
+              >
+                <VentureCarousel 
+                  slides={pitchdeckSlides}
+                  itemsPerSlide={3}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {shouldShowConfessions && (
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
+            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+          </div>
+        )}
+
+        {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Network Weather Updates ({weatherUpdates.length})
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+              {weatherUpdates.map((update, index) => {
+                const getWeatherIcon = (status: string) => {
+                  switch (status) {
+                    case 'sunny': return '☀️';
+                    case 'cloudy': return '☁️';
+                    case 'stormy': return '⛈️';
+                    default: return '🌤️';
+                  }
+                };
+
+                const getTemperature = (status: string) => {
+                  switch (status) {
+                    case 'sunny': return 28;
+                    case 'cloudy': return 22;
+                    case 'stormy': return 18;
+                    default: return 25;
+                  }
+                };
+
+                return (
+                  <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                    <ModernWeatherCard
+                      userName={userProfile?.full_name || 'Co-Founder'}
+                      location={update.venture_name}
+                      timestamp={new Date(update.created_at).toLocaleString()}
+                      description={update.caption}
+                      temperature={getTemperature(update.weather_status)}
+                      humidity={Math.floor(Math.random() * 30) + 50}
+                      windSpeed={Math.floor(Math.random() * 15) + 5}
+                      weatherIcon={getWeatherIcon(update.weather_status)}
+                      weatherStatus={update.weather_status}
+                      userId={update.user_id}
+                      onCelebrate={() => console.log('Celebrating weather update...')}
+                      onConnect={() => console.log('Connecting with user...')}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
-    </div>
+
+      <CreateVentureModal 
+        open={createVentureModalOpen} 
+        onOpenChange={setCreateVentureModalOpen} 
+        onSlideCreated={handleSlideCreated}
+        onVentureCreated={handleVentureCreated}
+      />
+
+      <WeatherUpdateModal
+        open={weatherUpdateModalOpen}
+        onOpenChange={setWeatherUpdateModalOpen}
+        onUpdatePosted={handleWeatherUpdatePosted}
+      />
+
+      <ConfessionModal
+        open={confessionModalOpen}
+        onOpenChange={setConfessionModalOpen}
+        onConfessionSubmitted={handleConfessionSubmitted}
+      />
+
+      <VentureSearchModal
+        open={ventureSearchModalOpen}
+        onOpenChange={setVentureSearchModalOpen}
+      />
+
+    </FounderLayout>
   );
-}
+};
+
+export default CoFounderDashboard;
