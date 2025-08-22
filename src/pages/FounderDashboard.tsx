@@ -386,14 +386,16 @@ const FounderDashboard: React.FC = () => {
               className="bg-white border border-gray-100 shadow-lg hover:shadow-xl cursor-pointer group transition-all duration-300 rounded-2xl"
               onClick={() => setWeatherUpdateModalOpen(true)}
             >
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="p-2 bg-orange-500 group-hover:bg-orange-600 rounded-xl transition-colors">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-orange-500 group-hover:bg-orange-600 rounded-xl transition-colors">
                     <CloudSun className="h-5 w-5 text-white" />
                   </div>
+                  <div>
                   <h3 className="font-semibold text-sm text-gray-900">Post Weather Report</h3>
-                </div>
                 <p className="text-xs text-gray-600">Share progress insights</p>
+                  </div>
+                  </div>
               </CardContent>
             </Card>
 
