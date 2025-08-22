@@ -244,11 +244,11 @@ export default function CoFounderQuestionnaire() {
         </div>
 
         <Card className="mb-8 shadow-xl border-0">
-          <CardHeader className="pb-6">
+          {/* <CardHeader className="pb-6">
             <div className="flex items-center justify-center mb-4">
               <Sparkles className="h-6 w-6" style={{ color: '#3467F1' }} />
             </div>
-          </CardHeader>
+          </CardHeader> */}
           <CardContent className="px-6 pb-8">{renderCurrentQuestion()}</CardContent>
         </Card>
 
