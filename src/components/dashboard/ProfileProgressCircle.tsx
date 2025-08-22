@@ -159,7 +159,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
                 cy={size / 2}
                 r={radius}
                 fill="transparent"
-                stroke="#E5E7EB"
+                {/* stroke="#E5E7EB" */}
                 strokeWidth={strokeWidth}
               />
               
