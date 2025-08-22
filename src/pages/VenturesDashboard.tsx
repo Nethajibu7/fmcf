@@ -10,6 +10,7 @@ import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
 import { Plus } from 'lucide-react';
+import { slugify } from '@/utils/slugify';
 
 interface PitchdeckSlide {
   id: string;
@@ -58,7 +59,8 @@ const VenturesDashboard: React.FC = () => {
   }, [user]);
 
   const handleViewVenture = (venture: any) => {
-    navigate(`/dashboard/ventures/viewventure/${venture.id}`);
+    const ventureSlug = slugify(venture.venture_name || 'untitled-venture');
+    navigate(`/founder-dashboard/ventures/view-venture/${ventureSlug}`);
   };
 
   const handleBackToVentures = () => {

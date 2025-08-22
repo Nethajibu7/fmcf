@@ -9,11 +9,14 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { formatDistanceToNow } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
+import { slugify, deslugify } from '@/utils/slugify';
 
 const ViewVenture: React.FC = () => {
   const navigate = useNavigate();
-  const { id } = useParams();
+  const { id, role, mainPage, innerPage, ventureSlug } = useParams();
   const { user } = useAuth();
+  const { currentRole } = useMultiRoleAuth();
   
   const [venture, setVenture] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -26,17 +29,37 @@ const ViewVenture: React.FC = () => {
 
   useEffect(() => {
     const fetchVentureData = async () => {
-      if (!user || !id) return;
+      if (!user) return;
       
       try {
         setLoading(true);
         
-        // Fetch venture data from pitchdeck_slides table
-        const { data: ventureData, error } = await supabase
-          .from('pitchdeck_slides')
-          .select('*')
-          .eq('id', id)
-          .single();
+        let ventureData = null;
+        let error = null;
+        
+        // Check if we're using the new slug-based route or legacy ID route
+        if (ventureSlug) {
+          // New slug-based route: search by venture name
+          const searchName = deslugify(ventureSlug);
+          const { data, error: slugError } = await supabase
+            .from('pitchdeck_slides')
+            .select('*')
+            .ilike('venture_name', `%${searchName}%`)
+            .single();
+          ventureData = data;
+          error = slugError;
+        } else if (id) {
+          // Legacy route: search by ID
+          const { data, error: idError } = await supabase
+            .from('pitchdeck_slides')
+            .select('*')
+            .eq('id', id)
+            .single();
+          ventureData = data;
+          error = idError;
+        } else {
+          return;
+        }
 
         if (error) {
           console.error('Error fetching venture:', error);
@@ -84,7 +107,7 @@ const ViewVenture: React.FC = () => {
     };
 
     fetchVentureData();
-  }, [user, id]);
+  }, [user, id, ventureSlug]);
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
@@ -92,7 +115,14 @@ const ViewVenture: React.FC = () => {
   };
 
   const handleBack = () => {
-    navigate('/dashboard/ventures');
+    // Navigate back based on current role and route structure
+    if (role && mainPage) {
+      navigate(`/${role}-dashboard/${mainPage}`);
+    } else {
+      // Fallback to legacy route or based on current role
+      const userRole = currentRole || 'founder';
+      navigate(`/${userRole}/ventures`);
+    }
   };
 
   if (loading || !venture) {

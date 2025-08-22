@@ -259,6 +259,17 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            {/* New slug-based routes */}
+            <Route 
+              path="/:role-dashboard/:mainPage/:innerPage/:ventureSlug" 
+              element={
+                <ProtectedRoute>
+                  <ViewVenture />
+                </ProtectedRoute>
+              } 
+            />
+            
+            {/* Legacy route for backward compatibility */}
             <Route 
               path="/dashboard/ventures/viewventure/:id?" 
               element={

@@ -7,7 +7,9 @@ import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import { slugify } from '@/utils/slugify';
 
 interface WeatherStatus {
   status: 'sunny' | 'rainy' | 'cloudy';
@@ -16,6 +18,7 @@ interface WeatherStatus {
 
 const CoFounderVentures: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [ventures, setVentures] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,6 +40,11 @@ const CoFounderVentures: React.FC = () => {
   const handleVentureCreated = () => {
     // Refresh ventures after creation
     fetchVentures();
+  };
+
+  const handleViewVenture = (venture: any) => {
+    const ventureSlug = slugify(venture.venture_name || 'untitled-venture');
+    navigate(`/cofounder-dashboard/ventures/view-venture/${ventureSlug}`);
   };
 
   const fetchVentures = async () => {
@@ -181,6 +189,7 @@ const CoFounderVentures: React.FC = () => {
                       </h3>
                       
                       <Button 
+                        onClick={() => handleViewVenture(venture)}
                         className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
                       >
                         View Venture
