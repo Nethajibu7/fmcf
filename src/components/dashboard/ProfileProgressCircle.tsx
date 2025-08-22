@@ -178,7 +178,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
                   isAnimating ? 'animate-pulse' : ''
                 }`}
                 style={{
-                  filter: progress === 100 ? 'drop-shadow(0 0 8px #000)' : 'none'
+                  filter: progress === 100 ? 'none' : 'none'
                 }}
               />
             </svg>
