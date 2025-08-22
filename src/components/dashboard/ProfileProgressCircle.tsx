@@ -159,7 +159,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
                 cy={size / 2}
                 r={radius}
                 fill="transparent"
-                stroke="#000"
+                stroke="#E5E7EB"
                 strokeWidth={strokeWidth}
               />
               
@@ -169,7 +169,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
                 cy={size / 2}
                 r={radius}
                 fill="transparent"
-                stroke="#000"
+                stroke="#4876F2"
                 strokeWidth={strokeWidth}
                 strokeDasharray={strokeDasharray}
                 strokeDashoffset={strokeDashoffset}
@@ -195,7 +195,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
         {progress < 100 && (
           <TooltipContent 
             side="bottom" 
-            className="bg-white border border-gray-200 text-gray-800 shadow-lg animate-fade-in"
+            className="bg-white border border-gray-200 text-gray-800 animate-fade-in"
           >
             <div className="flex items-center gap-2 text-sm">
               <span className="text-lg">😊</span>
