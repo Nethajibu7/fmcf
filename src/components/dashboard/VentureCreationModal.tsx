@@ -176,6 +176,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
       });
 
       onOpenChange(false);
+      // Pass the created venture data to trigger card creation
       onVentureCreated?.(data);
 
     } catch (error) {

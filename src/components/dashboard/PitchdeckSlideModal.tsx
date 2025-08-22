@@ -232,6 +232,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       });
       setSelectedColor(colorSwatches[0]);
 
+      // Only call the callback, don't navigate or create venture cards
       onSlideCreated?.();
       onOpenChange(false);
     } catch (error) {
