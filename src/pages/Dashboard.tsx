@@ -237,7 +237,16 @@ const Dashboard: React.FC = () => {
               <MessageCard />
             </div>
             <div className="animate-slide-in-left" style={{ animationDelay: '1800ms' }}>
-              <VentureCard />
+              <VentureCard 
+                venture={{
+                  id: 'demo-1',
+                  venture_name: 'Agroptima',
+                  tagline: 'Toronto Experimental Launch',
+                  industry: 'Agritech',
+                  created_at: new Date().toISOString()
+                }}
+                onViewVenture={() => {}}
+              />
             </div>
           </div>
         </main>

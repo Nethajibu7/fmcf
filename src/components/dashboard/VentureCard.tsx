@@ -1,34 +1,89 @@
 
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Lightbulb } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-export const VentureCard: React.FC = () => {
+interface VentureCardProps {
+  venture: {
+    id: string;
+    venture_name: string;
+    tagline?: string;
+    industry?: string;
+    created_at: string;
+  };
+  onViewVenture: (venture: any) => void;
+}
+
+export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture }) => {
+  // Generate a gradient color based on venture name for consistency
+  const getGradientColor = (name: string) => {
+    const gradients = [
+      'from-blue-500 to-green-400',
+      'from-purple-500 to-pink-400',
+      'from-green-500 to-blue-400',
+      'from-orange-500 to-red-400',
+      'from-indigo-500 to-purple-400',
+      'from-teal-500 to-cyan-400',
+    ];
+    const index = name.length % gradients.length;
+    return gradients[index];
+  };
+
+  // Generate initials from venture name
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
   return (
-    <Card className="bg-gradient-to-r from-blue-600 to-blue-700 text-white border-0 rounded-2xl shadow-lg">
-      <CardContent className="p-6">
-        <div className="flex items-start space-x-4">
-          <Avatar className="h-12 w-12">
-            <AvatarFallback className="bg-blue-500 text-white font-semibold">
-              MC
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <div className="flex items-center space-x-2 mb-2">
-              <h3 className="font-semibold text-white">Mike Chen</h3>
-              <div className="flex items-center space-x-1">
-                <Lightbulb className="h-4 w-4 text-yellow-300" />
-              </div>
+    <Card className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
+      <CardContent className="p-0">
+        {/* Header with Logo/Icon */}
+        <div className={`relative w-full h-32 bg-gradient-to-br ${getGradientColor(venture.venture_name)} flex items-center justify-center`}>
+          <div className="text-center">
+            {/* Logo placeholder - circular design with initials */}
+            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-white/30">
+              <span className="text-white text-xl font-bold">
+                {getInitials(venture.venture_name)}
+              </span>
             </div>
-            <h4 className="font-semibold text-lg mb-2">TechFlow - Project Management SaaS</h4>
-            <p className="text-sm text-blue-100 mb-2">2 hours ago</p>
-            <p className="text-sm text-blue-50 leading-relaxed">
-              Just closed our biggest deal yet - $50K ARR client! Team morale is through 
-              the roof and we're finally seeing the product-market fit we've been working 
-              towards. Looking for a growth-focused co-founder to help scale our sales team.
-            </p>
           </div>
+        </div>
+        
+        {/* Card Content */}
+        <div className="p-6">
+          {/* Industry/Category Tag */}
+          {venture.industry && (
+            <div className="mb-3">
+              <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
+                {venture.industry}
+              </span>
+            </div>
+          )}
+          
+          {/* Venture Name */}
+          <h3 className="font-bold text-gray-900 text-xl mb-2 line-clamp-2">
+            {venture.venture_name}
+          </h3>
+          
+          {/* Tagline */}
+          {venture.tagline && (
+            <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+              {venture.tagline}
+            </p>
+          )}
+          
+          {/* View Venture Button */}
+          <Button 
+            onClick={() => onViewVenture(venture)}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-medium transition-colors duration-200"
+          >
+            View Venture
+          </Button>
         </div>
       </CardContent>
     </Card>

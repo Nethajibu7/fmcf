@@ -9,23 +9,22 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
+import { VentureCard } from '@/components/dashboard/VentureCard';
 import { Plus } from 'lucide-react';
 import { slugify } from '@/utils/slugify';
 
-interface PitchdeckSlide {
+interface Venture {
   id: string;
   venture_name: string;
-  logo_url?: string;
-  category: string;
-  description?: string;
-  stage: string;
+  tagline?: string;
+  industry?: string;
   created_at: string;
 }
 
 const VenturesDashboard: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [ventures, setVentures] = useState<PitchdeckSlide[]>([]);
+  const [ventures, setVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -38,8 +37,8 @@ const VenturesDashboard: React.FC = () => {
 
       try {
         const { data, error } = await supabase
-          .from('pitchdeck_slides')
-          .select('*')
+          .from('ventures')
+          .select('id, venture_name, tagline, industry, created_at')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
@@ -72,27 +71,32 @@ const VenturesDashboard: React.FC = () => {
     setCreateModalOpen(true);
   };
 
-  const handleVentureCreated = () => {
-    // Refresh the ventures list after creating a new one
-    if (user) {
-      const fetchVentures = async () => {
-        try {
-          const { data, error } = await supabase
-            .from('pitchdeck_slides')
-            .select('*')
-            .eq('user_id', user.id)
-            .order('created_at', { ascending: false });
+  const handleVentureCreated = (newVenture?: any) => {
+    // Add the new venture to the list immediately for better UX
+    if (newVenture) {
+      setVentures(prev => [newVenture, ...prev]);
+    } else {
+      // Fallback: refresh the ventures list from the database
+      if (user) {
+        const fetchVentures = async () => {
+          try {
+            const { data, error } = await supabase
+              .from('ventures')
+              .select('id, venture_name, tagline, industry, created_at')
+              .eq('user_id', user.id)
+              .order('created_at', { ascending: false });
 
-          if (error) {
+            if (error) {
+              console.error('Error fetching ventures:', error);
+            } else {
+              setVentures(data || []);
+            }
+          } catch (error) {
             console.error('Error fetching ventures:', error);
-          } else {
-            setVentures(data || []);
           }
-        } catch (error) {
-          console.error('Error fetching ventures:', error);
-        }
-      };
-      fetchVentures();
+        };
+        fetchVentures();
+      }
     }
   };
 
@@ -181,57 +185,11 @@ const VenturesDashboard: React.FC = () => {
 
               {/* Existing Venture Cards */}
               {ventures.map((venture) => (
-                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
-                  <CardContent className="p-0">
-                    {/* Card Header with Logo */}
-                 
-                    <div className="relative w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-t-[15px] flex items-center justify-center">
-                      {venture.logo_url ? (
-                        <img 
-                          src={venture.logo_url} 
-                          alt={venture.venture_name}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="text-center">
-                          <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <span className="text-white text-xl font-bold">
-                              {venture.venture_name.charAt(0)}
-                            </span>
-                          </div>
-                          <div className="text-white/80 text-sm font-medium">
-                            {venture.venture_name}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                    
-                    {/* Card Content */}
-                    <div className="p-6">
-                      <div>
-                         <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-                          {venture.stage}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-semibold text-gray-900 text-lg">
-                          {venture.venture_name}
-                        </h3>
-                      </div>
-                      
-                      {/* <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                        {venture.description || 'No description available'}
-                      </p> */}
-                      
-                      <Button 
-                        onClick={() => handleViewVenture(venture)}
-                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
-                      >
-                        View Venture
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                <VentureCard
+                  key={venture.id}
+                  venture={venture}
+                  onViewVenture={handleViewVenture}
+                />
               ))}
             </div>
           )}
