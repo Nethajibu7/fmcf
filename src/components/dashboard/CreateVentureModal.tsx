@@ -128,11 +128,7 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
         open={ventureCreationModalOpen} 
         onOpenChange={setVentureCreationModalOpen}
         onVentureCreated={(ventureData) => {
-          if (ventureData) {
-            // Store the venture data and navigate to detail page
-            localStorage.setItem('newVentureData', JSON.stringify(ventureData));
-            window.location.href = `/venture/${ventureData.id}`;
-          }
+          // Don't redirect, just close modal and call callback
           onVentureCreated?.();
         }}
       />

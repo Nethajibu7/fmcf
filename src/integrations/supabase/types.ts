@@ -1100,6 +1100,7 @@ export type Database = {
           id: string
           industry: string | null
           location: string | null
+          logo_url: string | null
           revenue_model: string | null
           tagline: string | null
           target_market: string | null
@@ -1117,6 +1118,7 @@ export type Database = {
           id?: string
           industry?: string | null
           location?: string | null
+          logo_url?: string | null
           revenue_model?: string | null
           tagline?: string | null
           target_market?: string | null
@@ -1134,6 +1136,7 @@ export type Database = {
           id?: string
           industry?: string | null
           location?: string | null
+          logo_url?: string | null
           revenue_model?: string | null
           tagline?: string | null
           target_market?: string | null
