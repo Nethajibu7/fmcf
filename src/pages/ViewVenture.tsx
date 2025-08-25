@@ -324,7 +324,7 @@ const ViewVenture: React.FC = () => {
         </div>
 
         {/* Content Container */}
-        <div className="bg-white rounded-t-3xl -mt-8 relative z-10 min-h-[calc(100vh-16rem)]">
+        <div className="bg-[#F7F5F6] rounded-t-3xl -mt-10 relative z-10 min-h-[calc(100vh-16rem)]">
           <div className="p-8">
             {/* Venture Info Section */}
             <div className="flex items-center justify-between mb-8">
