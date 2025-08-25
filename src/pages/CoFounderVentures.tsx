@@ -52,7 +52,7 @@ const CoFounderVentures: React.FC = () => {
 
     try {
       const { data, error } = await supabase
-        .from('pitchdeck_slides')
+        .from('ventures')
         .select('*')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
@@ -154,43 +154,52 @@ const CoFounderVentures: React.FC = () => {
 
               {/* Real Venture Cards */}
               {ventures.map((venture) => (
-                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300">
+                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
                   <CardContent className="p-0">
-                    {/* Card Header with Logo */}
-                    <div className="relative w-full h-48 bg-gradient-to-br from-blue-600 to-purple-600 rounded-t-2xl flex items-center justify-center">
+                    {/* Card Header with Logo - Dark Background matching image */}
+                    <div className="relative w-full h-32 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
                       {venture.logo_url ? (
                         <img 
                           src={venture.logo_url} 
                           alt={venture.venture_name}
-                          className="w-full h-full object-cover rounded-t-2xl"
+                          className="w-16 h-16 object-contain"
                         />
                       ) : (
                         <div className="text-center">
-                          <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                          {/* Default logo placeholder with colorful design */}
+                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 via-blue-500 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2">
                             <span className="text-white text-xl font-bold">
                               {venture.venture_name.charAt(0)}
                             </span>
                           </div>
-                          <div className="text-white/80 text-sm font-medium">
-                            {venture.venture_name}
-                          </div>
                         </div>
                       )}
+                      {/* Weather icon in corner like the image */}
+                      <div className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                        <span className="text-blue-500 text-sm">🌧️</span>
+                      </div>
                     </div>
                     
                     {/* Card Content */}
                     <div className="p-6">
-                      <Badge className="bg-gray-100 text-gray-600 text-sm px-3 py-1 mb-3 border-0">
-                        {venture.category}
-                      </Badge>
+                      {/* Industry Badge */}
+                      {venture.industry && (
+                        <div className="mb-3">
+                          <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
+                            {venture.industry}
+                          </span>
+                        </div>
+                      )}
                       
-                      <h3 className="font-semibold text-gray-900 mb-4">
+                      {/* Venture Name */}
+                      <h3 className="font-bold text-gray-900 text-lg mb-4 line-clamp-2">
                         {venture.venture_name}
                       </h3>
                       
+                      {/* View Venture Button */}
                       <Button 
                         onClick={() => handleViewVenture(venture)}
-                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg py-3 font-medium"
+                        className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl py-3 font-medium transition-all duration-200"
                       >
                         View Venture
                       </Button>
