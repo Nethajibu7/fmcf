@@ -45,6 +45,7 @@ interface Comment {
   user_id: string;
   confession_id: string;
   created_at: string;
+  parent_comment_id?: string;
 }
 
 interface Like {
@@ -206,6 +207,108 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       toast({
         title: 'Reply posted! 💬',
         description: 'Your reply has been shared!',
+      });
+    }
+  };
+
+  const handleEditComment = async (commentId: string, newText: string) => {
+    if (!user || !newText.trim()) return;
+
+    try {
+      const { error } = await supabase
+        .from('confession_comments')
+        .update({ 
+          message: newText.trim(),
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', commentId)
+        .eq('user_id', user.id);
+
+      if (error) {
+        console.error('Error updating comment:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to update comment. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      // Update local state
+      setComments(prev => {
+        const newComments = { ...prev };
+        Object.keys(newComments).forEach(confessionId => {
+          newComments[confessionId] = newComments[confessionId].map(comment => 
+            comment.id === commentId 
+              ? { ...comment, message: newText.trim() }
+              : comment
+          );
+        });
+        return newComments;
+      });
+
+      toast({
+        title: 'Comment updated! ✏️',
+        description: 'Your comment has been successfully updated.',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const handleDeleteComment = async (commentId: string) => {
+    if (!user) return;
+
+    try {
+      // First delete any replies to this comment
+      await supabase
+        .from('confession_comments')
+        .delete()
+        .eq('parent_comment_id', commentId);
+
+      // Then delete the comment itself
+      const { error } = await supabase
+        .from('confession_comments')
+        .delete()
+        .eq('id', commentId)
+        .eq('user_id', user.id);
+
+      if (error) {
+        console.error('Error deleting comment:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to delete comment. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      // Update local state
+      setComments(prev => {
+        const newComments = { ...prev };
+        Object.keys(newComments).forEach(confessionId => {
+          newComments[confessionId] = newComments[confessionId].filter(comment => 
+            comment.id !== commentId && comment.parent_comment_id !== commentId
+          );
+        });
+        return newComments;
+      });
+
+      toast({
+        title: 'Comment deleted! 🗑️',
+        description: 'Your comment has been successfully removed.',
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
       });
     }
   };
@@ -969,6 +1072,8 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                             currentUserName={userNames[user?.id || ''] || 'You'}
                             currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
                             onReply={handleReply}
+                            onEdit={handleEditComment}
+                            onDelete={handleDeleteComment}
                           />
                           {confessionComments.length > 3 && !showAllComments[confession.id] && (
                             <div className="flex justify-center">
