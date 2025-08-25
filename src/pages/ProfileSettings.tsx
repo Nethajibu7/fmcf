@@ -497,7 +497,8 @@ const ProfileSettings: React.FC = () => {
   </CardContent>
 </Card>
 
-
+        {/* Bottom Section */}
+        <div className="space-y-6">
           {/* Partnership Preferences */}
           <Card className="bg-card border border-border rounded-xl shadow-sm">
             <CardHeader className="pb-4">
