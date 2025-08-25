@@ -214,12 +214,9 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
 
           {/* Goal Achievement Status */}
           <div className="space-y-3">
-            <label className="text-lg font-medium text-gray-900">
-              Did you achieve last week's top goal?
-            </label>
             <Select value={goalAchievementStatus} onValueChange={setGoalAchievementStatus}>
               <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
-                <SelectValue placeholder="Select achievement status" />
+                <SelectValue placeholder="Did you achieve last week's top goal?" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="yes">✅ Yes</SelectItem>
