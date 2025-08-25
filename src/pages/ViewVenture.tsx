@@ -421,7 +421,7 @@ const ViewVenture: React.FC = () => {
                     </div>
                     {isEditMode ? (
                       <Textarea
-                        value={editedVenture.solution}
+                        value={editedVenture.solution || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, solution: e.target.value})}
                         className="text-gray-700 leading-relaxed text-lg min-h-[120px]"
                         placeholder="Enter your elevator pitch..."
@@ -440,7 +440,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8 text-center">
                       {isEditMode ? (
                         <Input
-                          value={editedVenture.teamSize}
+                          value={editedVenture.teamSize || ""}
                           onChange={(e) => setEditedVenture({...editedVenture, teamSize: e.target.value})}
                           className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
                           placeholder="Team size"
@@ -455,7 +455,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8 text-center">
                       {isEditMode ? (
                         <Input
-                          value={editedVenture.revenue}
+                          value={editedVenture.revenue || ""}
                           onChange={(e) => setEditedVenture({...editedVenture, revenue: e.target.value})}
                           className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
                           placeholder="Revenue"
@@ -470,7 +470,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8 text-center">
                       {isEditMode ? (
                         <Input
-                          value={editedVenture.commitment}
+                          value={editedVenture.commitment || ""}
                           onChange={(e) => setEditedVenture({...editedVenture, commitment: e.target.value})}
                           className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
                           placeholder="Commitment"
@@ -492,7 +492,7 @@ const ViewVenture: React.FC = () => {
                     </div>
                     {isEditMode ? (
                       <Textarea
-                        value={editedVenture.values}
+                        value={editedVenture.values || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, values: e.target.value})}
                         className="text-gray-700 leading-relaxed text-lg min-h-[120px]"
                         placeholder="Enter company values and deal breakers..."
