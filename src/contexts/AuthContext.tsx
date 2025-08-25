@@ -235,10 +235,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
       
-      // If user is already on any dashboard, don't redirect them away
-      const dashboardPaths = ['/founder/dashboard', '/cofounder/dashboard', '/investor/dashboard'];
-      if (dashboardPaths.some(path => currentPath.includes(path))) {
-        console.log('User already on dashboard, skipping redirect');
+      // If user is already on any dashboard or protected pages, don't redirect them away
+      const protectedPaths = [
+        '/founder/dashboard', 
+        '/cofounder/dashboard', 
+        '/investor/dashboard',
+        '/dashboard/ventures',
+        '/ventures-dashboard',
+        '/connections',
+        '/subscription',
+        '/profile',
+        '/messages'
+      ];
+      if (protectedPaths.some(path => currentPath.includes(path))) {
+        console.log('User already on protected page, skipping redirect');
         return;
       }
       
