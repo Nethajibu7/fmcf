@@ -301,19 +301,19 @@ const ViewVenture: React.FC = () => {
                   {isEditMode ? (
                     <>
                       <Input
-                        value={editedVenture.category}
+                        value={editedVenture.category || ""}}
                         onChange={(e) => setEditedVenture({...editedVenture, category: e.target.value})}
                         className="text-sm text-blue-600 mb-1 font-medium border-none p-0 h-auto bg-transparent"
                         placeholder="Category"
                       />
                       <Input
-                        value={editedVenture.name}
+                        value={editedVenture.name || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, name: e.target.value})}
                         className="text-3xl font-bold text-gray-900 mb-1 border-none p-0 h-auto bg-transparent"
                         placeholder="Venture name"
                       />
                       <Input
-                        value={editedVenture.tagline}
+                        value={editedVenture.tagline || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, tagline: e.target.value})}
                         className="text-gray-600 text-lg border-none p-0 h-auto bg-transparent"
                         placeholder="Tagline"
