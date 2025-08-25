@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Edit2, TrendingUp, Target, BarChart3, Camera, Save, X } from 'lucide-react';
+import { ArrowLeft, Edit2, TrendingUp, Target, BarChart3, Save, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { ImageUpload } from '@/components/ui/image-upload';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { formatDistanceToNow } from 'date-fns';
@@ -157,7 +158,8 @@ const ViewVenture: React.FC = () => {
           target_market: editedVenture.solution,
           competitive_advantage: editedVenture.values,
           revenue_model: editedVenture.revenue,
-          logo_url: editedVenture.logo
+          logo_url: editedVenture.logo,
+          team_size: parseInt(editedVenture.teamSize) || null
         })
         .eq('id', venture.id);
 
@@ -184,14 +186,13 @@ const ViewVenture: React.FC = () => {
     setIsEditMode(false);
   };
 
-  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleImageUpload = async (file: File | null) => {
     if (!file || !user) return;
 
     setUploading(true);
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}/${venture.id}/logo.${fileExt}`;
+      const fileName = `${user.id}/${venture.id || 'temp'}/logo.${fileExt}`;
 
       const { error: uploadError } = await supabase.storage
         .from('venture-images')
@@ -220,6 +221,10 @@ const ViewVenture: React.FC = () => {
     } finally {
       setUploading(false);
     }
+  };
+
+  const handleImageRemove = () => {
+    setEditedVenture({ ...editedVenture, logo: null });
   };
 
   if (loading || !venture) {
@@ -269,34 +274,29 @@ const ViewVenture: React.FC = () => {
             {/* Venture Info Section */}
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-4">
-                <div className="relative w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
-                  {(isEditMode ? editedVenture.logo : venture.logo) ? (
-                    <img 
-                      src={isEditMode ? editedVenture.logo : venture.logo} 
-                      alt={isEditMode ? editedVenture.name : venture.name}
-                      className="w-14 h-14 object-contain"
-                    />
-                  ) : (
-                    <span className="text-2xl font-bold text-white">
-                      {(isEditMode ? editedVenture.name : venture.name).charAt(0)}
-                    </span>
-                  )}
-                  {isEditMode && (
-                    <div className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center">
-                      <label htmlFor="logo-upload" className="cursor-pointer">
-                        <Camera className="h-6 w-6 text-white" />
-                        <input
-                          id="logo-upload"
-                          type="file"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          className="hidden"
-                          disabled={uploading}
-                        />
-                      </label>
-                    </div>
-                  )}
-                </div>
+                {isEditMode ? (
+                  <ImageUpload
+                    currentImage={editedVenture.logo}
+                    onImageChange={handleImageUpload}
+                    onImageRemove={handleImageRemove}
+                    className="w-20 h-20"
+                    uploading={uploading}
+                  />
+                ) : (
+                  <div className="w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
+                    {venture.logo ? (
+                      <img 
+                        src={venture.logo} 
+                        alt={venture.name}
+                        className="w-14 h-14 object-contain"
+                      />
+                    ) : (
+                      <span className="text-2xl font-bold text-white">
+                        {venture.name.charAt(0)}
+                      </span>
+                    )}
+                  </div>
+                )}
                 <div>
                   {isEditMode ? (
                     <>
