@@ -215,16 +215,6 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
       const names: UserNames = {};
       const profiles: UserProfiles = {};
 
-      // Include current user info if available
-      if (user && uniqueUserIds.includes(user.id)) {
-        const currentUserName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'You';
-        names[user.id] = currentUserName;
-        profiles[user.id] = {
-          name: currentUserName,
-          avatar_url: user.user_metadata?.avatar_url
-        };
-      }
-
       // Fetch names from onboarding_data table first
       const { data: onboardingData, error: onboardingError } = await supabase
         .from('onboarding_data')
@@ -235,10 +225,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         onboardingData.forEach(item => {
           if (item.full_name) {
             names[item.user_id] = item.full_name;
-            profiles[item.user_id] = { 
-              name: item.full_name,
-              avatar_url: profiles[item.user_id]?.avatar_url 
-            };
+            profiles[item.user_id] = { name: item.full_name };
           }
         });
       }
@@ -251,31 +238,20 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
 
       if (profileData) {
         profileData.forEach(profile => {
-          const userName = profile.full_name || names[profile.id];
-          if (userName) {
-            names[profile.id] = userName;
-            profiles[profile.id] = {
-              name: userName,
-              avatar_url: profile.avatar_url
-            };
-          }
+          const userName = profile.full_name || names[profile.id] || 'Anonymous Founder';
+          names[profile.id] = userName;
+          profiles[profile.id] = {
+            name: userName,
+            avatar_url: profile.avatar_url
+          };
         });
       }
 
-      // Set fallback names for users without names (but avoid "Anonymous" for logged user)
+      // Set fallback names for users without names
       uniqueUserIds.forEach(userId => {
         if (!names[userId]) {
-          if (userId === user?.id) {
-            const fallbackName = user.email?.split('@')[0] || 'You';
-            names[userId] = fallbackName;
-            profiles[userId] = { 
-              name: fallbackName,
-              avatar_url: user.user_metadata?.avatar_url 
-            };
-          } else {
-            names[userId] = 'Anonymous Founder';
-            profiles[userId] = { name: 'Anonymous Founder' };
-          }
+          names[userId] = 'Anonymous Founder';
+          profiles[userId] = { name: 'Anonymous Founder' };
         }
       });
 
@@ -984,55 +960,15 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       {/* Enhanced Comments List with Progressive Loading */}
                       {confessionComments.length > 0 && (
                         <div className="space-y-3">
-                       <CommentsList
-                         comments={confessionComments.slice(0, 3)}
-                         userNames={userNames}
-                         userProfiles={userProfiles}
-                         currentUserId={user?.id || ''}
-                         currentUserName={userNames[user?.id || ''] || 'You'}
-                         currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
-                         onReply={handleReply}
-                         onEditComment={async (commentId: string, newMessage: string) => {
-                           try {
-                             const { error } = await supabase
-                               .from('confession_comments')
-                               .update({ message: newMessage })
-                               .eq('id', commentId)
-                               .eq('user_id', user?.id);
-                             
-                             if (error) throw error;
-                             
-                             // Update local state
-                             setComments(prev => ({
-                               ...prev,
-                               [confession.id]: prev[confession.id]?.map(comment =>
-                                 comment.id === commentId ? { ...comment, message: newMessage } : comment
-                               ) || []
-                             }));
-                           } catch (error) {
-                             console.error('Error updating comment:', error);
-                           }
-                         }}
-                         onDeleteComment={async (commentId: string) => {
-                           try {
-                             const { error } = await supabase
-                               .from('confession_comments')
-                               .delete()
-                               .eq('id', commentId)
-                               .eq('user_id', user?.id);
-                             
-                             if (error) throw error;
-                             
-                             // Update local state
-                             setComments(prev => ({
-                               ...prev,
-                               [confession.id]: prev[confession.id]?.filter(comment => comment.id !== commentId) || []
-                             }));
-                           } catch (error) {
-                             console.error('Error deleting comment:', error);
-                           }
-                         }}
-                       />
+                          <CommentsList
+                            comments={confessionComments.slice(0, 3)}
+                            userNames={userNames}
+                            userProfiles={userProfiles}
+                            currentUserId={user?.id || ''}
+                            currentUserName={userNames[user?.id || ''] || 'You'}
+                            currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                            onReply={handleReply}
+                          />
                           {confessionComments.length > 3 && (
                             <div className="flex justify-center">
                               <Button
@@ -1052,57 +988,17 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                             </div>
                           )}
                           {confessionComments.length > 3 && (
-                             <div className="hidden full-comments-list">
-                               <CommentsList
-                                 comments={confessionComments}
-                                 userNames={userNames}
-                                 userProfiles={userProfiles}
-                                 currentUserId={user?.id || ''}
-                                 currentUserName={userNames[user?.id || ''] || 'You'}
-                                 currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
-                                 onReply={handleReply}
-                                 onEditComment={async (commentId: string, newMessage: string) => {
-                                   try {
-                                     const { error } = await supabase
-                                       .from('confession_comments')
-                                       .update({ message: newMessage })
-                                       .eq('id', commentId)
-                                       .eq('user_id', user?.id);
-                                     
-                                     if (error) throw error;
-                                     
-                                     // Update local state
-                                     setComments(prev => ({
-                                       ...prev,
-                                       [confession.id]: prev[confession.id]?.map(comment =>
-                                         comment.id === commentId ? { ...comment, message: newMessage } : comment
-                                       ) || []
-                                     }));
-                                   } catch (error) {
-                                     console.error('Error updating comment:', error);
-                                   }
-                                 }}
-                                 onDeleteComment={async (commentId: string) => {
-                                   try {
-                                     const { error } = await supabase
-                                       .from('confession_comments')
-                                       .delete()
-                                       .eq('id', commentId)
-                                       .eq('user_id', user?.id);
-                                     
-                                     if (error) throw error;
-                                     
-                                     // Update local state
-                                     setComments(prev => ({
-                                       ...prev,
-                                       [confession.id]: prev[confession.id]?.filter(comment => comment.id !== commentId) || []
-                                     }));
-                                   } catch (error) {
-                                     console.error('Error deleting comment:', error);
-                                   }
-                                 }}
-                               />
-                             </div>
+                            <div className="hidden full-comments-list">
+                              <CommentsList
+                                comments={confessionComments}
+                                userNames={userNames}
+                                userProfiles={userProfiles}
+                                currentUserId={user?.id || ''}
+                                currentUserName={userNames[user?.id || ''] || 'You'}
+                                currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
+                                onReply={handleReply}
+                              />
+                            </div>
                           )}
                         </div>
                       )}
