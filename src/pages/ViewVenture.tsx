@@ -158,20 +158,25 @@ const ViewVenture: React.FC = () => {
           target_market: editedVenture.solution,
           competitive_advantage: editedVenture.values,
           revenue_model: editedVenture.revenue,
-          logo_url: editedVenture.logo,
+          logo_url: editedVenture.logo,   // ✅ upload already sets editedVenture.logo
           team_size: parseInt(editedVenture.teamSize) || null
         })
         .eq('id', venture.id);
 
       if (error) throw error;
 
-      // Update local venture state with the same structure that VentureCard expects
+      // ✅ Fix: keep `logo` instead of `logo_url`
       const updatedVenture = {
         ...venture,
-        venture_name: editedVenture.name,
+        name: editedVenture.name,
         tagline: editedVenture.tagline,
-        industry: editedVenture.category,
-        logo_url: editedVenture.logo
+        category: editedVenture.category,
+        stage: editedVenture.stage,
+        solution: editedVenture.solution,
+        values: editedVenture.values,
+        revenue: editedVenture.revenue,
+        teamSize: editedVenture.teamSize,
+        logo: editedVenture.logo,   // ✅ fixed field
       };
       
       setVenture(updatedVenture);
