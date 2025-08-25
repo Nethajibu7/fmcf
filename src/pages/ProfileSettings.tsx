@@ -425,6 +425,7 @@ const ProfileSettings: React.FC = () => {
           </Card>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 {/* Why I'm Here */}
 <Card className="bg-card border border-border rounded-xl shadow-sm">
   <CardHeader className="pb-4">
@@ -522,6 +523,8 @@ const ProfileSettings: React.FC = () => {
             </CardContent>
           </Card>
         </div>
+         </div>
+
 
         {/* 3-Year Vision */}
         <Card className="bg-card border border-border rounded-xl shadow-sm mb-6">
@@ -546,7 +549,7 @@ const ProfileSettings: React.FC = () => {
             )}
           </CardContent>
         </Card>
-
+     
         {/* Ventures Section */}
         <Card className="bg-card border border-border rounded-xl shadow-sm">
           <CardHeader className="pb-4">
