@@ -388,17 +388,9 @@ const ProfileSettings: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm text-foreground">Location</h3>
-                  {/* <p className="text-sm text-muted-foreground">
-                    {(locationFromQuestionnaire && locationFromQuestionnaire.trim()) || 
-                     (questionnaireData?.location && questionnaireData.location.trim()) || 
-                     (profileData.location_city && profileData.location_city.trim()) || 
-                     'Location not set'}
-                  </p> */}
-                   <p className="text-sm text-muted-foreground">
-
-                     
-              {questionnaireData?.location || 'No questionnaire data yet'}
-</p>
+                   <p className="text-sm text-muted-foreground">                    
+                    {questionnaireData?.location || 'No questionnaire data yet'}
+                  </p>
                 </div>
               </div>
             </CardContent>
@@ -433,63 +425,78 @@ const ProfileSettings: React.FC = () => {
           </Card>
         </div>
 
-        {/* Middle Section - 2 Medium Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          {/* Why I'm Here */}
-          <Card className="bg-card border border-border rounded-xl shadow-sm">
-            <CardHeader className="pb-4">
-              <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-                <Search className="w-4 h-4 text-blue-600" />
-                <span>Why You’re Here</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {isEditing ? (
-                <Textarea
-                  value={profileData.looking_for}
-                  onChange={(e) => setProfileData(prev => ({ ...prev, looking_for: e.target.value }))}
-                  placeholder="10+ years scaling go-to-market at early-stage startups"
-                  className="min-h-[80px] text-sm resize-none"
-                />
-              ) : (
-                <div className="space-y-3 text-sm text-foreground leading-relaxed">
-                <p className="text-sm text-muted-foreground">
-                {questionnaireData?.purpose || 'No questionnaire data yet'}
-                </p>
-                </div>
-              )}
-              
-              <div className="mt-6">
-                <h4 className="flex items-center space-x-2 text-sm font-semibold mb-3">
-                  <Target className="w-4 h-4 text-blue-600" />
-                  <span>Looking for Co-founder Skills</span>
-                </h4>
-                {isEditing ? (
-                  <Textarea
-                    value={profileData.what_i_look_for.join('\n')}
-                    onChange={(e) => setProfileData(prev => ({ 
-                      ...prev, 
-                      what_i_look_for: e.target.value.split('\n').filter(item => item.trim())
-                    }))}
-                    placeholder="Strong technical co-founder(s) with domain expertise&#10;Early customer traction or a compelling MVP&#10;Clear path to $100M+ market opportunity"
-                    className="min-h-[80px] text-sm resize-none"
-                  />
-                ) : (
-                  <ul className="space-y-1 text-sm text-foreground">
-                    {profileData.what_i_look_for.length > 0 ? profileData.what_i_look_for.map((item, index) => (
-                      <li key={index}>• {item}</li>
-                    )) : (
-                      <>
-                        <li>• Strong technical co-founder(s) with domain expertise</li>
-                        <li>• Early customer traction or a compelling MVP</li>
-                        <li>• Clear path to $100M+ market opportunity</li>
-                      </>
-                    )}
-                  </ul>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+{/* Why I'm Here */}
+<Card className="bg-card border border-border rounded-xl shadow-sm">
+  <CardHeader className="pb-4">
+    <CardTitle className="flex items-center space-x-2 text-base font-semibold">
+      <Search className="w-4 h-4 text-blue-600" />
+      <span>Why You’re Here</span>
+    </CardTitle>
+  </CardHeader>
+  <CardContent className="space-y-4">
+    {isEditing ? (
+      <Textarea
+        value={profileData.looking_for}
+        onChange={(e) =>
+          setProfileData((prev) => ({ ...prev, looking_for: e.target.value }))
+        }
+        placeholder="10+ years scaling go-to-market at early-stage startups"
+        className="min-h-[80px] text-sm resize-none"
+      />
+    ) : (
+      <div className="space-y-3 text-sm text-foreground leading-relaxed">
+        <p className="text-sm text-muted-foreground">
+          {questionnaireData?.purpose || "No questionnaire data yet"}
+        </p>
+      </div>
+    )}
+
+    {/* Looking for Co-founder Skills */}
+    <div className="mt-6">
+      <h4 className="flex items-center space-x-2 text-sm font-semibold mb-3">
+        <Target className="w-4 h-4 text-blue-600" />
+        <span>Looking for Co-founder Skills</span>
+      </h4>
+      {isEditing ? (
+        <Textarea
+          value={profileData.what_i_look_for.join("\n")}
+          onChange={(e) =>
+            setProfileData((prev) => ({
+              ...prev,
+              what_i_look_for: e.target.value
+                .split("\n")
+                .filter((item) => item.trim()),
+            }))
+          }
+          placeholder={`Strong technical co-founder(s) with domain expertise\nEarly customer traction or a compelling MVP\nClear path to $100M+ market opportunity`}
+          className="min-h-[80px] text-sm resize-none"
+        />
+      ) : (
+        <ul className="space-y-1 text-sm text-foreground">
+          {profileData.what_i_look_for.length > 0 ? (
+            profileData.what_i_look_for.map((item, index) => (
+              <li key={index}>• {item}</li>
+            ))
+          ) : (
+            <li>• {questionnaireData?.skills || "No questionnaire data yet"}</li>
+          )}
+        </ul>
+      )}
+    </div>
+
+    {/* 🔽 New Section - Same design with h4 + icon + p */}
+    <div className="mt-6">
+      <h4 className="flex items-center space-x-2 text-sm font-semibold mb-3">
+        <Search className="w-4 h-4 text-blue-600" />
+        <span>Additional Info</span>
+      </h4>
+      <p className="text-sm text-muted-foreground">
+        {questionnaireData?.extra_info || "No extra information provided yet"}
+      </p>
+    </div>
+  </CardContent>
+</Card>
+
 
           {/* Partnership Preferences */}
           <Card className="bg-card border border-border rounded-xl shadow-sm">
