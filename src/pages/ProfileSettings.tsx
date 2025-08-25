@@ -517,13 +517,13 @@ const ProfileSettings: React.FC = () => {
                   <span>Values & Deal-breakers</span>
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  {questionnaireData?.cofounderCommitment || "No questionnaire data yet"}</li>
-              </p>
+                  {questionnaireData?.cofounderCommitment || "No questionnaire data yet"}
+                </p>
               </div>
             </CardContent>
           </Card>
         </div>
-         </div>
+        </div>
 
         {/* 3-Year Vision */}
         <Card className="bg-card border border-border rounded-xl shadow-sm mb-6">
