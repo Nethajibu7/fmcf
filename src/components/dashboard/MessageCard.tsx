@@ -69,6 +69,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const [connections, setConnections] = useState<string[]>([]);
   const [showVentureModal, setShowVentureModal] = useState(false);
   const [showThreadedComments, setShowThreadedComments] = useState<{ [key: string]: boolean }>({});
+  const [showAllComments, setShowAllComments] = useState<{ [key: string]: boolean }>({});
   
   // Edit, Delete, Report states
   const [editingConfession, setEditingConfession] = useState<string | null>(null);
@@ -961,7 +962,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       {confessionComments.length > 0 && (
                         <div className="space-y-3">
                           <CommentsList
-                            comments={confessionComments.slice(0, 3)}
+                            comments={showAllComments[confession.id] ? confessionComments : confessionComments.slice(0, 3)}
                             userNames={userNames}
                             userProfiles={userProfiles}
                             currentUserId={user?.id || ''}
@@ -969,35 +970,15 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                             currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
                             onReply={handleReply}
                           />
-                          {confessionComments.length > 3 && (
+                          {confessionComments.length > 3 && !showAllComments[confession.id] && (
                             <div className="flex justify-center">
                               <Button
                                 variant="ghost"
-                                onClick={() => {
-                                  // Show all comments by passing all comments to CommentsList
-                                  const fullCommentsList = document.querySelector(`[data-confession-id="${confession.id}"] .full-comments-list`);
-                                  if (fullCommentsList) {
-                                    fullCommentsList.classList.remove('hidden');
-                                    (fullCommentsList.previousElementSibling as HTMLElement).style.display = 'none';
-                                  }
-                                }}
+                                onClick={() => setShowAllComments(prev => ({ ...prev, [confession.id]: true }))}
                                 className="text-sm text-blue-600 hover:text-blue-800"
                               >
                                 See {confessionComments.length - 3} more comments
                               </Button>
-                            </div>
-                          )}
-                          {confessionComments.length > 3 && (
-                            <div className="hidden full-comments-list">
-                              <CommentsList
-                                comments={confessionComments}
-                                userNames={userNames}
-                                userProfiles={userProfiles}
-                                currentUserId={user?.id || ''}
-                                currentUserName={userNames[user?.id || ''] || 'You'}
-                                currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
-                                onReply={handleReply}
-                              />
                             </div>
                           )}
                         </div>

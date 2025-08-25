@@ -21,6 +21,7 @@ export const CommentInput: React.FC<CommentInputProps> = ({
   placeholder = "Write a comment... Use @username to mention someone 💬"
 }) => {
   const [comment, setComment] = useState('');
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const extractMentions = (text: string): string[] => {
@@ -49,6 +50,25 @@ export const CommentInput: React.FC<CommentInputProps> = ({
       handleSubmit();
     }
   };
+
+  const insertEmoji = (emoji: string) => {
+    const textarea = textareaRef.current;
+    if (textarea) {
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const newText = comment.slice(0, start) + emoji + comment.slice(end);
+      setComment(newText);
+      
+      // Set cursor position after emoji
+      setTimeout(() => {
+        textarea.focus();
+        textarea.setSelectionRange(start + emoji.length, start + emoji.length);
+      }, 0);
+    }
+    setShowEmojiPicker(false);
+  };
+
+  const commonEmojis = ['😊', '😂', '❤️', '👍', '👏', '🔥', '💯', '🎉', '😍', '🤝', '💪', '🚀', '✨', '💡', '🌟', '👌'];
 
   return (
     <div className="flex space-x-3 bg-muted/50 rounded-lg p-3">
@@ -82,9 +102,32 @@ export const CommentInput: React.FC<CommentInputProps> = ({
           >
             <Send className="h-4 w-4" />
           </Button>
-          <Button size="sm" variant="ghost" className="text-muted-foreground hover:text-foreground">
-            <Smile className="h-4 w-4" />
-          </Button>
+          <div className="relative">
+            <Button 
+              size="sm" 
+              variant="ghost" 
+              className="text-muted-foreground hover:text-foreground"
+              onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+            >
+              <Smile className="h-4 w-4" />
+            </Button>
+            {showEmojiPicker && (
+              <div className="absolute bottom-full right-0 mb-2 bg-background border rounded-lg shadow-lg p-3 z-50 w-72">
+                <div className="grid grid-cols-8 gap-2">
+                  {commonEmojis.map((emoji, index) => (
+                    <button
+                      key={index}
+                      onClick={() => insertEmoji(emoji)}
+                      className="text-lg hover:bg-muted rounded p-1 transition-colors"
+                      type="button"
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
