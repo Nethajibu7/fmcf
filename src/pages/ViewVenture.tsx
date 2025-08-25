@@ -204,12 +204,25 @@ const ViewVenture: React.FC = () => {
         .from('venture-images')
         .getPublicUrl(fileName);
 
-      const newVenture = { ...editedVenture, logo: data.publicUrl };
-      setEditedVenture(newVenture);
+      const updatedVenture = { ...editedVenture, logo: data.publicUrl };
+      setEditedVenture(updatedVenture);
+      
+      // Update the database immediately when image is uploaded
+      if (venture.id) {
+        const { error: updateError } = await supabase
+          .from('ventures')
+          .update({ logo_url: data.publicUrl })
+          .eq('id', venture.id);
+
+        if (updateError) throw updateError;
+
+        // Update the main venture state as well
+        setVenture(prev => ({ ...prev, logo: data.publicUrl }));
+      }
       
       toast({
         title: "Success",
-        description: "Image uploaded successfully!",
+        description: "Image uploaded and saved successfully!",
       });
     } catch (error) {
       console.error('Error uploading image:', error);
@@ -223,8 +236,36 @@ const ViewVenture: React.FC = () => {
     }
   };
 
-  const handleImageRemove = () => {
-    setEditedVenture({ ...editedVenture, logo: null });
+  const handleImageRemove = async () => {
+    const updatedVenture = { ...editedVenture, logo: null };
+    setEditedVenture(updatedVenture);
+    
+    // Update the database immediately when image is removed
+    if (venture.id) {
+      try {
+        const { error } = await supabase
+          .from('ventures')
+          .update({ logo_url: null })
+          .eq('id', venture.id);
+
+        if (error) throw error;
+
+        // Update the main venture state as well
+        setVenture(prev => ({ ...prev, logo: null }));
+        
+        toast({
+          title: "Success",
+          description: "Image removed successfully!",
+        });
+      } catch (error) {
+        console.error('Error removing image:', error);
+        toast({
+          title: "Error",
+          description: "Failed to remove image. Please try again.",
+          variant: "destructive",
+        });
+      }
+    }
   };
 
   if (loading || !venture) {
