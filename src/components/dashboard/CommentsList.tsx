@@ -3,8 +3,10 @@ import React, { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { formatDistanceToNow } from 'date-fns';
-import { Reply, Send } from 'lucide-react';
+import { Reply, Send, MoreHorizontal, Edit2, Trash2 } from 'lucide-react';
 
 interface Comment {
   id: string;
@@ -23,6 +25,8 @@ interface CommentsListProps {
   currentUserName: string;
   currentUserAvatar?: string;
   onReply: (commentId: string, replyText: string) => void;
+  onEditComment?: (commentId: string, newMessage: string) => void;
+  onDeleteComment?: (commentId: string) => void;
 }
 
 export const CommentsList: React.FC<CommentsListProps> = ({ 
@@ -32,15 +36,36 @@ export const CommentsList: React.FC<CommentsListProps> = ({
   currentUserId, 
   currentUserName, 
   currentUserAvatar,
-  onReply 
+  onReply,
+  onEditComment,
+  onDeleteComment
 }) => {
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [replyText, setReplyText] = useState('');
+  const [editingComment, setEditingComment] = useState<string | null>(null);
+  const [editText, setEditText] = useState('');
   const handleReplySubmit = (commentId: string) => {
     if (!replyText.trim()) return;
     onReply(commentId, replyText.trim());
     setReplyText('');
     setReplyingTo(null);
+  };
+
+  const handleEditSubmit = (commentId: string) => {
+    if (!editText.trim() || !onEditComment) return;
+    onEditComment(commentId, editText.trim());
+    setEditText('');
+    setEditingComment(null);
+  };
+
+  const handleEditCancel = () => {
+    setEditText('');
+    setEditingComment(null);
+  };
+
+  const startEdit = (commentId: string, currentMessage: string) => {
+    setEditingComment(commentId);
+    setEditText(currentMessage);
   };
 
   const renderCommentWithMentions = (text: string) => {
@@ -89,30 +114,86 @@ export const CommentsList: React.FC<CommentsListProps> = ({
       </Avatar>
       <div className="flex-1">
         <div className={`bg-white rounded-lg p-3 shadow-sm border border-gray-100 ${isReply ? 'bg-gray-50 border-gray-200' : ''}`}>
-          <div className="flex items-center justify-between mb-1">
-            <div className="flex items-center space-x-2">
-              <span className={`font-medium ${isReply ? 'text-xs' : 'text-sm'} text-gray-900`}>
-                {userProfiles[comment.user_id]?.name || userNames[comment.user_id] || 'Anonymous Founder'}
-              </span>
-              <span className="text-xs text-gray-500">
-                {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
-              </span>
+            <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center space-x-2">
+                <span className={`font-medium ${isReply ? 'text-xs' : 'text-sm'} text-gray-900`}>
+                  {userProfiles[comment.user_id]?.name || userNames[comment.user_id] || 'Anonymous Founder'}
+                </span>
+                <span className="text-xs text-gray-500">
+                  {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
+                </span>
+              </div>
+              <div className="flex items-center space-x-1">
+                {!isReply && comment.user_id === currentUserId && (onEditComment || onDeleteComment) && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-400 hover:text-gray-600">
+                        <MoreHorizontal className="h-3 w-3" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="bg-card border border-border shadow-lg z-50">
+                      {onEditComment && (
+                        <DropdownMenuItem onClick={() => startEdit(comment.id, comment.message)}>
+                          <Edit2 className="mr-2 h-3 w-3" />
+                          Edit
+                        </DropdownMenuItem>
+                      )}
+                      {onDeleteComment && (
+                        <DropdownMenuItem 
+                          className="text-red-600"
+                          onClick={() => onDeleteComment(comment.id)}
+                        >
+                          <Trash2 className="mr-2 h-3 w-3" />
+                          Delete
+                        </DropdownMenuItem>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+                {!isReply && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
+                    className="text-xs text-gray-500 hover:text-blue-600 h-auto p-1"
+                  >
+                    <Reply className="h-3 w-3 mr-1" />
+                    Reply
+                  </Button>
+                )}
+              </div>
             </div>
-            {!isReply && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
-                className="text-xs text-gray-500 hover:text-blue-600 h-auto p-1"
-              >
-                <Reply className="h-3 w-3 mr-1" />
-                Reply
-              </Button>
-            )}
-          </div>
-          <p className={`${isReply ? 'text-xs' : 'text-sm'} text-gray-800 leading-relaxed`}>
-            {renderCommentWithMentions(comment.message)}
-          </p>
+          {editingComment === comment.id ? (
+            <div className="space-y-2 mt-2">
+              <Textarea
+                value={editText}
+                onChange={(e) => setEditText(e.target.value)}
+                className="min-h-[60px] resize-none text-sm"
+                placeholder="Edit your comment..."
+              />
+              <div className="flex items-center space-x-2">
+                <Button
+                  size="sm"
+                  onClick={() => handleEditSubmit(comment.id)}
+                  disabled={!editText.trim()}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  Save
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleEditCancel}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p className={`${isReply ? 'text-xs' : 'text-sm'} text-gray-800 leading-relaxed`}>
+              {renderCommentWithMentions(comment.message)}
+            </p>
+          )}
         </div>
         
         {/* Reply Input */}
@@ -159,21 +240,23 @@ export const CommentsList: React.FC<CommentsListProps> = ({
   );
 
   return (
-    <div className="space-y-3">
-      {topLevelComments.reverse().map((comment) => (
-        <div key={comment.id} className="space-y-3">
-          {renderComment(comment)}
-          
-          {/* Render nested replies */}
-          {repliesByParent[comment.id] && (
-            <div className="space-y-2">
-              {repliesByParent[comment.id].map((reply) => 
-                renderComment(reply, true)
-              )}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
+    <ScrollArea className="max-h-96">
+      <div className="space-y-3 pr-4">
+        {topLevelComments.reverse().map((comment) => (
+          <div key={comment.id} className="space-y-3">
+            {renderComment(comment)}
+            
+            {/* Render nested replies */}
+            {repliesByParent[comment.id] && (
+              <div className="space-y-2">
+                {repliesByParent[comment.id].map((reply) => 
+                  renderComment(reply, true)
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </ScrollArea>
   );
 };
