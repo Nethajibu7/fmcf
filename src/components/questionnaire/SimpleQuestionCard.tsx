@@ -103,7 +103,7 @@ export const SimpleQuestionCard: React.FC<SimpleQuestionCardProps> = ({
             <Button
               onClick={onNext}
               disabled={!canProceed}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2  bg-[#3467F1]"
             >
               Next
               <ArrowRight className="w-4 h-4" />
