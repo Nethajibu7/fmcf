@@ -181,10 +181,10 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden">
+      <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden max-h-[90vh]">
 
         {/* Content Section */}
-        <div className="p-8 space-y-6">
+        <div className="p-8 space-y-6 overflow-y-auto max-h-[calc(90vh-2rem)]">
           <DialogHeader className="text-center pb-0">
             <DialogTitle className="text-2xl font-bold text-gray-900">
               Progress Weather Report
