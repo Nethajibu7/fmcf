@@ -68,7 +68,37 @@ export const CommentInput: React.FC<CommentInputProps> = ({
     setShowEmojiPicker(false);
   };
 
-  const commonEmojis = ['😊', '😂', '❤️', '👍', '👏', '🔥', '💯', '🎉', '😍', '🤝', '💪', '🚀', '✨', '💡', '🌟', '👌'];
+  // 🔥 Extended emoji collection
+const commonEmojis = [
+  // 😀 Faces & Expressions
+  '😀','😃','😄','😁','😆','🥹','🥲','🤣','🥳','😎','🤩','🥰',
+  '😘','😗','😙','😚','🙂','🙃','😉','😌','😏','😒','😞','😔',
+  '😢','😭','😤','😠','😡','🤯','😳','🥺','🤔','🤨','😐','😑',
+  '😶','🙄','😬','😴','🤤','😪','😷','🤒','🤕','🤢','🤮','🤧',
+
+  // ✋ Hands & Gestures
+  '👍','👎','👌','✌️','🤞','🤟','🤘','🤙','👏','🙌','👐','🤲',
+  '🙏','👊','🤛','🤜','💪','✍️','🤳','👋','🤚','🖐️','✋','🖖',
+
+  // ❤️ Love & Symbols
+  '❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎',
+  '💔','❣️','💕','💞','💓','💗','💖','💘','💝','💟',
+
+  // 🎉 Activities & Objects
+  '🎉','🎊','🎂','🍰','🎁','🎈','🏆','🥇','🥈','🥉',
+  '⚽','🏀','🏈','⚾','🎾','🏐','🏉','🎱','🎮','🎲',
+  '♟️','🎯','🎻','🎸','🥁',
+
+  // 🌍 Nature & Travel
+  '🌍','🌎','🌏','🌞','🌝','🌜','🌛','🌟','✨','⚡','🔥','🌈',
+  '☀️','🌤️','🌧️','⛈️','❄️','☃️','🌪️','🌊','🌸','🌺',
+  '🌻','🌼','🌷','🌹','🌱','🌴','🌵','🍀','🍁','🍂','🍃',
+
+  // 🚗 Vehicles & Transport
+  '🚀','✈️','🚗','🚕','🚌','🚎','🏎️','🚓','🚑','🚒',
+  '🚲','🛵','🏍️','🚂','🚢'
+];
+
 
   return (
     <div className="flex space-x-3 bg-muted/50 rounded-lg p-3">
@@ -112,7 +142,7 @@ export const CommentInput: React.FC<CommentInputProps> = ({
               <Smile className="h-4 w-4" />
             </Button>
             {showEmojiPicker && (
-              <div className="absolute bottom-full right-0 mb-2 bg-background border rounded-lg shadow-lg p-3 z-50 w-72">
+             <div className="absolute bottom-full right-0 mb-2 bg-background border rounded-lg shadow-lg p-3 z-50 w-72 max-h-[250px] overflow-y-scroll">
                 <div className="grid grid-cols-8 gap-2">
                   {commonEmojis.map((emoji, index) => (
                     <button
