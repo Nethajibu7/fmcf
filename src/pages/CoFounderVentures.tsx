@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
-import { CoFounderHeader } from '@/components/cofounder/CoFounderHeader';
+import { CoFounderHeader } from '@/components/cofounder';
 import { Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';

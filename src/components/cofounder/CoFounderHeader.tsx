@@ -9,7 +9,7 @@ import { NotificationDropdown } from '@/components/notifications/NotificationDro
 import { MessageNotificationDropdown } from '@/components/messaging/MessageNotificationDropdown';
 import { ChatWindow } from '@/components/messaging/ChatWindow';
 import { useToast } from '@/hooks/use-toast';
-import { ProfileProgressCircle } from './ProfileProgressCircle';
+import { ProfileProgressCircle } from '@/components/dashboard/ProfileProgressCircle';
 import { useNavigate } from 'react-router-dom';
 
 interface DashboardHeaderProps {
@@ -35,7 +35,7 @@ interface SearchResult {
   message?: string;
 }
 
-export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSearchResults, onProfileComplete }) => {
+export const CoFounderHeader: React.FC<DashboardHeaderProps> = ({ userName, onSearchResults, onProfileComplete }) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
