@@ -165,7 +165,16 @@ const ViewVenture: React.FC = () => {
 
       if (error) throw error;
 
-      setVenture(editedVenture);
+      // Update local venture state with the same structure that VentureCard expects
+      const updatedVenture = {
+        ...venture,
+        venture_name: editedVenture.name,
+        tagline: editedVenture.tagline,
+        industry: editedVenture.category,
+        logo_url: editedVenture.logo
+      };
+      
+      setVenture(updatedVenture);
       setIsEditMode(false);
       toast({
         title: "Success",
