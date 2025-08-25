@@ -83,6 +83,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   const [selectedVenture, setSelectedVenture] = useState<string>('');
   const [caption, setCaption] = useState<string>('');
   const [selectedWeather, setSelectedWeather] = useState<WeatherStatus | ''>('');
+  const [goalAchievementStatus, setGoalAchievementStatus] = useState<string>('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -134,6 +135,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
           venture_name: selectedVentureData?.venture_name || '',
           caption,
           weather_status: selectedWeather,
+          goal_achievement_status: goalAchievementStatus,
           created_at: new Date().toISOString(),
         })
         .select();
@@ -162,6 +164,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       setSelectedVenture('');
       setCaption('');
       setSelectedWeather('');
+      setGoalAchievementStatus('');
       onUpdatePosted();
       onOpenChange(false);
     } catch (error) {
@@ -205,6 +208,23 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
                     No ventures found - create one first
                   </SelectItem>
                 )}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Goal Achievement Status */}
+          <div className="space-y-3">
+            <label className="text-lg font-medium text-gray-900">
+              Did you achieve last week's top goal?
+            </label>
+            <Select value={goalAchievementStatus} onValueChange={setGoalAchievementStatus}>
+              <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
+                <SelectValue placeholder="Select achievement status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="yes">✅ Yes</SelectItem>
+                <SelectItem value="no">❌ No</SelectItem>
+                <SelectItem value="pushed">🔄 Pushed</SelectItem>
               </SelectContent>
             </Select>
           </div>

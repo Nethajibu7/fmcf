@@ -1064,6 +1064,7 @@ export type Database = {
         Row: {
           caption: string
           created_at: string
+          goal_achievement_status: string | null
           id: string
           updated_at: string
           user_id: string
@@ -1073,6 +1074,7 @@ export type Database = {
         Insert: {
           caption: string
           created_at?: string
+          goal_achievement_status?: string | null
           id?: string
           updated_at?: string
           user_id: string
@@ -1082,6 +1084,7 @@ export type Database = {
         Update: {
           caption?: string
           created_at?: string
+          goal_achievement_status?: string | null
           id?: string
           updated_at?: string
           user_id?: string
