@@ -301,7 +301,7 @@ const ViewVenture: React.FC = () => {
                   {isEditMode ? (
                     <>
                       <Input
-                        value={editedVenture.category || ""}}
+                        value={editedVenture.category || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, category: e.target.value})}
                         className="text-sm text-blue-600 mb-1 font-medium border-none p-0 h-auto bg-transparent"
                         placeholder="Category"
