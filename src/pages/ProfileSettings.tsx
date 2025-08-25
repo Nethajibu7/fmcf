@@ -432,7 +432,7 @@ const ProfileSettings: React.FC = () => {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center space-x-2 text-base font-semibold">
               <Search className="w-4 h-4 text-blue-600" />
-              <span>Why You’re Here</span>
+              <span>Why I'm Here</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -493,7 +493,7 @@ const ProfileSettings: React.FC = () => {
                 <span>Looking for Co-founder Skills</span>
               </h4>
               <p className="text-sm text-muted-foreground">
-                {questionnaireData?.extra_info || "No extra information provided yet"}
+              {questionnaireData?.cofounderCommitment || "No questionnaire data yet"}
               </p>
             </div>
           </CardContent>
