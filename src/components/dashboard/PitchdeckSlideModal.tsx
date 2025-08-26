@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -28,6 +28,11 @@ interface PitchdeckSlideModalProps {
   onSlideCreated?: () => void;
 }
 
+interface ExistingVenture {
+  id: string;
+  venture_name: string;
+}
+
 const colorSwatches = [
   '#4363E3', // Navy
   '#7C3AED', // Purple
@@ -47,6 +52,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   const [customColor, setCustomColor] = useState('#FF0000');
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [existingVentures, setExistingVentures] = useState<ExistingVenture[]>([]);
   const [formData, setFormData] = useState({
     ventureName: '',
     logo: null as File | null,
@@ -64,6 +70,42 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
                       formData.stage && 
                       formData.equityRange && 
                       formData.logo;
+
+  useEffect(() => {
+    if (open && user) {
+      fetchExistingVentures();
+    }
+  }, [open, user]);
+
+  const fetchExistingVentures = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('id, venture_name')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching existing ventures:', error);
+        return;
+      }
+
+      // Remove duplicates based on venture_name
+      const uniqueVentures = data?.reduce((acc: ExistingVenture[], current) => {
+        const existingVenture = acc.find(item => item.venture_name === current.venture_name);
+        if (!existingVenture) {
+          acc.push(current);
+        }
+        return acc;
+      }, []) || [];
+
+      setExistingVentures(uniqueVentures);
+    } catch (error) {
+      console.error('Error fetching ventures:', error);
+    }
+  };
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
@@ -355,12 +397,23 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Venture Name */}
             <div className="md:col-span-1">
-              <Input
-                placeholder="Name of the venture"
-                value={formData.ventureName}
-                onChange={(e) => handleInputChange('ventureName', e.target.value)}
-                className="h-14 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
+              <Select value={formData.ventureName} onValueChange={(value) => handleInputChange('ventureName', value)}>
+                <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
+                  <SelectValue placeholder="Select or enter venture name" />
+                </SelectTrigger>
+                <SelectContent>
+                  {existingVentures.map((venture) => (
+                    <SelectItem key={venture.id} value={venture.venture_name}>
+                      {venture.venture_name}
+                    </SelectItem>
+                  ))}
+                  {existingVentures.length === 0 && (
+                    <SelectItem value="no-ventures" disabled>
+                      No existing ventures found
+                    </SelectItem>
+                  )}
+                </SelectContent>
+              </Select>
             </div>
 
             {/* Upload Logo */}
