@@ -127,6 +127,10 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
     fetchCreatorData();
   }, [userId]);
 
+  useEffect(() => {
+  console.log("🔎 Goal status received in card:", goalAchievementStatus);
+}, [goalAchievementStatus]);
+  
   // Fetch action counts for the weather update
   useEffect(() => {
     const fetchActionData = async () => {
