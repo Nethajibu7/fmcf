@@ -343,7 +343,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
                 <BarChart className="h-4 w-4 text-white/70 mt-1" />
                 <div className="flex flex-col">
                   <span className="text-sm text-white/70">Equity Range</span>
-                  <span className="text-sm font-medium text-white">{currentCard.ask} </span>
+                  <span className="text-sm font-medium text-white">{currentCard.equityRange} </span>
                 </div>
               </div>
             
