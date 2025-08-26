@@ -354,15 +354,29 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
       {/* Weather Title with Goal Achievement */}
-      <div className="mb-4 flex items-center gap-3">
-        {goalAchievementStatus === 'yes' && (
-          <span className="text-lg font-semibold text-white bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
-            🏆 Goal Achieved
-          </span>
-        )}
-        <h2 className="text-3xl font-bold text-white leading-tight">
+      <div className="mb-4">
+        <h2 className="text-3xl font-bold text-white leading-tight mb-2">
           {location}
         </h2>
+        {goalAchievementStatus && (
+          <div className="flex items-center gap-2">
+            {goalAchievementStatus.toLowerCase() === 'yes' && (
+              <span className="text-sm font-semibold text-white bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
+                🏆 Goal Achieved
+              </span>
+            )}
+            {goalAchievementStatus.toLowerCase() === 'no' && (
+              <span className="text-sm font-semibold text-white bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
+                🔄 In Progress
+              </span>
+            )}
+            {goalAchievementStatus.toLowerCase() === 'pushed' && (
+              <span className="text-sm font-semibold text-white bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
+                ⏳ Goal Pushed
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
         {/* Weather Description */}
