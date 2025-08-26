@@ -18,6 +18,7 @@ interface ModernWeatherCardProps {
   windSpeed: number;
   weatherIcon: string;
   weatherStatus?: 'sunny' | 'cloudy' | 'stormy' | 'rainy';
+  goalAchievementStatus?: string;
   userId?: string;
   onCelebrate?: () => void;
   onConnect?: () => void;
@@ -34,6 +35,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   windSpeed,
   weatherIcon,
   weatherStatus = 'sunny',
+  goalAchievementStatus,
   userId,
   onCelebrate,
   onConnect,
@@ -351,12 +353,16 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </div>
         </div>
 
-      {/* Weather Title with Added By Founder Tag */}
-      <div className="mb-4 flex gap-[20px]">
-        <h2 className="text-3xl font-bold text-white leading-tight mb-2">
+      {/* Weather Title with Goal Achievement */}
+      <div className="mb-4 flex items-center gap-3">
+        {goalAchievementStatus === 'yes' && (
+          <span className="text-lg font-semibold text-white bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
+            🏆 Goal Achieved
+          </span>
+        )}
+        <h2 className="text-3xl font-bold text-white leading-tight">
           {location}
         </h2>
-      
       </div>
 
         {/* Weather Description */}

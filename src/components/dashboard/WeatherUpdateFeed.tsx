@@ -10,6 +10,7 @@ interface WeatherUpdate {
   venture_name: string;
   caption: string;
   weather_status: 'sunny' | 'cloudy' | 'stormy' | 'rainy';
+  goal_achievement_status?: string;
   created_at: string;
 }
 
@@ -119,6 +120,7 @@ export const WeatherUpdateFeed: React.FC = () => {
           windSpeed={12}
           weatherIcon={getWeatherIcon(update.weather_status)}
           weatherStatus={update.weather_status}
+          goalAchievementStatus={update.goal_achievement_status}
           userId={update.user_id}
           onCelebrate={() => handleCelebrate(update.id)}
         />
