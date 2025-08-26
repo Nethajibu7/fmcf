@@ -50,7 +50,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [userCelebrateStatus, setUserCelebrateStatus] = useState<boolean>(false);
   const [userAdviceStatus, setUserAdviceStatus] = useState<boolean>(false);
   const [showCelebrateAnimation, setShowCelebrateAnimation] = useState<boolean>(false);
-  const [goalAchievementStatus, setGoalAchievementStatus] = useState<string>('');
   const [showAdviceAnimation, setShowAdviceAnimation] = useState<boolean>(false);
 
   // --- Safe date parser ---
