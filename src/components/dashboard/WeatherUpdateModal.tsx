@@ -261,13 +261,15 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
           </div>
 
           {/* Submit Button */}
-          <Button 
-            onClick={handleSubmit} 
-            disabled={loading || !selectedVenture || !caption || !selectedWeather}
-            className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
-          >
-            {loading ? 'Posting...' : 'Post Update'}
-          </Button>
+          {selectedVenture && caption && selectedWeather && goalAchievementStatus && (
+            <Button 
+              onClick={handleSubmit} 
+              disabled={loading}
+              className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
+            >
+              {loading ? 'Posting...' : 'Post Update'}
+            </Button>
+          )}
         </div>
       </DialogContent>
     </Dialog>

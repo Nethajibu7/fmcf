@@ -34,6 +34,7 @@ const ViewVenture: React.FC = () => {
     avatar_url: '', // If avatar URL is empty, dicebear will be used
   });
   const [timestamp] = useState('2025-08-06T14:00:00Z');
+  const [pitchdeckSlides, setPitchdeckSlides] = useState<any[]>([]);
 
   useEffect(() => {
     const fetchVentureData = async () => {
@@ -122,7 +123,29 @@ const ViewVenture: React.FC = () => {
     };
 
     fetchVentureData();
+    fetchPitchdeckSlides();
   }, [user, id, ventureSlug]);
+
+  const fetchPitchdeckSlides = async () => {
+    if (!user) return;
+    
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching pitchdeck slides:', error);
+        return;
+      }
+
+      setPitchdeckSlides(data || []);
+    } catch (error) {
+      console.error('Error fetching pitchdeck slides:', error);
+    }
+  };
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
@@ -599,6 +622,29 @@ const ViewVenture: React.FC = () => {
                     <p className="text-gray-700 text-lg">Information about makers and backers will be displayed here.</p>
                   </CardContent>
                 </Card>
+
+                {/* Pitchdeck Slides Section */}
+                {pitchdeckSlides.length > 0 && (
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8">
+                      <h3 className="text-xl font-bold mb-6">Pitch Deck Slides</h3>
+                      <div className="space-y-6">
+                        {pitchdeckSlides.map((slide, index) => (
+                          <div key={slide.id} className="border-l-4 border-blue-500 pl-6">
+                            <h3 className="text-lg font-semibold mb-2">{slide.venture_name}</h3>
+                            <p className="text-gray-700 mb-2">{slide.description}</p>
+                            <div className="text-sm text-gray-500 space-y-1">
+                              <p><strong>Category:</strong> {slide.category}</p>
+                              <p><strong>Stage:</strong> {slide.stage}</p>
+                              <p><strong>Ask:</strong> {slide.ask}</p>
+                              <p><strong>Market Share:</strong> {slide.market_share}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
               </TabsContent>
             </Tabs>
           </div>
