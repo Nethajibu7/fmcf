@@ -144,13 +144,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               <BarChart className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
                 <p className="text-xs text-white/70 mb-1">Equity Range</p>
-                <p className="text-sm font-semibold text-white capitalize">
-                  {equityRange === 'urgent' ? '10-20%' : 
-                   equityRange === 'high' ? '20-40%' : 
-                   equityRange === 'medium' ? '40%+' : 
-                   equityRange === 'low' ? 'Open to negotiation' : 
-                   equityRange || 'Not specified'}
-                </p>
+                <p className="text-sm font-semibold text-white capitalize">{equity_range}</p>
               </div>
             </div>
 
