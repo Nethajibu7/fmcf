@@ -149,7 +149,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
                    equityRange === 'high' ? '20-40%' : 
                    equityRange === 'medium' ? '40%+' : 
                    equityRange === 'low' ? 'Open to negotiation' : 
-                   equityRange || ask}
+                   equityRange || equity_range}
                 </p>
               </div>
             </div>
