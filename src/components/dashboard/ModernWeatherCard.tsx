@@ -129,6 +129,13 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
   useEffect(() => {
   console.log("🔎 Goal status received in card:", goalAchievementStatus);
+  console.log("🔎 Goal status type:", typeof goalAchievementStatus);
+  console.log("🔎 Goal status length:", goalAchievementStatus?.length);
+  if (goalAchievementStatus) {
+    console.log("🔎 Includes 'yes':", goalAchievementStatus.toLowerCase().includes('yes'));
+    console.log("🔎 Includes 'no':", goalAchievementStatus.toLowerCase().includes('no'));
+    console.log("🔎 Includes 'pushed':", goalAchievementStatus.toLowerCase().includes('pushed'));
+  }
 }, [goalAchievementStatus]);
   
   // Fetch action counts for the weather update
