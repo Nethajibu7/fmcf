@@ -582,6 +582,66 @@ const ViewVenture: React.FC = () => {
                     )}
                   </CardContent>
                 </Card>
+
+                {/* Pitchdeck Slides Section */}
+                {pitchdeckSlides.length > 0 && (
+                  <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-gray-900">Pitch Deck Slides</h2>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {pitchdeckSlides.map((slide) => (
+                        <Card key={slide.id} className="bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                          <CardContent className="p-6">
+                            <div className="flex items-start gap-4 mb-4">
+                              {slide.logo_url ? (
+                                <img 
+                                  src={slide.logo_url} 
+                                  alt={slide.venture_name}
+                                  className="w-12 h-12 object-contain rounded-lg"
+                                />
+                              ) : (
+                                <div 
+                                  className="w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-lg"
+                                  style={{ backgroundColor: slide.background_color || '#4F46E5' }}
+                                >
+                                  {slide.venture_name.charAt(0)}
+                                </div>
+                              )}
+                              <div className="flex-1">
+                                <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                                  {slide.venture_name}
+                                </h3>
+                                <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
+                                  {slide.category}
+                                </span>
+                              </div>
+                            </div>
+                            
+                            {slide.description && (
+                              <p className="text-gray-700 mb-4 leading-relaxed">
+                                {slide.description}
+                              </p>
+                            )}
+                            
+                            <div className="grid grid-cols-2 gap-4 text-sm">
+                              <div>
+                                <span className="font-medium text-gray-500">Stage:</span>
+                                <p className="text-gray-900 font-semibold">{slide.stage}</p>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-500">Ask:</span>
+                                <p className="text-gray-900 font-semibold">{slide.ask}</p>
+                              </div>
+                              <div className="col-span-2">
+                                <span className="font-medium text-gray-500">Market Share:</span>
+                                <p className="text-gray-900 font-semibold">{slide.market_share}</p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </TabsContent>
 
               <TabsContent value="progress" className="space-y-6">
@@ -622,29 +682,6 @@ const ViewVenture: React.FC = () => {
                     <p className="text-gray-700 text-lg">Information about makers and backers will be displayed here.</p>
                   </CardContent>
                 </Card>
-
-                {/* Pitchdeck Slides Section */}
-                {pitchdeckSlides.length > 0 && (
-                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                    <CardContent className="p-8">
-                      <h3 className="text-xl font-bold mb-6">Pitch Deck Slides</h3>
-                      <div className="space-y-6">
-                        {pitchdeckSlides.map((slide, index) => (
-                          <div key={slide.id} className="border-l-4 border-blue-500 pl-6">
-                            <h3 className="text-lg font-semibold mb-2">{slide.venture_name}</h3>
-                            <p className="text-gray-700 mb-2">{slide.description}</p>
-                            <div className="text-sm text-gray-500 space-y-1">
-                              <p><strong>Category:</strong> {slide.category}</p>
-                              <p><strong>Stage:</strong> {slide.stage}</p>
-                              <p><strong>Ask:</strong> {slide.ask}</p>
-                              <p><strong>Market Share:</strong> {slide.market_share}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                )}
               </TabsContent>
             </Tabs>
           </div>
