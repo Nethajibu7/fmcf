@@ -20,6 +20,7 @@ interface PitchdeckSlide {
   market_share: string;
   stage: string;
   ask: string;
+  equity_range?: string;
   background_color: string;
   created_at: string;
   user_id: string;
@@ -34,6 +35,7 @@ interface PitchdeckVentureCardProps {
   marketShare: string;
   stage: string;
   ask: string;
+  equityRange?: string;
   backgroundColor: string;
   createdAt: string;
   userId?: string;
@@ -49,6 +51,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   marketShare,
   stage,
   ask,
+  equityRange,
   backgroundColor,
   createdAt,
   userId,
@@ -136,12 +139,18 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
               </div>
             </div>
 
-            {/* Market Share */}
+            {/* Equity Range */}
             <div className="flex items-start space-x-2 min-w-[100px]">
               <BarChart className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
                 <p className="text-xs text-white/70 mb-1">Equity Range</p>
-                <p className="text-sm font-semibold text-white capitalize">{ask}</p>
+                <p className="text-sm font-semibold text-white capitalize">
+                  {equityRange === 'urgent' ? '10-20%' : 
+                   equityRange === 'high' ? '20-40%' : 
+                   equityRange === 'medium' ? '40%+' : 
+                   equityRange === 'low' ? 'Open to negotiation' : 
+                   equityRange || ask}
+                </p>
               </div>
             </div>
 

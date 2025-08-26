@@ -200,6 +200,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           market_share: formData.additionalInfo,
           stage: formData.stage,
           ask: formData.priorityLevel,
+          equity_range: formData.priorityLevel,
           background_color: selectedColor,
         });
 

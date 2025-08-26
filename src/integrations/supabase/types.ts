@@ -854,6 +854,7 @@ export type Database = {
           category: string
           created_at: string
           description: string | null
+          equity_range: string | null
           id: string
           logo_url: string | null
           market_share: string
@@ -868,6 +869,7 @@ export type Database = {
           category: string
           created_at?: string
           description?: string | null
+          equity_range?: string | null
           id?: string
           logo_url?: string | null
           market_share: string
@@ -882,6 +884,7 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
+          equity_range?: string | null
           id?: string
           logo_url?: string | null
           market_share?: string
