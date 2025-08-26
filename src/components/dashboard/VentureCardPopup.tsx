@@ -24,6 +24,7 @@ interface VentureCard {
   marketShare: string;
   stage: string;
   ask: string;
+  equityRange: string;
   backgroundColor: string;
 }
 
@@ -36,6 +37,7 @@ interface VentureCardPopupProps {
   marketShare: string;
   stage: string;
   ask: string;
+  equityRange: string;
   backgroundColor: string;
   createdAt: string;
   isOpen: boolean;
@@ -54,6 +56,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   marketShare,
   stage,
   ask,
+  equityRange,
   backgroundColor,
   createdAt,
   isOpen,
@@ -158,6 +161,7 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
     marketShare,
     stage,
     ask,
+    equityRange,
     backgroundColor
   }];
 
