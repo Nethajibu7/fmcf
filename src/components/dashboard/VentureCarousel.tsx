@@ -11,6 +11,7 @@ interface PitchdeckSlide {
   market_share: string;
   stage: string;
   ask: string;
+  equity_range?: string;
   background_color: string;
   created_at: string;
   user_id: string;
@@ -100,6 +101,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                         marketShare={slide.market_share}
                         stage={slide.stage}
                         ask={slide.ask}
+                        equityRange={slide.equity_range}
                         backgroundColor={slide.background_color}
                         createdAt={slide.created_at}
                         userId={slide.user_id}
