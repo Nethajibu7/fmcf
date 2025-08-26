@@ -55,6 +55,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
     caption: '',
     additionalInfo: '',
     priorityLevel: '',
+    equityRange: '',
   });
 
   // Check if all required fields are filled
@@ -200,7 +201,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           market_share: formData.additionalInfo,
           stage: formData.stage,
           ask: formData.priorityLevel,
-          equity_range: formData.priorityLevel,
+          equity_range: formData.equityRange,
           background_color: selectedColor,
         });
 
@@ -230,6 +231,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         caption: '',
         additionalInfo: '',
         priorityLevel: '',
+        equityRange: '',
       });
       setSelectedColor(colorSwatches[0]);
 
