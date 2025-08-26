@@ -54,7 +54,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   const [loading, setLoading] = useState(false);
   const [existingVentures, setExistingVentures] = useState<ExistingVenture[]>([]);
   const [formData, setFormData] = useState({
-    ventureName: '',
+    venture_name: '',
     logo: null as File | null,
     category: '',
     stage: '',
@@ -65,7 +65,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   });
 
   // Check if all required fields are filled
-  const isFormValid = formData.ventureName && 
+  const isFormValid = formData.venture_name && 
                       formData.category && 
                       formData.stage && 
                       formData.equityRange && 
@@ -201,7 +201,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       return;
     }
 
-    if (!formData.ventureName || !formData.category || !formData.stage || !formData.equityRange) {
+    if (!formData.venture_name || !formData.category || !formData.stage || !formData.equityRange) {
       toast({
         title: "Missing Information",
         description: "Please fill in all required fields.",
@@ -236,7 +236,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         .from('pitchdeck_slides')
         .insert({
           user_id: user.id,
-          venture_name: formData.ventureName,
+          venture_name: formData.venture_name,
           logo_url: logoUrl,
           category: formData.category,
           description: formData.caption,
@@ -266,7 +266,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
 
       // Reset form
       setFormData({
-        ventureName: '',
+        venture_name: '',
         logo: null,
         category: '',
         stage: '',
@@ -397,7 +397,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Venture Name */}
             <div className="md:col-span-1">
-              <Select value={formData.ventureName} onValueChange={(value) => handleInputChange('ventureName', value)}>
+              <Select value={formData.venture_name} onValueChange={(value) => handleInputChange('venture_name', value)}>
                 <SelectTrigger className="h-14 rounded-2xl border-gray-200 text-lg">
                   <SelectValue placeholder="Select or enter venture name" />
                 </SelectTrigger>
