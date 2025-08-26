@@ -82,7 +82,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
 
     try {
       const { data, error } = await supabase
-        .from('pitchdeck_slides')
+        .from('ventures')
         .select('id, venture_name')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
@@ -92,16 +92,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
         return;
       }
 
-      // Remove duplicates based on venture_name
-      const uniqueVentures = data?.reduce((acc: ExistingVenture[], current) => {
-        const existingVenture = acc.find(item => item.venture_name === current.venture_name);
-        if (!existingVenture) {
-          acc.push(current);
-        }
-        return acc;
-      }, []) || [];
-
-      setExistingVentures(uniqueVentures);
+      setExistingVentures(data || []);
     } catch (error) {
       console.error('Error fetching ventures:', error);
     }
