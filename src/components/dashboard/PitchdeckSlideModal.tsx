@@ -418,31 +418,33 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
           </div>
 
           {/* Equity range you're offering Radio Options */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-gray-900">Equity range you're offering</h3>
-            <RadioGroup 
-              value={formData.priorityLevel} 
-              onValueChange={(value) => handleInputChange('priorityLevel', value)}
-              className="flex grid-cols-2 gap-4"
-            >
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="urgent" id="urgent" />
-                <Label htmlFor="urgent" className="text-lg">10-20%</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="high" id="high" />
-                <Label htmlFor="high" className="text-lg">20-40%</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="medium" id="medium" />
-                <Label htmlFor="medium" className="text-lg">40%+</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="low" id="low" />
-                <Label htmlFor="low" className="text-lg">Open to negotiation</Label>
-              </div>
-            </RadioGroup>
+     <div className="space-y-4">
+        <h3 className="text-xl font-semibold text-gray-900">
+          Equity range you're offering
+        </h3>
+        <RadioGroup
+          value={formData.equityRange}
+          onValueChange={(value) => handleInputChange("equityRange", value)}
+          className="flex grid-cols-2 gap-4"
+        >
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="10-20%" id="range-10-20" />
+            <Label htmlFor="range-10-20" className="text-lg">10-20%</Label>
           </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="20-40%" id="range-20-40" />
+            <Label htmlFor="range-20-40" className="text-lg">20-40%</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="40%+" id="range-40plus" />
+            <Label htmlFor="range-40plus" className="text-lg">40%+</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="Open to negotiation" id="range-open" />
+            <Label htmlFor="range-open" className="text-lg">Open to negotiation</Label>
+          </div>
+        </RadioGroup>
+      </div>
 
           {/* Caption */}
           <div>
