@@ -180,6 +180,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         marketShare={marketShare}
         stage={stage}
         ask={ask}
+        equityRange={equityRange}
         backgroundColor={backgroundColor}
         createdAt={createdAt}
         isOpen={isPopupOpen}
@@ -194,6 +195,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
           marketShare: card.market_share,
           stage: card.stage,
           ask: card.ask,
+          equityRange: card.equity_range,
           backgroundColor: card.background_color
         }))}
       />,
