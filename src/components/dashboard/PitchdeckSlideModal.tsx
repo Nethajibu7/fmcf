@@ -62,7 +62,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
   const isFormValid = formData.ventureName && 
                       formData.category && 
                       formData.stage && 
-                      formData.priorityLevel && 
+                      formData.equityRange && 
                       formData.logo;
 
   const handleInputChange = (field: string, value: string) => {
@@ -159,7 +159,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
       return;
     }
 
-    if (!formData.ventureName || !formData.category || !formData.stage || !formData.priorityLevel) {
+    if (!formData.ventureName || !formData.category || !formData.stage || !formData.equityRange) {
       toast({
         title: "Missing Information",
         description: "Please fill in all required fields.",
