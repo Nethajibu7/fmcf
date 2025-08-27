@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -18,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Sun, Cloud, CloudRain, X } from 'lucide-react';
+import { Sun, Cloud, CloudRain } from 'lucide-react';
 
 interface WeatherUpdateModalProps {
   open: boolean;
@@ -38,7 +37,6 @@ const weatherOptions = [
     id: 'sunny',
     label: 'Sunny',
     description: '(going well)',
-    icon: Sun,
     emoji: '☀️',
     bgColor: 'bg-[#205CD3]',
     hoverColor: 'hover:bg-blue-600',
@@ -47,7 +45,6 @@ const weatherOptions = [
     id: 'cloudy',
     label: 'Cloudy',
     description: '(uncertain)',
-    icon: Cloud,
     emoji: '☁️',
     bgColor: 'bg-[#3E3A49]',
     hoverColor: 'hover:bg-slate-700',
@@ -56,7 +53,6 @@ const weatherOptions = [
     id: 'stormy',
     label: 'Stormy',
     description: '(challenging)',
-    icon: CloudRain,
     emoji: '⛈️',
     bgColor: 'bg-[#091735]',
     hoverColor: 'hover:bg-slate-900',
@@ -65,7 +61,6 @@ const weatherOptions = [
     id: 'rainy',
     label: 'Rainy',
     description: '(refreshing)',
-    icon: CloudRain,
     emoji: '🌧️',
     bgColor: 'bg-[#28145D]',
     hoverColor: 'hover:bg-purple-900',
@@ -114,7 +109,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   };
 
   const handleSubmit = async () => {
-    if (!user || !selectedVenture || !caption || !selectedWeather) {
+    if (!user || !selectedVenture || !caption || !selectedWeather || !goalAchievementStatus) {
       toast({
         title: 'Missing Information',
         description: 'Please fill in all fields before posting your update.',
@@ -123,22 +118,26 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       return;
     }
 
+    // Prevent accidental "no-ventures" selection
+    if (selectedVenture === 'no-ventures') return;
+
     setLoading(true);
 
     try {
       const selectedVentureData = ventures.find(v => v.id === selectedVenture);
-      
-      const { data, error } = await supabase
+
+      const { error } = await supabase
         .from('venture_weather_updates')
-        .insert({
-          user_id: user.id,
-          venture_name: selectedVentureData?.venture_name || '',
-          caption,
-          weather_status: selectedWeather,
-          goal_achievement_status: goalAchievementStatus,
-          created_at: new Date().toISOString(),
-        })
-        .select();
+        .insert([
+          {
+            user_id: user.id,
+            venture_name: selectedVentureData?.venture_name || '',
+            caption,
+            weather_status: selectedWeather,
+            goal_achievement_status: goalAchievementStatus,
+            created_at: new Date().toISOString(),
+          }
+        ]);
 
       if (error) {
         console.error('Error posting weather update:', error);
@@ -150,17 +149,17 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
         return;
       }
 
-      const weatherEmoji = selectedWeather === 'rainy' ? '🌧️' : 
-                          selectedWeather === 'sunny' ? '☀️' : 
-                          selectedWeather === 'cloudy' ? '☁️' : '⛈️';
+      const weatherEmoji =
+        selectedWeather === 'rainy' ? '🌧️' :
+        selectedWeather === 'sunny' ? '☀️' :
+        selectedWeather === 'cloudy' ? '☁️' : '⛈️';
 
       toast({
         title: `Weather Update Posted! ${weatherEmoji}`,
         description: `Your ${selectedWeather} weather update has been shared successfully.`,
-        variant: 'default',
       });
 
-      // Reset form and trigger immediate update display
+      // Reset form + close
       setSelectedVenture('');
       setCaption('');
       setSelectedWeather('');
@@ -182,8 +181,6 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden max-h-[90vh]">
-
-        {/* Content Section */}
         <div className="p-8 space-y-6 overflow-y-auto max-h-[calc(90vh-2rem)]">
           <DialogHeader className="text-center pb-0">
             <DialogTitle className="text-2xl font-bold text-gray-900">
@@ -240,7 +237,6 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
           <div className="grid grid-cols-2 gap-4">
             {weatherOptions.map((option) => {
               const isSelected = selectedWeather === option.id;
-              
               return (
                 <button
                   key={option.id}
