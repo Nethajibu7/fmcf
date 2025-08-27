@@ -455,6 +455,13 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             </span>
           </Button>
         </div>
+
+        {/* Activated Status */}
+        {goalAchievementStatus?.toLowerCase().trim().includes('yes') && (
+          <div className="mt-4 pt-4 border-t border-white/20">
+            <p className="text-white/90 text-sm font-medium">✨ activated</p>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
