@@ -22,6 +22,7 @@ interface ModernWeatherCardProps {
   userId?: string;
   onCelebrate?: () => void;
   onConnect?: () => void;
+  isActivated?: boolean; // New prop to indicate if card should show activation message
 }
 
 export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
@@ -39,6 +40,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   userId,
   onCelebrate,
   onConnect,
+  isActivated = false,
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -301,9 +303,27 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
   const weatherTheme = getWeatherTheme(weatherStatus);
 
+  // Check if all conditions are met for activation
+  const isFullyActivated = isActivated && 
+    location && // venture selected 
+    description && // caption added
+    goalAchievementStatus?.toLowerCase().trim().includes('yes') && // goal achievement is "Yes"
+    weatherStatus; // weather button clicked
+
   return (
     <Card className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white`}>
       <CardContent className="p-8 relative">
+        
+        {/* Activation Message */}
+        {isFullyActivated && (
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-40 rounded-3xl">
+            <div className="text-center">
+              <div className="text-6xl mb-4">✨</div>
+              <h3 className="text-2xl font-bold text-white mb-2">ModernWeatherCard Activated!</h3>
+              <p className="text-white/80 text-lg">All conditions met - venture selected, goal achieved, caption added, and weather status set!</p>
+            </div>
+          </div>
+        )}
         {/* Celebrate Animation */}
         {showCelebrateAnimation && (
           <div className="absolute inset-0 pointer-events-none z-50 flex items-center justify-center">
