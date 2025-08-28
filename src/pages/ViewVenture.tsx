@@ -93,7 +93,7 @@ const ViewVenture: React.FC = () => {
           // Map Supabase data to our venture format
           const mappedVenture = {
             id: ventureData.id,
-            name: ventureData.venture_name || "Untitled Venture",
+            name: ventureData.venture_name,
             tagline: ventureData.tagline || "Building the future",
             logo: ventureData.logo_url || null,
             category: ventureData.industry || "Technology",
