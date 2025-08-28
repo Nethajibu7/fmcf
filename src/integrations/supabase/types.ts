@@ -1101,6 +1101,7 @@ export type Database = {
           business_model: string[] | null
           competitive_advantage: string | null
           created_at: string
+          equity_range: string | null
           funding_stage: string | null
           growth_strategy: string | null
           id: string
@@ -1119,6 +1120,7 @@ export type Database = {
           business_model?: string[] | null
           competitive_advantage?: string | null
           created_at?: string
+          equity_range?: string | null
           funding_stage?: string | null
           growth_strategy?: string | null
           id?: string
@@ -1137,6 +1139,7 @@ export type Database = {
           business_model?: string[] | null
           competitive_advantage?: string | null
           created_at?: string
+          equity_range?: string | null
           funding_stage?: string | null
           growth_strategy?: string | null
           id?: string

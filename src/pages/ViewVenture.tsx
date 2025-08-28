@@ -95,6 +95,14 @@ const ViewVenture: React.FC = () => {
             }
           });
         } else {
+          // Fetch equity range from pitchdeck slides
+          const { data: pitchdeckData } = await supabase
+            .from('pitchdeck_slides')
+            .select('equity_range')
+            .eq('venture_name', ventureData.venture_name)
+            .eq('user_id', user.id)
+            .single();
+
           // Map Supabase data to our venture format
           const mappedVenture = {
             id: ventureData.id,
@@ -111,6 +119,7 @@ const ViewVenture: React.FC = () => {
             revenue: ventureData.revenue_model || "TBD",
             commitment: "Full time",
             values: ventureData.competitive_advantage || "Building with strong values",
+            equity_range: pitchdeckData?.equity_range || ventureData.equity_range || "10 - 20%",
             metrics: {
               farmsOnboarded: "Growing",
               customerRetention: "High",

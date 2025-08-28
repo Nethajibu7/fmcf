@@ -49,9 +49,11 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
   return (
     <div
-      className={`${className} relative rounded-2xl bg-gray-900 flex items-center justify-center overflow-hidden border-2 ${
-        dragOver ? 'border-blue-400 bg-blue-50' : 'border-gray-300'
-      }`}
+      className={`${className} relative rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center overflow-hidden border-2 transition-all duration-300 ease-in-out ${
+        dragOver 
+          ? 'border-primary scale-105 shadow-lg shadow-primary/25 bg-gradient-to-br from-primary/10 to-primary/20' 
+          : 'border-border/40 hover:border-primary/60 hover:shadow-md'
+      } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer group'}`}
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
@@ -64,13 +66,19 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
             className="w-full h-full object-cover"
           />
           {!disabled && (
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-              <div className="flex gap-2">
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out">
+              <div className="flex gap-3 items-center">
                 <label htmlFor="image-upload" className="cursor-pointer">
                   {uploading ? (
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="animate-spin rounded-full h-8 w-8 border-2 border-white border-t-transparent"></div>
+                      <span className="text-white text-xs font-medium">Uploading...</span>
+                    </div>
                   ) : (
-                    <Camera className="h-6 w-6 text-white hover:text-blue-300" />
+                    <div className="flex flex-col items-center gap-2 p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors duration-200">
+                      <Camera className="h-6 w-6 text-white" />
+                      <span className="text-white text-xs font-medium">Change</span>
+                    </div>
                   )}
                 </label>
                 {onImageRemove && (
@@ -78,10 +86,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
                     variant="ghost"
                     size="icon"
                     onClick={onImageRemove}
-                    className="h-6 w-6 p-0 text-white hover:text-red-300"
+                    className="h-10 w-10 p-2 text-white hover:text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200"
                     disabled={uploading}
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-5 w-5" />
                   </Button>
                 )}
               </div>
@@ -89,13 +97,17 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           )}
         </>
       ) : (
-        <label htmlFor="image-upload" className="cursor-pointer flex flex-col items-center justify-center w-full h-full text-white">
+        <label htmlFor="image-upload" className={`cursor-pointer flex flex-col items-center justify-center w-full h-full text-white transition-all duration-200 ${!disabled ? 'group-hover:scale-105' : ''}`}>
           {uploading ? (
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
+            <div className="flex flex-col items-center gap-2">
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-white border-t-transparent"></div>
+              <span className="text-xs font-medium">Uploading...</span>
+            </div>
           ) : (
             <>
-              <Upload className="h-6 w-6 mb-1" />
-              <span className="text-xs">Upload</span>
+              <Upload className="h-8 w-8 mb-2 transition-transform duration-200 group-hover:scale-110" />
+              <span className="text-sm font-medium">Drop files here</span>
+              <span className="text-xs opacity-75 mt-1">or click to browse</span>
             </>
           )}
         </label>
