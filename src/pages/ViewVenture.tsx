@@ -37,6 +37,11 @@ const ViewVenture: React.FC = () => {
   const [pitchdeckSlides, setPitchdeckSlides] = useState<any[]>([]);
 
   useEffect(() => {
+    // Mark dashboard as visited to prevent onboarding redirect
+    if (user) {
+      localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
+    }
+
     const fetchVentureData = async () => {
       if (!user) return;
       
@@ -93,9 +98,9 @@ const ViewVenture: React.FC = () => {
           // Map Supabase data to our venture format
           const mappedVenture = {
             id: ventureData.id,
-            name: ventureData.venture_name,
+            name: ventureData.venture_name || "Untitled Venture",
             tagline: ventureData.tagline || "Building the future",
-            logo: ventureData.logo_url || null,
+            logo: ventureData.logo_url,
             category: ventureData.industry || "Technology",
             stage: ventureData.funding_stage || "Pre-seed",
             amountRaised: "0",
