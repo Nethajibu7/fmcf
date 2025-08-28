@@ -52,7 +52,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
                 <img 
                   src={venture.logo_url} 
                   alt={venture.venture_name}
-                  className="w-full h-full object-cover"
+                  className="w-14 h-14 object-contain"
                 />
               ) : (
                 <span className="text-white text-xl font-bold">

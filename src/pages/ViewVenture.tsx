@@ -484,7 +484,7 @@ const ViewVenture: React.FC = () => {
                   </Card>
                   <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
                     <CardContent className="p-8 text-center">
-                      <div className="text-3xl font-bold text-gray-900 mb-3">10 - 20%</div>
+                      <div className="text-3xl font-bold text-gray-900 mb-3">{venture.equity_range || "10 - 20%"}</div>
                       <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
                     </CardContent>
                   </Card>
