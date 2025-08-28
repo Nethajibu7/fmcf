@@ -366,19 +366,13 @@ const ViewVenture: React.FC = () => {
                     uploading={uploading}
                   />
                 ) : (
-                  <div className="w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
-                    {venture.logo ? (
-                      <img 
-                        src={venture.logo} 
-                        alt={venture.name}
-                        className="w-14 h-14 object-contain"
-                      />
-                    ) : (
-                      <span className="text-2xl font-bold text-white">
-                        {venture.name.charAt(0)}
-                      </span>
-                    )}
-                  </div>
+                  <ImageUpload
+                    currentImage={venture.logo}
+                    onImageChange={handleImageUpload}
+                    onImageRemove={handleImageRemove}
+                    className="w-20 h-20"
+                    uploading={uploading}
+                  />
                 )}
                 <div>
                   {isEditMode ? (
