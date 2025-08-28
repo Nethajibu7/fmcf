@@ -108,7 +108,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
     }
   };
 
-  const handleSubmit = async () => {
+  const handlePostUpdate = async () => {
     if (!user || !selectedVenture || !caption || !selectedWeather || !goalAchievementStatus) {
       toast({
         title: 'Missing Information',
@@ -135,28 +135,20 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
             caption,
             weather_status: selectedWeather,
             goal_achievement_status: goalAchievementStatus,
-            created_at: new Date().toISOString(),
           }
         ]);
 
       if (error) {
-        console.error('Error posting weather update:', error);
         toast({
-          title: 'Error',
-          description: 'Failed to post your weather update. Please try again.',
-          variant: 'destructive',
+          title: "Error posting weather update",
+          description: error.message,
+          variant: "destructive",
         });
         return;
       }
 
-      const weatherEmoji =
-        selectedWeather === 'rainy' ? '🌧️' :
-        selectedWeather === 'sunny' ? '☀️' :
-        selectedWeather === 'cloudy' ? '☁️' : '⛈️';
-
       toast({
-        title: `Weather Update Posted! ${weatherEmoji}`,
-        description: `Your ${selectedWeather} weather update has been shared successfully.`,
+        title: "Weather update posted successfully!",
       });
 
       // Reset form + close
@@ -259,7 +251,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
           {/* Submit Button */}
           {selectedVenture && caption && selectedWeather && goalAchievementStatus && (
             <Button 
-              onClick={handleSubmit} 
+              onClick={handlePostUpdate} 
               disabled={loading}
               className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
             >
