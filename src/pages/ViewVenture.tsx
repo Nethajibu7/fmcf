@@ -393,8 +393,8 @@ const ViewVenture: React.FC = () => {
                         placeholder="Category"
                       />
                       <Input
-                        value={editedVenture.name || ""}
-                        onChange={(e) => setEditedVenture({...editedVenture, name: e.target.value})}
+                        value={editedVenture.venture_name || ""}
+                        onChange={(e) => setEditedVenture({...editedVenture, venture_name: e.target.value})}
                         className="text-3xl font-bold text-gray-900 mb-1 border-none p-0 h-auto bg-transparent"
                         placeholder="Venture name"
                       />
@@ -408,7 +408,7 @@ const ViewVenture: React.FC = () => {
                   ) : (
                     <>
                       <div className="text-sm text-blue-600 mb-1 font-medium">{venture.category}</div>
-                      <h1 className="text-3xl font-bold text-gray-900 mb-1">{venture.name}</h1>
+                      <h1 className="text-3xl font-bold text-gray-900 mb-1">{venture.venture_name}</h1>
                       <p className="text-gray-600 text-lg">{venture.tagline}</p>
                     </>
                   )}
@@ -480,14 +480,14 @@ const ViewVenture: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
                     <CardContent className="p-8 text-center">
-                      <p className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</p>
-                      <div className="text-sm text-gray-500 font-medium">Funding Status</div>
+                      <p className="text-3xl font-bold text-gray-900 mb-3">{venture.funding_stage || "Pre-seed"}</p>
+                      <p className="text-sm text-gray-500 font-medium">Funding Status</p>
                     </CardContent>
                   </Card>
                   <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
                     <CardContent className="p-8 text-center">
-                      <div className="text-3xl font-bold text-gray-900 mb-3">Live</div>
-                      <div className="text-sm text-gray-500 font-medium">Stage of Venture</div>
+                      <p className="text-3xl font-bold text-gray-900 mb-3">{venture.industry || "Live"}</p>
+                      <p className="text-sm text-gray-500 font-medium">Stage of Venture</p> 
                     </CardContent>
                   </Card>
                   <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
