@@ -480,7 +480,7 @@ const ViewVenture: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
                     <CardContent className="p-8 text-center">
-                      <div className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</div>
+                      <p className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</p>
                       <div className="text-sm text-gray-500 font-medium">Funding Status</div>
                     </CardContent>
                   </Card>
