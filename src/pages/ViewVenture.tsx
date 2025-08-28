@@ -89,27 +89,28 @@ const ViewVenture: React.FC = () => {
           });
         } else {
           // Map Supabase data to our venture format
-          const mappedVenture = {
-            id: ventureData.id,
-            name: ventureData.venture_name || "Untitled Venture",
-            tagline: ventureData.tagline || "Building the future",
-            logo: ventureData.logo_url || null,
-            category: ventureData.industry || "Technology",
-            stage: ventureData.funding_stage || "Pre-seed",
-            amountRaised: "0",
-            fundingGoal: "TBD",
-            problem: "Solving real-world problems with innovative solutions.",
-            solution: ventureData.target_market || "Our innovative approach to market challenges.",
-            teamSize: ventureData.team_size || "Growing",
-            revenue: ventureData.revenue_model || "TBD",
-            commitment: "Full time",
-            values: ventureData.competitive_advantage || "Building with strong values",
-            metrics: {
-              farmsOnboarded: "Growing",
-              customerRetention: "High",
-              monthlyGrowth: [3, 4, 5, 6, 7]
-            }
-          };
+            const mappedVenture = {
+              id: ventureData.id,
+              name: ventureData.venture_name || "Untitled Venture",
+              tagline: ventureData.tagline || "Building the future",
+              logo: ventureData.logo_url || null,
+              category: ventureData.industry || "Technology",
+              stage: ventureData.funding_stage || "Pre-seed",
+              amountRaised: ventureData.amount_raised || "0",
+              fundingGoal: ventureData.funding_goal || "TBD",
+              equity: ventureData.equity_range || "TBD", // <-- add this
+              problem: ventureData.problem || "Solving real-world problems with innovative solutions.",
+              solution: ventureData.solution || "Our innovative approach to market challenges.",
+              teamSize: ventureData.team_size || "Growing",
+              revenue: ventureData.revenue_model || "TBD",
+              commitment: ventureData.commitment || "Full time",
+              values: ventureData.competitive_advantage || "Building with strong values",
+              metrics: {
+                farmsOnboarded: ventureData.farms_onboarded || "Growing",
+                customerRetention: ventureData.customer_retention || "High",
+                monthlyGrowth: ventureData.monthly_growth || [3, 4, 5, 6, 7],
+              }
+            };
           setVenture(mappedVenture);
           setEditedVenture(mappedVenture);
         }
@@ -150,9 +151,9 @@ const ViewVenture: React.FC = () => {
       const { error } = await supabase
         .from('ventures')
         .update({
-          venture_name: editedVenture.name,
-          tagline: editedVenture.tagline,
-          industry: editedVenture.category,
+          // venture_name: editedVenture.name,
+          // tagline: editedVenture.tagline,
+          // industry: editedVenture.category,
           funding_stage: editedVenture.stage,
           target_market: editedVenture.solution,
           competitive_advantage: editedVenture.values,
@@ -322,7 +323,7 @@ const ViewVenture: React.FC = () => {
                   ) : (
                     <>
                       <div className="text-sm text-blue-600 mb-1 font-medium">{venture.category}</div>
-                      <h1 className="text-3xl font-bold text-gray-900 mb-1">{venture.name}</h1>
+                      <h1 className="text-3xl font-bold text-gray-900 mb-1">{venture.venture_name}</h1>
                       <p className="text-gray-600 text-lg">{venture.tagline}</p>
                     </>
                   )}
@@ -391,26 +392,28 @@ const ViewVenture: React.FC = () => {
 
               <TabsContent value="overview" className="space-y-8">
                 {/* Status Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                    <CardContent className="p-8 text-center">
-                      <div className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</div>
-                      <div className="text-sm text-gray-500 font-medium">Funding Status</div>
-                    </CardContent>
-                  </Card>
-                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                    <CardContent className="p-8 text-center">
-                      <div className="text-3xl font-bold text-gray-900 mb-3">Live</div>
-                      <div className="text-sm text-gray-500 font-medium">Stage of Venture</div>
-                    </CardContent>
-                  </Card>
-                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                    <CardContent className="p-8 text-center">
-                      <div className="text-3xl font-bold text-gray-900 mb-3">10 - 20%</div>
-                      <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
-                    </CardContent>
-                  </Card>
-                </div>
+               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-3xl font-bold text-gray-900 mb-3">{venture.stage}</div>
+                    <div className="text-sm text-gray-500 font-medium">Funding Status</div>
+                  </CardContent>
+                </Card>
+              
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-3xl font-bold text-gray-900 mb-3">{venture.category}</div>
+                    <div className="text-sm text-gray-500 font-medium">Industry</div>
+                  </CardContent>
+                </Card>
+              
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-3xl font-bold text-gray-900 mb-3">{venture.equity}</div>
+                    <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
+                  </CardContent>
+                </Card>
+              </div>
 
                 {/* Elevator Pitch */}
                 <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
