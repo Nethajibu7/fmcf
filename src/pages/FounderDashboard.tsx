@@ -52,6 +52,7 @@ interface WeatherUpdate {
   venture_name: string;
   caption: string;
   weather_status: 'sunny' | 'cloudy' | 'stormy';
+  goal_achievement_status?: string;
   created_at: string;
   user_id: string;
 }
@@ -496,6 +497,7 @@ const FounderDashboard: React.FC = () => {
                       windSpeed={Math.floor(Math.random() * 15) + 5}
                       weatherIcon={getWeatherIcon(update.weather_status)}
                       weatherStatus={update.weather_status}
+                      goalAchievementStatus={update.goal_achievement_status}
                       userId={update.user_id}
                       onCelebrate={() => console.log('Celebrating weather update...')}
                       onConnect={() => console.log('Connecting with user...')}
