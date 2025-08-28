@@ -1198,6 +1198,39 @@ export type Database = {
         }
         Relationships: []
       }
+      weather_updates: {
+        Row: {
+          achieved_goal: string
+          caption: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+          venture_id: string
+          weather_status: string
+        }
+        Insert: {
+          achieved_goal: string
+          caption: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+          venture_id: string
+          weather_status: string
+        }
+        Update: {
+          achieved_goal?: string
+          caption?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+          venture_id?: string
+          weather_status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

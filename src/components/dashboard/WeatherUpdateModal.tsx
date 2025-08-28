@@ -109,6 +109,40 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   };
 
   const handlePostUpdate = async () => {
+    if (!user) return;
+
+    const { error } = await supabase.from('weather_updates').insert([
+      {
+        user_id: user.id,
+        venture_id: selectedVenture,
+        achieved_goal: goalAchievementStatus,
+        caption,
+        weather_status: selectedWeather,
+      },
+    ]);
+
+    if (error) {
+      toast({
+        title: "Error posting weather update",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Weather update posted successfully!",
+      });
+      
+      // Reset form + close
+      setSelectedVenture('');
+      setCaption('');
+      setSelectedWeather('');
+      setGoalAchievementStatus('');
+      onUpdatePosted();
+      onOpenChange(false);
+    }
+  };
+
+  const handleSubmitOriginal = async () => {
     if (!user || !selectedVenture || !caption || !selectedWeather || !goalAchievementStatus) {
       toast({
         title: 'Missing Information',
