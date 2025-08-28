@@ -394,13 +394,6 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             </span>
           </Button>
         </div>
-
-        {/* Activated Status */}
-        {normalizedGoal === 'yes' && (
-          <div className="mt-4 pt-4 border-t border-white/20">
-            <span className="text-white/90 text-sm font-medium">✨ activated</span>
-          </div>
-        )}
       </CardContent>
     </Card>
   );
