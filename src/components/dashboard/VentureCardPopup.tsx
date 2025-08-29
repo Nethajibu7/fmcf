@@ -339,12 +339,12 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
             {/* Three-dot menu - only show for own ventures */}
             {user && userId && user.id === userId && (
               <div className="absolute top-3 right-3 z-10">
-                <button
+                {/* <button
                   onClick={() => setShowDeleteMenu(!showDeleteMenu)}
                   className="w-8 h-8 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200"
                 >
                   <MoreVertical className="h-4 w-4" />
-                </button>
+                </button> */}
                 {showDeleteMenu && (
                   <div className="absolute right-0 top-full mt-2 bg-background border border-border rounded-lg shadow-lg p-1 z-50">
                     <button
