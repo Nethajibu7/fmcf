@@ -464,9 +464,17 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         const userIds = data.map(confession => confession.user_id);
         const confessionIds = data.map(confession => confession.id);
         
+        // Always include current user in the userIds to fetch their profile
+        if (user?.id && !userIds.includes(user.id)) {
+          userIds.push(user.id);
+        }
+        
         await fetchUserNames(userIds);
         await fetchLikes(confessionIds);
         await fetchComments(confessionIds);
+      } else if (user?.id) {
+        // Even if no confessions, fetch current user's profile
+        await fetchUserNames([user.id]);
       }
     } catch (error) {
       console.error('Error:', error);
