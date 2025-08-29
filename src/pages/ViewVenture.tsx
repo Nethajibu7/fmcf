@@ -164,7 +164,8 @@ const ViewVenture: React.FC = () => {
 
       if (error) throw error;
 
-      setVenture(editedVenture);
+      // Update local venture state with the new logo URL
+      setVenture({ ...venture, logo_url: editedVenture.logo });
       setIsEditMode(false);
       toast({
         title: "Success",
