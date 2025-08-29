@@ -51,8 +51,9 @@ const ViewVenture: React.FC = () => {
           const { data, error: slugError } = await supabase
             .from('ventures')
             .select('*')
+            .eq('user_id', user.id)
             .ilike('venture_name', `%${searchName}%`)
-            .single();
+            .maybeSingle();
           ventureData = data;
           error = slugError;
         } else if (id) {
@@ -60,8 +61,9 @@ const ViewVenture: React.FC = () => {
           const { data, error: idError } = await supabase
             .from('ventures')
             .select('*')
+            .eq('user_id', user.id)
             .eq('id', id)
-            .single();
+            .maybeSingle();
           ventureData = data;
           error = idError;
         } else {
@@ -70,50 +72,51 @@ const ViewVenture: React.FC = () => {
 
         if (error) {
           console.error('Error fetching venture:', error);
-          // Fallback to default data if not found
-          setVenture({
-            name: "Agroptima",
-            tagline: "Smart Roots. Stronger Harvests.",
-            logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
-            category: "Agritech",
-            stage: "Series A",
-            amountRaised: "$2.1M",
-            fundingGoal: "$5M",
-            problem: "Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.",
-            solution: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
-            metrics: {
-              farmsOnboarded: "1,200+",
-              customerRetention: "70%",
-              monthlyGrowth: [6, 8, 7, 5, 8]
-            }
+          toast({
+            title: "Error",
+            description: "Failed to load venture data.",
+            variant: "destructive",
           });
-        } else {
-          // Map Supabase data to our venture format
-            const mappedVenture = {
-              id: ventureData.id,
-              name: ventureData.venture_name || "Untitled Venture",
-              tagline: ventureData.tagline || "Building the future",
-              logo: ventureData.logo_url || null,
-              category: ventureData.industry || "Technology",
-              stage: ventureData.funding_stage || "Pre-seed",
-              amountRaised: ventureData.amount_raised || "0",
-              fundingGoal: ventureData.funding_goal || "TBD",
-              equity: ventureData.equity_range || "TBD", // <-- add this
-              problem: ventureData.problem || "Solving real-world problems with innovative solutions.",
-              solution: ventureData.solution || "Our innovative approach to market challenges.",
-              teamSize: ventureData.team_size || "Growing",
-              revenue: ventureData.revenue_model || "TBD",
-              commitment: ventureData.commitment || "Full time",
-              values: ventureData.competitive_advantage || "Building with strong values",
-              metrics: {
-                farmsOnboarded: ventureData.farms_onboarded || "Growing",
-                customerRetention: ventureData.customer_retention || "High",
-                monthlyGrowth: ventureData.monthly_growth || [3, 4, 5, 6, 7],
-              }
-            };
-          setVenture(mappedVenture);
-          setEditedVenture(mappedVenture);
+          setLoading(false);
+          return;
         }
+
+        if (!ventureData) {
+          console.log('No venture found');
+          toast({
+            title: "Not Found",
+            description: "Venture not found.",
+            variant: "destructive",
+          });
+          setLoading(false);
+          return;
+        }
+
+        // Map Supabase data to our venture format
+        const mappedVenture = {
+          id: ventureData.id,
+          name: ventureData.venture_name || "Untitled Venture",
+          tagline: ventureData.tagline || "Building the future",
+          logo: ventureData.logo_url || null,
+          category: ventureData.industry || "Technology",
+          stage: ventureData.funding_stage || "Pre-seed",
+          amountRaised: ventureData.amount_raised || "0",
+          fundingGoal: ventureData.funding_goal || "TBD",
+          equity: ventureData.equity_range || "TBD",
+          problem: ventureData.problem || "Solving real-world problems with innovative solutions.",
+          solution: ventureData.solution || "Our innovative approach to market challenges.",
+          teamSize: ventureData.team_size || "Growing",
+          revenue: ventureData.revenue_model || "TBD",
+          commitment: ventureData.commitment || "Full time",
+          values: ventureData.competitive_advantage || "Building with strong values",
+          metrics: {
+            farmsOnboarded: ventureData.farms_onboarded || "Growing",
+            customerRetention: ventureData.customer_retention || "High",
+            monthlyGrowth: ventureData.monthly_growth || [3, 4, 5, 6, 7],
+          }
+        };
+        setVenture(mappedVenture);
+        setEditedVenture(mappedVenture);
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
       } finally {
