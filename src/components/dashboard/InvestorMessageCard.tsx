@@ -662,6 +662,8 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                             user_avatar: userProfiles[comment.user_id]?.avatar_url || '',
                             reply_count: 0
                           }))}
+                          userNames={userNames}
+                          userProfiles={userProfiles}
                           currentUserId={user?.id || ''}
                           currentUserName={userNames[user?.id || ''] || 'You'}
                           currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}

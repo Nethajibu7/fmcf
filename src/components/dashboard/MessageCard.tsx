@@ -1079,12 +1079,14 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                               user_avatar: userProfiles[comment.user_id]?.avatar_url || '',
                               reply_count: 0
                             }))}
+                            userNames={userNames}
+                            userProfiles={userProfiles}
                             currentUserId={user?.id || ''}
                             currentUserName={userNames[user?.id || ''] || 'You'}
                             currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
                             onReply={handleReply}
-                            onEditComment={handleEditComment}
-                            onDeleteComment={handleDeleteComment}
+                            onEdit={handleEditComment}
+                            onDelete={handleDeleteComment}
                           />
                           {confessionComments.length > 3 && !showAllComments[confession.id] && (
                             <div className="flex justify-center">
