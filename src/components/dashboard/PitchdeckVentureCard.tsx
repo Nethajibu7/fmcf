@@ -2,13 +2,23 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   Building2,
   BarChart,
   HandCoins,
   Briefcase,
   Proportions,
+  MoreVertical,
+  Trash2,
 } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 import { VentureCardPopup } from './VentureCardPopup';
 
 interface PitchdeckSlide {
@@ -59,11 +69,18 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   allVentureCards = [],
   onDelete,
 }) => {
+  const { user } = useAuth();
   // Always show the default pitch deck data - making it visible for all users
   const shouldShowCard = true;
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  
+  const isOwner = user?.id === userId;
 
-  const handleCardClick = () => {
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Don't open popup if clicking on dropdown menu
+    if ((e.target as HTMLElement).closest('[data-dropdown-menu]')) {
+      return;
+    }
     setIsPopupOpen(true);
   };
 
@@ -76,6 +93,12 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
     // Add your connect logic here
   };
 
+  const handleDelete = () => {
+    if (onDelete) {
+      onDelete();
+    }
+  };
+
   // Don't render if card should not be shown
   if (!shouldShowCard) {
     return null;
@@ -84,10 +107,35 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   return (
     <>
       <Card
-        className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-3xl overflow-hidden group cursor-pointer max-w-sm"
+        className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-3xl overflow-hidden group cursor-pointer max-w-sm relative"
         style={{ backgroundColor }}
         onClick={handleCardClick}
       >
+        {/* Three-dot menu for owner */}
+        {isOwner && (
+          <div className="absolute top-3 right-3 z-10" data-dropdown-menu>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0 text-white/70 hover:text-white hover:bg-white/20"
+                >
+                  <MoreVertical className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-40">
+                <DropdownMenuItem
+                  onClick={handleDelete}
+                  className="text-red-600 focus:text-red-600 focus:bg-red-50"
+                >
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        )}
       <CardContent className="p-3">
         {/* Image Section */}
         <div className="w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px]">
