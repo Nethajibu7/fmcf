@@ -1,6 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { PitchdeckVentureCard } from './PitchdeckVentureCard';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface PitchdeckSlide {
   id: string;
@@ -28,6 +30,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
   itemsPerSlide = 3,
   onSlideDeleted
 }) => {
+  const { user } = useAuth();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -63,6 +66,30 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
   
   const handleMouseLeave = () => {
     setIsHovered(false);
+  };
+
+  const handleDeleteSlide = async (slideId: string) => {
+    if (!user) return;
+
+    try {
+      const { error } = await supabase
+        .from('pitchdeck_slides')
+        .delete()
+        .eq('id', slideId)
+        .eq('user_id', user.id);
+
+      if (error) {
+        console.error('Error deleting slide:', error);
+        return;
+      }
+
+      // Call the callback to refresh slides
+      if (onSlideDeleted) {
+        onSlideDeleted();
+      }
+    } catch (error) {
+      console.error('Error deleting slide:', error);
+    }
   };
 
   return (
@@ -106,9 +133,9 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                         equityRange={slide.equity_range}
                         backgroundColor={slide.background_color}
                         createdAt={slide.created_at}
-                        userId={slide.user_id}
-                        allVentureCards={slides}
-                        onDelete={onSlideDeleted}
+                         userId={slide.user_id}
+                         allVentureCards={slides}
+                         onDelete={() => handleDeleteSlide(slide.id)}
                       />
                   </div>
                 ))}
