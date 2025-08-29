@@ -109,29 +109,43 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   };
 
   const handlePostUpdate = async () => {
-    if (!user) return;
-
-    const { error } = await supabase.from('weather_updates').insert([
-      {
-        user_id: user.id,
-        venture_id: selectedVenture,
-        achieved_goal: goalAchievementStatus,
-        caption,
-        weather_status: selectedWeather,
-      },
-    ]);
-
-    if (error) {
+    if (!user || !selectedVenture || !caption || !selectedWeather || !goalAchievementStatus) {
       toast({
-        title: "Error posting weather update",
-        description: error.message,
-        variant: "destructive",
+        title: 'Missing Information',
+        description: 'Please fill in all fields before posting your update.',
+        variant: 'destructive',
       });
-    } else {
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const selectedVentureData = ventures.find(v => v.id === selectedVenture);
+
+      const { error } = await supabase.from('venture_weather_updates').insert([
+        {
+          user_id: user.id,
+          venture_name: selectedVentureData?.venture_name || '',
+          caption,
+          weather_status: selectedWeather,
+          goal_achievement_status: goalAchievementStatus,
+        },
+      ]);
+
+      if (error) {
+        toast({
+          title: "Error posting weather update",
+          description: error.message,
+          variant: "destructive",
+        });
+        return;
+      }
+
       toast({
         title: "Weather update posted successfully!",
       });
-      
+
       // Reset form + close
       setSelectedVenture('');
       setCaption('');
@@ -139,6 +153,15 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       setGoalAchievementStatus('');
       onUpdatePosted();
       onOpenChange(false);
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
