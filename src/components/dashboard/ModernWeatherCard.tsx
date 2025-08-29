@@ -53,6 +53,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [userAdviceStatus, setUserAdviceStatus] = useState<boolean>(false);
   const [showCelebrateAnimation, setShowCelebrateAnimation] = useState<boolean>(false);
   const [showAdviceAnimation, setShowAdviceAnimation] = useState<boolean>(false);
+  const [isAlreadyConnected, setIsAlreadyConnected] = useState<boolean>(false);
 
   // --- Safe date parser ---
   const parseToDate = (value: string | number | null | undefined): Date | null => {
@@ -124,6 +125,18 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
         if (!connectionsError && connections) {
           setConnectionCount(connections.length);
+        }
+
+        // Check if current user is already connected to this post creator
+        if (user && userId && user.id !== userId) {
+          const { data: existingConnection } = await supabase
+            .from('connections')
+            .select('id')
+            .or(`and(requester_id.eq.${user.id},recipient_id.eq.${userId}),and(requester_id.eq.${userId},recipient_id.eq.${user.id})`)
+            .in('status', ['accepted', 'pending'])
+            .limit(1);
+
+          setIsAlreadyConnected(!!existingConnection && existingConnection.length > 0);
         }
       } catch (error) {
         console.error('Error fetching creator data:', error);
@@ -379,17 +392,20 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             )}
           </Button>
 
-          <Button
-            variant="outline"
-            onClick={handleConnect}
-            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 flex items-center gap-2"
-          >
-            <Handshake size={16} />
-            Connect
-            <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
-              {formatCount(connectionCount)}
-            </span>
-          </Button>
+          {/* Show Connect button only if: 1) Not my post 2) Not already connected */}
+          {user && userId && user.id !== userId && !isAlreadyConnected && (
+            <Button
+              variant="outline"
+              onClick={handleConnect}
+              className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 flex items-center gap-2"
+            >
+              <Handshake size={16} />
+              Connect
+              <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                {formatCount(connectionCount)}
+              </span>
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>
