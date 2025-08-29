@@ -10,6 +10,8 @@ import {
   Link,
   ChevronLeft,
   ChevronRight,
+  MoreVertical,
+  Trash2,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -45,6 +47,7 @@ interface VentureCardPopupProps {
   onConnect: () => void;
   ventureCards?: VentureCard[];
   userId?: string;
+  onDelete?: () => void;
 }
 
 export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
@@ -64,12 +67,14 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
   onConnect,
   ventureCards = [],
   userId,
+  onDelete,
 }) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const [hasConnection, setHasConnection] = useState<boolean>(false);
   const [connectionStatus, setConnectionStatus] = useState<'none' | 'pending' | 'accepted'>('none');
   const [isTransitioning, setIsTransitioning] = React.useState(false);
+  const [showDeleteMenu, setShowDeleteMenu] = useState(false);
 
   // Check connection status
   useEffect(() => {
@@ -141,6 +146,42 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
       onConnect();
     } catch (error) {
       console.error('Error:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!user || !onDelete) return;
+
+    try {
+      const { error } = await supabase
+        .from('pitchdeck_slides')
+        .delete()
+        .eq('id', id)
+        .eq('user_id', user.id);
+
+      if (error) {
+        toast({
+          title: 'Error',
+          description: 'Failed to delete venture card. Please try again.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      toast({
+        title: 'Success',
+        description: 'Venture card deleted successfully.',
+      });
+      
+      onDelete();
+      onClose();
+    } catch (error) {
+      console.error('Error deleting venture card:', error);
       toast({
         title: 'Error',
         description: 'An unexpected error occurred. Please try again.',
@@ -293,8 +334,30 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
         {/* Main Card with Gradient Background */}
         <div className="relative bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 rounded-[28px] shadow-[0_25px_50px_-8px_rgba(0,0,0,0.4)] overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
           
-          {/* Logo/Image Section */}
-          <div className="bg-black/80 rounded-t-[28px] p-3 flex items-center justify-center min-h-[180px]">
+          {/* Logo/Image Section with Menu */}
+          <div className="bg-black/80 rounded-t-[28px] p-3 flex items-center justify-center min-h-[180px] relative">
+            {/* Three-dot menu - only show for own ventures */}
+            {user && userId && user.id === userId && (
+              <div className="absolute top-3 right-3 z-10">
+                <button
+                  onClick={() => setShowDeleteMenu(!showDeleteMenu)}
+                  className="w-8 h-8 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-200"
+                >
+                  <MoreVertical className="h-4 w-4" />
+                </button>
+                {showDeleteMenu && (
+                  <div className="absolute right-0 top-full mt-2 bg-background border border-border rounded-lg shadow-lg p-1 z-50">
+                    <button
+                      onClick={handleDelete}
+                      className="flex items-center space-x-2 w-full px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-md transition-colors"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             {currentCard.logoUrl ? (
               <img
                 src={currentCard.logoUrl}

@@ -20,11 +20,13 @@ interface PitchdeckSlide {
 interface VentureCarouselProps {
   slides: PitchdeckSlide[];
   itemsPerSlide: number;
+  onSlideDeleted?: () => void;
 }
 
 export const VentureCarousel: React.FC<VentureCarouselProps> = ({
   slides,
-  itemsPerSlide = 3
+  itemsPerSlide = 3,
+  onSlideDeleted
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -106,6 +108,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
                         createdAt={slide.created_at}
                         userId={slide.user_id}
                         allVentureCards={slides}
+                        onDelete={onSlideDeleted}
                       />
                   </div>
                 ))}

@@ -40,6 +40,7 @@ interface PitchdeckVentureCardProps {
   createdAt: string;
   userId?: string;
   allVentureCards?: PitchdeckSlide[];
+  onDelete?: () => void;
 }
 
 export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
@@ -56,6 +57,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   createdAt,
   userId,
   allVentureCards = [],
+  onDelete,
 }) => {
   // Always show the default pitch deck data - making it visible for all users
   const shouldShowCard = true;
@@ -186,6 +188,8 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         isOpen={isPopupOpen}
         onClose={handleClosePopup}
         onConnect={handleConnect}
+        onDelete={onDelete}
+        userId={userId}
         ventureCards={allVentureCards.map(card => ({
           id: card.id,
           ventureName: card.venture_name,

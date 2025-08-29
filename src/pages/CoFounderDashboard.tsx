@@ -331,6 +331,7 @@ const CoFounderDashboard: React.FC = () => {
                 <VentureCarousel 
                   slides={pitchdeckSlides}
                   itemsPerSlide={3}
+                  onSlideDeleted={fetchPitchdeckSlides}
                 />
               </div>
             </div>

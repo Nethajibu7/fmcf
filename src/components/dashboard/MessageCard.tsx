@@ -1073,15 +1073,18 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
                       {confessionComments.length > 0 && (
                         <div className="space-y-3">
                           <CommentsList
-                            comments={showAllComments[confession.id] ? confessionComments : confessionComments.slice(0, 3)}
-                            userNames={userNames}
-                            userProfiles={userProfiles}
+                            comments={(showAllComments[confession.id] ? confessionComments : confessionComments.slice(0, 3)).map(comment => ({
+                              ...comment,
+                              user_name: userNames[comment.user_id] || 'Anonymous',
+                              user_avatar: userProfiles[comment.user_id]?.avatar_url || '',
+                              reply_count: 0
+                            }))}
                             currentUserId={user?.id || ''}
                             currentUserName={userNames[user?.id || ''] || 'You'}
                             currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
                             onReply={handleReply}
-                            onEdit={handleEditComment}
-                            onDelete={handleDeleteComment}
+                            onEditComment={handleEditComment}
+                            onDeleteComment={handleDeleteComment}
                           />
                           {confessionComments.length > 3 && !showAllComments[confession.id] && (
                             <div className="flex justify-center">

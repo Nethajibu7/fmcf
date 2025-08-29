@@ -656,9 +656,12 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
                       {/* Enhanced Comments List */}
                       {confessionComments.length > 0 && (
                         <CommentsList
-                          comments={confessionComments}
-                          userNames={userNames}
-                          userProfiles={userProfiles}
+                          comments={confessionComments.map(comment => ({
+                            ...comment,
+                            user_name: userNames[comment.user_id] || 'Anonymous',
+                            user_avatar: userProfiles[comment.user_id]?.avatar_url || '',
+                            reply_count: 0
+                          }))}
                           currentUserId={user?.id || ''}
                           currentUserName={userNames[user?.id || ''] || 'You'}
                           currentUserAvatar={userProfiles[user?.id || '']?.avatar_url}
