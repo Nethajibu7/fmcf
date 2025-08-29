@@ -119,7 +119,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-8 w-8 p-0 bg-white/70 text-white/70 hover:text-white hover:bg-white/20"
+                  className="h-8 w-8 p-0 rounded-[20px] bg-white/70 text-white/70 hover:text-white hover:bg-block/20"
                 >
                   <MoreVertical className="h-4 w-4" />
                 </Button>
