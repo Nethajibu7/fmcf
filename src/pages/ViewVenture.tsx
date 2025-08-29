@@ -51,8 +51,9 @@ const ViewVenture: React.FC = () => {
           const { data, error: slugError } = await supabase
             .from('ventures')
             .select('*')
+            .eq('user_id', user.id)
             .ilike('venture_name', `%${searchName}%`)
-            .single();
+            .maybeSingle();
           ventureData = data;
           error = slugError;
         } else if (id) {
@@ -61,7 +62,8 @@ const ViewVenture: React.FC = () => {
             .from('ventures')
             .select('*')
             .eq('id', id)
-            .single();
+            .eq('user_id', user.id)
+            .maybeSingle();
           ventureData = data;
           error = idError;
         } else {
