@@ -38,7 +38,12 @@ const ViewVenture: React.FC = () => {
 
   useEffect(() => {
     const fetchVentureData = async () => {
-      if (!user) return;
+      console.log('fetchVentureData called with:', { user: !!user, id, ventureSlug });
+      
+      if (!user) {
+        console.log('No user found, returning early');
+        return;
+      }
       
       try {
         setLoading(true);
@@ -48,30 +53,47 @@ const ViewVenture: React.FC = () => {
         
         // Check if we're using the new slug-based route or legacy ID route
         if (ventureSlug) {
+          console.log('Using ventureSlug route:', ventureSlug);
           // New slug-based route: search by venture name
           const searchName = deslugify(ventureSlug);
+          console.log('Searching for venture name:', searchName);
           const { data, error: slugError } = await supabase
             .from('ventures')
             .select('*')
             .ilike('venture_name', `%${searchName}%`)
-            .single();
+            .maybeSingle();
           ventureData = data;
           error = slugError;
+          console.log('Slug query result:', { data: ventureData, error });
         } else if (id) {
+          console.log('Using id route:', id);
           // Legacy route: search by ID
           const { data, error: idError } = await supabase
             .from('ventures')
             .select('*')
             .eq('id', id)
-            .single();
+            .eq('user_id', user.id)
+            .maybeSingle();
           ventureData = data;
           error = idError;
+          console.log('ID query result:', { data: ventureData, error });
         } else {
+          console.log('No id or ventureSlug provided');
           return;
         }
 
         if (error) {
           console.error('Error fetching venture:', error);
+          toast({
+            title: "Error",
+            description: "Failed to fetch venture data",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        if (!ventureData) {
+          console.log('No venture data found');
           toast({
             title: "Error",
             description: "Venture not found",
