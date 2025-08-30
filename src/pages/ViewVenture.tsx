@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Edit2, TrendingUp, Target, BarChart3, Camera, Save, X } from 'lucide-react';
+import { ArrowLeft, Edit2, TrendingUp, Target, BarChart3, Save, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { ImageUpload } from '@/components/ui/image-upload';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { formatDistanceToNow } from 'date-fns';
@@ -33,13 +34,11 @@ const ViewVenture: React.FC = () => {
     avatar_url: '', // If avatar URL is empty, dicebear will be used
   });
   const [timestamp] = useState('2025-08-06T14:00:00Z');
+  const [pitchdeckSlides, setPitchdeckSlides] = useState<any[]>([]);
 
   useEffect(() => {
     const fetchVentureData = async () => {
-      if (!user) {
-        setLoading(false);
-        return;
-      }
+      if (!user) return;
       
       try {
         setLoading(true);
@@ -47,85 +46,106 @@ const ViewVenture: React.FC = () => {
         let ventureData = null;
         let error = null;
         
-        // Simplified query - just use ID from URL params
-        if (id) {
-          const { data, error: queryError } = await supabase
+        // Check if we're using the new slug-based route or legacy ID route
+        if (ventureSlug) {
+          // New slug-based route: search by venture name
+          const searchName = deslugify(ventureSlug);
+          const { data, error: slugError } = await supabase
             .from('ventures')
             .select('*')
-            .eq('user_id', user.id)
-            .eq('id', id)
-            .maybeSingle();
+            .ilike('venture_name', `%${searchName}%`)
+            .single();
           ventureData = data;
-          error = queryError;
+          error = slugError;
+        } else if (id) {
+          // Legacy route: search by ID
+          const { data, error: idError } = await supabase
+            .from('ventures')
+            .select('*')
+            .eq('id', id)
+            .single();
+          ventureData = data;
+          error = idError;
         } else {
-          console.log('No venture ID provided');
-          setLoading(false);
           return;
         }
 
         if (error) {
           console.error('Error fetching venture:', error);
-          toast({
-            title: "Error",
-            description: "Failed to load venture data.",
-            variant: "destructive",
+          // Fallback to default data if not found
+          setVenture({
+            name: "Agroptima",
+            tagline: "Smart Roots. Stronger Harvests.",
+            logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
+            category: "Agritech",
+            stage: "Series A",
+            amountRaised: "$2.1M",
+            fundingGoal: "$5M",
+            problem: "Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.",
+            solution: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
+            metrics: {
+              farmsOnboarded: "1,200+",
+              customerRetention: "70%",
+              monthlyGrowth: [6, 8, 7, 5, 8]
+            }
           });
-          setLoading(false);
-          return;
+        } else {
+          // Map Supabase data to our venture format
+          const mappedVenture = {
+            id: ventureData.id,
+            name: ventureData.venture_name || "Untitled Venture",
+            tagline: ventureData.tagline || "Building the future",
+            logo: ventureData.logo_url || null,
+            category: ventureData.industry || "Technology",
+            stage: ventureData.funding_stage || "Pre-seed",
+            amountRaised: "0",
+            fundingGoal: "TBD",
+            problem: "Solving real-world problems with innovative solutions.",
+            solution: ventureData.target_market || "Our innovative approach to market challenges.",
+            teamSize: ventureData.team_size || "Growing",
+            revenue: ventureData.revenue_model || "TBD",
+            commitment: "Full time",
+            values: ventureData.competitive_advantage || "Building with strong values",
+            metrics: {
+              farmsOnboarded: "Growing",
+              customerRetention: "High",
+              monthlyGrowth: [3, 4, 5, 6, 7]
+            }
+          };
+          setVenture(mappedVenture);
+          setEditedVenture(mappedVenture);
         }
-
-        if (!ventureData) {
-          console.log('No venture found for ID:', id);
-          toast({
-            title: "Not Found",
-            description: "Venture not found.",
-            variant: "destructive",
-          });
-          setLoading(false);
-          return;
-        }
-
-        // Map Supabase data to our venture format using actual table fields
-        const mappedVenture = {
-          id: ventureData.id,
-          name: ventureData.venture_name || "Untitled Venture",
-          tagline: ventureData.tagline || "Building the future",
-          logo: ventureData.logo_url || null,
-          category: ventureData.industry || "Technology",
-          stage: ventureData.funding_stage || "Pre-seed",
-          equity: ventureData.equity_range || "TBD",
-          problem: "Solving real-world problems with innovative solutions.",
-          solution: ventureData.target_market || "Our innovative approach to market challenges.",
-          teamSize: ventureData.team_size ? `${ventureData.team_size} people` : "Growing",
-          revenue: ventureData.revenue_model || "TBD",
-          commitment: "Full time",
-          values: ventureData.competitive_advantage || "Building with strong values",
-          location: ventureData.location || "Remote",
-          growth: ventureData.growth_strategy || "Scaling operations",
-          metrics: {
-            farmsOnboarded: "Growing",
-            customerRetention: "High",
-            monthlyGrowth: [3, 4, 5, 6, 7],
-          }
-        };
-        
-        console.log('Venture data loaded:', mappedVenture);
-        setVenture(mappedVenture);
-        setEditedVenture(mappedVenture);
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
-        toast({
-          title: "Error",
-          description: "An unexpected error occurred.",
-          variant: "destructive",
-        });
       } finally {
         setLoading(false);
       }
     };
 
     fetchVentureData();
-  }, [user, id, toast]);
+    fetchPitchdeckSlides();
+  }, [user, id, ventureSlug]);
+
+  const fetchPitchdeckSlides = async () => {
+    if (!user) return;
+    
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching pitchdeck slides:', error);
+        return;
+      }
+
+      setPitchdeckSlides(data || []);
+    } catch (error) {
+      console.error('Error fetching pitchdeck slides:', error);
+    }
+  };
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
@@ -154,21 +174,35 @@ const ViewVenture: React.FC = () => {
       const { error } = await supabase
         .from('ventures')
         .update({
-          // venture_name: editedVenture.name,
-          // tagline: editedVenture.tagline,
-          // industry: editedVenture.category,
+          venture_name: editedVenture.name,
+          tagline: editedVenture.tagline,
+          industry: editedVenture.category,
           funding_stage: editedVenture.stage,
           target_market: editedVenture.solution,
           competitive_advantage: editedVenture.values,
           revenue_model: editedVenture.revenue,
-          logo_url: editedVenture.logo
+          logo_url: editedVenture.logo,   // ✅ upload already sets editedVenture.logo
+          team_size: parseInt(editedVenture.teamSize) || null
         })
         .eq('id', venture.id);
 
       if (error) throw error;
 
-      // Update local venture state with the new logo URL
-      setVenture({ ...venture, logo_url: editedVenture.logo });
+      // ✅ Fix: keep `logo` instead of `logo_url`
+      const updatedVenture = {
+        ...venture,
+        name: editedVenture.name,
+        tagline: editedVenture.tagline,
+        category: editedVenture.category,
+        stage: editedVenture.stage,
+        solution: editedVenture.solution,
+        values: editedVenture.values,
+        revenue: editedVenture.revenue,
+        teamSize: editedVenture.teamSize,
+        logo: editedVenture.logo,   // ✅ fixed field
+      };
+      
+      setVenture(updatedVenture);
       setIsEditMode(false);
       toast({
         title: "Success",
@@ -189,14 +223,13 @@ const ViewVenture: React.FC = () => {
     setIsEditMode(false);
   };
 
-  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleImageUpload = async (file: File | null) => {
     if (!file || !user) return;
 
     setUploading(true);
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}/${venture.id}/logo.${fileExt}`;
+      const fileName = `${user.id}/${venture.id || 'temp'}/logo.${fileExt}`;
 
       const { error: uploadError } = await supabase.storage
         .from('venture-images')
@@ -208,12 +241,25 @@ const ViewVenture: React.FC = () => {
         .from('venture-images')
         .getPublicUrl(fileName);
 
-      const newVenture = { ...editedVenture, logo: data.publicUrl };
-      setEditedVenture(newVenture);
+      const updatedVenture = { ...editedVenture, logo: data.publicUrl };
+      setEditedVenture(updatedVenture);
+      
+      // Update the database immediately when image is uploaded
+      if (venture.id) {
+        const { error: updateError } = await supabase
+          .from('ventures')
+          .update({ logo_url: data.publicUrl })
+          .eq('id', venture.id);
+
+        if (updateError) throw updateError;
+
+        // Update the main venture state as well
+        setVenture(prev => ({ ...prev, logo: data.publicUrl }));
+      }
       
       toast({
         title: "Success",
-        description: "Image uploaded successfully!",
+        description: "Image uploaded and saved successfully!",
       });
     } catch (error) {
       console.error('Error uploading image:', error);
@@ -224,6 +270,38 @@ const ViewVenture: React.FC = () => {
       });
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleImageRemove = async () => {
+    const updatedVenture = { ...editedVenture, logo: null };
+    setEditedVenture(updatedVenture);
+    
+    // Update the database immediately when image is removed
+    if (venture.id) {
+      try {
+        const { error } = await supabase
+          .from('ventures')
+          .update({ logo_url: null })
+          .eq('id', venture.id);
+
+        if (error) throw error;
+
+        // Update the main venture state as well
+        setVenture(prev => ({ ...prev, logo: null }));
+        
+        toast({
+          title: "Success",
+          description: "Image removed successfully!",
+        });
+      } catch (error) {
+        console.error('Error removing image:', error);
+        toast({
+          title: "Error",
+          description: "Failed to remove image. Please try again.",
+          variant: "destructive",
+        });
+      }
     }
   };
 
@@ -269,56 +347,51 @@ const ViewVenture: React.FC = () => {
         </div>
 
         {/* Content Container */}
-        <div className="bg-white rounded-t-3xl -mt-8 relative z-10 min-h-[calc(100vh-16rem)]">
+        <div className="bg-[#F7F5F6] rounded-t-3xl -mt-10 relative z-10 min-h-[calc(100vh-16rem)]">
           <div className="p-8">
             {/* Venture Info Section */}
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-4">
-                <div className="relative w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
-                  {(isEditMode ? editedVenture.logo : venture.logo) ? (
-                    <img 
-                      src={isEditMode ? editedVenture.logo : venture.logo} 
-                      alt={isEditMode ? editedVenture.name : venture.name}
-                      className="w-14 h-14 object-contain"
-                    />
-                  ) : (
-                    <span className="text-2xl font-bold text-white">
-                      {(isEditMode ? editedVenture.name : venture.name).charAt(0)}
-                    </span>
-                  )}
-                  {isEditMode && (
-                    <div className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center">
-                      <label htmlFor="logo-upload" className="cursor-pointer">
-                        <Camera className="h-6 w-6 text-white" />
-                        <input
-                          id="logo-upload"
-                          type="file"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          className="hidden"
-                          disabled={uploading}
-                        />
-                      </label>
-                    </div>
-                  )}
-                </div>
+                {isEditMode ? (
+                  <ImageUpload
+                    currentImage={editedVenture.logo}
+                    onImageChange={handleImageUpload}
+                    onImageRemove={handleImageRemove}
+                    className="w-20 h-20"
+                    uploading={uploading}
+                  />
+                ) : (
+                  <div className="w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
+                    {venture.logo ? (
+                      <img 
+                        src={venture.logo} 
+                        alt={venture.name}
+                        className="w-14 h-14 object-contain"
+                      />
+                    ) : (
+                      <span className="text-2xl font-bold text-white">
+                        {venture.name.charAt(0)}
+                      </span>
+                    )}
+                  </div>
+                )}
                 <div>
                   {isEditMode ? (
                     <>
                       <Input
-                        value={editedVenture.category}
+                        value={editedVenture.category || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, category: e.target.value})}
                         className="text-sm text-blue-600 mb-1 font-medium border-none p-0 h-auto bg-transparent"
                         placeholder="Category"
                       />
                       <Input
-                        value={editedVenture.name}
+                        value={editedVenture.name || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, name: e.target.value})}
                         className="text-3xl font-bold text-gray-900 mb-1 border-none p-0 h-auto bg-transparent"
                         placeholder="Venture name"
                       />
                       <Input
-                        value={editedVenture.tagline}
+                        value={editedVenture.tagline || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, tagline: e.target.value})}
                         className="text-gray-600 text-lg border-none p-0 h-auto bg-transparent"
                         placeholder="Tagline"
@@ -396,28 +469,26 @@ const ViewVenture: React.FC = () => {
 
               <TabsContent value="overview" className="space-y-8">
                 {/* Status Cards */}
-               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                  <CardContent className="p-8 text-center">
-                    <div className="text-3xl font-bold text-gray-900 mb-3">{venture.stage}</div>
-                    <div className="text-sm text-gray-500 font-medium">Funding Status</div>
-                  </CardContent>
-                </Card>
-              
-                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                  <CardContent className="p-8 text-center">
-                    <div className="text-3xl font-bold text-gray-900 mb-3">{venture.category}</div>
-                    <div className="text-sm text-gray-500 font-medium">Industry</div>
-                  </CardContent>
-                </Card>
-              
-                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-                  <CardContent className="p-8 text-center">
-                    <div className="text-3xl font-bold text-gray-900 mb-3">{venture.equity}</div>
-                    <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
-                  </CardContent>
-                </Card>
-              </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</div>
+                      <div className="text-sm text-gray-500 font-medium">Funding Status</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Live</div>
+                      <div className="text-sm text-gray-500 font-medium">Stage of Venture</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">10 - 20%</div>
+                      <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
+                    </CardContent>
+                  </Card>
+                </div>
 
                 {/* Elevator Pitch */}
                 <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -428,7 +499,7 @@ const ViewVenture: React.FC = () => {
                     </div>
                     {isEditMode ? (
                       <Textarea
-                        value={editedVenture.solution}
+                        value={editedVenture.solution || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, solution: e.target.value})}
                         className="text-gray-700 leading-relaxed text-lg min-h-[120px]"
                         placeholder="Enter your elevator pitch..."
@@ -447,7 +518,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8 text-center">
                       {isEditMode ? (
                         <Input
-                          value={editedVenture.teamSize}
+                          value={editedVenture.teamSize || ""}
                           onChange={(e) => setEditedVenture({...editedVenture, teamSize: e.target.value})}
                           className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
                           placeholder="Team size"
@@ -462,7 +533,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8 text-center">
                       {isEditMode ? (
                         <Input
-                          value={editedVenture.revenue}
+                          value={editedVenture.revenue || ""}
                           onChange={(e) => setEditedVenture({...editedVenture, revenue: e.target.value})}
                           className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
                           placeholder="Revenue"
@@ -477,7 +548,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8 text-center">
                       {isEditMode ? (
                         <Input
-                          value={editedVenture.commitment}
+                          value={editedVenture.commitment || ""}
                           onChange={(e) => setEditedVenture({...editedVenture, commitment: e.target.value})}
                           className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
                           placeholder="Commitment"
@@ -499,7 +570,7 @@ const ViewVenture: React.FC = () => {
                     </div>
                     {isEditMode ? (
                       <Textarea
-                        value={editedVenture.values}
+                        value={editedVenture.values || ""}
                         onChange={(e) => setEditedVenture({...editedVenture, values: e.target.value})}
                         className="text-gray-700 leading-relaxed text-lg min-h-[120px]"
                         placeholder="Enter company values and deal breakers..."
@@ -511,6 +582,66 @@ const ViewVenture: React.FC = () => {
                     )}
                   </CardContent>
                 </Card>
+
+                {/* Pitchdeck Slides Section */}
+                {pitchdeckSlides.length > 0 && (
+                  <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-gray-900">Pitch Deck Slides</h2>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {pitchdeckSlides.map((slide) => (
+                        <Card key={slide.id} className="bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                          <CardContent className="p-6">
+                            <div className="flex items-start gap-4 mb-4">
+                              {slide.logo_url ? (
+                                <img 
+                                  src={slide.logo_url} 
+                                  alt={slide.venture_name}
+                                  className="w-12 h-12 object-contain rounded-lg"
+                                />
+                              ) : (
+                                <div 
+                                  className="w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-lg"
+                                  style={{ backgroundColor: slide.background_color || '#4F46E5' }}
+                                >
+                                  {slide.venture_name.charAt(0)}
+                                </div>
+                              )}
+                              <div className="flex-1">
+                                <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                                  {slide.venture_name}
+                                </h3>
+                                <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
+                                  {slide.category}
+                                </span>
+                              </div>
+                            </div>
+                            
+                            {slide.description && (
+                              <p className="text-gray-700 mb-4 leading-relaxed">
+                                {slide.description}
+                              </p>
+                            )}
+                            
+                            <div className="grid grid-cols-2 gap-4 text-sm">
+                              <div>
+                                <span className="font-medium text-gray-500">Stage:</span>
+                                <p className="text-gray-900 font-semibold">{slide.stage}</p>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-500">Ask:</span>
+                                <p className="text-gray-900 font-semibold">{slide.ask}</p>
+                              </div>
+                              <div className="col-span-2">
+                                <span className="font-medium text-gray-500">Market Share:</span>
+                                <p className="text-gray-900 font-semibold">{slide.market_share}</p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </TabsContent>
 
               <TabsContent value="progress" className="space-y-6">
