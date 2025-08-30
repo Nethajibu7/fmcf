@@ -36,7 +36,10 @@ const ViewVenture: React.FC = () => {
 
   useEffect(() => {
     const fetchVentureData = async () => {
-      if (!user) return;
+      if (!user) {
+        setLoading(false);
+        return;
+      }
       
       try {
         setLoading(true);
@@ -44,29 +47,19 @@ const ViewVenture: React.FC = () => {
         let ventureData = null;
         let error = null;
         
-        // Check if we're using the new slug-based route or legacy ID route
-        if (ventureSlug) {
-          // New slug-based route: search by venture name
-          const searchName = deslugify(ventureSlug);
-          const { data, error: slugError } = await supabase
-            .from('ventures')
-            .select('*')
-            .eq('user_id', user.id)
-            .ilike('venture_name', `%${searchName}%`)
-            .maybeSingle();
-          ventureData = data;
-          error = slugError;
-        } else if (id) {
-          // Legacy route: search by ID
-          const { data, error: idError } = await supabase
+        // Simplified query - just use ID from URL params
+        if (id) {
+          const { data, error: queryError } = await supabase
             .from('ventures')
             .select('*')
             .eq('user_id', user.id)
             .eq('id', id)
             .maybeSingle();
           ventureData = data;
-          error = idError;
+          error = queryError;
         } else {
+          console.log('No venture ID provided');
+          setLoading(false);
           return;
         }
 
@@ -82,7 +75,7 @@ const ViewVenture: React.FC = () => {
         }
 
         if (!ventureData) {
-          console.log('No venture found');
+          console.log('No venture found for ID:', id);
           toast({
             title: "Not Found",
             description: "Venture not found.",
@@ -92,7 +85,7 @@ const ViewVenture: React.FC = () => {
           return;
         }
 
-        // Map Supabase data to our venture format
+        // Map Supabase data to our venture format using actual table fields
         const mappedVenture = {
           id: ventureData.id,
           name: ventureData.venture_name || "Untitled Venture",
@@ -100,32 +93,39 @@ const ViewVenture: React.FC = () => {
           logo: ventureData.logo_url || null,
           category: ventureData.industry || "Technology",
           stage: ventureData.funding_stage || "Pre-seed",
-          amountRaised: ventureData.amount_raised || "0",
-          fundingGoal: ventureData.funding_goal || "TBD",
           equity: ventureData.equity_range || "TBD",
-          problem: ventureData.problem || "Solving real-world problems with innovative solutions.",
-          solution: ventureData.solution || "Our innovative approach to market challenges.",
-          teamSize: ventureData.team_size || "Growing",
+          problem: "Solving real-world problems with innovative solutions.",
+          solution: ventureData.target_market || "Our innovative approach to market challenges.",
+          teamSize: ventureData.team_size ? `${ventureData.team_size} people` : "Growing",
           revenue: ventureData.revenue_model || "TBD",
-          commitment: ventureData.commitment || "Full time",
+          commitment: "Full time",
           values: ventureData.competitive_advantage || "Building with strong values",
+          location: ventureData.location || "Remote",
+          growth: ventureData.growth_strategy || "Scaling operations",
           metrics: {
-            farmsOnboarded: ventureData.farms_onboarded || "Growing",
-            customerRetention: ventureData.customer_retention || "High",
-            monthlyGrowth: ventureData.monthly_growth || [3, 4, 5, 6, 7],
+            farmsOnboarded: "Growing",
+            customerRetention: "High",
+            monthlyGrowth: [3, 4, 5, 6, 7],
           }
         };
+        
+        console.log('Venture data loaded:', mappedVenture);
         setVenture(mappedVenture);
         setEditedVenture(mappedVenture);
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
+        toast({
+          title: "Error",
+          description: "An unexpected error occurred.",
+          variant: "destructive",
+        });
       } finally {
         setLoading(false);
       }
     };
 
     fetchVentureData();
-  }, [user, id, ventureSlug]);
+  }, [user, id, toast]);
 
   const formatTimestamp = (timeString: string) => {
     const date = new Date(timeString);
