@@ -18,6 +18,8 @@ interface Venture {
   venture_name: string;
   tagline?: string;
   industry?: string;
+  logo_url?: string;
+  image_url?: string;
   created_at: string;
 }
 
@@ -38,7 +40,7 @@ const VenturesDashboard: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('ventures')
-          .select('id, venture_name, tagline, industry, created_at')
+          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
@@ -55,6 +57,32 @@ const VenturesDashboard: React.FC = () => {
     };
 
     fetchVentures();
+  }, [user]);
+
+  // Refresh ventures when page gains focus (user returns from other pages)
+  useEffect(() => {
+    const handleFocus = async () => {
+      if (!user) return;
+      
+      try {
+        const { data, error } = await supabase
+          .from('ventures')
+          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('Error refreshing ventures:', error);
+        } else {
+          setVentures(data || []);
+        }
+      } catch (error) {
+        console.error('Error refreshing ventures:', error);
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
   }, [user]);
 
   const handleViewVenture = (venture: any) => {
@@ -81,7 +109,7 @@ const VenturesDashboard: React.FC = () => {
           try {
             const { data, error } = await supabase
               .from('ventures')
-              .select('id, venture_name, tagline, industry, created_at')
+              .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
               .eq('user_id', user.id)
               .order('created_at', { ascending: false });
 
