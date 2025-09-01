@@ -123,7 +123,7 @@ const ViewVenture: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
-        <div className="bg-white">
+        <div className="bg-[#F7F5F6]">
           {/* Header Section */}
           <div 
             className="px-8 py-6 border-b border-gray-200 bg-cover bg-center bg-no-repeat" 
