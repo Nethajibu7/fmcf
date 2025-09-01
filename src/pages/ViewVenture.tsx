@@ -23,6 +23,7 @@ interface Venture {
   growth_strategy?: string;
   tagline?: string;
   logo_url?: string;
+  image_url?: string;
   equity_range?: string;
   created_at: string;
 }
@@ -70,14 +71,14 @@ const ViewVenture: React.FC = () => {
     navigate('/dashboard/ventures');
   };
 
-  // Handle image upload
-  const handleImageUpload = async (file: File) => {
+  // Handle logo upload
+  const handleLogoUpload = async (file: File) => {
     if (!user || !id) return;
     
     setUploading(true);
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `${id}-${Math.random()}.${fileExt}`;
+      const fileName = `logo-${id}-${Math.random()}.${fileExt}`;
       
       const { error: uploadError } = await supabase.storage
         .from('venture-images')
@@ -100,8 +101,45 @@ const ViewVenture: React.FC = () => {
       setVenture(prev => prev ? { ...prev, logo_url: publicUrl } : null);
       toast({ title: "Logo updated successfully!" });
     } catch (error) {
-      console.error('Error uploading image:', error);
+      console.error('Error uploading logo:', error);
       toast({ title: "Failed to upload logo", variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Handle main image upload
+  const handleMainImageUpload = async (file: File) => {
+    if (!user || !id) return;
+    
+    setUploading(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `main-${id}-${Math.random()}.${fileExt}`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from('venture-images')
+        .upload(fileName, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('venture-images')
+        .getPublicUrl(fileName);
+
+      const { error: updateError } = await supabase
+        .from('ventures')
+        .update({ image_url: publicUrl })
+        .eq('id', id)
+        .eq('user_id', user.id);
+
+      if (updateError) throw updateError;
+
+      setVenture(prev => prev ? { ...prev, image_url: publicUrl } : null);
+      toast({ title: "Image updated successfully!" });
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      toast({ title: "Failed to upload image", variant: "destructive" });
     } finally {
       setUploading(false);
     }
@@ -179,6 +217,39 @@ const ViewVenture: React.FC = () => {
                 <ArrowLeft className="h-4 w-4 mr-2" />
               </Button>
             </div>
+            
+            {/* Main Image Upload Section */}
+            <div className="flex justify-center mt-6">
+              <div className="w-full max-w-md">
+                {venture.image_url ? (
+                  <div className="relative group">
+                    <img 
+                      src={venture.image_url} 
+                      alt={venture.venture_name}
+                      className="w-full h-48 object-cover rounded-lg shadow-lg"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                      <ImageUpload
+                        currentImage={venture.image_url}
+                        onImageChange={handleMainImageUpload}
+                        disabled={uploading}
+                        uploading={uploading}
+                        className="w-full h-full"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="w-full h-48 border-2 border-dashed border-white/50 rounded-lg flex items-center justify-center">
+                    <ImageUpload
+                      onImageChange={handleMainImageUpload}
+                      disabled={uploading}
+                      uploading={uploading}
+                      className="w-full h-full"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px]">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
@@ -198,7 +269,7 @@ const ViewVenture: React.FC = () => {
                   <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex items-center justify-center">
                     <ImageUpload
                       currentImage={venture.logo_url}
-                      onImageChange={handleImageUpload}
+                      onImageChange={handleLogoUpload}
                       disabled={uploading}
                       uploading={uploading}
                       className="w-full h-full"

@@ -10,6 +10,7 @@ interface VentureCardProps {
     tagline?: string;
     industry?: string;
     logo_url?: string;
+    image_url?: string;
     created_at: string;
   };
   onViewVenture?: (venture: any) => void;
@@ -44,7 +45,14 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
     <Card className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
       <CardContent className="p-0">
         {/* Header with Logo/Icon */}
-        <div className={`relative w-full h-32 bg-gradient-to-br ${getGradientColor(venture.venture_name)} flex items-center justify-center`}>
+        <div className={`relative w-full h-32 ${venture.image_url ? '' : `bg-gradient-to-br ${getGradientColor(venture.venture_name)}`} flex items-center justify-center overflow-hidden`}>
+          {venture.image_url && (
+            <img 
+              src={venture.image_url} 
+              alt={venture.venture_name}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          )}
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
             <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-white/30 overflow-hidden">

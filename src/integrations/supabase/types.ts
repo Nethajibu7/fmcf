@@ -1105,6 +1105,7 @@ export type Database = {
           funding_stage: string | null
           growth_strategy: string | null
           id: string
+          image_url: string | null
           industry: string | null
           location: string | null
           logo_url: string | null
@@ -1124,6 +1125,7 @@ export type Database = {
           funding_stage?: string | null
           growth_strategy?: string | null
           id?: string
+          image_url?: string | null
           industry?: string | null
           location?: string | null
           logo_url?: string | null
@@ -1143,6 +1145,7 @@ export type Database = {
           funding_stage?: string | null
           growth_strategy?: string | null
           id?: string
+          image_url?: string | null
           industry?: string | null
           location?: string | null
           logo_url?: string | null
