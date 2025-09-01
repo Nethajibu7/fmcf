@@ -18,7 +18,6 @@ interface Venture {
   venture_name: string;
   tagline?: string;
   industry?: string;
-  logo_url?: string;
   created_at: string;
 }
 
@@ -39,7 +38,7 @@ const VenturesDashboard: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('ventures')
-          .select('id, venture_name, tagline, industry, logo_url, created_at')
+          .select('id, venture_name, tagline, industry, created_at')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
@@ -83,7 +82,7 @@ const VenturesDashboard: React.FC = () => {
           try {
             const { data, error } = await supabase
               .from('ventures')
-              .select('id, venture_name, tagline, industry, logo_url, created_at')
+              .select('id, venture_name, tagline, industry, created_at')
               .eq('user_id', user.id)
               .order('created_at', { ascending: false });
 

@@ -22,7 +22,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ImageUpload } from '@/components/ui/image-upload';
 
 interface VentureCreationModalProps {
   open: boolean;
@@ -42,7 +41,6 @@ interface VentureFormData {
   revenue_model: string;
   competitive_advantage: string;
   growth_strategy: string;
-  logo_url: string;
 }
 
 export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
@@ -66,10 +64,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
     revenue_model: '',
     competitive_advantage: '',
     growth_strategy: '',
-    logo_url: '',
   });
-
-  const [logoUploading, setLogoUploading] = useState(false);
 
   const businessModelOptions = [
     'Just an idea',
@@ -95,51 +90,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         ? [...prev.business_model, option]
         : prev.business_model.filter(item => item !== option)
     }));
-  };
-
-  const handleLogoUpload = async (file: File) => {
-    if (!user) return;
-    
-    setLogoUploading(true);
-    try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}-${Date.now()}.${fileExt}`;
-      
-      const { data, error } = await supabase.storage
-        .from('venture-images')
-        .upload(fileName, file);
-
-      if (error) {
-        console.error('Upload error:', error);
-        toast({
-          title: "Upload Error",
-          description: "Failed to upload logo. Please try again.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('venture-images')
-        .getPublicUrl(fileName);
-
-      setFormData(prev => ({ ...prev, logo_url: publicUrl }));
-      
-      toast({
-        title: "Success",
-        description: "Logo uploaded successfully!",
-        variant: "default",
-      });
-    } catch (error) {
-      console.error('Error uploading logo:', error);
-      toast({
-        title: "Error",
-        description: "Failed to upload logo. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setLogoUploading(false);
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -190,7 +140,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
           revenue_model: formData.revenue_model || null,
           competitive_advantage: formData.competitive_advantage || null,
           growth_strategy: formData.growth_strategy || null,
-          logo_url: formData.logo_url || null,
         })
         .select()
         .single();
@@ -224,7 +173,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         revenue_model: '',
         competitive_advantage: '',
         growth_strategy: '',
-        logo_url: '',
       });
 
       onOpenChange(false);
@@ -253,20 +201,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6 px-2">
-          {/* Logo Upload */}
-          <div className="space-y-2">
-            <Label className="text-sm font-medium text-gray-700">
-              Venture Logo (Optional)
-            </Label>
-            <ImageUpload
-              currentImage={formData.logo_url}
-              onImageChange={handleLogoUpload}
-              onImageRemove={() => setFormData(prev => ({ ...prev, logo_url: '' }))}
-              uploading={logoUploading}
-              className="w-32 h-32 mx-auto"
-            />
-          </div>
-
           {/* Question 1: Venture Name */}
           <div className="space-y-2">
             <AnimatedInput
