@@ -58,8 +58,7 @@ const VenturesDashboard: React.FC = () => {
   }, [user]);
 
   const handleViewVenture = (venture: any) => {
-    // Navigate to venture detail or edit page
-    console.log('View venture:', venture);
+    navigate(`/dashboard/ventures/${venture.id}`);
   };
 
   const handleBackToVentures = () => {
