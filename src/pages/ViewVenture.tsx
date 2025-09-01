@@ -52,7 +52,7 @@ const ViewVenture: React.FC = () => {
             .from('ventures')
             .select('*')
             .ilike('venture_name', `%${searchName}%`)
-            .single();
+            .maybeSingle();
           ventureData = data;
           error = slugError;
         } else if (id) {
@@ -61,21 +61,25 @@ const ViewVenture: React.FC = () => {
             .from('ventures')
             .select('*')
             .eq('id', id)
-            .single();
+            .maybeSingle();
           ventureData = data;
           error = idError;
         } else {
+          setLoading(false);
           return;
         }
 
-        if (error || !ventureData) {
+        if (error) {
           console.error('Error fetching venture:', error);
           setVenture(null);
-         } else {
-           // Use Supabase data directly
-           setVenture(ventureData);
-           setEditedVenture(ventureData);
-         }
+        } else if (!ventureData) {
+          console.log('No venture found with the provided ID/slug');
+          setVenture(null);
+        } else {
+          // Use Supabase data directly
+          setVenture(ventureData);
+          setEditedVenture(ventureData);
+        }
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
       } finally {
@@ -185,7 +189,7 @@ const ViewVenture: React.FC = () => {
     }
   };
 
-  if (loading || !venture) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-background flex">
         <div className="hidden lg:block">
@@ -198,6 +202,29 @@ const ViewVenture: React.FC = () => {
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
               <p className="text-muted-foreground">Loading venture details...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!venture) {
+    return (
+      <div className="min-h-screen bg-background flex">
+        <div className="hidden lg:block">
+          <div className="fixed top-0 left-0 h-full w-64 bg-card border-r border-border shadow-sm z-20">
+            <DashboardSidebar />
+          </div>
+        </div>
+        <div className="flex-1 lg:ml-64">
+          <div className="p-6 flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-foreground mb-2">Venture not found</h2>
+              <p className="text-muted-foreground mb-4">The venture you're looking for doesn't exist or you don't have access to it.</p>
+              <Button onClick={handleBack} variant="outline">
+                Back to Ventures
+              </Button>
             </div>
           </div>
         </div>
