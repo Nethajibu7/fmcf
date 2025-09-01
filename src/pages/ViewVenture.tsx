@@ -125,7 +125,10 @@ const ViewVenture: React.FC = () => {
       <div className="flex-1 lg:ml-64">
         <div className="bg-white">
           {/* Header Section */}
-          <div className="px-8 py-6 border-b border-gray-200">
+          <div 
+            className="px-8 py-6 border-b border-gray-200 bg-cover bg-center bg-no-repeat" 
+            style={{ backgroundImage: "url('/lovable-uploads/f241072d-2290-4f9d-874c-f28a67f7e03b.png')" }}
+          >
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
