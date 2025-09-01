@@ -137,9 +137,7 @@ const ViewVenture: React.FC = () => {
             <div className="flex items-center gap-4">
               <Button onClick={handleBack} variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back
               </Button>
-              <h1 className="text-2xl font-bold text-foreground">Venture Details</h1>
             </div>
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] border-radius: 10px;">
               <div className="flex items-center space-x-4">
