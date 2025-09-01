@@ -126,10 +126,10 @@ const ViewVenture: React.FC = () => {
         <div className="bg-[#F7F5F6]">
           {/* Header Section */}
           <div 
-            className="px-8 py-6 border-b border-gray-200 bg-cover bg-center bg-no-repeat mt-[100px]" 
+            className="px-8 py-6 border-b border-gray-200 bg-cover bg-center bg-no-repeat mt-[100px] rounded-t-[20px] rounded-b-[0px]" 
             style={{ backgroundImage: "url('/lovable-uploads/f241072d-2290-4f9d-874c-f28a67f7e03b.png')" }}
           >
-            <div className="flex items-center justify-between bg-white mt-[100px] p-[25px]">
+            <div className="flex items-center justify-between bg-white mt-[50px] p-[25px]">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
                 <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden">
