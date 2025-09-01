@@ -225,7 +225,7 @@ const ViewVenture: React.FC = () => {
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px]">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
-                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden relative group">
+                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden relative group p-[50px]">
                   {venture.logo_url ? (
                     <img 
                       src={venture.logo_url} 
