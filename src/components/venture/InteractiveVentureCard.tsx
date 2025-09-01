@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileText, TrendingUp, BarChart3 } from 'lucide-react';
-import { VentureBanner } from './VentureBanner';
+
 import { VentureOverview } from './VentureOverview';
 import { VentureMetrics } from './VentureMetrics';
 
@@ -54,14 +54,7 @@ const InteractiveVentureCard: React.FC<InteractiveVentureCardProps> = ({ venture
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Banner Section */}
-      <VentureBanner
-        venture={editedVenture}
-        isEditMode={isEditMode}
-        onEdit={handleEdit}
-        onBack={handleBack}
-        onInputChange={handleInputChange}
-      />
+      {/* Banner Section - Removed */}
 
       {/* Edit Mode Controls */}
       {isEditMode && (

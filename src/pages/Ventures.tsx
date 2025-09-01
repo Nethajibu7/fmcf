@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
-import { VentureBanner } from '@/components/venture/VentureBanner';
+
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { Card, CardContent } from '@/components/ui/card';
 import UserProfileDropdown from '@/components/dashboard/UserProfileDropdown';
@@ -106,13 +106,7 @@ const Ventures: React.FC = () => {
         {/* Banner Section */}
         <div className="bg-gray-50">
           <div className="mx-6 mt-6">
-            <VentureBanner 
-              venture={bannerVenture}
-              isEditMode={false}
-              onEdit={() => handleEditVenture(bannerVenture.id)}
-              onBack={handleBackToVentures}
-              onInputChange={() => {}} // Empty function since we're not in edit mode
-            />
+            {/* Banner Section - Removed */}
           </div>
         </div>
 

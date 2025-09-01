@@ -23,7 +23,7 @@ import InvestorDashboard from "./pages/InvestorDashboard";
 import Ventures from "./pages/Ventures";
 import VenturesDashboard from "./pages/VenturesDashboard";
 import VentureDetail from "./pages/VentureDetail";
-import ViewVenture from "./pages/ViewVenture";
+
 import Connections from "./pages/Connections";
 import ProfileDetail from "./pages/ProfileDetail";
 import ProfileSettings from "./pages/ProfileSettings";
@@ -188,16 +188,6 @@ const App = () => (
               } 
             />
             <Route 
-              path="/cofounder/ventures/view-venture/:ventureSlug" 
-              element={
-                <ProtectedRoute>
-                  <RoleProtectedRoute requiredRole="cofounder">
-                    <ViewVenture />
-                  </RoleProtectedRoute>
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
               path="/cofounder/connection" 
               element={
                 <ProtectedRoute>
@@ -270,24 +260,6 @@ const App = () => (
               } 
             />
             {/* New slug-based routes */}
-            <Route 
-              path="/:role-dashboard/:mainPage/:innerPage/:ventureSlug" 
-              element={
-                <ProtectedRoute>
-                  <ViewVenture />
-                </ProtectedRoute>
-              } 
-            />
-            
-            {/* Legacy route for backward compatibility */}
-            <Route 
-              path="/dashboard/ventures/viewventure/:id?" 
-              element={
-                <ProtectedRoute>
-                  <ViewVenture />
-                </ProtectedRoute>
-              } 
-            />
             <Route 
               path="/ventures" 
               element={

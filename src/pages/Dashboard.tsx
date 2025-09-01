@@ -245,7 +245,7 @@ const Dashboard: React.FC = () => {
                   industry: 'Agritech',
                   created_at: new Date().toISOString()
                 }}
-                onViewVenture={() => {}}
+                
               />
             </div>
           </div>

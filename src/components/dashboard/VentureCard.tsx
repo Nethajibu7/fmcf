@@ -12,7 +12,7 @@ interface VentureCardProps {
     logo_url?: string;
     created_at: string;
   };
-  onViewVenture: (venture: any) => void;
+  onViewVenture?: (venture: any) => void;
 }
 
 export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture }) => {
@@ -88,7 +88,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           
           {/* View Venture Button */}
           <Button 
-            onClick={() => onViewVenture(venture)}
+            onClick={() => onViewVenture?.(venture)}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-medium transition-colors duration-200"
           >
             View Venture
