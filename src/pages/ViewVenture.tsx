@@ -69,11 +69,8 @@ const ViewVenture: React.FC = () => {
         }
 
         if (error) {
-              console.error("Supabase fetch error:", error);
-            } else {
-              console.log("Fetched venture data:", ventureData);
-            }
-          // console.error('Error fetching venture:', error);
+          console.error("Supabase fetch error:", error);
+          // Use fallback data if there's an error
           setVenture({
             venture_name: "Agroptima",
             tagline: "Smart Roots. Stronger Harvests.",
@@ -89,11 +86,12 @@ const ViewVenture: React.FC = () => {
               monthlyGrowth: [6, 8, 7, 5, 8]
             }
           });
-         } else {
-           // Use Supabase data directly without unnecessary mapping
-           setVenture(ventureData);
-           setEditedVenture(ventureData);
-         }
+        } else {
+          console.log("Fetched venture data:", ventureData);
+          // Use Supabase data directly without unnecessary mapping
+          setVenture(ventureData);
+          setEditedVenture(ventureData);
+        }
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
       } finally {
