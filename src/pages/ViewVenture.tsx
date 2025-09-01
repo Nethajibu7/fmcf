@@ -217,17 +217,6 @@ const ViewVenture: React.FC = () => {
             <DashboardSidebar />
           </div>
         </div>
-        <div className="flex-1 lg:ml-64">
-          <div className="p-6 flex items-center justify-center min-h-[400px]">
-            <div className="text-center">
-              <h2 className="text-2xl font-bold text-foreground mb-2">Venture not found</h2>
-              <p className="text-muted-foreground mb-4">The venture you're looking for doesn't exist or you don't have access to it.</p>
-              <Button onClick={handleBack} variant="outline">
-                Back to Ventures
-              </Button>
-            </div>
-          </div>
-        </div>
       </div>
     );
   }
