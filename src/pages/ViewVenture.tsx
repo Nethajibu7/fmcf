@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowLeft, Edit } from 'lucide-react';
+import { ArrowLeft, Edit, BarChart3, TrendingUp, Users } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 
 interface Venture {
@@ -113,7 +113,7 @@ const ViewVenture: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen flex">
       {/* Left Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
@@ -123,160 +123,113 @@ const ViewVenture: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
-        <div className="bg-white">
-          {/* Header Section */}
-          <div className="px-8 py-6 border-b border-gray-200">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                {/* Logo */}
-                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden">
-                  {venture.logo_url ? (
-                    <img 
-                      src={venture.logo_url} 
-                      alt={venture.venture_name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-white text-lg font-bold">
-                      {getInitials(venture.venture_name)}
-                    </span>
-                  )}
-                </div>
-                
-                <div>
-                  {/* Industry Tag */}
-                  <div className="mb-1">
-                    <span className="text-sm text-blue-600 font-medium">
-                      {venture.industry || 'Agritech'}
-                    </span>
+        {/* Background Section */}
+        <div 
+          className="min-h-screen bg-cover bg-center bg-no-repeat relative"
+          style={{ backgroundImage: `url(/lovable-uploads/46b6a495-b563-4fb1-ab66-e3b72c0630a0.png)` }}
+        >
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-black/40"></div>
+          
+          {/* Content Container */}
+          <div className="relative z-10 flex items-center justify-center min-h-screen p-8">
+            {/* Main Card */}
+            <Card className="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+              {/* Header Section */}
+              <div className="bg-white px-8 py-6 border-b border-gray-100">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    {/* Logo */}
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center overflow-hidden">
+                      {venture.logo_url ? (
+                        <img 
+                          src={venture.logo_url} 
+                          alt={venture.venture_name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-white text-lg font-bold">
+                          {getInitials(venture.venture_name)}
+                        </span>
+                      )}
+                    </div>
+                    
+                    <div>
+                      {/* Industry Tag */}
+                      <div className="mb-1">
+                        <span className="text-sm text-blue-600 font-medium">
+                          {venture.industry || 'Agritech'}
+                        </span>
+                      </div>
+                      
+                      {/* Venture Name */}
+                      <h1 className="text-3xl font-bold text-gray-900">
+                        {venture.venture_name}
+                      </h1>
+                      
+                      {/* Tagline */}
+                      <p className="text-gray-500 mt-1 text-lg">
+                        {venture.tagline || venture.target_market || 'Smart Roots. Stronger Harvests.'}
+                      </p>
+                    </div>
                   </div>
                   
-                  {/* Venture Name */}
-                  <h1 className="text-2xl font-bold text-gray-900">
-                    {venture.venture_name}
-                  </h1>
+                  {/* Edit Button */}
+                  <Button className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-full flex items-center space-x-2">
+                    <Edit className="h-4 w-4" />
+                    <span>Edit Venture</span>
+                  </Button>
+                </div>
+          </div>
+
+              {/* Navigation Tabs */}
+              <div className="px-8 border-b border-gray-100">
+                <nav className="flex space-x-8">
+                  {[
+                    { id: 'overview', label: 'Overview', icon: BarChart3 },
+                    { id: 'progress', label: 'Progress Trends', icon: TrendingUp },
+                    { id: 'makers', label: 'Makers & Backers', icon: Users }
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center space-x-2 py-4 border-b-2 transition-colors ${
+                        activeTab === tab.id
+                          ? 'border-blue-600 text-blue-600'
+                          : 'border-transparent text-gray-500 hover:text-gray-700'
+                      }`}
+                    >
+                      <tab.icon className="h-4 w-4" />
+                      <span className="font-medium">{tab.label}</span>
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              {/* Content Area */}
+              <div className="px-8 py-8">
+                {/* Key Metrics Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                  <div className="bg-gray-50 rounded-xl p-6 text-center">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {venture.funding_stage || 'Pre-seed'}
+                    </h3>
+                    <p className="text-gray-500 font-medium">Funding Status</p>
+                  </div>
                   
-                  {/* Tagline */}
-                  <p className="text-gray-600 mt-1">
-                    {venture.tagline || venture.target_market || 'Smart Roots. Stronger Harvests.'}
-                  </p>
+                  <div className="bg-gray-50 rounded-xl p-6 text-center">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">Live</h3>
+                    <p className="text-gray-500 font-medium">Stage of Venture</p>
+                  </div>
+                  
+                  <div className="bg-gray-50 rounded-xl p-6 text-center">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {venture.equity_range || '10 - 20%'}
+                    </h3>
+                    <p className="text-gray-500 font-medium">Equity Offered</p>
+                  </div>
                 </div>
               </div>
-              
-              {/* Edit Button */}
-              <Button className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg">
-                <Edit className="h-4 w-4 mr-2" />
-                Edit Venture
-              </Button>
-            </div>
-          </div>
-
-          {/* Navigation Tabs */}
-          <div className="px-8 border-b border-gray-200">
-            <nav className="flex space-x-8">
-              {[
-                { id: 'overview', label: 'Overview', icon: '📊' },
-                { id: 'progress', label: 'Progress Trends', icon: '📈' },
-                { id: 'makers', label: 'Makers & Backers', icon: '👥' }
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 py-4 border-b-2 transition-colors ${
-                    activeTab === tab.id
-                      ? 'border-gray-900 text-gray-900'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  <span>{tab.icon}</span>
-                  <span className="font-medium">{tab.label}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
-
-          {/* Content Area */}
-          <div className="px-8 py-8">
-            {/* Key Metrics Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <Card className="p-6 text-center">
-                <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.funding_stage || 'Pre-seed'}
-                  </h3>
-                  <p className="text-gray-600">Funding Status</p>
-                </CardContent>
-              </Card>
-              
-              <Card className="p-6 text-center">
-                <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">Live</h3>
-                  <p className="text-gray-600">Stage of Venture</p>
-                </CardContent>
-              </Card>
-              
-              <Card className="p-6 text-center">
-                <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.equity_range || '10 - 20%'}
-                  </h3>
-                  <p className="text-gray-600">Equity Offered</p>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Elevator Pitch Section */}
-            <Card className="mb-8">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-2 mb-4">
-                  <span className="text-blue-600">💡</span>
-                  <h2 className="text-lg font-semibold text-gray-900">Elevator Pitch</h2>
-                </div>
-                <p className="text-gray-700 leading-relaxed">
-                  {venture.competitive_advantage || 
-                   `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. ${venture.venture_name} offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.`}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Bottom Metrics */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <Card className="p-6 text-center">
-                <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.team_size ? `<${venture.team_size + 5}` : '<10'}
-                  </h3>
-                  <p className="text-gray-600">Current Team Size</p>
-                </CardContent>
-              </Card>
-              
-              <Card className="p-6 text-center">
-                <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">$10K-50K</h3>
-                  <p className="text-gray-600">Revenue (if applicable)</p>
-                </CardContent>
-              </Card>
-              
-              <Card className="p-6 text-center">
-                <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">Full time</h3>
-                  <p className="text-gray-600">Commitment level</p>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Company Values / Deal Breakers */}
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-2 mb-4">
-                  <span className="text-blue-600">💬</span>
-                  <h2 className="text-lg font-semibold text-gray-900">Company Values / Deal Breakers</h2>
-                </div>
-                <p className="text-gray-700 leading-relaxed">
-                  {venture.growth_strategy || 
-                   `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. We value innovation, sustainability, and data-driven decision making. Deal breakers include lack of commitment to environmental impact and unwillingness to embrace cutting-edge technology solutions.`}
-                </p>
-              </CardContent>
             </Card>
           </div>
         </div>
