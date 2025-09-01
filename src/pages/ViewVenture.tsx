@@ -239,14 +239,6 @@ const ViewVenture: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="w-full h-48 border-2 border-dashed border-white/50 rounded-lg flex items-center justify-center">
-                    <ImageUpload
-                      onImageChange={handleMainImageUpload}
-                      disabled={uploading}
-                      uploading={uploading}
-                      className="w-full h-full"
-                    />
-                  </div>
                 )}
               </div>
             </div>
