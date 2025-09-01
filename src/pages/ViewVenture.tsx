@@ -87,32 +87,11 @@ const ViewVenture: React.FC = () => {
               monthlyGrowth: [6, 8, 7, 5, 8]
             }
           });
-        } else {
-          // Map Supabase data to our venture format
-          const mappedVenture = {
-            id: ventureData.id,
-            name: ventureData.venture_name || "Untitled Venture",
-            tagline: ventureData.tagline || "Building the future",
-            logo: ventureData.logo_url || null,
-            category: ventureData.industry || "Technology",
-            stage: ventureData.funding_stage || "Pre-seed",
-            amountRaised: "0",
-            fundingGoal: "TBD",
-            problem: "Solving real-world problems with innovative solutions.",
-            solution: ventureData.target_market || "Our innovative approach to market challenges.",
-            teamSize: ventureData.team_size || "Growing",
-            revenue: ventureData.revenue_model || "TBD",
-            commitment: "Full time",
-            values: ventureData.competitive_advantage || "Building with strong values",
-            metrics: {
-              farmsOnboarded: "Growing",
-              customerRetention: "High",
-              monthlyGrowth: [3, 4, 5, 6, 7]
-            }
-          };
-          setVenture(mappedVenture);
-          setEditedVenture(mappedVenture);
-        }
+         } else {
+           // Use Supabase data directly without unnecessary mapping
+           setVenture(ventureData);
+           setEditedVenture(ventureData);
+         }
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
       } finally {
@@ -147,19 +126,19 @@ const ViewVenture: React.FC = () => {
     if (!user || !venture.id) return;
     
     try {
-      const { error } = await supabase
-        .from('ventures')
-        .update({
-          venture_name: editedVenture.name,
-          tagline: editedVenture.tagline,
-          industry: editedVenture.category,
-          funding_stage: editedVenture.stage,
-          target_market: editedVenture.solution,
-          competitive_advantage: editedVenture.values,
-          revenue_model: editedVenture.revenue,
-          logo_url: editedVenture.logo
-        })
-        .eq('id', venture.id);
+       const { error } = await supabase
+         .from('ventures')
+         .update({
+           venture_name: editedVenture.venture_name,
+           tagline: editedVenture.tagline,
+           industry: editedVenture.industry,
+           funding_stage: editedVenture.funding_stage,
+           target_market: editedVenture.target_market,
+           competitive_advantage: editedVenture.competitive_advantage,
+           revenue_model: editedVenture.revenue_model,
+           logo_url: editedVenture.logo_url
+         })
+         .eq('id', venture.id);
 
       if (error) throw error;
 
@@ -203,7 +182,7 @@ const ViewVenture: React.FC = () => {
         .from('venture-images')
         .getPublicUrl(fileName);
 
-      const newVenture = { ...editedVenture, logo: data.publicUrl };
+      const newVenture = { ...editedVenture, logo_url: data.publicUrl };
       setEditedVenture(newVenture);
       
       toast({
@@ -270,17 +249,17 @@ const ViewVenture: React.FC = () => {
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-4">
                 <div className="relative w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
-                  {(isEditMode ? editedVenture.logo : venture.logo) ? (
-                    <img 
-                      src={isEditMode ? editedVenture.logo : venture.logo} 
-                      alt={isEditMode ? editedVenture.name : venture.name}
-                      className="w-14 h-14 object-contain"
-                    />
-                  ) : (
-                    <span className="text-2xl font-bold text-white">
-                      {(isEditMode ? editedVenture.name : venture.name).charAt(0)}
-                    </span>
-                  )}
+                   {(isEditMode ? editedVenture.logo_url : venture.logo_url) ? (
+                     <img 
+                       src={isEditMode ? editedVenture.logo_url : venture.logo_url} 
+                       alt={isEditMode ? editedVenture.venture_name : venture.venture_name}
+                       className="w-14 h-14 object-contain"
+                     />
+                   ) : (
+                     <span className="text-2xl font-bold text-white">
+                       {(isEditMode ? editedVenture.venture_name : venture.venture_name)?.charAt(0) || 'V'}
+                     </span>
+                   )}
                   {isEditMode && (
                     <div className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center">
                       <label htmlFor="logo-upload" className="cursor-pointer">
@@ -300,30 +279,30 @@ const ViewVenture: React.FC = () => {
                 <div>
                   {isEditMode ? (
                     <>
-                      <Input
-                        value={editedVenture.category}
-                        onChange={(e) => setEditedVenture({...editedVenture, category: e.target.value})}
-                        className="text-sm text-blue-600 mb-1 font-medium border-none p-0 h-auto bg-transparent"
-                        placeholder="Category"
-                      />
-                      <Input
-                        value={editedVenture.name}
-                        onChange={(e) => setEditedVenture({...editedVenture, name: e.target.value})}
-                        className="text-3xl font-bold text-gray-900 mb-1 border-none p-0 h-auto bg-transparent"
-                        placeholder="Venture name"
-                      />
-                      <Input
-                        value={editedVenture.tagline}
-                        onChange={(e) => setEditedVenture({...editedVenture, tagline: e.target.value})}
-                        className="text-gray-600 text-lg border-none p-0 h-auto bg-transparent"
-                        placeholder="Tagline"
-                      />
+                       <Input
+                         value={editedVenture.industry}
+                         onChange={(e) => setEditedVenture({...editedVenture, industry: e.target.value})}
+                         className="text-sm text-blue-600 mb-1 font-medium border-none p-0 h-auto bg-transparent"
+                         placeholder="Industry"
+                       />
+                       <Input
+                         value={editedVenture.venture_name}
+                         onChange={(e) => setEditedVenture({...editedVenture, venture_name: e.target.value})}
+                         className="text-3xl font-bold text-gray-900 mb-1 border-none p-0 h-auto bg-transparent"
+                         placeholder="Venture name"
+                       />
+                       <Input
+                         value={editedVenture.tagline}
+                         onChange={(e) => setEditedVenture({...editedVenture, tagline: e.target.value})}
+                         className="text-gray-600 text-lg border-none p-0 h-auto bg-transparent"
+                         placeholder="Tagline"
+                       />
                     </>
                   ) : (
                     <>
-                      <div className="text-sm text-blue-600 mb-1 font-medium">{venture.category}</div>
-                       <h2 className="text-3xl font-bold text-gray-900 mb-1">{venture.name}</h2>
-                       <p className="text-gray-600 text-lg">{venture.tagline}</p>
+                       <div className="text-sm text-blue-600 mb-1 font-medium">{venture.industry}</div>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-1">{venture.venture_name}</h2>
+                        <p className="text-gray-600 text-lg">{venture.tagline}</p>
                     </>
                   )}
                 </div>
