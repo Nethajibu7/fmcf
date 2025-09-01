@@ -72,10 +72,10 @@ const ViewVenture: React.FC = () => {
           console.error('Error fetching venture:', error);
           // Fallback to default data if not found
           setVenture({
-            name: "Agroptima",
+            venture_name: "Agroptima",
             tagline: "Smart Roots. Stronger Harvests.",
             logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
-            category: "Agritech",
+            industry: "Agritech",
             stage: "Series A",
             amountRaised: "$2.1M",
             fundingGoal: "$5M",
