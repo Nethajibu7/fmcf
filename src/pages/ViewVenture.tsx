@@ -72,13 +72,20 @@ const ViewVenture: React.FC = () => {
           console.error('Error fetching venture:', error);
           // Fallback to default data if not found
           setVenture({
-            venture_name: "Agroptima",
+            name: "Agroptima",
             tagline: "Smart Roots. Stronger Harvests.",
-            logo_url: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
-            industry: "Agritech",
-            funding_stage: "Series A",
-            competitive_advantage: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
-            target_market: "Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability."
+            logo: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
+            category: "Agritech",
+            stage: "Series A",
+            amountRaised: "$2.1M",
+            fundingGoal: "$5M",
+            problem: "Small to mid-sized farms struggle with unpredictable yields due to outdated practices, limited data, and climate variability.",
+            solution: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
+            metrics: {
+              farmsOnboarded: "1,200+",
+              customerRetention: "70%",
+              monthlyGrowth: [6, 8, 7, 5, 8]
+            }
           });
          } else {
            // Use Supabase data directly without unnecessary mapping
