@@ -48,17 +48,25 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
             <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-white/30 overflow-hidden">
-              {venture.logo_url ? (
+              <div>
                 <img 
-                  src={venture.logo_url} 
+                  src={venture.logo_url || "/placeholder.svg"} 
                   alt={venture.venture_name}
                   className="w-full h-full object-cover rounded-full"
+                  onError={(e) => {
+                    // Hide image and show initials on error
+                    e.currentTarget.style.display = 'none';
+                    const initialsSpan = e.currentTarget.nextElementSibling as HTMLElement;
+                    if (initialsSpan) initialsSpan.style.display = 'block';
+                  }}
                 />
-              ) : (
-                <span className="text-white text-xl font-bold">
+                <span 
+                  className="text-white text-xl font-bold"
+                  style={{ display: venture.logo_url ? 'none' : 'block' }}
+                >
                   {getInitials(venture.venture_name)}
                 </span>
-              )}
+              </div>
             </div>
           </div>
         </div>
