@@ -218,28 +218,6 @@ const ViewVenture: React.FC = () => {
               </Button>
             </div>
             
-            {/* Main Image Upload Section */}
-            <div className="flex justify-center mt-6">
-              <div className="w-full max-w-md">
-                {venture.image_url ? (
-                  <div className="relative group">
-                    <img 
-                      src={venture.image_url} 
-                      alt={venture.venture_name}
-                      className="w-full h-48 object-cover rounded-lg shadow-lg"
-                    />
-                    <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                      <ImageUpload
-                        currentImage={venture.image_url}
-                        onImageChange={handleMainImageUpload}
-                        disabled={uploading}
-                        uploading={uploading}
-                        className="w-full h-full"
-                      />
-                    </div>
-                  </div>
-              </div>
-            </div>
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px]">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
