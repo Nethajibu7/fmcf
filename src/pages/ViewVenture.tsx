@@ -175,7 +175,7 @@ const ViewVenture: React.FC = () => {
           </div>
 
           {/* Navigation Tabs */}
-          <div className="px-8 border-b border-gray-200">
+          <div className="px-8 border-b border-gray-200  max-w-[85%] justify-self-center">
             <nav className="flex space-x-8">
               {[
                 { id: 'overview', label: 'Overview', icon: '📊' },
