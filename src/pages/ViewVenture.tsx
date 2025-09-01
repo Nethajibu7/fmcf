@@ -68,26 +68,11 @@ const ViewVenture: React.FC = () => {
           return;
         }
 
-        if (error) {
+        if (error || !ventureData) {
           console.error('Error fetching venture:', error);
-          // Fallback to default data if not found
-          setVenture({
-            venture_name: "Agroptima",
-            tagline: "Smart Roots. Stronger Harvests.",
-            logo_url: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
-            industry: "Agritech",
-            funding_stage: "Series A",
-            target_market: "Smart Roots. Stronger Harvests.",
-            competitive_advantage: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
-            solution: "Agroptima offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.",
-            metrics: {
-              farmsOnboarded: "1,200+",
-              customerRetention: "70%",
-              monthlyGrowth: [6, 8, 7, 5, 8]
-            }
-          });
+          setVenture(null);
          } else {
-           // Use Supabase data directly without unnecessary mapping
+           // Use Supabase data directly
            setVenture(ventureData);
            setEditedVenture(ventureData);
          }
@@ -300,7 +285,7 @@ const ViewVenture: React.FC = () => {
                   ) : (
                     <>
                        <div className="text-sm text-blue-600 mb-1 font-medium">{venture.industry}</div>
-                        <h2 className="text-3xl font-bold text-gray-900 mb-1">{venture?.venture_name || "Agroptima"}</h2>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-1">{venture?.venture_name}</h2>
                         <p className="text-gray-600 text-lg">{venture.tagline}</p>
                     </>
                   )}
