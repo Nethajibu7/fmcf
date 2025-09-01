@@ -59,7 +59,7 @@ const VenturesDashboard: React.FC = () => {
 
   const handleViewVenture = (venture: any) => {
     const ventureSlug = slugify(venture.venture_name || 'untitled-venture');
-    navigate(`/founder-dashboard/ventures/view-venture/${ventureSlug}`);
+    navigate(`/dashboard/ventures/view-venture/${ventureSlug}`);
   };
 
   const handleBackToVentures = () => {

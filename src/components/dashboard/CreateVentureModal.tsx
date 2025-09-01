@@ -15,7 +15,7 @@ interface CreateVentureModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSlideCreated?: () => void;
-  onVentureCreated?: () => void;
+  onVentureCreated?: (ventureData?: any) => void;
   hidePitchDeckSlide?: boolean;
 }
 
@@ -128,8 +128,8 @@ export const CreateVentureModal: React.FC<CreateVentureModalProps> = ({
         open={ventureCreationModalOpen} 
         onOpenChange={setVentureCreationModalOpen}
         onVentureCreated={(ventureData) => {
-          // Don't redirect, just close modal and call callback
-          onVentureCreated?.();
+          // Pass the created venture data to parent callback
+          onVentureCreated?.(ventureData);
         }}
       />
 
