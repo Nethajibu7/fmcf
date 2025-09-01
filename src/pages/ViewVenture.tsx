@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowLeft, Edit } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
+import { ImageUpload } from '@/components/ui/image-upload';
+import { toast } from '@/components/ui/use-toast';
 
 interface Venture {
   id: string;
@@ -32,6 +34,7 @@ const ViewVenture: React.FC = () => {
   const [venture, setVenture] = useState<Venture | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('overview');
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     const fetchVenture = async () => {
@@ -65,6 +68,43 @@ const ViewVenture: React.FC = () => {
   // Handle back navigation
   const handleBack = () => {
     navigate('/dashboard/ventures');
+  };
+
+  // Handle image upload
+  const handleImageUpload = async (file: File) => {
+    if (!user || !id) return;
+    
+    setUploading(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${id}-${Math.random()}.${fileExt}`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from('venture-images')
+        .upload(fileName, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('venture-images')
+        .getPublicUrl(fileName);
+
+      const { error: updateError } = await supabase
+        .from('ventures')
+        .update({ logo_url: publicUrl })
+        .eq('id', id)
+        .eq('user_id', user.id);
+
+      if (updateError) throw updateError;
+
+      setVenture(prev => prev ? { ...prev, logo_url: publicUrl } : null);
+      toast({ title: "Logo updated successfully!" });
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      toast({ title: "Failed to upload logo", variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
   };
 
   // Generate initials from venture name
@@ -135,14 +175,14 @@ const ViewVenture: React.FC = () => {
             style={{ backgroundImage: "url('/lovable-uploads/f241072d-2290-4f9d-874c-f28a67f7e03b.png')" }}
           >
             <div className="flex items-center gap-4">
-              <Button onClick={handleBack} variant="outline" size="sm !bg-transparent !text-white rounded-full pr-0">
+              <Button onClick={handleBack} variant="outline" size="sm" className="!bg-transparent !text-white rounded-full pr-0">
                 <ArrowLeft className="h-4 w-4 mr-2" />
               </Button>
             </div>
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px]">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
-                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden">
+                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden relative group">
                   {venture.logo_url ? (
                     <img 
                       src={venture.logo_url} 
@@ -154,6 +194,16 @@ const ViewVenture: React.FC = () => {
                       {getInitials(venture.venture_name)}
                     </span>
                   )}
+                  {/* Image Upload Overlay */}
+                  <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex items-center justify-center">
+                    <ImageUpload
+                      currentImage={venture.logo_url}
+                      onImageChange={handleImageUpload}
+                      disabled={uploading}
+                      uploading={uploading}
+                      className="w-full h-full"
+                    />
+                  </div>
                 </div>
                 
                 <div>
