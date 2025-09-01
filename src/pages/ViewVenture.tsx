@@ -52,7 +52,7 @@ const ViewVenture: React.FC = () => {
             .from('ventures')
             .select('*')
             .ilike('venture_name', `%${searchName}%`)
-            .maybeSingle();
+            .single();
           ventureData = data;
           error = slugError;
         } else if (id) {
@@ -61,25 +61,21 @@ const ViewVenture: React.FC = () => {
             .from('ventures')
             .select('*')
             .eq('id', id)
-            .maybeSingle();
+            .single();
           ventureData = data;
           error = idError;
         } else {
-          setLoading(false);
           return;
         }
 
-        if (error) {
+        if (error || !ventureData) {
           console.error('Error fetching venture:', error);
           setVenture(null);
-        } else if (!ventureData) {
-          console.log('No venture found with the provided ID/slug');
-          setVenture(null);
-        } else {
-          // Use Supabase data directly
-          setVenture(ventureData);
-          setEditedVenture(ventureData);
-        }
+         } else {
+           // Use Supabase data directly
+           setVenture(ventureData);
+           setEditedVenture(ventureData);
+         }
       } catch (error) {
         console.error('Error in fetchVentureData:', error);
       } finally {
@@ -189,7 +185,7 @@ const ViewVenture: React.FC = () => {
     }
   };
 
-  if (loading) {
+  if (loading || !venture) {
     return (
       <div className="min-h-screen bg-background flex">
         <div className="hidden lg:block">
@@ -209,20 +205,8 @@ const ViewVenture: React.FC = () => {
     );
   }
 
-  if (!venture) {
-    return (
-      <div className="min-h-screen bg-background flex">
-        <div className="hidden lg:block">
-          <div className="fixed top-0 left-0 h-full w-64 bg-card border-r border-border shadow-sm z-20">
-            <DashboardSidebar />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-100 flex">
       {/* Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
@@ -231,133 +215,134 @@ const ViewVenture: React.FC = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 lg:ml-64 bg-gray-50">
-        <div className="max-w-7xl mx-auto p-6">
-          {/* Header Section */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-6">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-6">
-                  {/* Logo */}
-                  <div className="relative">
-                    <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center shadow-lg">
-                      {(isEditMode ? editedVenture.logo_url : venture.logo_url) ? (
-                        <img 
-                          src={isEditMode ? editedVenture.logo_url : venture.logo_url} 
-                          alt={isEditMode ? editedVenture.venture_name : venture.venture_name}
-                          className="w-16 h-16 rounded-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-2xl font-bold text-white">
-                          {(isEditMode ? editedVenture.venture_name : venture.venture_name)?.charAt(0) || 'V'}
-                        </span>
-                      )}
-                      {isEditMode && (
-                        <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
-                          <label htmlFor="logo-upload" className="cursor-pointer">
-                            <Camera className="h-6 w-6 text-white" />
-                            <input
-                              id="logo-upload"
-                              type="file"
-                              accept="image/*"
-                              onChange={handleImageUpload}
-                              className="hidden"
-                              disabled={uploading}
-                            />
-                          </label>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+      <div className="flex-1 lg:ml-64">
+        {/* Full-width Banner */}
+        <div 
+          className="h-64 w-full bg-cover bg-center relative"
+          style={{ 
+            backgroundImage: "url('/lovable-uploads/0c2eff67-a3a6-485e-9627-df265c1fdf2c.png')"
+          }}
+        >
+          <div className="absolute inset-0 bg-black/20"></div>
+        </div>
 
-                  {/* Venture Info */}
-                  <div>
-                    {isEditMode ? (
-                      <>
-                        <Input
-                          value={editedVenture.industry || ''}
-                          onChange={(e) => setEditedVenture({...editedVenture, industry: e.target.value})}
-                          className="text-sm text-blue-600 mb-2 font-medium border-none p-0 h-auto bg-transparent"
-                          placeholder="Industry"
+        {/* Content Container */}
+        <div className="bg-white rounded-t-3xl -mt-8 relative z-10 min-h-[calc(100vh-16rem)]">
+          <div className="p-8">
+            {/* Venture Info Section */}
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-4">
+                <div className="relative w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center shadow-sm">
+                   {(isEditMode ? editedVenture.logo_url : venture.logo_url) ? (
+                     <img 
+                       src={isEditMode ? editedVenture.logo_url : venture.logo_url} 
+                       alt={isEditMode ? editedVenture.venture_name : venture.venture_name}
+                       className="w-14 h-14 object-contain"
+                     />
+                   ) : (
+                     <span className="text-2xl font-bold text-white">
+                       {(isEditMode ? editedVenture.venture_name : venture.venture_name)?.charAt(0) || 'V'}
+                     </span>
+                   )}
+                  {isEditMode && (
+                    <div className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center">
+                      <label htmlFor="logo-upload" className="cursor-pointer">
+                        <Camera className="h-6 w-6 text-white" />
+                        <input
+                          id="logo-upload"
+                          type="file"
+                          accept="image/*"
+                          onChange={handleImageUpload}
+                          className="hidden"
+                          disabled={uploading}
                         />
-                        <Input
-                          value={editedVenture.venture_name || ''}
-                          onChange={(e) => setEditedVenture({...editedVenture, venture_name: e.target.value})}
-                          className="text-3xl font-bold text-gray-900 mb-2 border-none p-0 h-auto bg-transparent"
-                          placeholder="Venture name"
-                        />
-                        <Input
-                          value={editedVenture.tagline || ''}
-                          onChange={(e) => setEditedVenture({...editedVenture, tagline: e.target.value})}
-                          className="text-gray-500 text-lg border-none p-0 h-auto bg-transparent"
-                          placeholder="Smart Roots. Stronger Harvests."
-                        />
-                      </>
-                    ) : (
-                      <>
-                        <div className="text-sm text-blue-600 mb-2 font-medium">{venture.industry || 'Agritech'}</div>
-                        <h2 className="text-3xl font-bold text-gray-900 mb-2">{venture.venture_name}</h2>
-                        <p className="text-gray-500 text-lg">{venture.tagline || 'Smart Roots. Stronger Harvests.'}</p>
-                      </>
-                    )}
-                  </div>
+                      </label>
+                    </div>
+                  )}
                 </div>
-                
-                {/* Edit Button */}
-                <div className="flex gap-3">
+                <div>
                   {isEditMode ? (
                     <>
-                      <Button 
-                        onClick={handleCancel}
-                        variant="outline"
-                        className="px-6 py-2 rounded-full border-gray-300"
-                      >
-                        <X className="h-4 w-4 mr-2" />
-                        Cancel
-                      </Button>
-                      <Button 
-                        onClick={handleSave}
-                        className="bg-black text-white hover:bg-gray-800 px-6 py-2 rounded-full"
-                      >
-                        <Save className="h-4 w-4 mr-2" />
-                        Save
-                      </Button>
+                       <Input
+                         value={editedVenture.industry}
+                         onChange={(e) => setEditedVenture({...editedVenture, industry: e.target.value})}
+                         className="text-sm text-blue-600 mb-1 font-medium border-none p-0 h-auto bg-transparent"
+                         placeholder="Industry"
+                       />
+                       <Input
+                         value={editedVenture.venture_name}
+                         onChange={(e) => setEditedVenture({...editedVenture, venture_name: e.target.value})}
+                         className="text-3xl font-bold text-gray-900 mb-1 border-none p-0 h-auto bg-transparent"
+                         placeholder="Venture name"
+                       />
+                       <Input
+                         value={editedVenture.tagline}
+                         onChange={(e) => setEditedVenture({...editedVenture, tagline: e.target.value})}
+                         className="text-gray-600 text-lg border-none p-0 h-auto bg-transparent"
+                         placeholder="Tagline"
+                       />
                     </>
                   ) : (
-                    <Button 
-                      onClick={handleEdit}
-                      className="bg-black text-white hover:bg-gray-800 px-6 py-2 rounded-full flex items-center gap-2"
-                    >
-                      <Edit2 className="h-4 w-4" />
-                      Edit Venture
-                    </Button>
+                    <>
+                       <div className="text-sm text-blue-600 mb-1 font-medium">{venture.industry}</div>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-1">{venture?.venture_name}</h2>
+                        <p className="text-gray-600 text-lg">{venture.tagline}</p>
+                    </>
                   )}
                 </div>
               </div>
-            </CardContent>
-          </Card>
+              
+              <div className="flex gap-2">
+                {isEditMode ? (
+                  <>
+                    <Button 
+                      onClick={handleCancel}
+                      variant="outline"
+                      className="px-6 py-3 rounded-full font-medium"
+                    >
+                      <X className="h-4 w-4 mr-2" />
+                      Cancel
+                    </Button>
+                    <Button 
+                      onClick={handleSave}
+                      className="bg-green-600 text-white hover:bg-green-700 px-6 py-3 rounded-full font-medium"
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      Save
+                    </Button>
+                  </>
+                ) : (
+                  <Button 
+                    onClick={handleEdit}
+                    className="bg-gray-900 text-white hover:bg-gray-800 px-6 py-3 rounded-full font-medium"
+                  >
+                    <Edit2 className="h-4 w-4 mr-2" />
+                    Edit Venture
+                  </Button>
+                )}
+              </div>
+            </div>
 
-          {/* Tab Navigation */}
-          <Tabs defaultValue="overview" className="space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-2">
-              <TabsList className="bg-transparent border-0 p-0 h-auto w-full justify-start">
+            {/* Navigation Tabs */}
+            <Tabs defaultValue="overview" className="space-y-8">
+              <TabsList className="bg-gray-100 border-0 p-1 rounded-lg h-12">
                 <TabsTrigger 
                   value="overview" 
-                  className="data-[state=active]:bg-gray-100 data-[state=active]:text-gray-900 px-6 py-3 rounded-xl font-medium text-gray-600 flex items-center gap-2 transition-all"
+                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 rounded-lg font-medium flex items-center gap-2"
                 >
-                  <div className="w-2 h-2 bg-blue-600 rounded-full data-[state=active]:bg-blue-600"></div>
+                  <div className="w-1 h-1 bg-blue-600 rounded-full"></div>
                   Overview
                 </TabsTrigger>
                 <TabsTrigger 
                   value="progress" 
-                  className="data-[state=active]:bg-gray-100 data-[state=active]:text-gray-900 px-6 py-3 rounded-xl font-medium text-gray-600 flex items-center gap-2 transition-all"
+                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 rounded-lg font-medium flex items-center gap-2"
                 >
                   <TrendingUp className="h-4 w-4" />
                   Progress Trends
                 </TabsTrigger>
                 <TabsTrigger 
                   value="makers" 
-                  className="data-[state=active]:bg-gray-100 data-[state=active]:text-gray-900 px-6 py-3 rounded-xl font-medium text-gray-600 flex items-center gap-2 transition-all"
+                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 rounded-lg font-medium flex items-center gap-2"
                 >
                   <div className="w-4 h-4 flex items-center">
                     <div className="w-2 h-2 bg-gray-600 rounded-full mr-1"></div>
@@ -366,164 +351,165 @@ const ViewVenture: React.FC = () => {
                   Makers & Backers
                 </TabsTrigger>
               </TabsList>
-            </div>
 
-            <TabsContent value="overview" className="space-y-6">
-              {/* Top Status Cards Row */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                  <CardContent className="p-8 text-center">
-                    {isEditMode ? (
-                      <Input
-                        value={editedVenture.funding_stage || ''}
-                        onChange={(e) => setEditedVenture({...editedVenture, funding_stage: e.target.value})}
-                        className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
-                        placeholder="Pre-seed"
-                      />
-                    ) : (
-                      <div className="text-3xl font-bold text-gray-900 mb-3">{venture.funding_stage || 'Pre-seed'}</div>
-                    )}
-                    <div className="text-sm text-gray-500 font-medium">Funding Status</div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                  <CardContent className="p-8 text-center">
-                    <div className="text-3xl font-bold text-gray-900 mb-3">Live</div>
-                    <div className="text-sm text-gray-500 font-medium">Stage of Venture</div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                  <CardContent className="p-8 text-center">
-                    {isEditMode ? (
-                      <Input
-                        value={editedVenture.equity_range || ''}
-                        onChange={(e) => setEditedVenture({...editedVenture, equity_range: e.target.value})}
-                        className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
-                        placeholder="10 - 20%"
-                      />
-                    ) : (
-                      <div className="text-3xl font-bold text-gray-900 mb-3">{venture.equity_range || '10 - 20%'}</div>
-                    )}
-                    <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
-                  </CardContent>
-                </Card>
-              </div>
+              <TabsContent value="overview" className="space-y-8">
+                {/* Status Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Pre-seed</div>
+                      <div className="text-sm text-gray-500 font-medium">Funding Status</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">Live</div>
+                      <div className="text-sm text-gray-500 font-medium">Stage of Venture</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      <div className="text-3xl font-bold text-gray-900 mb-3">10 - 20%</div>
+                      <div className="text-sm text-gray-500 font-medium">Equity Offered</div>
+                    </CardContent>
+                  </Card>
+                </div>
 
-              {/* Elevator Pitch Section */}
-              <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Target className="h-4 w-4 text-blue-600" />
+                {/* Elevator Pitch */}
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-2 mb-6">
+                      <Target className="h-5 w-5 text-blue-600" />
+                      <h3 className="text-xl font-bold text-gray-900">Elevator Pitch</h3>
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900">Elevator Pitch</h3>
-                  </div>
-                  {isEditMode ? (
-                    <Textarea
-                      value={editedVenture.competitive_advantage || ''}
-                      onChange={(e) => setEditedVenture({...editedVenture, competitive_advantage: e.target.value})}
-                      className="text-gray-700 leading-relaxed min-h-[120px] resize-none border-gray-200"
-                      placeholder="Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience..."
-                    />
-                  ) : (
-                    <div className="text-gray-700 leading-relaxed space-y-4">
-                      <p>
-                        {venture.competitive_advantage || 'Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S'}
+                    {isEditMode ? (
+                      <Textarea
+                        value={editedVenture.solution}
+                        onChange={(e) => setEditedVenture({...editedVenture, solution: e.target.value})}
+                        className="text-gray-700 leading-relaxed text-lg min-h-[120px]"
+                        placeholder="Enter your elevator pitch..."
+                      />
+                    ) : (
+                      <p className="text-gray-700 leading-relaxed text-lg">
+                        {venture.solution}
                       </p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+                    )}
+                  </CardContent>
+                </Card>
 
-              {/* Bottom Metrics Row */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                  <CardContent className="p-8 text-center">
+                {/* Metrics Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      {isEditMode ? (
+                        <Input
+                          value={editedVenture.teamSize}
+                          onChange={(e) => setEditedVenture({...editedVenture, teamSize: e.target.value})}
+                          className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
+                          placeholder="Team size"
+                        />
+                      ) : (
+                        <div className="text-3xl font-bold text-gray-900 mb-3">{venture.teamSize}</div>
+                      )}
+                      <div className="text-sm text-gray-500 font-medium">Current Team Size</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      {isEditMode ? (
+                        <Input
+                          value={editedVenture.revenue}
+                          onChange={(e) => setEditedVenture({...editedVenture, revenue: e.target.value})}
+                          className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
+                          placeholder="Revenue"
+                        />
+                      ) : (
+                        <div className="text-3xl font-bold text-gray-900 mb-3">{venture.revenue}</div>
+                      )}
+                      <div className="text-sm text-gray-500 font-medium">Revenue (if applicable)</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8 text-center">
+                      {isEditMode ? (
+                        <Input
+                          value={editedVenture.commitment}
+                          onChange={(e) => setEditedVenture({...editedVenture, commitment: e.target.value})}
+                          className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
+                          placeholder="Commitment"
+                        />
+                      ) : (
+                        <div className="text-3xl font-bold text-gray-900 mb-3">{venture.commitment}</div>
+                      )}
+                      <div className="text-sm text-gray-500 font-medium">Commitment level</div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Company Values */}
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-2 mb-6">
+                      <BarChart3 className="h-5 w-5 text-blue-600" />
+                      <h3 className="text-xl font-bold text-gray-900">Company Values / Deal Breakers</h3>
+                    </div>
                     {isEditMode ? (
-                      <Input
-                        value={editedVenture.team_size || ''}
-                        onChange={(e) => setEditedVenture({...editedVenture, team_size: e.target.value})}
-                        className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
-                        placeholder="<10"
+                      <Textarea
+                        value={editedVenture.values}
+                        onChange={(e) => setEditedVenture({...editedVenture, values: e.target.value})}
+                        className="text-gray-700 leading-relaxed text-lg min-h-[120px]"
+                        placeholder="Enter company values and deal breakers..."
                       />
                     ) : (
-                      <div className="text-3xl font-bold text-gray-900 mb-3">{venture.team_size ? `${venture.team_size}` : '<10'}</div>
-                    )}
-                    <div className="text-sm text-gray-500 font-medium">Current Team Size</div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                  <CardContent className="p-8 text-center">
-                    {isEditMode ? (
-                      <Input
-                        value={editedVenture.revenue_model || ''}
-                        onChange={(e) => setEditedVenture({...editedVenture, revenue_model: e.target.value})}
-                        className="text-3xl font-bold text-gray-900 mb-3 text-center border-none bg-transparent p-0 h-auto"
-                        placeholder="$10K-50K"
-                      />
-                    ) : (
-                      <div className="text-3xl font-bold text-gray-900 mb-3">{venture.revenue_model || '$10K-50K'}</div>
-                    )}
-                    <div className="text-sm text-gray-500 font-medium">Revenue (if applicable)</div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                  <CardContent className="p-8 text-center">
-                    <div className="text-3xl font-bold text-gray-900 mb-3">Full time</div>
-                    <div className="text-sm text-gray-500 font-medium">Commitment level</div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Company Values Section */}
-              <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <BarChart3 className="h-4 w-4 text-blue-600" />
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900">Company Values / Deal Breakers</h3>
-                  </div>
-                  {isEditMode ? (
-                    <Textarea
-                      value={editedVenture.target_market || ''}
-                      onChange={(e) => setEditedVenture({...editedVenture, target_market: e.target.value})}
-                      className="text-gray-700 leading-relaxed min-h-[120px] resize-none border-gray-200"
-                      placeholder="Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience..."
-                    />
-                  ) : (
-                    <div className="text-gray-700 leading-relaxed space-y-4">
-                      <p>
-                        {venture.target_market || 'Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or S'}
+                      <p className="text-gray-700 leading-relaxed text-lg">
+                        {venture.values}
                       </p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
-            <TabsContent value="progress" className="space-y-6">
-              <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                <CardContent className="p-8">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Progress Trends</h3>
-                  <p className="text-gray-700">Progress metrics and trends will be displayed here.</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
+              <TabsContent value="progress" className="space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8">
+                      <h3 className="text-lg font-semibold mb-4">{venture.metrics.farmsOnboarded} paying farms onboarded across the U.S.</h3>
+                      <div className="flex items-end gap-2 h-40 mb-4">
+                        {venture.metrics.monthlyGrowth.map((value, index) => (
+                          <div key={index} className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: `${value * 15}%` }}></div>
+                        ))}
+                      </div>
+                      <div className="flex justify-between text-sm text-gray-500">
+                        {['Dec2', 'Dec3', 'Dec4', 'Dec5', 'Dec6'].map((month) => (
+                          <span key={month}>{month}</span>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
 
-            <TabsContent value="makers" className="space-y-6">
-              <Card className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                <CardContent className="p-8">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Makers & Backers</h3>
-                  <p className="text-gray-700">Team and investor information will be displayed here.</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
+                  <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                    <CardContent className="p-8">
+                      <h3 className="text-lg font-semibold mb-4">{venture.metrics.customerRetention} customer retention rate.</h3>
+                      <div className="flex items-center justify-center h-40">
+                        <div className="w-32 h-32 bg-blue-600 rounded-full flex items-center justify-center">
+                          <span className="text-2xl font-bold text-white">{venture.metrics.customerRetention}</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="makers" className="space-y-6">
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+                  <CardContent className="p-8">
+                    <h3 className="text-xl font-bold mb-4">Team & Investors</h3>
+                    <p className="text-gray-700 text-lg">Information about makers and backers will be displayed here.</p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
         </div>
       </div>
     </div>
