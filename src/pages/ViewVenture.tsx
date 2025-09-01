@@ -238,8 +238,6 @@ const ViewVenture: React.FC = () => {
                       />
                     </div>
                   </div>
-                ) : (
-                )}
               </div>
             </div>
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px]">
