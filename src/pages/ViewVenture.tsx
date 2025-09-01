@@ -62,6 +62,11 @@ const ViewVenture: React.FC = () => {
     fetchVenture();
   }, [user, id, navigate]);
 
+  // Handle back navigation
+  const handleBack = () => {
+    navigate('/dashboard/ventures');
+  };
+
   // Generate initials from venture name
   const getInitials = (name: string) => {
     return name
