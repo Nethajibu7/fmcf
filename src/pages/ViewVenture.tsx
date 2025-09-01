@@ -78,11 +78,13 @@ const ViewVenture: React.FC = () => {
     setUploading(true);
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `logo-${id}-${Math.random()}.${fileExt}`;
+      const fileName = `${user.id}/${id}/logo-${Date.now()}.${fileExt}`;
       
       const { error: uploadError } = await supabase.storage
         .from('venture-images')
-        .upload(fileName, file);
+        .upload(fileName, file, {
+          upsert: true
+        });
 
       if (uploadError) throw uploadError;
 
@@ -115,11 +117,13 @@ const ViewVenture: React.FC = () => {
     setUploading(true);
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `main-${id}-${Math.random()}.${fileExt}`;
+      const fileName = `${user.id}/${id}/main-image-${Date.now()}.${fileExt}`;
       
       const { error: uploadError } = await supabase.storage
         .from('venture-images')
-        .upload(fileName, file);
+        .upload(fileName, file, {
+          upsert: true
+        });
 
       if (uploadError) throw uploadError;
 
