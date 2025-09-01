@@ -139,7 +139,7 @@ const ViewVenture: React.FC = () => {
                 <ArrowLeft className="h-4 w-4 mr-2" />
               </Button>
             </div>
-            <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] border-radius: 10px;">
+            <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px]">
               <div className="flex items-center space-x-4">
                 {/* Logo */}
                 <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center overflow-hidden">
