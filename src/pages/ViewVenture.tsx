@@ -72,7 +72,7 @@ const ViewVenture: React.FC = () => {
           console.error("Supabase fetch error:", error);
           // Use fallback data if there's an error
           setVenture({
-            venture_name: "Agroptima",
+            venture_name: "",
             tagline: "Smart Roots. Stronger Harvests.",
             logo_url: "/lovable-uploads/186c18b5-2e84-4703-93a4-c9ab35d047a1.png",
             industry: "Agritech",
