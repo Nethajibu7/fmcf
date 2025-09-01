@@ -49,10 +49,10 @@ const ViewVenture: React.FC = () => {
           // New slug-based route: search by venture name
           const searchName = deslugify(ventureSlug);
           const { data, error: slugError } = await supabase
-            .from('ventures')
-            .select('*')
-            .ilike('venture_name', `%${searchName}%`)
-            .single();
+              .from('ventures')
+              .select('*')
+              .ilike('venture_name', `%${searchName}%`)
+              .single();
           ventureData = data;
           error = slugError;
         } else if (id) {
@@ -69,8 +69,11 @@ const ViewVenture: React.FC = () => {
         }
 
         if (error) {
-          console.error('Error fetching venture:', error);
-          // Fallback to default data if not found
+              console.error("Supabase fetch error:", error);
+            } else {
+              console.log("Fetched venture data:", ventureData);
+            }
+          // console.error('Error fetching venture:', error);
           setVenture({
             venture_name: "Agroptima",
             tagline: "Smart Roots. Stronger Harvests.",
