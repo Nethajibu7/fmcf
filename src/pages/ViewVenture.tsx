@@ -134,7 +134,7 @@ const ViewVenture: React.FC = () => {
             className="px-8 py-6 border-b border-gray-200 bg-cover bg-center bg-no-repeat mt-[50px] rounded-t-[20px] rounded-b-[0px]" 
             style={{ backgroundImage: "url('/lovable-uploads/f241072d-2290-4f9d-874c-f28a67f7e03b.png')" }}
           >
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 bg-transparent !text-white rounded-full pr-0">
               <Button onClick={handleBack} variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
               </Button>
