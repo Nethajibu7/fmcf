@@ -491,7 +491,7 @@ const ViewVenture: React.FC = () => {
                     <CardContent className="p-8">
                       <h3 className="text-lg font-semibold mb-4">{venture.metrics.farmsOnboarded} paying farms onboarded across the U.S.</h3>
                       <div className="flex items-end gap-2 h-40 mb-4">
-                        {venture.metrics.monthlyGrowth.map((value, index) => (
+                        {venture?.metrics?.monthlyGrowth?.map((value, index) => (
                           <div key={index} className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: `${value * 15}%` }}></div>
                         ))}
                       </div>
