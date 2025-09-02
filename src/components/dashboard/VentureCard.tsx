@@ -86,14 +86,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           <h3 className="font-bold text-gray-900 text-xl mb-2 line-clamp-2">
             {venture.venture_name}
           </h3>
-          
-          {/* Tagline */}
-          /* {venture.tagline && (
-            <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-              {venture.tagline}
-            </p>
-          )} */
-          
+        
           {/* View Venture Button */}
           <Button 
             onClick={() => onViewVenture?.(venture)}
