@@ -303,260 +303,212 @@ const FounderDashboard: React.FC = () => {
 
   return (
     <FounderLayout onProfileComplete={handleProfileComplete}>
-      <div className="p-6">
-        {/* Connection Status */}
-        {/* <div className="flex justify-end mb-4">
-          <ConnectionStatus isConnected={isConnected} showText />
-        </div> */}
-        {/* Profile Completion Reminder */}
-        {showProfileReminder && !isProfileComplete && (
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-8 animate-fade-in">
-            <div className="flex items-center space-x-4">
-              <div className="p-3 bg-blue-100 rounded-full">
-                <span className="text-2xl">🎯</span>
+      <div className="flex h-screen overflow-hidden">
+        {/* Left Scrollable Content - 80% */}
+        <div className="w-4/5 overflow-y-auto">
+          <div className="p-6">
+            {/* Profile Completion Reminder */}
+            {showProfileReminder && !isProfileComplete && (
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-8 animate-fade-in">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-blue-100 rounded-full">
+                    <span className="text-2xl">🎯</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">Hi there! Please complete your profile to unlock your dashboard features.</h3>
+                    <p className="text-gray-600">Click the progress circle in the top right to get started!</p>
+                  </div>
+                  <Button 
+                    variant="outline"
+                    onClick={() => setShowProfileReminder(false)}
+                    className="text-gray-500 hover:text-gray-700"
+                  >
+                    Dismiss
+                  </Button>
+                </div>
               </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Hi there! Please complete your profile to unlock your dashboard features.</h3>
-                <p className="text-gray-600">Click the progress circle in the top right to get started!</p>
+            )}
+
+            {showSearchResults && (
+              <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {searchResults.map((result) => (
+                    <Card key={`${result.type}-${result.id}`} className="hover:shadow-md transition-shadow cursor-pointer">
+                      <CardContent className="p-4">
+                        <div className="flex items-start justify-between mb-2">
+                          <h4 className="font-medium text-gray-900">{result.title}</h4>
+                          <span className={`text-xs px-2 py-1 rounded-full ${
+                            result.type === 'venture' ? 'bg-blue-100 text-blue-700' :
+                            result.type === 'user' ? 'bg-green-100 text-green-700' :
+                            'bg-purple-100 text-purple-700'
+                          }`}>
+                            {result.type}
+                          </span>
+                        </div>
+                        {result.description && (
+                          <p className="text-sm text-gray-600">{result.description}</p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+                <Button 
+                  variant="ghost" 
+                  onClick={() => setShowSearchResults(false)}
+                  className="mt-4"
+                >
+                  Hide Results
+                </Button>
               </div>
-              <Button 
-                variant="outline"
-                onClick={() => setShowProfileReminder(false)}
-                className="text-gray-500 hover:text-gray-700"
+            )}
+
+            {/* Filter Section - Full Width Below Action Cards */}
+            <div className="mb-8 animate-fade-in">
+              <FilterSection onFilterChange={handleFilterChange} />
+            </div>
+
+            {/* User's Ventures Section - Show user's own ventures first */}
+            {shouldShowVentures && pitchdeckSlides.length > 0 && (
+              <SafeComponentWrapper 
+                fallbackTitle="Ventures Section Error"
+                fallbackMessage="Unable to load ventures. Other sections should work normally."
               >
-                Dismiss
-              </Button>
-            </div>
-          </div>
-        )}
-
-        {showSearchResults && (
-          <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {searchResults.map((result) => (
-                <Card key={`${result.type}-${result.id}`} className="hover:shadow-md transition-shadow cursor-pointer">
-                  <CardContent className="p-4">
-                    <div className="flex items-start justify-between mb-2">
-                      <h4 className="font-medium text-gray-900">{result.title}</h4>
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        result.type === 'venture' ? 'bg-blue-100 text-blue-700' :
-                        result.type === 'user' ? 'bg-green-100 text-green-700' :
-                        'bg-purple-100 text-purple-700'
-                      }`}>
-                        {result.type}
-                      </span>
+                <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                    Your Network's Ventures ({pitchdeckSlides.length})
+                  </h2>
+                  
+                  {/* Venture Cards Carousel Container */}
+                  <div className="relative">
+                    {/* Cards Container with Sliding Animation */}
+                    <div 
+                      className="overflow-hidden rounded-2xl"
+                      style={{ height: 'auto' }}
+                    >
+                      <VentureCarousel 
+                        slides={pitchdeckSlides}
+                        itemsPerSlide={3}
+                        onSlideDeleted={fetchPitchdeckSlides}
+                      />
                     </div>
-                    {result.description && (
-                      <p className="text-sm text-gray-600">{result.description}</p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <Button 
-              variant="ghost" 
-              onClick={() => setShowSearchResults(false)}
-              className="mt-4"
-            >
-              Hide Results
-            </Button>
-          </div>
-        )}
+                  </div>
+                </div>
+              </SafeComponentWrapper>
+            )}
 
-        {/* Main Action Cards - Conditional based on profile completion */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
-            <Card 
-              className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+            {shouldShowConfessions && (
+              <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
+                <MessageCard refreshTrigger={confessionRefreshTrigger} />
+              </div>
+            )}
+
+            {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
+              <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                  Network Weather Updates ({weatherUpdates.length})
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                  {weatherUpdates.map((update, index) => {
+                    const getWeatherIcon = (status: string) => {
+                      switch (status) {
+                        case 'sunny': return '☀️';
+                        case 'cloudy': return '☁️';
+                        case 'stormy': return '⛈️';
+                        default: return '🌤️';
+                      }
+                    };
+
+                    const getTemperature = (status: string) => {
+                      switch (status) {
+                        case 'sunny': return 28;
+                        case 'cloudy': return 22;
+                        case 'stormy': return 18;
+                        default: return 25;
+                      }
+                    };
+
+                    return (
+                      <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                        <ModernWeatherCard
+                          userName={userProfile?.full_name || 'Founder'}
+                          location={update.venture_name}
+                          timestamp={new Date(update.created_at).toLocaleString()}
+                          description={update.caption}
+                          temperature={getTemperature(update.weather_status)}
+                          humidity={Math.floor(Math.random() * 30) + 50}
+                          windSpeed={Math.floor(Math.random() * 15) + 5}
+                          weatherIcon={getWeatherIcon(update.weather_status)}
+                          weatherStatus={update.weather_status}
+                          goalAchievementStatus={update.goal_achievement_status}
+                          userId={update.user_id}
+                          onCelebrate={() => console.log('Celebrating weather update...')}
+                          onConnect={() => console.log('Connecting with user...')}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Fixed Sidebar - 20% */}
+        <div className="w-1/5 bg-white border-l border-gray-100 shadow-sm">
+          <div className="p-6 space-y-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-6">Quick Actions</h3>
+            
+            {/* Create New Venture Button */}
+            <Button
+              className={`w-full justify-start h-12 ${
                 isProfileComplete 
-                  ? 'hover:shadow-xl cursor-pointer group' 
-                  : 'opacity-50 cursor-not-allowed'
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white' 
+                  : 'bg-gray-100 text-gray-400 cursor-not-allowed'
               }`}
               onClick={isProfileComplete ? () => setCreateVentureModalOpen(true) : undefined}
+              disabled={!isProfileComplete}
             >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className={`p-3 rounded-xl transition-colors ${
-                    isProfileComplete 
-                      ? 'bg-blue-50 group-hover:bg-blue-100' 
-                      : 'bg-gray-100'
-                  }`}>
-                    <Plus className={`h-6 w-6 ${
-                      isProfileComplete ? 'text-blue-600' : 'text-gray-400'
-                    }`} />
-                  </div>
-                  <div>
-                    <h3 className={`font-semibold mb-1 ${
-                      isProfileComplete ? 'text-gray-900' : 'text-gray-500'
-                    }`}>Create New Venture</h3>
-                    <p className={`text-sm ${
-                      isProfileComplete ? 'text-gray-600' : 'text-gray-400'
-                    }`}>
-                      {isProfileComplete ? 'Launch your innovative new venture' : 'Complete profile to unlock'}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              <Plus className="h-4 w-4 mr-2" />
+              Create New Venture
+            </Button>
 
-            <Card 
-              className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+            {/* Post Weather Report Button */}
+            <Button
+              className={`w-full justify-start h-12 ${
                 isProfileComplete 
-                  ? 'hover:shadow-xl cursor-pointer group' 
-                  : 'opacity-50 cursor-not-allowed'
+                  ? 'bg-orange-500 hover:bg-orange-600 text-white' 
+                  : 'bg-gray-100 text-gray-400 cursor-not-allowed'
               }`}
               onClick={isProfileComplete ? () => setWeatherUpdateModalOpen(true) : undefined}
+              disabled={!isProfileComplete}
             >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className={`p-3 rounded-xl transition-colors ${
-                    isProfileComplete 
-                      ? 'bg-orange-500 group-hover:bg-orange-600' 
-                      : 'bg-gray-100'
-                  }`}>
-                    <CloudSun className={`h-5 w-5 ${
-                      isProfileComplete ? 'text-white' : 'text-gray-400'
-                    }`} />
-                  </div>
-                  <div>
-                  <h3 className={`font-semibold mb-1 ${
-                    isProfileComplete ? 'text-gray-900' : 'text-gray-500'
-                  }`}>Post Weather Report</h3>
-                  <p className={`text-sm ${
-                    isProfileComplete ? 'text-gray-600' : 'text-gray-400'
-                  }`}>
-                    {isProfileComplete ? 'Share progress insights' : 'Complete profile to unlock'}
-                  </p>
-                  </div>
-                  </div>
-              </CardContent>
-            </Card>
+              <CloudSun className="h-4 w-4 mr-2" />
+              Post Weather Report
+            </Button>
 
-            <Card 
-              className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+            {/* Share Confession Button */}
+            <Button
+              className={`w-full justify-start h-12 ${
                 isProfileComplete 
-                  ? 'hover:shadow-xl cursor-pointer group' 
-                  : 'opacity-50 cursor-not-allowed'
+                  ? 'bg-purple-500 hover:bg-purple-600 text-white' 
+                  : 'bg-gray-100 text-gray-400 cursor-not-allowed'
               }`}
               onClick={isProfileComplete ? () => setConfessionModalOpen(true) : undefined}
+              disabled={!isProfileComplete}
             >
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className={`p-3 rounded-xl transition-colors ${
-                    isProfileComplete 
-                      ? 'bg-purple-500 group-hover:bg-purple-600' 
-                      : 'bg-gray-100'
-                  }`}>
-                    <MessageSquare className={`h-5 w-5 ${
-                      isProfileComplete ? 'text-white' : 'text-gray-400'
-                    }`} />
-                  </div>
-                  <div>
-                   <h3 className={`font-semibold mb-1 ${
-                     isProfileComplete ? 'text-gray-900' : 'text-gray-500'
-                   }`}>Share Confession</h3>
-                   <p className={`text-sm ${
-                     isProfileComplete ? 'text-gray-600' : 'text-gray-400'
-                   }`}>
-                     {isProfileComplete ? 'Honest reflections' : 'Complete profile to unlock'}
-                   </p>
-                   </div>
-                   </div>
-              </CardContent>
-            </Card>
-        </div>
+              <MessageSquare className="h-4 w-4 mr-2" />
+              Share Confession
+            </Button>
 
-
-        {/* Filter Section - Full Width Below Action Cards */}
-        <div className="mb-8 animate-fade-in">
-          <FilterSection onFilterChange={handleFilterChange} />
-        </div>
-
-        {/* User's Ventures Section - Show user's own ventures first */}
-
-        {shouldShowVentures && pitchdeckSlides.length > 0 && (
-          <SafeComponentWrapper 
-            fallbackTitle="Ventures Section Error"
-            fallbackMessage="Unable to load ventures. Other sections should work normally."
-          >
-            <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                Your Network's Ventures ({pitchdeckSlides.length})
-              </h2>
-              
-              {/* Venture Cards Carousel Container */}
-              <div className="relative">
-                {/* Cards Container with Sliding Animation */}
-                <div 
-                  className="overflow-hidden rounded-2xl"
-                  style={{ height: 'auto' }}
-                >
-                  <VentureCarousel 
-                    slides={pitchdeckSlides}
-                    itemsPerSlide={3}
-                    onSlideDeleted={fetchPitchdeckSlides}
-                  />
-                </div>
-              </div>
-            </div>
-          </SafeComponentWrapper>
-        )}
-
-        {shouldShowConfessions && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
-            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+            {!isProfileComplete && (
+              <p className="text-xs text-gray-500 mt-4">
+                Complete your profile to unlock these features
+              </p>
+            )}
           </div>
-        )}
-
-        {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Network Weather Updates ({weatherUpdates.length})
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-              {weatherUpdates.map((update, index) => {
-                const getWeatherIcon = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return '☀️';
-                    case 'cloudy': return '☁️';
-                    case 'stormy': return '⛈️';
-                    default: return '🌤️';
-                  }
-                };
-
-                const getTemperature = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return 28;
-                    case 'cloudy': return 22;
-                    case 'stormy': return 18;
-                    default: return 25;
-                  }
-                };
-
-                return (
-                  <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <ModernWeatherCard
-                      userName={userProfile?.full_name || 'Founder'}
-                      location={update.venture_name}
-                      timestamp={new Date(update.created_at).toLocaleString()}
-                      description={update.caption}
-                      temperature={getTemperature(update.weather_status)}
-                      humidity={Math.floor(Math.random() * 30) + 50}
-                      windSpeed={Math.floor(Math.random() * 15) + 5}
-                      weatherIcon={getWeatherIcon(update.weather_status)}
-                      weatherStatus={update.weather_status}
-                      goalAchievementStatus={update.goal_achievement_status}
-                      userId={update.user_id}
-                      onCelebrate={() => console.log('Celebrating weather update...')}
-                      onConnect={() => console.log('Connecting with user...')}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        </div>
       </div>
 
       <CreateVentureModal 
