@@ -333,12 +333,12 @@ const ViewVenture: React.FC = () => {
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.funding_stage || 'Pre-seed'}
+                    {{slide.stage} || 'Pre-seed'}
                   </h3>
                   <p className="text-gray-600">Funding Status</p>
                   {pitchdeckSlides.length > 0 && (
                     <div className="mt-4">
-                      <h4 className="text-sm font-medium text-gray-700 mb-2">Pitch Deck Slides:</h4>
+                      
                       <div className="space-y-2">
                         {pitchdeckSlides.map((slide) => (
                           <div key={slide.id} className="p-3 bg-gray-50 rounded-lg">
