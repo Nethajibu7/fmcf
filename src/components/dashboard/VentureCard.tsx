@@ -55,7 +55,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           )}
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
-            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-white/30 overflow-hidden">
+            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 border-2 border-white/30 overflow-hidden">
                {venture.logo_url ? (
                 <img 
                   src={venture.logo_url} 
