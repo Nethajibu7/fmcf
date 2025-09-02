@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowLeft, Edit, Tv } from 'lucide-react';
+import { ArrowLeft, Edit, Tv, MessageCircleHeart } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { ImageUpload } from '@/components/ui/image-upload';
 import { toast } from '@/components/ui/use-toast';
@@ -382,21 +382,21 @@ const ViewVenture: React.FC = () => {
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
                     {venture.current_team || '<10 people'}
                   </h3>
-                  <p className="text-gray-600">Current Team Size</p>
+                  <h3 className="text-gray-600">Current Team Size</h3>
                 </CardContent>
               </Card>
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">$10K-50K</h3>
-                  <p className="text-gray-600">Revenue (if applicable)</p>
+                  <h3 className="text-gray-600">Revenue (if applicable)</h3>
                 </CardContent>
               </Card>
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">Full time</h3>
-                  <p className="text-gray-600">Commitment level</p>
+                  <h3 className="text-gray-600">Commitment level</h3>
                 </CardContent>
               </Card>
             </div>
@@ -405,8 +405,10 @@ const ViewVenture: React.FC = () => {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center space-x-2 mb-4">
-                  <span className="text-blue-600">💬</span>
-                  <h2 className="text-lg font-semibold text-gray-900">Company Values / Deal Breakers</h2>
+                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <MessageCircleHeart className="w-5 h-5 text-blue-600" />
+                  Company Values / Deal Breakers
+                </h2>
                 </div>
                 <p className="text-gray-700 leading-relaxed">
                   {venture.growth_strategy || 
