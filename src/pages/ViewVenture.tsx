@@ -343,13 +343,7 @@ const ViewVenture: React.FC = () => {
                         {pitchdeckSlides.map((slide) => (
                           <div key={slide.id} className="p-3 bg-gray-50 rounded-lg">
                             <div className="flex items-center justify-between">
-                              <span className="text-sm font-medium">{slide.venture_name}</span>
                               <span className="text-xs text-gray-500">{slide.stage}</span>
-                            </div>
-                            <p className="text-xs text-gray-600 mt-1">{slide.description}</p>
-                            <div className="flex justify-between items-center mt-2">
-                              <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">{slide.category}</span>
-                              <span className="text-xs text-gray-500">{slide.ask}</span>
                             </div>
                           </div>
                         ))}
