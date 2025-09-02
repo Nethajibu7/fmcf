@@ -84,7 +84,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           )}
           
           {/* Venture Name */}
-          <h3 className="font-bold text-gray-900 text-xl mb-2 line-clamp-2">
+          <h3 className="font-bold text-white text-xl mb-2 line-clamp-2">
             {venture.venture_name}
           </h3>
         
