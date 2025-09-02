@@ -336,7 +336,7 @@ const ViewVenture: React.FC = () => {
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
                    {pitchdeckSlides[0]?.stage || venture.funding_stage || 'Pre-seed'}
                   </h3>
-                  <p className="text-gray-600">Funding Status</p>
+                  <h3 className="text-gray-600">Funding Status</h3>
                 </CardContent>
               </Card>
               
@@ -345,7 +345,7 @@ const ViewVenture: React.FC = () => {
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
                     {venture.stage_of_venture || 'Live'}
                   </h3>
-                  <p className="text-gray-600">Stage of Venture</p>
+                  <h3 className="text-gray-600">Stage of Venture</h3>
                 </CardContent>
               </Card>
               
@@ -354,7 +354,7 @@ const ViewVenture: React.FC = () => {
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
                     {pitchdeckSlides[0]?.equity_range || venture.funding_stage || '10 - 20%'}
                   </h3>
-                  <p className="text-gray-600">Equity Offered</p>
+                  <h3 className="text-gray-600">Equity Offered</h3>
                 </CardContent>
               </Card>
             </div>
