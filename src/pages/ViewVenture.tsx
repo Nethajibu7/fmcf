@@ -36,6 +36,7 @@ const ViewVenture: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('overview');
   const [uploading, setUploading] = useState(false);
+  const [pitchdeckSlides, setPitchdeckSlides] = useState<any[]>([]);
 
   useEffect(() => {
     const fetchVenture = async () => {
@@ -65,6 +66,30 @@ const ViewVenture: React.FC = () => {
 
     fetchVenture();
   }, [user, id, navigate]);
+
+  useEffect(() => {
+    const fetchPitchdeckSlides = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('pitchdeck_slides')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('Error fetching pitchdeck slides:', error);
+        } else {
+          setPitchdeckSlides(data || []);
+        }
+      } catch (error) {
+        console.error('Error fetching pitchdeck slides:', error);
+      }
+    };
+
+    fetchPitchdeckSlides();
+  }, [user]);
 
   // Handle back navigation
   const handleBack = () => {
@@ -311,6 +336,26 @@ const ViewVenture: React.FC = () => {
                     {venture.funding_stage || 'Pre-seed'}
                   </h3>
                   <p className="text-gray-600">Funding Status</p>
+                  {pitchdeckSlides.length > 0 && (
+                    <div className="mt-4">
+                      <h4 className="text-sm font-medium text-gray-700 mb-2">Pitch Deck Slides:</h4>
+                      <div className="space-y-2">
+                        {pitchdeckSlides.map((slide) => (
+                          <div key={slide.id} className="p-3 bg-gray-50 rounded-lg">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium">{slide.venture_name}</span>
+                              <span className="text-xs text-gray-500">{slide.stage}</span>
+                            </div>
+                            <p className="text-xs text-gray-600 mt-1">{slide.description}</p>
+                            <div className="flex justify-between items-center mt-2">
+                              <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">{slide.category}</span>
+                              <span className="text-xs text-gray-500">{slide.ask}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
               

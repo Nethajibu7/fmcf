@@ -174,6 +174,7 @@ const VenturesDashboard: React.FC = () => {
           <ConnectionsFilters 
             activeFilter={activeFilter} 
             onFilterChange={setActiveFilter}
+            hideFilter={true}
           />
           
           {ventures.length === 0 ? (

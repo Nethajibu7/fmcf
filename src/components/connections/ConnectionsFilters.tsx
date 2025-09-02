@@ -14,11 +14,13 @@ import {
 interface ConnectionsFiltersProps {
   activeFilter: 'all' | 'recent' | 'requested' | 'recommended';
   onFilterChange: (filter: 'all' | 'recent' | 'requested' | 'recommended') => void;
+  hideFilter?: boolean;
 }
 
 export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
   activeFilter,
   onFilterChange,
+  hideFilter = false,
 }) => {
   return (
     <div className="flex items-center justify-between mb-8">
@@ -65,6 +67,7 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
           </TabsList>
 
           {/* Filter Button with Dropdown */}
+          {!hideFilter && (
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -97,6 +100,7 @@ export const ConnectionsFilters: React.FC<ConnectionsFiltersProps> = ({
               </div>
             </PopoverContent>
           </Popover>
+          )}
         </div>
       </Tabs>
     </div>
