@@ -85,7 +85,11 @@ const VenturesDashboard: React.FC = () => {
   }, [user]);
 
   const handleViewVenture = (venture: any) => {
-    navigate(`/dashboard/ventures/${venture.id}`);
+    if (venture.user_id !== user?.id) {
+      navigate(`/view-venture/${venture.id}`);
+    } else {
+      navigate(`/dashboard/ventures/${venture.id}`);
+    }
   };
 
   const handleBackToVentures = () => {

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Cloud } from 'lucide-react';
 
 interface VentureCardProps {
   venture: {
@@ -54,6 +55,12 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
               className="absolute inset-0 w-full h-full object-cover"
             />
           )}
+          
+          {/* Weather Icon positioned at center-left */}
+          <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
+            <Cloud className="w-8 h-8 text-white opacity-80" />
+          </div>
+          
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
             <div className="w-16 h-16 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 overflow-hidden">
@@ -84,7 +91,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           )}
           
           {/* Venture Name */}
-          <h3 className="font-bold text-gray-900 text-xl mb-2 line-clamp-2">
+          <h3 className="font-bold text-white text-xl mb-2 line-clamp-2">
             {venture.venture_name}
           </h3>
         
