@@ -48,7 +48,7 @@ const ViewVenture: React.FC = () => {
           .from('ventures')
           .select('*')
           .eq('id', id)
-          .neq('user_id', user.id)
+          .eq('user_id', user.id)
           .maybeSingle();
 
         if (error) {
