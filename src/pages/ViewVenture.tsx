@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowLeft, Edit } from 'lucide-react';
+import { ArrowLeft, Edit, Tv } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { ImageUpload } from '@/components/ui/image-upload';
 import { toast } from '@/components/ui/use-toast';
@@ -363,8 +363,10 @@ const ViewVenture: React.FC = () => {
             <Card className="mb-8">
               <CardContent className="p-6">
                 <div className="flex items-center space-x-2 mb-4">
-                  <span className="text-blue-600">💡</span>
-                  <h2 className="text-lg font-semibold text-gray-900">Elevator Pitch</h2>
+                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <Tv className="w-5 h-5 text-blue-600" />
+                  Elevator Pitch
+                </h2>
                 </div>
                 <p className="text-gray-700 leading-relaxed">
                   {venture.competitive_advantage || 
