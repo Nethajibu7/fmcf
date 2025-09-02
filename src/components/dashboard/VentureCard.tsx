@@ -88,11 +88,11 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           </h3>
           
           {/* Tagline */}
-          {venture.tagline && (
+          /* {venture.tagline && (
             <p className="text-sm text-gray-600 mb-4 line-clamp-2">
               {venture.tagline}
             </p>
-          )}
+          )} */
           
           {/* View Venture Button */}
           <Button 
