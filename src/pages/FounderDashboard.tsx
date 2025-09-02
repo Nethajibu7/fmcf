@@ -209,7 +209,7 @@ const FounderDashboard: React.FC = () => {
           .maybeSingle();
 
         // Check localStorage for permanent completion status
-        const storedCompletion = localStorage.getItem(`profile_complete_${user.id}`);
+        const storedCompletion = localStorage.getItem(`founder_deepdive_complete_${user.id}`);
         
         // Profile is permanently complete if marked as complete OR if data exists with all required fields
         const hasAllRequiredFields = progressData && 
@@ -220,7 +220,7 @@ const FounderDashboard: React.FC = () => {
         if (progressData?.is_complete || storedCompletion === 'true' || hasAllRequiredFields) {
           setIsProfileComplete(true);
           // Ensure completion status is stored permanently
-          localStorage.setItem(`profile_complete_${user.id}`, 'true');
+          localStorage.setItem(`founder_deepdive_complete_${user.id}`, 'true');
         } else {
           setIsProfileComplete(false);
           // Show modal for new users who haven't completed profile
@@ -271,7 +271,7 @@ const FounderDashboard: React.FC = () => {
 
   const handleProfileComplete = () => {
     setIsProfileComplete(true);
-    localStorage.setItem(`profile_complete_${user?.id}`, 'true');
+    localStorage.setItem(`founder_deepdive_complete_${user?.id}`, 'true');
     setShowProfileReminder(false);
     setShowProfileModal(false);
   };
