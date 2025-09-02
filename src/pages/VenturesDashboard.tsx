@@ -169,7 +169,7 @@ const VenturesDashboard: React.FC = () => {
       <div className="flex-1 lg:ml-64">
         <DashboardHeader />
         
-        <div className="p-6">
+        <div className="p-6 bg-[#F7F5F6]">
           {/* Filters Section */}
           <ConnectionsFilters 
             activeFilter={activeFilter} 
