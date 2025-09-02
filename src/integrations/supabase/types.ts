@@ -1098,9 +1098,9 @@ export type Database = {
       }
       ventures: {
         Row: {
-          business_model: string[] | null
           competitive_advantage: string | null
           created_at: string
+          current_team: string | null
           equity_range: string | null
           funding_stage: string | null
           growth_strategy: string | null
@@ -1110,6 +1110,7 @@ export type Database = {
           location: string | null
           logo_url: string | null
           revenue_model: string | null
+          stage_of_venture: string | null
           tagline: string | null
           target_market: string | null
           team_size: number | null
@@ -1118,9 +1119,9 @@ export type Database = {
           venture_name: string
         }
         Insert: {
-          business_model?: string[] | null
           competitive_advantage?: string | null
           created_at?: string
+          current_team?: string | null
           equity_range?: string | null
           funding_stage?: string | null
           growth_strategy?: string | null
@@ -1130,6 +1131,7 @@ export type Database = {
           location?: string | null
           logo_url?: string | null
           revenue_model?: string | null
+          stage_of_venture?: string | null
           tagline?: string | null
           target_market?: string | null
           team_size?: number | null
@@ -1138,9 +1140,9 @@ export type Database = {
           venture_name: string
         }
         Update: {
-          business_model?: string[] | null
           competitive_advantage?: string | null
           created_at?: string
+          current_team?: string | null
           equity_range?: string | null
           funding_stage?: string | null
           growth_strategy?: string | null
@@ -1150,6 +1152,7 @@ export type Database = {
           location?: string | null
           logo_url?: string | null
           revenue_model?: string | null
+          stage_of_venture?: string | null
           tagline?: string | null
           target_market?: string | null
           team_size?: number | null

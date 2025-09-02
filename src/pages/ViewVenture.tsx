@@ -13,7 +13,8 @@ interface Venture {
   id: string;
   venture_name: string;
   industry?: string;
-  business_model?: string[];
+  stage_of_venture?: string;
+  current_team?: string;
   target_market?: string;
   funding_stage?: string;
   team_size?: number;
@@ -341,7 +342,9 @@ const ViewVenture: React.FC = () => {
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">Live</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                    {venture.stage_of_venture || 'Live'}
+                  </h3>
                   <p className="text-gray-600">Stage of Venture</p>
                 </CardContent>
               </Card>
@@ -375,7 +378,7 @@ const ViewVenture: React.FC = () => {
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.team_size ? `<${venture.team_size + 5}` : '<10'}
+                    {venture.current_team || '<10 people'}
                   </h3>
                   <p className="text-gray-600">Current Team Size</p>
                 </CardContent>

@@ -33,7 +33,8 @@ interface VentureFormData {
   venture_name: string;
   Tagline_Oneliner: string;
   industry: string;
-  business_model: string[];
+  stage_of_venture: string;
+  current_team: string;
   target_market: string;
   funding_stage: string;
   team_size: number | null;
@@ -56,7 +57,8 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
     venture_name: '',
     Tagline_Oneliner: '',
     industry: '',
-    business_model: [],
+    stage_of_venture: '',
+    current_team: '',
     target_market: '',
     funding_stage: '',
     team_size: null,
@@ -66,14 +68,14 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
     growth_strategy: '',
   });
 
-  const businessModelOptions = [
+  const stageOfVentureOptions = [
     'Just an idea',
     'Prototype',
     'Live',
     'Revenue-generating',
   ];
 
-    const businessModelOptions1 = [
+  const currentTeamOptions = [
     'Solo founder',
     '>10 people',
     '<10 people'
@@ -81,15 +83,6 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
 
   const handleInputChange = (field: keyof VentureFormData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleBusinessModelChange = (option: string, checked: boolean) => {
-    setFormData(prev => ({
-      ...prev,
-      business_model: checked 
-        ? [...prev.business_model, option]
-        : prev.business_model.filter(item => item !== option)
-    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -132,7 +125,8 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
           venture_name: formData.venture_name,
           tagline: formData.Tagline_Oneliner,
           industry: formData.industry || null,
-          business_model: formData.business_model.length > 0 ? formData.business_model : null,
+          stage_of_venture: formData.stage_of_venture || null,
+          current_team: formData.current_team || null,
           target_market: formData.target_market || null,
           funding_stage: formData.funding_stage || null,
           team_size: formData.team_size,
@@ -165,7 +159,8 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
         venture_name: '',
         Tagline_Oneliner: '',
         industry: '',
-        business_model: [],
+        stage_of_venture: '',
+        current_team: '',
         target_market: '',
         funding_stage: '',
         team_size: null,
@@ -243,7 +238,7 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
             </Select>
           </div>
 
-                   {/* Question 4: Target Market */}
+          {/* Question 5: Target Market */}
           <div className="space-y-2">
             <AnimatedTextarea
               id="target_market"
@@ -254,54 +249,32 @@ export const VentureCreationModal: React.FC<VentureCreationModalProps> = ({
             />
           </div>
 
-          {/* Question 3: Business Model */}
-          <div className="space-y-3">
-            <Label className="text-sm font-medium text-gray-700">
-              3. Stage of Venture
-            </Label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {businessModelOptions.map((option) => (
-                <div key={option} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={`business_model_${option}`}
-                    checked={formData.business_model.includes(option)}
-                    onCheckedChange={(checked) => handleBusinessModelChange(option, checked as boolean)}
-                    className="rounded border-gray-300"
-                  />
-                  <Label 
-                    htmlFor={`business_model_${option}`} 
-                    className="text-sm text-gray-700 cursor-pointer"
-                  >
-                    {option}
-                  </Label>
-                </div>
-              ))}
-            </div>
+          {/* Question 3: Stage of Venture */}
+          <div className="space-y-2">
+            <Select value={formData.stage_of_venture} onValueChange={(value) => handleInputChange('stage_of_venture', value)}>
+              <SelectTrigger className="rounded-xl border-gray-200 focus:border-blue-500">
+                <SelectValue placeholder="Select Stage of Venture" />
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 shadow-lg rounded-xl">
+                {stageOfVentureOptions.map((option) => (
+                  <SelectItem key={option} value={option}>{option}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
-                    {/* Question 3: Current team size */}
-          <div className="space-y-3">
-            <Label className="text-sm font-medium text-gray-700">
-              3. Current team size
-            </Label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {businessModelOptions1.map((option) => (
-                <div key={option} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={`business_model_${option}`}
-                    checked={formData.business_model.includes(option)}
-                    onCheckedChange={(checked) => handleBusinessModelChange(option, checked as boolean)}
-                    className="rounded border-gray-300"
-                  />
-                  <Label 
-                    htmlFor={`business_model_${option}`} 
-                    className="text-sm text-gray-700 cursor-pointer"
-                  >
-                    {option}
-                  </Label>
-                </div>
-              ))}
-            </div>
+          {/* Question 4: Current Team */}
+          <div className="space-y-2">
+            <Select value={formData.current_team} onValueChange={(value) => handleInputChange('current_team', value)}>
+              <SelectTrigger className="rounded-xl border-gray-200 focus:border-blue-500">
+                <SelectValue placeholder="Select Current Team Size" />
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 shadow-lg rounded-xl">
+                {currentTeamOptions.map((option) => (
+                  <SelectItem key={option} value={option}>{option}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="flex justify-end space-x-4 pt-6 border-t border-gray-100">

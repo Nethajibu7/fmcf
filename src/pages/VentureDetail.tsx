@@ -12,7 +12,8 @@ interface Venture {
   id: string;
   venture_name: string;
   industry?: string;
-  business_model?: string[];
+  stage_of_venture?: string;
+  current_team?: string;
   target_market?: string;
   funding_stage?: string;
   team_size?: number;
