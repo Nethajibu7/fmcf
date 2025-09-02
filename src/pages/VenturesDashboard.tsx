@@ -21,18 +21,12 @@ interface Venture {
   logo_url?: string;
   image_url?: string;
   created_at: string;
-  user_id?: string;
-}
-
-interface CategorizedVentures {
-  connected: Venture[];
-  notConnected: Venture[];
 }
 
 const VenturesDashboard: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [ventures, setVentures] = useState<CategorizedVentures>({ connected: [], notConnected: [] });
+  const [ventures, setVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -44,45 +38,17 @@ const VenturesDashboard: React.FC = () => {
       if (!user) return;
 
       try {
-        // Fetch all ventures (not just user's own)
-        const { data: allVentures, error: venturesError } = await supabase
+        const { data, error } = await supabase
           .from('ventures')
-          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at, user_id')
+          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
+          .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
-        if (venturesError) {
-          console.error('Error fetching ventures:', venturesError);
-          return;
+        if (error) {
+          console.error('Error fetching ventures:', error);
+        } else {
+          setVentures(data || []);
         }
-
-        // Fetch user's connections
-        const { data: connections, error: connectionsError } = await supabase
-          .from('connections')
-          .select('requester_id, recipient_id')
-          .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
-          .eq('status', 'accepted');
-
-        if (connectionsError) {
-          console.error('Error fetching connections:', connectionsError);
-        }
-
-        // Get connected user IDs
-        const connectedUserIds = new Set(
-          (connections || []).map(conn => 
-            conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
-          )
-        );
-
-        // Categorize ventures
-        const connectedVentures = (allVentures || []).filter(venture => 
-          connectedUserIds.has(venture.user_id) && venture.user_id !== user.id
-        );
-        
-        const notConnectedVentures = (allVentures || []).filter(venture => 
-          !connectedUserIds.has(venture.user_id) && venture.user_id !== user.id
-        );
-
-        setVentures({ connected: connectedVentures, notConnected: notConnectedVentures });
       } catch (error) {
         console.error('Error fetching ventures:', error);
       } finally {
@@ -99,45 +65,17 @@ const VenturesDashboard: React.FC = () => {
       if (!user) return;
       
       try {
-        // Fetch all ventures (not just user's own)
-        const { data: allVentures, error: venturesError } = await supabase
+        const { data, error } = await supabase
           .from('ventures')
-          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at, user_id')
+          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
+          .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
-        if (venturesError) {
-          console.error('Error fetching ventures:', venturesError);
-          return;
+        if (error) {
+          console.error('Error refreshing ventures:', error);
+        } else {
+          setVentures(data || []);
         }
-
-        // Fetch user's connections
-        const { data: connections, error: connectionsError } = await supabase
-          .from('connections')
-          .select('requester_id, recipient_id')
-          .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
-          .eq('status', 'accepted');
-
-        if (connectionsError) {
-          console.error('Error fetching connections:', connectionsError);
-        }
-
-        // Get connected user IDs
-        const connectedUserIds = new Set(
-          (connections || []).map(conn => 
-            conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
-          )
-        );
-
-        // Categorize ventures
-        const connectedVentures = (allVentures || []).filter(venture => 
-          connectedUserIds.has(venture.user_id) && venture.user_id !== user.id
-        );
-        
-        const notConnectedVentures = (allVentures || []).filter(venture => 
-          !connectedUserIds.has(venture.user_id) && venture.user_id !== user.id
-        );
-
-        setVentures({ connected: connectedVentures, notConnected: notConnectedVentures });
       } catch (error) {
         console.error('Error refreshing ventures:', error);
       }
@@ -161,54 +99,31 @@ const VenturesDashboard: React.FC = () => {
   };
 
   const handleVentureCreated = (newVenture?: any) => {
-    // Refresh the ventures list from the database
-    if (user) {
-      const fetchVentures = async () => {
-        try {
-          // Fetch all ventures (not just user's own)
-          const { data: allVentures, error: venturesError } = await supabase
-            .from('ventures')
-            .select('id, venture_name, tagline, industry, logo_url, image_url, created_at, user_id')
-            .order('created_at', { ascending: false });
+    // Add the new venture to the list immediately for better UX
+    if (newVenture) {
+      setVentures(prev => [newVenture, ...prev]);
+    } else {
+      // Fallback: refresh the ventures list from the database
+      if (user) {
+        const fetchVentures = async () => {
+          try {
+            const { data, error } = await supabase
+              .from('ventures')
+              .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
+              .eq('user_id', user.id)
+              .order('created_at', { ascending: false });
 
-          if (venturesError) {
-            console.error('Error fetching ventures:', venturesError);
-            return;
+            if (error) {
+              console.error('Error fetching ventures:', error);
+            } else {
+              setVentures(data || []);
+            }
+          } catch (error) {
+            console.error('Error fetching ventures:', error);
           }
-
-          // Fetch user's connections
-          const { data: connections, error: connectionsError } = await supabase
-            .from('connections')
-            .select('requester_id, recipient_id')
-            .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
-            .eq('status', 'accepted');
-
-          if (connectionsError) {
-            console.error('Error fetching connections:', connectionsError);
-          }
-
-          // Get connected user IDs
-          const connectedUserIds = new Set(
-            (connections || []).map(conn => 
-              conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
-            )
-          );
-
-          // Categorize ventures
-          const connectedVentures = (allVentures || []).filter(venture => 
-            connectedUserIds.has(venture.user_id) && venture.user_id !== user.id
-          );
-          
-          const notConnectedVentures = (allVentures || []).filter(venture => 
-            !connectedUserIds.has(venture.user_id) && venture.user_id !== user.id
-          );
-
-          setVentures({ connected: connectedVentures, notConnected: notConnectedVentures });
-        } catch (error) {
-          console.error('Error fetching ventures:', error);
-        }
-      };
-      fetchVentures();
+        };
+        fetchVentures();
+      }
     }
   };
 
@@ -262,7 +177,7 @@ const VenturesDashboard: React.FC = () => {
             hideFilter={true}
           />
           
-          {ventures.connected.length === 0 && ventures.notConnected.length === 0 ? (
+          {ventures.length === 0 ? (
             <div className="grid grid-cols-1 gap-6 mt-6">
               {/* Create New Venture Card - Single card when no ventures */}
               <Card 
@@ -282,40 +197,28 @@ const VenturesDashboard: React.FC = () => {
               </Card>
             </div>
           ) : (
-            <div className="space-y-8 mt-6">
-              {/* Connected Ventures Section */}
-              {ventures.connected.length > 0 && (
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">Ventures from Your Connections</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {ventures.connected.map((venture) => (
-                      <VentureCard
-                        key={venture.id}
-                        venture={venture}
-                        onViewVenture={handleViewVenture}
-                        currentUserId={user?.id}
-                      />
-                    ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+              {/* Create New Venture Card */}
+              <Card 
+                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
+                onClick={handleCreateVenture}
+              >
+                <CardContent className="p-8 text-center">
+                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
+                    <Plus className="h-6 w-6 text-white" />
                   </div>
-                </div>
-              )}
+                  <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
+                </CardContent>
+              </Card>
 
-              {/* Not Connected Ventures Section */}
-              {ventures.notConnected.length > 0 && (
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">Other Ventures</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {ventures.notConnected.map((venture) => (
-                      <VentureCard
-                        key={venture.id}
-                        venture={venture}
-                        onViewVenture={handleViewVenture}
-                        currentUserId={user?.id}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+              {/* Existing Venture Cards */}
+              {ventures.map((venture) => (
+                <VentureCard
+                  key={venture.id}
+                  venture={venture}
+                  onViewVenture={handleViewVenture}
+                />
+              ))}
             </div>
           )}
         </div>

@@ -12,13 +12,11 @@ interface VentureCardProps {
     logo_url?: string;
     image_url?: string;
     created_at: string;
-    user_id?: string;
   };
   onViewVenture?: (venture: any) => void;
-  currentUserId?: string;
 }
 
-export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture, currentUserId }) => {
+export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture }) => {
   // Generate a gradient color based on venture name for consistency
   const getGradientColor = (name: string) => {
     const gradients = [
@@ -74,7 +72,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
         </div>
         
         {/* Card Content */}
-        <div className="p-6" style={{ backgroundColor: venture.user_id === currentUserId ? '#205CD3' : undefined }}>
+        <div className="p-6">
           {/* Industry/Category Tag */}
           {venture.industry && (
             <div className="mb-3">
