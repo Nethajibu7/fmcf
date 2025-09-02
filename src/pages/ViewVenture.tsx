@@ -352,7 +352,7 @@ const ViewVenture: React.FC = () => {
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.equity_range || '10 - 20%'}
+                    {pitchdeckSlides[0]?.equity_range || venture.funding_stage || '10 - 20%'}
                   </h3>
                   <p className="text-gray-600">Equity Offered</p>
                 </CardContent>
