@@ -761,6 +761,9 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
   const handleDeleteConfession = async (confessionId: string) => {
     if (!user) return;
 
+    const confirmed = window.confirm('Are you sure you want to delete this message? This action cannot be undone.');
+    if (!confirmed) return;
+
     try {
       // First delete associated comments
       await supabase

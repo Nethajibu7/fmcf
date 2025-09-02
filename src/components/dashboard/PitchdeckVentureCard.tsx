@@ -94,7 +94,8 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
   };
 
   const handleDelete = () => {
-    if (onDelete) {
+    const confirmed = window.confirm('Are you sure you want to delete this pitch deck card? This action cannot be undone.');
+    if (confirmed && onDelete) {
       onDelete();
     }
   };
