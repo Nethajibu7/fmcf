@@ -28,6 +28,23 @@ interface Venture {
   created_at: string;
 }
 
+interface PitchdeckVentureCardProps {
+  id: string;
+  ventureName: string;
+  logoUrl?: string;
+  category: string;
+  description?: string;
+  marketShare: string;
+  stage: string;
+  ask: string;
+  equityRange?: string;
+  backgroundColor: string;
+  createdAt: string;
+  userId?: string;
+  allVentureCards?: PitchdeckSlide[];
+  onDelete?: () => void;
+}
+
 const ViewVenture: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -333,7 +350,7 @@ const ViewVenture: React.FC = () => {
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
                   <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.funding_stage || 'Pre-seed'}
+                    {stage}
                   </h3>
                   <p className="text-gray-600">Funding Status</p>
                 </CardContent>
