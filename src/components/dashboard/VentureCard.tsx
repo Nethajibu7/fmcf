@@ -55,18 +55,21 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           )}
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
-            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-white/30 overflow-hidden">
-              {venture.logo_url ? (
+            <div className={`relative w-full h-32 ${venture.logo_url ? '' : `bg-gradient-to-br ${getGradientColor(venture.venture_name)}`} flex items-center justify-center overflow-hidden`}>
+              {venture.logo_url && (
                 <img 
                   src={venture.logo_url} 
                   alt={venture.venture_name}
-                  className="w-full h-full object-cover rounded-full"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
-              ) : (
-                <span className="text-white text-xl font-bold">
-                  {getInitials(venture.venture_name)}
-                </span>
               )}
+              <div className="text-center">
+                {!venture.logo_url && (
+                  <span className="text-white text-xl font-bold">
+                    {getInitials(venture.venture_name)}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         </div>
