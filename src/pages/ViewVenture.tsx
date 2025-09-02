@@ -336,20 +336,6 @@ const ViewVenture: React.FC = () => {
                     {{slide.stage} || 'Pre-seed'}
                   </h3>
                   <p className="text-gray-600">Funding Status</p>
-                  {pitchdeckSlides.length > 0 && (
-                    <div className="mt-4">
-                      
-                      <div className="space-y-2">
-                        {pitchdeckSlides.map((slide) => (
-                          <div key={slide.id} className="p-3 bg-gray-50 rounded-lg">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs text-gray-500">{slide.stage}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </CardContent>
               </Card>
               
