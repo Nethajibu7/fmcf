@@ -188,7 +188,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
       }
 
       // Store permanent completion status in localStorage
-      localStorage.setItem(`profile_complete_${user.id}`, 'true');
+      localStorage.setItem(`founder_deepdive_complete_${user.id}`, 'true');
       
       toast({
         title: "✨ Profile Deep Dive Completed!",
