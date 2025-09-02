@@ -15,6 +15,7 @@ import { slugify } from '@/utils/slugify';
 
 interface Venture {
   id: string;
+  user_id: string;
   venture_name: string;
   tagline?: string;
   industry?: string;
@@ -40,8 +41,7 @@ const VenturesDashboard: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('ventures')
-          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
-          .eq('user_id', user.id)
+          .select('id, user_id, venture_name, tagline, industry, logo_url, image_url, created_at')
           .order('created_at', { ascending: false });
 
         if (error) {
@@ -67,8 +67,7 @@ const VenturesDashboard: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('ventures')
-          .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
-          .eq('user_id', user.id)
+          .select('id, user_id, venture_name, tagline, industry, logo_url, image_url, created_at')
           .order('created_at', { ascending: false });
 
         if (error) {
@@ -109,8 +108,7 @@ const VenturesDashboard: React.FC = () => {
           try {
             const { data, error } = await supabase
               .from('ventures')
-              .select('id, venture_name, tagline, industry, logo_url, image_url, created_at')
-              .eq('user_id', user.id)
+              .select('id, user_id, venture_name, tagline, industry, logo_url, image_url, created_at')
               .order('created_at', { ascending: false });
 
             if (error) {
@@ -217,6 +215,7 @@ const VenturesDashboard: React.FC = () => {
                   key={venture.id}
                   venture={venture}
                   onViewVenture={handleViewVenture}
+                  isUserCreated={venture.user_id === user?.id}
                 />
               ))}
             </div>
