@@ -73,7 +73,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
         </div>
         
         {/* Card Content */}
-        <div className="p-6" style={{ backgroundColor: isUserCreated ? '#205CD3' : undefined }}>
+        <div className="p-6 text-white" style={{ backgroundColor: isUserCreated ? '#205CD3' : undefined }}>
           {/* Industry/Category Tag */}
           {venture.industry && (
             <div className="mb-3">
