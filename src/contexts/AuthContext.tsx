@@ -259,33 +259,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .eq('user_id', user.id)
         .single();
 
-      if (!onboardingData) {
-        console.log('No onboarding data found, redirecting to onboarding');
+      if (!onboardingData || !onboardingData.full_name || !onboardingData.email) {
+        console.log('Onboarding not complete, redirecting to onboarding');
         navigate('/onboarding');
         return;
       }
       
-      // Step 2: Check what roles the user has from role-specific tables
-      const { data: userRoles } = await supabase
-        .rpc('get_user_roles_from_tables', { user_uuid: user.id });
-
-      const roles = userRoles?.map((r: { role: string }) => r.role) || [];
-      
-      // Step 3: If user has no roles, redirect to role selection
-      if (roles.length === 0) {
-        console.log('No roles found, redirecting to role selection');
-        navigate('/role-selection');
+      // Step 2: Check if user has a role
+      if (!onboardingData.role) {
+        console.log('No role selected, redirecting to role selection');
+        navigate('/role-selection', { 
+          state: { 
+            onboardingData: {
+              fullName: onboardingData.full_name,
+              email: onboardingData.email,
+              phoneNumber: onboardingData.phone_number,
+              countryCode: onboardingData.country_code
+            }
+          } 
+        });
         return;
       }
 
-      // Step 4: Check if user has completed questionnaire for their role(s)
-      const savedRole = localStorage.getItem('currentRole');
-      const currentRole = savedRole && roles.includes(savedRole) ? savedRole : roles[0];
+      // Step 3: Check if user has completed questionnaire for their role
+      const currentRole = onboardingData.role;
       
       // Save current role if not set
-      if (!savedRole || !roles.includes(savedRole)) {
-        localStorage.setItem('currentRole', currentRole);
-      }
+      localStorage.setItem('currentRole', currentRole);
 
       // Check if questionnaire is completed for current role
       const { data: questionnaireData } = await supabase
@@ -308,7 +308,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
-      // Step 5: All requirements met, redirect to appropriate dashboard
+      // Step 4: All requirements met, redirect to appropriate dashboard
       const expectedDashboard = currentRole === 'founder' ? '/founder/dashboard' :
                                currentRole === 'cofounder' ? '/cofounder/dashboard' :
                                currentRole === 'investor' ? '/investor/dashboard' : '/dashboard';
