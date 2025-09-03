@@ -13,7 +13,11 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { ChevronLeft, ChevronRight, Save } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { ChevronLeft, ChevronRight, Save, Plus, CloudRain, MessageSquare } from 'lucide-react';
+import { CreateVentureModal } from './CreateVentureModal';
+import { WeatherUpdateModal } from './WeatherUpdateModal';
+import { ConfessionModal } from './ConfessionModal';
 
 interface FounderProfileDeepDiveModalProps {
   isOpen: boolean;
@@ -43,6 +47,12 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(false);
+  
+  // Modal states for action cards
+  const [createVentureModalOpen, setCreateVentureModalOpen] = useState(false);
+  const [weatherUpdateModalOpen, setWeatherUpdateModalOpen] = useState(false);
+  const [confessionModalOpen, setConfessionModalOpen] = useState(false);
   
   const [formData, setFormData] = useState<FormData>({
     startup_stage: '',
@@ -64,6 +74,15 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
       loadExistingData();
     }
   }, [isOpen, user]);
+
+  // Check if profile is already completed
+  useEffect(() => {
+    if (user) {
+      const completionKey = `founder_deepdive_complete_${user.id}`;
+      const isAlreadyCompleted = localStorage.getItem(completionKey) === 'true';
+      setIsCompleted(isAlreadyCompleted);
+    }
+  }, [user]);
 
   const loadExistingData = async () => {
     if (!user) return;
@@ -190,13 +209,14 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
       // Store permanent completion status in localStorage
       localStorage.setItem(`founder_deepdive_complete_${user.id}`, 'true');
       
+      setIsCompleted(true);
+      
       toast({
         title: "✨ Profile Deep Dive Completed!",
         description: "Your responses have been saved successfully.",
         duration: 3000,
       });
       onComplete?.();
-      onClose();
     } catch (error) {
       console.error('Error completing profile:', error);
       toast({
@@ -427,6 +447,46 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
     </div>
   );
 
+  const renderActionCards = () => (
+    <div className="mb-6">
+      <h3 className="text-lg font-semibold text-foreground mb-4">🎉 You're all set! Here's what you can do next:</h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Create New Venture Card */}
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => setCreateVentureModalOpen(true)}>
+          <CardContent className="p-4 text-center">
+            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <Plus className="w-6 h-6 text-green-600" />
+            </div>
+            <h4 className="font-semibold text-sm mb-1">Create New Venture</h4>
+            <p className="text-xs text-muted-foreground">Start building your next big idea</p>
+          </CardContent>
+        </Card>
+
+        {/* Post Weather Report Card */}
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => setWeatherUpdateModalOpen(true)}>
+          <CardContent className="p-4 text-center">
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <CloudRain className="w-6 h-6 text-blue-600" />
+            </div>
+            <h4 className="font-semibold text-sm mb-1">Post Weather Report</h4>
+            <p className="text-xs text-muted-foreground">Share your startup updates</p>
+          </CardContent>
+        </Card>
+
+        {/* Share Confession Card */}
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => setConfessionModalOpen(true)}>
+          <CardContent className="p-4 text-center">
+            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <MessageSquare className="w-6 h-6 text-purple-600" />
+            </div>
+            <h4 className="font-semibold text-sm mb-1">Share Confession</h4>
+            <p className="text-xs text-muted-foreground">Open up about your journey</p>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
   if (isLoading) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
@@ -466,6 +526,7 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         </DialogHeader>
 
         <div className="py-6">
+          {isCompleted && renderActionCards()}
           {currentStep === 1 && renderStep1()}
           {currentStep === 2 && renderStep2()}
           {currentStep === 3 && renderStep3()}
@@ -500,6 +561,24 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
             </Button>
           )}
         </div>
+
+        {/* Action Modals */}
+        <CreateVentureModal 
+          open={createVentureModalOpen} 
+          onOpenChange={setCreateVentureModalOpen} 
+        />
+        
+        <WeatherUpdateModal
+          open={weatherUpdateModalOpen}
+          onOpenChange={setWeatherUpdateModalOpen}
+          onUpdatePosted={() => {}}
+        />
+        
+        <ConfessionModal
+          open={confessionModalOpen}
+          onOpenChange={setConfessionModalOpen}
+          onConfessionSubmitted={() => {}}
+        />
       </DialogContent>
     </Dialog>
   );
