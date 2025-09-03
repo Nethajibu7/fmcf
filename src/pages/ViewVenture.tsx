@@ -630,8 +630,7 @@ const ViewVenture: React.FC = () => {
                   />
                 ) : (
                   <p className="text-gray-700 leading-relaxed">
-                    {venture.competitive_advantage || 
-                     `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. ${venture.venture_name} offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.`}
+                    {venture.target_market || 'Live'}
                   </p>
                 )}
               </CardContent>
