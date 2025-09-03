@@ -62,7 +62,6 @@ const VentureDetail: React.FC = () => {
       .from('ventures')
       .select('*')
       .eq('id', id)
-      .eq('user_id', user.id)
       .single();
 
         if (error) {
@@ -84,6 +83,18 @@ const VentureDetail: React.FC = () => {
     if (!user || !id) return;
 
     try {
+    // Only allow updates if the current user owns this venture
+    const { data: currentVenture } = await supabase
+      .from('ventures')
+      .select('user_id')
+      .eq('id', id)
+      .single();
+
+    if (currentVenture?.user_id !== user.id) {
+      console.log('Cannot update venture: not the owner');
+      return;
+    }
+
     const { error } = await supabase
       .from('ventures')
       .update({
