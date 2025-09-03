@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { ProfileProgressCircle } from './ProfileProgressCircle';
+import { FounderProfileDeepDiveModal } from './FounderProfileDeepDiveModal';
 import { CheckCircle, Clock, AlertCircle } from 'lucide-react';
 
 interface FirstTimeProfileModalProps {
@@ -27,6 +28,7 @@ export const FirstTimeProfileModal: React.FC<FirstTimeProfileModalProps> = ({
   const [progress, setProgress] = useState<number>(0);
   const [pendingTasks, setPendingTasks] = useState<string[]>([]);
   const [isComplete, setIsComplete] = useState(false);
+  const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
 
   useEffect(() => {
     if (!user || !isOpen) return;
@@ -101,78 +103,86 @@ export const FirstTimeProfileModal: React.FC<FirstTimeProfileModalProps> = ({
   }, [user, isOpen]);
 
   const handleContinue = () => {
-    if (isComplete) {
-      toast({
-        title: "🎉 Profile Complete!",
-        description: "Your profile is all set up. Welcome to the dashboard!",
-        variant: "default",
-      });
-    } else {
-      toast({
-        title: "Profile Progress Saved",
-        description: "You can complete these items anytime from your profile settings.",
-        variant: "default",
-      });
-    }
+    setShowDeepDiveModal(true);
     onClose();
   };
 
+  const handleDeepDiveComplete = () => {
+    setShowDeepDiveModal(false);
+    toast({
+      title: "Profile Setup Complete!",
+      description: "Welcome to your dashboard!",
+      variant: "default",
+    });
+  };
+
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden">
-        <div className="p-8 space-y-6">
-          <DialogHeader className="text-center">
-            <div className="flex justify-center mb-4">
-              <ProfileProgressCircle size={80} strokeWidth={4} />
-            </div>
-            <DialogTitle className="text-2xl font-bold text-gray-900">
-              {isComplete ? "Profile Complete! 🎉" : "Complete Your Profile"}
-            </DialogTitle>
-            <DialogDescription className="text-lg text-gray-600">
-              {isComplete 
-                ? "Your profile is fully set up and ready to go!"
-                : `You're ${Math.round(progress)}% complete. Finish these steps to maximize your connections.`
-              }
-            </DialogDescription>
-          </DialogHeader>
-
-          {!isComplete && (
-            <div className="space-y-4">
-              <h3 className="font-semibold text-gray-900 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-orange-500" />
-                Pending Tasks:
-              </h3>
-              <div className="space-y-3">
-                {pendingTasks.map((task, index) => (
-                  <div key={index} className="flex items-start gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
-                    <AlertCircle className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">{task}</span>
-                  </div>
-                ))}
+    <>
+      <Dialog open={isOpen} onOpenChange={() => {}}>
+        <DialogContent 
+          className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden max-h-[90vh]"
+          hideCloseButton
+        >
+          <div className="p-8 space-y-6 overflow-y-auto max-h-[85vh]">
+            <DialogHeader className="text-center">
+              <div className="flex justify-center mb-4">
+                <ProfileProgressCircle size={80} strokeWidth={4} />
               </div>
-            </div>
-          )}
+              <DialogTitle className="text-2xl font-bold text-gray-900">
+                {isComplete ? "Profile Complete! 🎉" : "Complete Your Profile"}
+              </DialogTitle>
+              <DialogDescription className="text-lg text-gray-600">
+                {isComplete 
+                  ? "Your profile is fully set up and ready to go!"
+                  : `You're ${Math.round(progress)}% complete. Finish these steps to maximize your connections.`
+                }
+              </DialogDescription>
+            </DialogHeader>
 
-          {isComplete && (
-            <div className="text-center space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 rounded-full border border-green-200">
-                <CheckCircle className="w-5 h-5 text-green-600" />
-                <span className="font-medium text-green-800">All tasks completed!</span>
+            {!isComplete && (
+              <div className="space-y-4">
+                <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-orange-500" />
+                  Pending Tasks:
+                </h3>
+                <div className="space-y-3">
+                  {pendingTasks.map((task, index) => (
+                    <div key={index} className="flex items-start gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <AlertCircle className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">{task}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <p className="text-gray-600">
-                You're all set to start connecting with other founders, co-founders, and investors.
-              </p>
-            </div>
-          )}
+            )}
 
-          <Button 
-            onClick={handleContinue} 
-            className="w-full h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
-          >
-            {isComplete ? "Start Exploring Dashboard" : "Continue to Dashboard"}
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+            {isComplete && (
+              <div className="text-center space-y-4">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 rounded-full border border-green-200">
+                  <CheckCircle className="w-5 h-5 text-green-600" />
+                  <span className="font-medium text-green-800">All tasks completed!</span>
+                </div>
+                <p className="text-gray-600">
+                  You're all set to start connecting with other founders, co-founders, and investors.
+                </p>
+              </div>
+            )}
+
+            <Button 
+              onClick={handleContinue} 
+              className="w-full h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
+            >
+              {isComplete ? "Start Exploring Dashboard" : "Continue to Dashboard"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+      
+      <FounderProfileDeepDiveModal
+        isOpen={showDeepDiveModal}
+        onClose={() => setShowDeepDiveModal(false)}
+        onComplete={handleDeepDiveComplete}
+      />
+    </>
   );
 };
