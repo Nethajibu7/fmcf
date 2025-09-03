@@ -172,7 +172,7 @@ export const FirstTimeProfileModal: React.FC<FirstTimeProfileModalProps> = ({
               onClick={handleContinue} 
               className="w-full h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
             >
-              {isComplete ? "Start Exploring Dashboard" : "Continue to Dashboard"}
+              {isComplete ? "Start Exploring Dashboard" : "Complete My Profile"}
             </Button>
           </div>
         </DialogContent>
