@@ -4,7 +4,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowLeft, Edit, Tv, MessageCircleHeart } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { ArrowLeft, Edit, Tv, MessageCircleHeart, Save, X } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { ImageUpload } from '@/components/ui/image-upload';
 import { toast } from '@/components/ui/use-toast';
@@ -38,6 +40,9 @@ const ViewVenture: React.FC = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [uploading, setUploading] = useState(false);
   const [pitchdeckSlides, setPitchdeckSlides] = useState<any[]>([]);
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [editedVenture, setEditedVenture] = useState<Venture | null>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const fetchVenture = async () => {
@@ -55,6 +60,7 @@ const ViewVenture: React.FC = () => {
           navigate('/dashboard/ventures');
         } else {
           setVenture(data);
+          setEditedVenture(data);
         }
       } catch (error) {
         console.error('Error fetching venture:', error);
@@ -174,6 +180,62 @@ const ViewVenture: React.FC = () => {
     }
   };
 
+  // Handle edit mode toggle
+  const handleEditToggle = () => {
+    if (isEditMode) {
+      setEditedVenture(venture);
+    }
+    setIsEditMode(!isEditMode);
+  };
+
+  // Handle input changes
+  const handleInputChange = (field: keyof Venture, value: string | number) => {
+    if (!editedVenture) return;
+    setEditedVenture({
+      ...editedVenture,
+      [field]: value
+    });
+  };
+
+  // Handle save changes
+  const handleSave = async () => {
+    if (!user || !id || !editedVenture) return;
+
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from('ventures')
+        .update({
+          venture_name: editedVenture.venture_name,
+          industry: editedVenture.industry,
+          stage_of_venture: editedVenture.stage_of_venture,
+          current_team: editedVenture.current_team,
+          target_market: editedVenture.target_market,
+          funding_stage: editedVenture.funding_stage,
+          team_size: editedVenture.team_size,
+          location: editedVenture.location,
+          revenue_model: editedVenture.revenue_model,
+          competitive_advantage: editedVenture.competitive_advantage,
+          growth_strategy: editedVenture.growth_strategy,
+          tagline: editedVenture.tagline,
+          equity_range: editedVenture.equity_range
+        })
+        .eq('id', id)
+        .eq('user_id', user.id);
+
+      if (error) throw error;
+
+      setVenture(editedVenture);
+      setIsEditMode(false);
+      toast({ title: "Venture updated successfully!" });
+    } catch (error) {
+      console.error('Error updating venture:', error);
+      toast({ title: "Failed to update venture", variant: "destructive" });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   // Generate initials from venture name
   const getInitials = (name: string) => {
     return name
@@ -277,28 +339,81 @@ const ViewVenture: React.FC = () => {
                 <div>
                   {/* Industry Tag */}
                   <div className="mb-1">
-                    <span className="text-sm text-blue-600 font-medium">
-                      {venture.industry || 'Agritech'}
-                    </span>
+                    {isEditMode ? (
+                      <Input
+                        value={editedVenture?.industry || ''}
+                        onChange={(e) => handleInputChange('industry', e.target.value)}
+                        className="text-sm text-blue-600 font-medium bg-transparent border-blue-200"
+                        placeholder="Industry"
+                      />
+                    ) : (
+                      <span className="text-sm text-blue-600 font-medium">
+                        {venture.industry || 'Agritech'}
+                      </span>
+                    )}
                   </div>
                   
                   {/* Venture Name */}
-                  <h1 className="text-2xl font-bold text-gray-900">
-                    {venture.venture_name}
-                  </h1>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.venture_name || ''}
+                      onChange={(e) => handleInputChange('venture_name', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 bg-transparent border-gray-300"
+                      placeholder="Venture Name"
+                    />
+                  ) : (
+                    <h1 className="text-2xl font-bold text-gray-900">
+                      {venture.venture_name}
+                    </h1>
+                  )}
                   
                   {/* Tagline */}
-                  <p className="text-gray-600 mt-1">
-                    {venture.tagline || venture.target_market || 'Smart Roots. Stronger Harvests.'}
-                  </p>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.tagline || ''}
+                      onChange={(e) => handleInputChange('tagline', e.target.value)}
+                      className="text-gray-600 mt-1 bg-transparent border-gray-200"
+                      placeholder="Tagline"
+                    />
+                  ) : (
+                    <p className="text-gray-600 mt-1">
+                      {venture.tagline || venture.target_market || 'Smart Roots. Stronger Harvests.'}
+                    </p>
+                  )}
                 </div>
               </div>
               
-              {/* Edit Button */}
-              <Button className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg">
-                <Edit className="h-4 w-4 mr-2" />
-                Edit Venture
-              </Button>
+              {/* Edit/Save/Cancel Buttons */}
+              <div className="flex gap-2">
+                {isEditMode ? (
+                  <>
+                    <Button 
+                      onClick={handleEditToggle}
+                      variant="outline"
+                      className="px-6 py-2 rounded-lg"
+                    >
+                      <X className="h-4 w-4 mr-2" />
+                      Cancel
+                    </Button>
+                    <Button 
+                      onClick={handleSave}
+                      disabled={saving}
+                      className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      {saving ? 'Saving...' : 'Save'}
+                    </Button>
+                  </>
+                ) : (
+                  <Button 
+                    onClick={handleEditToggle}
+                    className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg"
+                  >
+                    <Edit className="h-4 w-4 mr-2" />
+                    Edit Venture
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -332,27 +447,54 @@ const ViewVenture: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                   {pitchdeckSlides[0]?.stage || venture.funding_stage || 'Pre-seed'}
-                  </h3>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.funding_stage || ''}
+                      onChange={(e) => handleInputChange('funding_stage', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 mb-1 text-center bg-transparent border-gray-200"
+                      placeholder="Funding Status"
+                    />
+                  ) : (
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                     {pitchdeckSlides[0]?.stage || venture.funding_stage || 'Pre-seed'}
+                    </h3>
+                  )}
                   <h3 className="text-gray-600">Funding Status</h3>
                 </CardContent>
               </Card>
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.stage_of_venture || 'Live'}
-                  </h3>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.stage_of_venture || ''}
+                      onChange={(e) => handleInputChange('stage_of_venture', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 mb-1 text-center bg-transparent border-gray-200"
+                      placeholder="Stage of Venture"
+                    />
+                  ) : (
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {venture.stage_of_venture || 'Live'}
+                    </h3>
+                  )}
                   <h3 className="text-gray-600">Stage of Venture</h3>
                 </CardContent>
               </Card>
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {pitchdeckSlides[0]?.equity_range || venture.funding_stage || '10 - 20%'}
-                  </h3>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.equity_range || ''}
+                      onChange={(e) => handleInputChange('equity_range', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 mb-1 text-center bg-transparent border-gray-200"
+                      placeholder="Equity Offered"
+                    />
+                  ) : (
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {pitchdeckSlides[0]?.equity_range || venture.equity_range || '10 - 20%'}
+                    </h3>
+                  )}
                   <h3 className="text-gray-600">Equity Offered</h3>
                 </CardContent>
               </Card>
@@ -367,10 +509,19 @@ const ViewVenture: React.FC = () => {
                   Elevator Pitch
                 </h2>
                 </div>
-                <p className="text-gray-700 leading-relaxed">
-                  {venture.competitive_advantage || 
-                   `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. ${venture.venture_name} offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.`}
-                </p>
+                {isEditMode ? (
+                  <Textarea
+                    value={editedVenture?.competitive_advantage || ''}
+                    onChange={(e) => handleInputChange('competitive_advantage', e.target.value)}
+                    className="text-gray-700 leading-relaxed min-h-[100px] bg-transparent border-gray-200"
+                    placeholder="Enter your elevator pitch..."
+                  />
+                ) : (
+                  <p className="text-gray-700 leading-relaxed">
+                    {venture.competitive_advantage || 
+                     `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. ${venture.venture_name} offers an AI-powered crop management platform that combines satellite imagery, IoT soil sensors, and machine learning to optimize irrigation, nutrient cycles, and pest control—reducing waste and increasing yields by up to 30%.`}
+                  </p>
+                )}
               </CardContent>
             </Card>
 
@@ -378,23 +529,54 @@ const ViewVenture: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
-                    {venture.current_team || '<10 people'}
-                  </h3>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.current_team || ''}
+                      onChange={(e) => handleInputChange('current_team', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 mb-1 text-center bg-transparent border-gray-200"
+                      placeholder="Current Team Size"
+                    />
+                  ) : (
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {venture.current_team || '<10 people'}
+                    </h3>
+                  )}
                   <h3 className="text-gray-600">Current Team Size</h3>
                 </CardContent>
               </Card>
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">$10K-50K</h3>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.revenue_model || ''}
+                      onChange={(e) => handleInputChange('revenue_model', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 mb-1 text-center bg-transparent border-gray-200"
+                      placeholder="Revenue"
+                    />
+                  ) : (
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {venture.revenue_model || '$10K-50K'}
+                    </h3>
+                  )}
                   <h3 className="text-gray-600">Revenue (if applicable)</h3>
                 </CardContent>
               </Card>
               
               <Card className="p-6 text-center">
                 <CardContent className="p-0">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">Full time</h3>
+                  {isEditMode ? (
+                    <Input
+                      value={editedVenture?.location || ''}
+                      onChange={(e) => handleInputChange('location', e.target.value)}
+                      className="text-2xl font-bold text-gray-900 mb-1 text-center bg-transparent border-gray-200"
+                      placeholder="Commitment level"
+                    />
+                  ) : (
+                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                      {venture.location || 'Full time'}
+                    </h3>
+                  )}
                   <h3 className="text-gray-600">Commitment level</h3>
                 </CardContent>
               </Card>
@@ -409,10 +591,19 @@ const ViewVenture: React.FC = () => {
                   Company Values / Deal Breakers
                 </h2>
                 </div>
-                <p className="text-gray-700 leading-relaxed">
-                  {venture.growth_strategy || 
-                   `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. We value innovation, sustainability, and data-driven decision making. Deal breakers include lack of commitment to environmental impact and unwillingness to embrace cutting-edge technology solutions.`}
-                </p>
+                {isEditMode ? (
+                  <Textarea
+                    value={editedVenture?.growth_strategy || ''}
+                    onChange={(e) => handleInputChange('growth_strategy', e.target.value)}
+                    className="text-gray-700 leading-relaxed min-h-[100px] bg-transparent border-gray-200"
+                    placeholder="Enter company values and deal breakers..."
+                  />
+                ) : (
+                  <p className="text-gray-700 leading-relaxed">
+                    {venture.growth_strategy || 
+                     `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. We value innovation, sustainability, and data-driven decision making. Deal breakers include lack of commitment to environmental impact and unwillingness to embrace cutting-edge technology solutions.`}
+                  </p>
+                )}
               </CardContent>
             </Card>
           </div>
