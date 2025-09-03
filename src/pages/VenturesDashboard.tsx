@@ -28,11 +28,13 @@ const VenturesDashboard: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [ventures, setVentures] = useState<Venture[]>([]);
+  const [filteredVentures, setFilteredVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [selectedVenture, setSelectedVenture] = useState<any>(null);
   const [showDetailedView, setShowDetailedView] = useState(false);
+  const [connections, setConnections] = useState<any[]>([]);
 
   useEffect(() => {
     const fetchVentures = async () => {
@@ -56,8 +58,72 @@ const VenturesDashboard: React.FC = () => {
       }
     };
 
+    const fetchConnections = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('connections')
+          .select('requester_id, recipient_id, status')
+          .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`)
+          .eq('status', 'connected');
+
+        if (error) {
+          console.error('Error fetching connections:', error);
+        } else {
+          setConnections(data || []);
+        }
+      } catch (error) {
+        console.error('Error fetching connections:', error);
+      }
+    };
+
     fetchVentures();
+    fetchConnections();
   }, [user]);
+
+  // Filter ventures based on active filter
+  useEffect(() => {
+    if (!user || !ventures.length) {
+      setFilteredVentures(ventures);
+      return;
+    }
+
+    let filtered = [...ventures];
+
+    switch (activeFilter) {
+      case 'all':
+        // Show all ventures
+        break;
+      case 'recent':
+        // Show ventures where a connection has recently made an edit
+        const connectedUserIds = connections.map(conn => 
+          conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
+        );
+        filtered = ventures.filter(venture => 
+          connectedUserIds.includes(venture.user_id)
+        );
+        break;
+      case 'requested':
+        // Show ventures that are in the pending request list
+        // For now, we'll show ventures from users who have pending connection requests
+        // This would need to be expanded based on actual business logic
+        filtered = ventures.filter(venture => venture.user_id !== user.id);
+        break;
+      case 'recommended':
+        // Show ventures that are available in the suggestions list
+        // For now, show ventures from non-connected users (potential recommendations)
+        const connectedIds = connections.map(conn => 
+          conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
+        );
+        filtered = ventures.filter(venture => 
+          venture.user_id !== user.id && !connectedIds.includes(venture.user_id)
+        );
+        break;
+    }
+
+    setFilteredVentures(filtered);
+  }, [activeFilter, ventures, connections, user]);
 
   // Refresh ventures when page gains focus (user returns from other pages)
   useEffect(() => {
@@ -175,7 +241,7 @@ const VenturesDashboard: React.FC = () => {
             hideFilter={true}
           />
           
-          {ventures.length === 0 ? (
+          {filteredVentures.length === 0 ? (
             <div className="grid grid-cols-1 gap-6 mt-6">
               {/* Create New Venture Card - Single card when no ventures */}
               <Card 
@@ -210,7 +276,7 @@ const VenturesDashboard: React.FC = () => {
               </Card>
 
               {/* Existing Venture Cards */}
-              {ventures.map((venture) => (
+              {filteredVentures.map((venture) => (
                 <VentureCard
                   key={venture.id}
                   venture={venture}

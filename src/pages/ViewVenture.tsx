@@ -299,8 +299,9 @@ const ViewVenture: React.FC = () => {
 
   // Handle sending message
   const handleSendMessage = () => {
+    if (!venture) return;
     // Navigate to messages page with the venture owner pre-selected
-    navigate(`/messages?user=${venture?.user_id}`);
+    navigate(`/messages?user=${venture.user_id}`);
   };
 
   // Generate initials from venture name
