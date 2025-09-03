@@ -364,35 +364,22 @@ const FounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* Main Action Cards - Conditional based on profile completion */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
+        {/* Main Action Cards - Always shown after profile completion */}
+        {isProfileComplete && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
             <Card 
-              className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
-                isProfileComplete 
-                  ? 'hover:shadow-xl cursor-pointer group' 
-                  : 'opacity-50 cursor-not-allowed'
-              }`}
-              onClick={isProfileComplete ? () => setCreateVentureModalOpen(true) : undefined}
+              className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group"
+              onClick={() => setCreateVentureModalOpen(true)}
             >
               <CardContent className="p-6">
                 <div className="flex items-center space-x-4">
-                  <div className={`p-3 rounded-xl transition-colors ${
-                    isProfileComplete 
-                      ? 'bg-blue-50 group-hover:bg-blue-100' 
-                      : 'bg-gray-100'
-                  }`}>
-                    <Plus className={`h-6 w-6 ${
-                      isProfileComplete ? 'text-blue-600' : 'text-gray-400'
-                    }`} />
+                  <div className="p-3 rounded-xl transition-colors bg-blue-50 group-hover:bg-blue-100">
+                    <Plus className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className={`font-semibold mb-1 ${
-                      isProfileComplete ? 'text-gray-900' : 'text-gray-500'
-                    }`}>Create New Venture</h3>
-                    <p className={`text-sm ${
-                      isProfileComplete ? 'text-gray-600' : 'text-gray-400'
-                    }`}>
-                      {isProfileComplete ? 'Launch your innovative new venture' : 'Complete profile to unlock'}
+                    <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
+                    <p className="text-sm text-gray-600">
+                      Launch your innovative new venture
                     </p>
                   </div>
                 </div>
@@ -400,38 +387,106 @@ const FounderDashboard: React.FC = () => {
             </Card>
 
             <Card 
-              className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
-                isProfileComplete 
-                  ? 'hover:shadow-xl cursor-pointer group' 
-                  : 'opacity-50 cursor-not-allowed'
-              }`}
-              onClick={isProfileComplete ? () => setWeatherUpdateModalOpen(true) : undefined}
+              className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group"
+              onClick={() => setWeatherUpdateModalOpen(true)}
             >
               <CardContent className="p-6">
                 <div className="flex items-center space-x-4">
-                  <div className={`p-3 rounded-xl transition-colors ${
-                    isProfileComplete 
-                      ? 'bg-orange-500 group-hover:bg-orange-600' 
-                      : 'bg-gray-100'
-                  }`}>
-                    <CloudSun className={`h-5 w-5 ${
-                      isProfileComplete ? 'text-white' : 'text-gray-400'
-                    }`} />
+                  <div className="p-3 rounded-xl transition-colors bg-orange-500 group-hover:bg-orange-600">
+                    <CloudSun className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                  <h3 className={`font-semibold mb-1 ${
-                    isProfileComplete ? 'text-gray-900' : 'text-gray-500'
-                  }`}>Post Weather Report</h3>
-                  <p className={`text-sm ${
-                    isProfileComplete ? 'text-gray-600' : 'text-gray-400'
-                  }`}>
-                    {isProfileComplete ? 'Share progress insights' : 'Complete profile to unlock'}
-                  </p>
+                    <h3 className="font-semibold mb-1 text-gray-900">Post Weather Report</h3>
+                    <p className="text-sm text-gray-600">
+                      Share progress insights
+                    </p>
                   </div>
-                  </div>
+                </div>
               </CardContent>
             </Card>
 
+            <Card 
+              className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group"
+              onClick={() => setConfessionModalOpen(true)}
+            >
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 rounded-xl transition-colors bg-purple-500 group-hover:bg-purple-600">
+                    <MessageSquare className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1 text-gray-900">Share Confession</h3>
+                    <p className="text-sm text-gray-600">
+                      Share thoughts anonymously
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Profile Completion Cards - Only shown if profile is not complete */}
+        {!isProfileComplete && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
+            <Card 
+              className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl opacity-50 cursor-not-allowed"
+            >
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 rounded-xl transition-colors bg-gray-100">
+                    <Plus className="h-6 w-6 text-gray-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1 text-gray-500">Create New Venture</h3>
+                    <p className="text-sm text-gray-400">
+                      Complete profile to unlock
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl opacity-50 cursor-not-allowed"
+            >
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 rounded-xl transition-colors bg-gray-100">
+                    <CloudSun className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1 text-gray-500">Post Weather Report</h3>
+                    <p className="text-sm text-gray-400">
+                      Complete profile to unlock
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl opacity-50 cursor-not-allowed"
+            >
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 rounded-xl transition-colors bg-gray-100">
+                    <MessageSquare className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <div>
+                   <h3 className="font-semibold mb-1 text-gray-500">Share Confession</h3>
+                   <p className="text-sm text-gray-400">
+                     Complete profile to unlock
+                   </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Previous conditional logic for showing cards would be here if needed */}
+        <div className="hidden">
             <Card 
               className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
                 isProfileComplete 

@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
-import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
+import { VenturesFilters } from '@/components/venture/VenturesFilters';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { Plus } from 'lucide-react';
@@ -169,7 +169,7 @@ const VenturesDashboard: React.FC = () => {
         
         <div className="p-6 bg-[#F7F5F6]">
           {/* Filters Section */}
-          <ConnectionsFilters 
+          <VenturesFilters 
             activeFilter={activeFilter} 
             onFilterChange={setActiveFilter}
             hideFilter={true}
