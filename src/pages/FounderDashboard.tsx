@@ -536,7 +536,7 @@ const FounderDashboard: React.FC = () => {
           >
             <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
               <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                Your Network's Ventures ({pitchdeckSlides.length})
+                Your Network's Ventures
               </h2>
               
               {/* Venture Cards Carousel Container */}
@@ -567,7 +567,7 @@ const FounderDashboard: React.FC = () => {
         {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
           <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Network Weather Updates ({weatherUpdates.length})
+              Network Weather Updates
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
               {weatherUpdates.map((update, index) => {
