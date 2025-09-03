@@ -13,6 +13,7 @@ import { toast } from '@/components/ui/use-toast';
 
 interface Venture {
   id: string;
+  user_id: string;
   venture_name: string;
   industry?: string;
   stage_of_venture?: string;
@@ -75,13 +76,13 @@ const ViewVenture: React.FC = () => {
 
   useEffect(() => {
     const fetchPitchdeckSlides = async () => {
-      if (!user) return;
+      if (!venture) return;
 
       try {
         const { data, error } = await supabase
           .from('pitchdeck_slides')
           .select('*')
-          .eq('user_id', user.id)
+          .eq('user_id', venture.user_id)
           .order('created_at', { ascending: false });
 
         if (error) {
@@ -95,7 +96,7 @@ const ViewVenture: React.FC = () => {
     };
 
     fetchPitchdeckSlides();
-  }, [user]);
+  }, [venture]);
 
   // Handle back navigation
   const handleBack = () => {
@@ -324,16 +325,18 @@ const ViewVenture: React.FC = () => {
                       {getInitials(venture.venture_name)}
                     </span>
                   )}
-                  {/* Image Upload Overlay */}
-                  <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex items-center justify-center">
-                    <ImageUpload
-                      currentImage={venture.logo_url}
-                      onImageChange={handleLogoUpload}
-                      disabled={uploading}
-                      uploading={uploading}
-                      className="w-full h-full"
-                    />
-                  </div>
+                  {/* Image Upload Overlay - Only show for venture owner */}
+                  {user && venture.user_id === user.id && (
+                    <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex items-center justify-center">
+                      <ImageUpload
+                        currentImage={venture.logo_url}
+                        onImageChange={handleLogoUpload}
+                        disabled={uploading}
+                        uploading={uploading}
+                        className="w-full h-full"
+                      />
+                    </div>
+                  )}
                 </div>
                 
                 <div>
@@ -383,37 +386,39 @@ const ViewVenture: React.FC = () => {
                 </div>
               </div>
               
-              {/* Edit/Save/Cancel Buttons */}
-              <div className="flex gap-2">
-                {isEditMode ? (
-                  <>
+              {/* Edit/Save/Cancel Buttons - Only show for venture owner */}
+              {user && venture.user_id === user.id && (
+                <div className="flex gap-2">
+                  {isEditMode ? (
+                    <>
+                      <Button 
+                        onClick={handleEditToggle}
+                        variant="outline"
+                        className="px-6 py-2 rounded-lg"
+                      >
+                        <X className="h-4 w-4 mr-2" />
+                        Cancel
+                      </Button>
+                      <Button 
+                        onClick={handleSave}
+                        disabled={saving}
+                        className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"
+                      >
+                        <Save className="h-4 w-4 mr-2" />
+                        {saving ? 'Saving...' : 'Save'}
+                      </Button>
+                    </>
+                  ) : (
                     <Button 
                       onClick={handleEditToggle}
-                      variant="outline"
-                      className="px-6 py-2 rounded-lg"
+                      className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg"
                     >
-                      <X className="h-4 w-4 mr-2" />
-                      Cancel
+                      <Edit className="h-4 w-4 mr-2" />
+                      Edit Venture
                     </Button>
-                    <Button 
-                      onClick={handleSave}
-                      disabled={saving}
-                      className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"
-                    >
-                      <Save className="h-4 w-4 mr-2" />
-                      {saving ? 'Saving...' : 'Save'}
-                    </Button>
-                  </>
-                ) : (
-                  <Button 
-                    onClick={handleEditToggle}
-                    className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg"
-                  >
-                    <Edit className="h-4 w-4 mr-2" />
-                    Edit Venture
-                  </Button>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
