@@ -46,7 +46,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
     <Card className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
       <CardContent className="p-0">
         {/* Header with Logo/Icon */}
-        <div className={`relative w-full h-[10rem] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-500 to-blue-600`}>
+        <div className={`relative w-full h-[10rem] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-500 to-block-600`}>
           {venture.image_url && (
             <img 
               src={venture.image_url} 
