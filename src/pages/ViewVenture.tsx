@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowLeft, Edit, Tv, MessageCircleHeart, Save, X } from 'lucide-react';
+import { ArrowLeft, Edit, Tv, MessageCircleHeart, Save, X, MessageCircle, UserPlus } from 'lucide-react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { ImageUpload } from '@/components/ui/image-upload';
 import { toast } from '@/components/ui/use-toast';
@@ -44,6 +44,8 @@ const ViewVenture: React.FC = () => {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editedVenture, setEditedVenture] = useState<Venture | null>(null);
   const [saving, setSaving] = useState(false);
+  const [connectionStatus, setConnectionStatus] = useState<'none' | 'pending' | 'connected' | 'loading'>('loading');
+  const [sendingConnection, setSendingConnection] = useState(false);
 
   useEffect(() => {
     const fetchVenture = async () => {
@@ -97,6 +99,38 @@ const ViewVenture: React.FC = () => {
 
     fetchPitchdeckSlides();
   }, [venture]);
+
+  // Check connection status with venture owner
+  useEffect(() => {
+    const checkConnectionStatus = async () => {
+      if (!user || !venture || venture.user_id === user.id) {
+        setConnectionStatus('none');
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from('connections')
+          .select('status')
+          .or(`and(requester_id.eq.${user.id},recipient_id.eq.${venture.user_id}),and(requester_id.eq.${venture.user_id},recipient_id.eq.${user.id})`)
+          .maybeSingle();
+
+        if (error) {
+          console.error('Error checking connection status:', error);
+          setConnectionStatus('none');
+        } else if (data) {
+          setConnectionStatus(data.status as 'pending' | 'connected');
+        } else {
+          setConnectionStatus('none');
+        }
+      } catch (error) {
+        console.error('Error checking connection status:', error);
+        setConnectionStatus('none');
+      }
+    };
+
+    checkConnectionStatus();
+  }, [user, venture]);
 
   // Handle back navigation
   const handleBack = () => {
@@ -235,6 +269,38 @@ const ViewVenture: React.FC = () => {
     } finally {
       setSaving(false);
     }
+  };
+
+  // Handle sending connection request
+  const handleSendConnectionRequest = async () => {
+    if (!user || !venture) return;
+
+    setSendingConnection(true);
+    try {
+      const { error } = await supabase
+        .from('connections')
+        .insert({
+          requester_id: user.id,
+          recipient_id: venture.user_id,
+          status: 'pending'
+        });
+
+      if (error) throw error;
+
+      setConnectionStatus('pending');
+      toast({ title: "Connection request sent!" });
+    } catch (error) {
+      console.error('Error sending connection request:', error);
+      toast({ title: "Failed to send connection request", variant: "destructive" });
+    } finally {
+      setSendingConnection(false);
+    }
+  };
+
+  // Handle sending message
+  const handleSendMessage = () => {
+    // Navigate to messages page with the venture owner pre-selected
+    navigate(`/messages?user=${venture?.user_id}`);
   };
 
   // Generate initials from venture name
@@ -386,35 +452,76 @@ const ViewVenture: React.FC = () => {
                 </div>
               </div>
               
-              {/* Edit/Save/Cancel Buttons - Only show for venture owner */}
-              {user && venture.user_id === user.id && (
+              {/* Action Buttons - Show different buttons based on relationship */}
+              {user && (
                 <div className="flex gap-2">
-                  {isEditMode ? (
-                    <>
+                  {venture.user_id === user.id ? (
+                    // Own venture - Show Edit/Save/Cancel buttons
+                    isEditMode ? (
+                      <>
+                        <Button 
+                          onClick={handleEditToggle}
+                          variant="outline"
+                          className="px-6 py-2 rounded-lg"
+                        >
+                          <X className="h-4 w-4 mr-2" />
+                          Cancel
+                        </Button>
+                        <Button 
+                          onClick={handleSave}
+                          disabled={saving}
+                          className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"
+                        >
+                          <Save className="h-4 w-4 mr-2" />
+                          {saving ? 'Saving...' : 'Save'}
+                        </Button>
+                      </>
+                    ) : (
                       <Button 
                         onClick={handleEditToggle}
-                        variant="outline"
-                        className="px-6 py-2 rounded-lg"
+                        className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg"
                       >
-                        <X className="h-4 w-4 mr-2" />
-                        Cancel
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit Venture
                       </Button>
-                      <Button 
-                        onClick={handleSave}
-                        disabled={saving}
-                        className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"
-                      >
-                        <Save className="h-4 w-4 mr-2" />
-                        {saving ? 'Saving...' : 'Save'}
-                      </Button>
-                    </>
-                  ) : (
+                    )
+                  ) : connectionStatus === 'connected' ? (
+                    // Connected user's venture - Show Send Message button
                     <Button 
-                      onClick={handleEditToggle}
-                      className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg"
+                      onClick={handleSendMessage}
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg"
                     >
-                      <Edit className="h-4 w-4 mr-2" />
-                      Edit Venture
+                      <MessageCircle className="h-4 w-4 mr-2" />
+                      Send Message
+                    </Button>
+                  ) : connectionStatus === 'pending' ? (
+                    // Pending connection - Show disabled button
+                    <Button 
+                      disabled
+                      variant="outline"
+                      className="px-6 py-2 rounded-lg opacity-50"
+                    >
+                      <UserPlus className="h-4 w-4 mr-2" />
+                      Request Pending
+                    </Button>
+                  ) : connectionStatus === 'none' ? (
+                    // No connection - Show Connect button
+                    <Button 
+                      onClick={handleSendConnectionRequest}
+                      disabled={sendingConnection}
+                      className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg"
+                    >
+                      <UserPlus className="h-4 w-4 mr-2" />
+                      {sendingConnection ? 'Sending...' : 'Connect for Opportunity'}
+                    </Button>
+                  ) : (
+                    // Loading state
+                    <Button 
+                      disabled
+                      variant="outline"
+                      className="px-6 py-2 rounded-lg opacity-50"
+                    >
+                      Loading...
                     </Button>
                   )}
                 </div>
