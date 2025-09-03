@@ -102,8 +102,7 @@ const VentureDetail: React.FC = () => {
         industry: updatedVenture.category,
         target_market: updatedVenture.description,
       })
-      .eq('id', id)
-      .eq('user_id', user.id);
+      .eq('id', id);
 
       if (error) {
         console.error('Error updating venture:', error);
