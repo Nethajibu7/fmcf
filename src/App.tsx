@@ -18,7 +18,6 @@ import Dashboard from "./pages/Dashboard";
 import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
 import CoFounderVentures from "./pages/CoFounderVentures";
-import CoFounderViewVentures from "./pages/CoFounderViewVentures";
 import CoFounderConnections from "./pages/CoFounderConnections";
 import InvestorDashboard from "./pages/InvestorDashboard";
 import Ventures from "./pages/Ventures";
@@ -185,16 +184,6 @@ const App = () => (
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="cofounder">
                     <CoFounderVentures />
-                  </RoleProtectedRoute>
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/cofounder/ventures/:id" 
-              element={
-                <ProtectedRoute>
-                  <RoleProtectedRoute requiredRole="cofounder">
-                    <CoFounderViewVentures />
                   </RoleProtectedRoute>
                 </ProtectedRoute>
               } 

@@ -91,26 +91,18 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
     if (!user) return;
 
     try {
-      // Fetch both pitchdeck slides and regular ventures
-      const [pitchdeckResponse, venturesResponse] = await Promise.all([
-        supabase
-          .from('pitchdeck_slides')
-          .select('id, venture_name')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false }),
-        supabase
-          .from('ventures')
-          .select('id, venture_name')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-      ]);
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('id, venture_name')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
 
-      const allVentures = [
-        ...(pitchdeckResponse.data || []),
-        ...(venturesResponse.data || [])
-      ];
+      if (error) {
+        console.error('Error fetching ventures:', error);
+        return;
+      }
 
-      setVentures(allVentures);
+      setVentures(data || []);
     } catch (error) {
       console.error('Error:', error);
     }
