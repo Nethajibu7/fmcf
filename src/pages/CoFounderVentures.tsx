@@ -43,8 +43,7 @@ const CoFounderVentures: React.FC = () => {
   };
 
   const handleViewVenture = (venture: any) => {
-    // Navigate to venture detail or edit page
-    console.log('View venture:', venture);
+    navigate(`/cofounder-view-ventures/${venture.id}`);
   };
 
   const fetchVentures = async () => {
