@@ -1,50 +1,45 @@
 import React, { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
-import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
-import { CoFounderHeader } from '@/components/cofounder';
-import { Plus } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { slugify } from '@/utils/slugify';
+import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
+import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
+import { Card, CardContent } from '@/components/ui/card';
+import UserProfileDropdown from '@/components/dashboard/UserProfileDropdown';
+import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 
-interface WeatherStatus {
-  status: 'sunny' | 'rainy' | 'cloudy';
-  icon: string;
+interface Venture {
+  id: string;
+  venture_name: string;
+  category: string;
+  description: string;
+  logo_url?: string;
+  market_share: string;
+  stage: string;
+  ask: string;
+  background_color: string;
+  created_at: string;
 }
 
 const CoFounderVentures: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [createModalOpen, setCreateModalOpen] = useState(false);
-  const [ventures, setVentures] = useState<any[]>([]);
+  const [ventures, setVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const getWeatherStatus = (): WeatherStatus => {
-    // Mock weather status for demonstration
-    const statuses: WeatherStatus[] = [
-      { status: 'sunny', icon: '🌞' },
-      { status: 'rainy', icon: '🌧️' },
-      { status: 'cloudy', icon: '☁️' }
-    ];
-    return statuses[Math.floor(Math.random() * statuses.length)];
-  };
+  const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   const handleCreateVenture = () => {
     setCreateModalOpen(true);
   };
 
   const handleVentureCreated = () => {
-    // Refresh ventures after creation
     fetchVentures();
   };
 
-  const handleViewVenture = (venture: any) => {
-    // Navigate to venture detail or edit page
-    console.log('View venture:', venture);
+  const handleViewVenture = (ventureId: string) => {
+    navigate(`/cofounder/ventures/${ventureId}`);
   };
 
   const fetchVentures = async () => {
@@ -52,18 +47,19 @@ const CoFounderVentures: React.FC = () => {
 
     try {
       const { data, error } = await supabase
-        .from('ventures')
+        .from('pitchdeck_slides')
         .select('*')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
       if (error) {
         console.error('Error fetching ventures:', error);
-      } else {
-        setVentures(data || []);
+        return;
       }
+
+      setVentures(data || []);
     } catch (error) {
-      console.error('Error fetching ventures:', error);
+      console.error('Error:', error);
     } finally {
       setLoading(false);
     }
@@ -73,136 +69,93 @@ const CoFounderVentures: React.FC = () => {
     fetchVentures();
   }, [user]);
 
-  // Mock empty ventures for layout (no actual data will be shown)
-  const mockVentures = [
-    {
-      id: '1',
-      venture_name: 'Toronto Experimental Launch',
-      category: 'Agritech',
-      description: 'Smart farming solutions',
-      stage: 'Series A',
-    },
-    {
-      id: '2',
-      venture_name: 'Toronto Experimental Launch', 
-      category: 'Agritech',
-      description: 'Agricultural innovation',
-      stage: 'Seed',
-    },
-    {
-      id: '3',
-      venture_name: 'Toronto Experimental Launch',
-      category: 'Agritech', 
-      description: 'Farm technology platform',
-      stage: 'Series A',
-    }
-  ];
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading ventures...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
       {/* Left Sidebar */}
       <div className="hidden lg:block">
         <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
-          <CoFounderDashboardSidebar />
+          <DashboardSidebar />
         </div>
       </div>
 
       {/* Main Content */}
       <div className="flex-1 lg:ml-64">
-        <CoFounderHeader />
+        <DashboardHeader />
+        
+        {/* Banner Section */}
+        <div className="bg-gray-50">
+          <div className="mx-6 mt-6">
+            {/* Banner Section - Removed */}
+          </div>
+        </div>
+
+        {/* Filters Section */}
+        <div className="px-6 mt-6">
+          <ConnectionsFilters 
+            activeFilter={activeFilter} 
+            onFilterChange={setActiveFilter}
+          />
+        </div>
+
+        {/* Content Area */}
         <div className="p-6">
-          {loading ? (
-            <div className="flex items-center justify-center min-h-[60vh]">
-              <div className="text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                <p className="text-gray-600">Loading ventures...</p>
-              </div>
-            </div>
-          ) : ventures.length === 0 ? (
-            <div className="grid grid-cols-1 gap-6">
-              {/* Create New Venture Card - Single card when no ventures */}
-              <Card 
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200 max-w-md mx-auto"
-                onClick={handleCreateVenture}
-              >
-                <CardContent className="p-12 text-center">
-                  <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 transition-colors duration-300">
-                    <Plus className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Create Your First Venture</h3>
-                  <p className="text-gray-600 mb-4">Start building your venture portfolio by creating your first pitch deck slide.</p>
-                  <div className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">
-                    Get Started →
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          {ventures.length === 0 ? (
+            <Card className="bg-white rounded-2xl shadow-sm border-0">
+              <CardContent className="p-12 text-center">
+                <div className="text-gray-400 mb-4">
+                  <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H3m0 0h2M7 3h10" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">No ventures yet</h3>
+                <p className="text-gray-600">Create your first venture to get started with your portfolio.</p>
+              </CardContent>
+            </Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Create New Venture Card */}
-              <Card 
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
-                onClick={handleCreateVenture}
-              >
-                <CardContent className="p-8 text-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
-                    <Plus className="h-6 w-6 text-white" />
-                  </div>
-                  <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
-                </CardContent>
-              </Card>
-
-              {/* Real Venture Cards */}
               {ventures.map((venture) => (
-                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
-                  <CardContent className="p-0">
-                    {/* Card Header with Logo - Dark Background matching image */}
-                    <div className="relative w-full h-32 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                      {venture.logo_url ? (
-                        <img 
-                          src={venture.logo_url} 
-                          alt={venture.venture_name}
-                          className="w-16 h-16 object-contain"
-                        />
-                      ) : (
-                        <div className="text-center">
-                          {/* Default logo placeholder with colorful design */}
-                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 via-blue-500 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2">
-                            <span className="text-white text-xl font-bold">
-                              {venture.venture_name.charAt(0)}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                      {/* Weather icon in corner like the image */}
-                      <div className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-                        <span className="text-blue-500 text-sm">🌧️</span>
+                <Card 
+                  key={venture.id} 
+                  className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                  onClick={() => handleViewVenture(venture.id)}
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                        {venture.logo_url ? (
+                          <img 
+                            src={venture.logo_url} 
+                            alt={venture.venture_name}
+                            className="w-full h-full object-cover rounded-full"
+                          />
+                        ) : (
+                          <span className="text-gray-400 text-lg font-semibold">
+                            {venture.venture_name.charAt(0)}
+                          </span>
+                        )}
                       </div>
+                      <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                        {venture.stage}
+                      </span>
                     </div>
                     
-                    {/* Card Content */}
-                    <div className="p-6">
-                      {/* Industry Badge */}
-                      {venture.industry && (
-                        <div className="mb-3">
-                          <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
-                            {venture.industry}
-                          </span>
-                        </div>
-                      )}
-                      
-                      {/* Venture Name */}
-                      <h3 className="font-bold text-gray-900 text-lg mb-4 line-clamp-2">
-                        {venture.venture_name}
-                      </h3>
-                      
-                      {/* View Venture Button */}
-                      <Button 
-                        onClick={() => handleViewVenture(venture)}
-                        className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl py-3 font-medium transition-all duration-200"
-                      >
-                        View Venture
-                      </Button>
+                    <h3 className="font-semibold text-gray-900 mb-2">{venture.venture_name}</h3>
+                    <p className="text-sm text-gray-600 mb-3">{venture.category}</p>
+                    <p className="text-xs text-gray-500 line-clamp-2">{venture.description}</p>
+                    
+                    <div className="mt-4 pt-4 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Ask: {venture.ask}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -210,15 +163,21 @@ const CoFounderVentures: React.FC = () => {
             </div>
           )}
         </div>
-
-        {/* Create Venture Modal */}
-        <CreateVentureModal 
-          open={createModalOpen} 
-          onOpenChange={setCreateModalOpen}
-          onVentureCreated={handleVentureCreated}
-          hidePitchDeckSlide={true}
-        />
       </div>
+
+      {/* Sticky User Profile Dropdown */}
+      <div className="fixed bottom-4 left-4 z-50 animate-fade-in">
+        <div className="w-64">
+          <UserProfileDropdown />
+        </div>
+      </div>
+
+      <CreateVentureModal 
+        open={createModalOpen} 
+        onOpenChange={setCreateModalOpen} 
+        onSlideCreated={() => {}}
+        onVentureCreated={handleVentureCreated}
+      />
     </div>
   );
 };
