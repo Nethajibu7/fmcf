@@ -222,7 +222,6 @@ const CoFounderVentures: React.FC = () => {
           open={createModalOpen} 
           onOpenChange={setCreateModalOpen}
           onVentureCreated={handleVentureCreated}
-          hidePitchDeckSlide={true}
         />
       </div>
     </div>
