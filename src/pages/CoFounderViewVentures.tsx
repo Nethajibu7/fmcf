@@ -371,11 +371,16 @@ const ViewVenture: React.FC = () => {
             className="px-8 py-6 border-b border-gray-200 bg-cover bg-center bg-no-repeat mt-[50px] rounded-t-[20px] rounded-b-[0px] mb-[90px]" 
             style={{ backgroundImage: "url('/lovable-uploads/f241072d-2290-4f9d-874c-f28a67f7e03b.png')" }}
           >
-            <div className="flex items-center gap-4">
-              <Button onClick={handleBack} variant="outline" size="sm" className="!bg-transparent !text-white rounded-full pr-0">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-              </Button>
-            </div>
+                <div className="flex items-center gap-4">
+                  <Button
+                    onClick={() => router.push("/cofounder/ventures/")}
+                    variant="outline"
+                    size="sm"
+                    className="!bg-transparent !text-white rounded-full pr-0"
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                  </Button>
+                </div>
             
             <div className="flex items-center justify-between bg-white mt-[50px] p-[25px] !rounded-[10px] w-[85%] justify-self-center -mb-[90px]">
               <div className="flex items-center space-x-4">
