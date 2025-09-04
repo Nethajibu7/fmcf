@@ -316,9 +316,6 @@ const CoFounderConnections: React.FC = () => {
         <DashboardHeader userName={userName ? `Hello, ${userName} 👋` : "Hello there 👋"} />
         
         <main className="flex-1 p-8 overflow-y-auto bg-[#F7F5F6]">
-          <div className="mb-4">
-            <p className="text-gray-600">Co-founder connections create opportunities.</p>
-          </div>
 
           <ConnectionsFilters
             activeFilter={activeFilter}
