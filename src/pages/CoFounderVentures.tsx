@@ -157,31 +157,30 @@ const CoFounderVentures: React.FC = () => {
                 <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
                   <CardContent className="p-0">
                     {/* Card Header with Logo - Dark Background matching image */}
-                          <div className={`relative w-full h-[8rem] flex items-center justify-center overflow-hidden bg-[#000]`}>
-          {venture.image_url && (
-            <img 
-              src={venture.image_url} 
-              alt={venture.venture_name}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          )}
-          <div className="text-center">
-            {/* Logo or placeholder - circular design */}
-            <div className="w-16 h-16 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 overflow-hidden">
-               {venture.logo_url ? (
-                <img 
-                  src={venture.logo_url} 
-                  alt={venture.venture_name}
-                  className="w-full h-full object-cover"
-                />
-               ) : (
-                <span className="text-white text-xl font-bold">
-                  {getInitials(venture.venture_name)}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
+                    <div className="relative w-full h-[8rem] flex items-center justify-center overflow-hidden bg-[#000]">
+                      {venture.image_url && (
+                        <img 
+                          src={venture.image_url} 
+                          alt={venture.venture_name}
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                      )}
+                      <div className="text-center">
+                        {/* Logo or placeholder - circular design */}
+                        <div className="w-16 h-16 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 overflow-hidden">
+                          {venture.logo_url ? (
+                            <img 
+                              src={venture.logo_url} 
+                              alt={venture.venture_name}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <span className="text-white text-xl font-bold">
+                              {venture.venture_name.charAt(0)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
                       {/* Weather icon in corner like the image */}
                       <div className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-lg flex items-center justify-center">
                         <span className="text-blue-500 text-sm">🌧️</span>
