@@ -221,7 +221,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
       </div>
 
       {/* User Profile */}
-      <div className="p-6">
+      <div className="fixed bottom-0 left-0 w-64 bg-white p-4 z-30">
         <UserProfileDropdown />
       </div>
     </div>
