@@ -373,7 +373,7 @@ const ViewVenture: React.FC = () => {
           >
                 <div className="flex items-center gap-4">
                   <Button
-                    onClick={() => router.push("/cofounder/ventures/")}
+                    onClick={() => navigate("/cofounder/ventures")}
                     variant="outline"
                     size="sm"
                     className="!bg-transparent !text-white rounded-full pr-0"
