@@ -7,8 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
-import { VenturesFilters } from '@/components/venture/VenturesFilters';
-// import { VenturesTabs } from '@/components/venture/VenturesTabs';
+import { VenturesTabs } from '@/components/venture/VenturesTabs';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { Plus } from 'lucide-react';
@@ -31,7 +30,7 @@ const VenturesDashboard: React.FC = () => {
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [filteredVentures, setFilteredVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'my-ventures' | 'requested' | 'recommended'>('all');
   const [activeTab, setActiveTab] = useState<'all' | 'my-ventures' | 'requested' | 'recommended'>('all');
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [selectedVenture, setSelectedVenture] = useState<any>(null);
@@ -97,7 +96,7 @@ const VenturesDashboard: React.FC = () => {
       case 'all':
         // Show all ventures
         break;
-      case 'recent':
+      case 'my-ventures':
         // Show ventures where a connection has recently made an edit
         const connectedUserIds = connections.map(conn => 
           conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
@@ -243,9 +242,9 @@ const VenturesDashboard: React.FC = () => {
           />
            */}
           {/* Filters Section */}
-          <VenturesFilters 
-            activeFilter={activeFilter} 
-            onFilterChange={setActiveFilter}
+          <VenturesTabs 
+            activeTab={activeFilter} 
+            onTabChange={setActiveFilter}
             hideFilter={true}
           />
           

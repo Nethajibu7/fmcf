@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { CoFounderHeader } from '@/components/cofounder';
-import { VenturesFilters } from '@/components/venture/VenturesFilters';
+import { VenturesTabs } from '@/components/venture/VenturesTabs';
 import { Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -23,7 +23,7 @@ const CoFounderVentures: React.FC = () => {
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [ventures, setVentures] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'all' | 'my-ventures' | 'requested' | 'recommended'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'my-ventures' | 'requested' | 'recommended'>('all');
 
   const getWeatherStatus = (): WeatherStatus => {
     // Mock weather status for demonstration
@@ -113,11 +113,11 @@ const CoFounderVentures: React.FC = () => {
         <CoFounderHeader />
         <div className="p-6">
          {/* Filters Section */}
-          <VenturesFilters 
-            activeFilter={activeFilter} 
-            onFilterChange={setActiveFilter}
-            hideFilter={true}
-          /> 
+           <VenturesTabs 
+             activeTab={activeFilter} 
+             onTabChange={setActiveFilter}
+             hideFilter={true}
+           />
           {loading ? (
             <div className="flex items-center justify-center min-h-[60vh]">
               <div className="text-center">
