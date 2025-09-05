@@ -62,9 +62,15 @@ const RoleProtectedRoute: React.FC<RoleProtectedRouteProps> = ({
   // If current role doesn't match required role but user has it, switch to it
   if (currentRole !== requiredRole && hasRequiredRole) {
     localStorage.setItem('currentRole', requiredRole);
-    // Force page reload to properly update the role context
-    window.location.reload();
-    return null;
+    // Return loading state while role switches - no page reload needed
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Switching to {requiredRole} role...</p>
+        </div>
+      </div>
+    );
   }
 
   // Render protected content if user has required role and it's current
