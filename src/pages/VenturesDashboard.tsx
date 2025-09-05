@@ -8,7 +8,7 @@ import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { VenturesFilters } from '@/components/venture/VenturesFilters';
-import { VenturesTabs } from '@/components/venture/VenturesTabs';
+// import { VenturesTabs } from '@/components/venture/VenturesTabs';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { Plus } from 'lucide-react';
