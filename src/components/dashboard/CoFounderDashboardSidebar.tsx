@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { LayoutDashboard, BriefcaseBusiness, Handshake, HandCoins } from 'lucide-react';
 import UserProfileDropdown from './UserProfileDropdown';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 interface UserProfile {
   full_name: string | null;
@@ -19,6 +19,7 @@ interface OnboardingData {
 export const CoFounderDashboardSidebar: React.FC = () => {
   const { user } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [userRole, setUserRole] = useState<string>('Co-Founder');
   const [loading, setLoading] = useState(true);
