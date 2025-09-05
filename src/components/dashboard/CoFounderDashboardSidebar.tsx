@@ -162,18 +162,18 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
           
           <Button 
-            variant={isActive('/connections') ? "secondary" : "ghost"}
+            variant={isActive('/cofounder/connection') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-            isActive('/connections')
+            isActive('/cofounder/connection')
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-                isActive('/connections')
+                isActive('/cofounder/connection')
                 ? { backgroundColor: '#3467F1' }
                 : {}
            }
-            onClick={() => navigate('/connections')}
+            onClick={() => navigate('/cofounder/connection')}
           >
             <Handshake className="w-5 h-5 mr-3" />
             Connections
