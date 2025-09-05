@@ -12,22 +12,22 @@ import {
   FileUser,
 } from 'lucide-react';
 
-interface VenturesFiltersProps {
-  activeFilter: 'all' | 'recent' | 'requested' | 'recommended';
-  onFilterChange: (filter: 'all' | 'recent' | 'requested' | 'recommended') => void;
+interface VenturesTabsProps {
+  activeTab: 'all' | 'my-ventures' | 'requested' | 'recommended';
+  onTabChange: (tab: 'all' | 'my-ventures' | 'requested' | 'recommended') => void;
   hideFilter?: boolean;
 }
 
-export const VenturesFilters: React.FC<VenturesFiltersProps> = ({
-  activeFilter,
-  onFilterChange,
+export const VenturesTabs: React.FC<VenturesTabsProps> = ({
+  activeTab,
+  onTabChange,
   hideFilter = false,
 }) => {
   return (
     <div className="mb-6">
-     <Tabs
-        value={activeFilter}
-        onValueChange={(value) => onFilterChange(value as any)}
+      <Tabs
+        value={activeTab}
+        onValueChange={(value) => onTabChange(value as any)}
         className="w-full"
       >
         <div className="flex items-center justify-between w-full">
@@ -42,7 +42,7 @@ export const VenturesFilters: React.FC<VenturesFiltersProps> = ({
             </TabsTrigger>
 
            <TabsTrigger 
-              value="recent" 
+              value="my-ventures" 
               className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm transition-all duration-200"
             >
               <Briefcase  className="w-4 h-4" />
