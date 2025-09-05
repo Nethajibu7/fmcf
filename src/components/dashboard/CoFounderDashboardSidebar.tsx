@@ -77,7 +77,6 @@ export const CoFounderDashboardSidebar: React.FC = () => {
   };
 
   const displayName = userProfile?.full_name || user?.email || 'User';
-  const initials = getInitials(userProfile?.full_name);
   const isActive = (path: string) => location.pathname === path;
   const initials = displayName.charAt(0).toUpperCase();
   const roleLabel = userRole || 'Not Set';
