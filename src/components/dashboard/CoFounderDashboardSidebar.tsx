@@ -21,7 +21,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [userRole, setUserRole] = useState<string>('Co-Founder');
+  const [userRole, setUserRole] = useState<string>('Member');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -149,7 +149,6 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
           
           <Button 
-            asChild
             variant={isActive('/cofounder/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
               isActive('/cofounder/ventures') 
@@ -161,8 +160,8 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
+            onClick={() => navigate('/cofounder/ventures')}
           >
-            <Link to="/cofounder/ventures">
               <BriefcaseBusiness className="w-5 h-5 mr-3" />
               Ventures
             </Link>
@@ -187,7 +186,6 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
           
           <Button 
-            asChild
             variant={isActive('/subscription') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
               isActive('/subscription') 
@@ -199,8 +197,8 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
+           onClick={() => navigate('/subscription')}
           >
-            <Link to="/subscription">
               <HandCoins className="w-5 h-5 mr-3" />
               Subscription
             </Link>
