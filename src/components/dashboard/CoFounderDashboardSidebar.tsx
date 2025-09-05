@@ -162,9 +162,8 @@ export const CoFounderDashboardSidebar: React.FC = () => {
             }
             onClick={() => navigate('/cofounder/ventures')}
           >
-              <BriefcaseBusiness className="w-5 h-5 mr-3" />
-              Ventures
-            </Link>
+            <BriefcaseBusiness className="w-5 h-5 mr-3" />
+            Ventures
           </Button>
           
           <Button 
@@ -197,15 +196,14 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-           onClick={() => navigate('/subscription')}
+            onClick={() => navigate('/subscription')}
           >
-              <HandCoins className="w-5 h-5 mr-3" />
-              Subscription
-            </Link>
+            <HandCoins className="w-5 h-5 mr-3" />
+            Subscription
           </Button>
         </nav>
 
-         {/* New Progress Section Design */}
+        {/* New Progress Section Design */}
         <div className="mt-8 space-y-3">
           {/* Connected Founder - Light Style */}
           <div className="px-4 py-3 border border-gray-300 rounded-xl bg-transparent hover:bg-gray-50 transition-colors cursor-pointer">
