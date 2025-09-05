@@ -113,10 +113,10 @@ const CoFounderVentures: React.FC = () => {
         <CoFounderHeader />
         <div className="p-6">
           {/* Ventures Tabs */}
-          <VenturesTabs 
+          {/* <VenturesTabs 
             activeTab={activeTab}
             onTabChange={setActiveTab}
-          />
+          /> */}
           {loading ? (
             <div className="flex items-center justify-center min-h-[60vh]">
               <div className="text-center">

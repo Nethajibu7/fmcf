@@ -237,11 +237,11 @@ const VenturesDashboard: React.FC = () => {
         
         <div className="p-6 bg-[#F7F5F6]">
           {/* Ventures Tabs */}
-          <VenturesTabs 
+          {/* <VenturesTabs 
             activeTab={activeTab}
             onTabChange={setActiveTab}
           />
-          
+           */}
           {/* Filters Section */}
           <VenturesFilters 
             activeFilter={activeFilter} 
