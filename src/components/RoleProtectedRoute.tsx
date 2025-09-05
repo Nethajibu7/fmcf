@@ -62,8 +62,9 @@ const RoleProtectedRoute: React.FC<RoleProtectedRouteProps> = ({
   // If current role doesn't match required role but user has it, switch to it
   if (currentRole !== requiredRole && hasRequiredRole) {
     localStorage.setItem('currentRole', requiredRole);
-    // Use navigate instead of reload to prevent redirect loops
-    return <Navigate to={window.location.pathname} replace />;
+    // Force page reload to properly update the role context
+    window.location.reload();
+    return null;
   }
 
   // Render protected content if user has required role and it's current
