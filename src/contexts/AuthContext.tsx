@@ -238,7 +238,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // If user is already on any dashboard or protected pages, don't redirect them away
       const protectedPaths = [
         '/founder/dashboard', 
-        '/cofounder/dashboard', 
+        '/cofounder/dashboard',
+        '/cofounder/ventures',
+        '/cofounder/connection',
         '/investor/dashboard',
         '/dashboard/ventures',
         '/ventures-dashboard',
