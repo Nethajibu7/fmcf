@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { CoFounderHeader } from '@/components/cofounder';
-import { VenturesTabs } from '@/components/venture/VenturesTabs';
+import { VenturesFilters } from '@/components/venture/VenturesFilters';
 import { Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
