@@ -122,23 +122,30 @@ export const CoFounderDashboardSidebar: React.FC = () => {
       <div className="flex-1 p-6">
         <nav className="space-y-2">
           <Button
-            asChild
-            variant={isActive('/cofounder/dashboard') ? "secondary" : "ghost"}
+            variant={
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
+                ? 'secondary'
+                : 'ghost'
+            }
             className={`w-full justify-start ${
-              isActive('/cofounder/dashboard')
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
                 ? 'text-white hover:opacity-90'
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/cofounder/dashboard')
+              isActive('/founder/dashboard') || isActive('/co-founder/dashboard') || isActive('/investor/dashboard')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
+            onClick={() => {
+              if (userRole === 'Founder') navigate('/founder/dashboard');
+              else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
+              else if (userRole === 'Investor') navigate('/investor/dashboard');
+              else navigate('/founder/dashboard');
+            }}
           >
-            <Link to="/cofounder/dashboard">
-              <LayoutDashboard className="w-5 h-5 mr-3" />
-              Dashboard
-            </Link>
+            <LayoutDashboard className="w-5 h-5 mr-3" />
+            Dashboard
           </Button>
           
           <Button 
