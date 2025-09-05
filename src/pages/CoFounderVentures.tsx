@@ -112,11 +112,12 @@ const CoFounderVentures: React.FC = () => {
       <div className="flex-1 lg:ml-64">
         <CoFounderHeader />
         <div className="p-6">
-          {/* Ventures Tabs */}
-          {/* <VenturesTabs 
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-          /> */}
+         {/* Filters Section */}
+          <VenturesFilters 
+            activeFilter={activeFilter} 
+            onFilterChange={setActiveFilter}
+            hideFilter={true}
+          /> 
           {loading ? (
             <div className="flex items-center justify-center min-h-[60vh]">
               <div className="text-center">
