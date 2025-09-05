@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { LayoutDashboard, BriefcaseBusiness, Handshake, HandCoins } from 'lucide-react';
@@ -18,10 +19,10 @@ interface UserProfile {
 
 export const CoFounderDashboardSidebar: React.FC = () => {
   const { user } = useAuth();
+  const { currentRole } = useMultiRoleAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [userRole, setUserRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -42,18 +43,6 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           setUserProfile(profileData);
         }
 
-        // Fetch role from onboarding_data table
-        const { data: onboardingData, error: onboardingError } = await supabase
-          .from('onboarding_data')
-          .select('role')
-          .eq('user_id', user.id)
-          .single();
-
-        if (onboardingError) {
-          console.error('Error fetching user role:', onboardingError);
-        } else if (onboardingData?.role) {
-          setUserRole(onboardingData.role);
-        }
       } catch (error) {
         console.error('Error:', error);
       } finally {
@@ -79,7 +68,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
   const displayName = userProfile?.full_name || user?.email || 'User';
   const isActive = (path: string) => location.pathname === path;
   const initials = displayName.charAt(0).toUpperCase();
-  const roleLabel = userRole || 'Not Set';
+  const roleLabel = currentRole || 'Not Set';
 
   return (
     <div className="w-64 bg-white flex flex-col">
@@ -138,9 +127,9 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 : {}
             }
             onClick={() => {
-              if (userRole === 'Founder') navigate('/founder/dashboard');
-              else if (userRole === 'Co-Founder') navigate('/cofounder/dashboard');
-              else if (userRole === 'Investor') navigate('/investor/dashboard');
+              if (currentRole === 'founder') navigate('/founder/dashboard');
+              else if (currentRole === 'cofounder') navigate('/cofounder/dashboard');
+              else if (currentRole === 'investor') navigate('/investor/dashboard');
               else navigate('/cofounder/dashboard'); // Default to cofounder since this is CoFounderDashboardSidebar
             }}
           >
