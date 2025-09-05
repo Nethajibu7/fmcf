@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { LayoutDashboard, BriefcaseBusiness, Handshake, HandCoins } from 'lucide-react';
 import UserProfileDropdown from './UserProfileDropdown';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 interface UserProfile {
   full_name: string | null;
@@ -18,7 +18,6 @@ interface OnboardingData {
 
 export const CoFounderDashboardSidebar: React.FC = () => {
   const { user } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [userRole, setUserRole] = useState<string>('Co-Founder');
@@ -121,6 +120,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
       <div className="flex-1 p-6">
         <nav className="space-y-2">
           <Button
+            asChild
             variant={isActive('/cofounder/dashboard') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
               isActive('/cofounder/dashboard')
@@ -132,13 +132,15 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/cofounder/dashboard')}
           >
-            <LayoutDashboard className="w-5 h-5 mr-3" />
-            Dashboard
+            <Link to="/cofounder/dashboard">
+              <LayoutDashboard className="w-5 h-5 mr-3" />
+              Dashboard
+            </Link>
           </Button>
           
           <Button 
+            asChild
             variant={isActive('/cofounder/ventures') ? "secondary" : "ghost"} 
             className={`w-full justify-start ${
               isActive('/cofounder/ventures') 
@@ -150,13 +152,15 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/cofounder/ventures')}
           >
-            <BriefcaseBusiness className="w-5 h-5 mr-3" />
-            Ventures
+            <Link to="/cofounder/ventures">
+              <BriefcaseBusiness className="w-5 h-5 mr-3" />
+              Ventures
+            </Link>
           </Button>
           
           <Button 
+            asChild
             variant={isActive('/cofounder/connection') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
               isActive('/cofounder/connection') 
@@ -168,13 +172,15 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/cofounder/connection')}
           >
-            <Handshake className="w-5 h-5 mr-3" />
-            Connections
+            <Link to="/cofounder/connection">
+              <Handshake className="w-5 h-5 mr-3" />
+              Connections
+            </Link>
           </Button>
           
           <Button 
+            asChild
             variant={isActive('/subscription') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
               isActive('/subscription') 
@@ -186,10 +192,11 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/subscription')}
           >
-            <HandCoins className="w-5 h-5 mr-3" />
-            Subscription
+            <Link to="/subscription">
+              <HandCoins className="w-5 h-5 mr-3" />
+              Subscription
+            </Link>
           </Button>
         </nav>
 
