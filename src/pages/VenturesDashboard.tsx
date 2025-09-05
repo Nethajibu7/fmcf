@@ -8,6 +8,7 @@ import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { CreateVentureModal } from '@/components/dashboard/CreateVentureModal';
 import { VenturesFilters } from '@/components/venture/VenturesFilters';
+import { VenturesTabs } from '@/components/venture/VenturesTabs';
 import { DetailedVentureView } from '@/components/venture/DetailedVentureView';
 import { VentureCard } from '@/components/dashboard/VentureCard';
 import { Plus } from 'lucide-react';
@@ -31,6 +32,7 @@ const VenturesDashboard: React.FC = () => {
   const [filteredVentures, setFilteredVentures] = useState<Venture[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'my-ventures' | 'requested' | 'recommended'>('all');
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [selectedVenture, setSelectedVenture] = useState<any>(null);
   const [showDetailedView, setShowDetailedView] = useState(false);
@@ -234,6 +236,12 @@ const VenturesDashboard: React.FC = () => {
         <DashboardHeader />
         
         <div className="p-6 bg-[#F7F5F6]">
+          {/* Ventures Tabs */}
+          <VenturesTabs 
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+          />
+          
           {/* Filters Section */}
           <VenturesFilters 
             activeFilter={activeFilter} 
