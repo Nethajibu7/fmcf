@@ -12,16 +12,16 @@ interface UserProfile {
   avatar_url: string | null;
 }
 
-interface OnboardingData {
-  role: string | null;
-}
+// interface OnboardingData {
+//   role: string | null;
+// }
 
 export const CoFounderDashboardSidebar: React.FC = () => {
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [userRole, setUserRole] = useState<string>('Member');
+  const [userRole, setUserRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -78,8 +78,9 @@ export const CoFounderDashboardSidebar: React.FC = () => {
 
   const displayName = userProfile?.full_name || user?.email || 'User';
   const initials = getInitials(userProfile?.full_name);
-
   const isActive = (path: string) => location.pathname === path;
+  const initials = displayName.charAt(0).toUpperCase();
+  const roleLabel = userRole || 'Not Set';
 
   return (
     <div className="w-64 bg-white flex flex-col">
