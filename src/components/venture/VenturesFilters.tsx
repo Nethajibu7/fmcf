@@ -6,7 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import {
   Filter,
   TableOfContents,
-  History,
+  Briefcase ,
   Hourglass,
   FileUser,
 } from 'lucide-react';
@@ -44,8 +44,8 @@ export const VenturesFilters: React.FC<VenturesFiltersProps> = ({
               value="recent" 
               className="flex items-center gap-2 px-6 py-2 text-sm font-medium rounded-lg data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm transition-all duration-200"
             >
-              <History className="w-4 h-4" />
-              Recent
+              <Briefcase  className="w-4 h-4" />
+              My Ventures
             </TabsTrigger>
 
             <TabsTrigger 
