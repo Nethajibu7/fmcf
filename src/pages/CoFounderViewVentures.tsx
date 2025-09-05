@@ -134,7 +134,7 @@ const ViewVenture: React.FC = () => {
 
   // Handle back navigation
   const handleBack = () => {
-    navigate('/dashboard/ventures');
+    navigate('/cofounder/ventures');
   };
 
   // Handle logo upload
