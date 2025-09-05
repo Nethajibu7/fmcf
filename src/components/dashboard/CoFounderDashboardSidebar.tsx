@@ -63,6 +63,14 @@ export const CoFounderDashboardSidebar: React.FC = () => {
     fetchUserData();
   }, [user]);
 
+    const handleNavigation = (path: string) => {
+    if (path === '/cofounder/dashboard') {
+      navigate('/cofounder/dashboard', { replace: true });
+    } else {
+      navigate(path);
+    }
+  };
+
   // Get user initials for avatar fallback
   const getInitials = (name: string | null) => {
     if (!name) return 'U';
