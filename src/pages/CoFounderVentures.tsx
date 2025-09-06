@@ -195,13 +195,13 @@ const CoFounderVentures: React.FC = () => {
                   className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200 max-w-md mx-auto"
                   onClick={handleCreateVenture}
                 >
-                  <CardContent className="p-12 text-center">
+                  <CardContent className="p-12 text-center" style={{ backgroundColor: '#205CD3', color: 'white' }}>
                     <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 transition-colors duration-300">
                       <Plus className="h-8 w-8 text-white" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Create Your First Venture</h3>
-                    <p className="text-gray-600 mb-4">Start building your venture portfolio by creating your first pitch deck slide.</p>
-                    <div className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">
+                    <h3 className="text-xl font-semibold text-white mb-2">Create Your First Venture</h3>
+                    <p className="text-white opacity-90 mb-4">Start building your venture portfolio by creating your first pitch deck slide.</p>
+                    <div className="text-white font-semibold transition-colors duration-300">
                       Get Started →
                     </div>
                   </CardContent>

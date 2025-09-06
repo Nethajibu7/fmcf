@@ -260,7 +260,17 @@ const ViewVenture: React.FC = () => {
 
       if (error) throw error;
 
-      setVenture(editedVenture);
+      // Fetch the updated venture data from database to ensure UI reflects changes
+      const { data: updatedVenture, error: fetchError } = await supabase
+        .from('ventures')
+        .select('*')
+        .eq('id', id)
+        .maybeSingle();
+
+      if (fetchError) throw fetchError;
+
+      setVenture(updatedVenture);
+      setEditedVenture(updatedVenture);
       setIsEditMode(false);
       toast({ title: "Venture updated successfully!" });
     } catch (error) {
