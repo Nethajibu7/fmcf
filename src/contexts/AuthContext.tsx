@@ -322,8 +322,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       console.error('Error checking user progress:', error);
       // On error, redirect to onboarding to start fresh
       const currentPath = window.location.pathname;
-      const skipRedirectPaths = ['/onboarding', '/role-selection', '/questionnaire', '/cofounder-questionnaire', '/investor-questionnaire'];
-      if (!skipRedirectPaths.some(path => currentPath.includes(path)) && !currentPath.includes('/dashboard')) {
+      const skipRedirectPaths = [
+        '/onboarding', 
+        '/role-selection', 
+        '/questionnaire', 
+        '/cofounder-questionnaire', 
+        '/investor-questionnaire',
+        '/dashboard',
+        '/founder/',
+        '/cofounder/',
+        '/investor/'
+      ];
+      if (!skipRedirectPaths.some(path => currentPath.includes(path))) {
         navigate('/onboarding');
       }
     }
