@@ -55,7 +55,6 @@ const CoFounderVentures: React.FC = () => {
       const { data, error } = await supabase
         .from('ventures')
         .select('*')
-        .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -70,9 +69,72 @@ const CoFounderVentures: React.FC = () => {
     }
   };
 
+  const fetchConnections = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('connections')
+        .select('*')
+        .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`);
+
+      if (error) {
+        console.error('Error fetching connections:', error);
+      } else {
+        setConnections(data || []);
+      }
+    } catch (error) {
+      console.error('Error fetching connections:', error);
+    }
+  };
+
+  const [connections, setConnections] = useState<any[]>([]);
+  const [filteredVentures, setFilteredVentures] = useState<any[]>([]);
+
   useEffect(() => {
     fetchVentures();
+    fetchConnections();
   }, [user]);
+
+  // Filter ventures based on active tab
+  useEffect(() => {
+    if (!user) {
+      setFilteredVentures([]);
+      return;
+    }
+
+    let filtered = [...ventures];
+
+    switch (activeFilter) {
+      case 'all':
+        // Show all ventures
+        break;
+      case 'my-ventures':
+        // Show only ventures created by me
+        filtered = ventures.filter(venture => venture.user_id === user.id);
+        break;
+      case 'requested':
+        // Show ventures where I have sent a connection request
+        const requestedUserIds = connections
+          .filter(conn => conn.requester_id === user.id && conn.status === 'pending')
+          .map(conn => conn.recipient_id);
+        filtered = ventures.filter(venture => 
+          requestedUserIds.includes(venture.user_id)
+        );
+        break;
+      case 'recommended':
+        // Show ventures recommended for me (not my own, not connected users)
+        const connectedUserIds = connections.map(conn => 
+          conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
+        );
+        filtered = ventures.filter(venture => 
+          venture.user_id !== user.id && !connectedUserIds.includes(venture.user_id)
+        );
+        break;
+    }
+
+    setFilteredVentures(filtered);
+  }, [activeFilter, ventures, connections, user]);
 
   // Mock empty ventures for layout (no actual data will be shown)
   const mockVentures = [
@@ -125,42 +187,59 @@ const CoFounderVentures: React.FC = () => {
                 <p className="text-gray-600">Loading ventures...</p>
               </div>
             </div>
-          ) : ventures.length === 0 ? (
+           ) : filteredVentures.length === 0 ? (
             <div className="grid grid-cols-1 gap-6">
-              {/* Create New Venture Card - Single card when no ventures */}
-              <Card 
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200 max-w-md mx-auto"
-                onClick={handleCreateVenture}
-              >
-                <CardContent className="p-12 text-center">
-                  <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 transition-colors duration-300">
-                    <Plus className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Create Your First Venture</h3>
-                  <p className="text-gray-600 mb-4">Start building your venture portfolio by creating your first pitch deck slide.</p>
-                  <div className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">
-                    Get Started →
-                  </div>
-                </CardContent>
-              </Card>
+              {/* Create New Venture Card - Single card when no ventures for My Ventures tab */}
+              {activeFilter === 'my-ventures' ? (
+                <Card 
+                  className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200 max-w-md mx-auto"
+                  onClick={handleCreateVenture}
+                >
+                  <CardContent className="p-12 text-center">
+                    <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 transition-colors duration-300">
+                      <Plus className="h-8 w-8 text-white" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Create Your First Venture</h3>
+                    <p className="text-gray-600 mb-4">Start building your venture portfolio by creating your first pitch deck slide.</p>
+                    <div className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">
+                      Get Started →
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : (
+                <div className="text-center py-12">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    {activeFilter === 'requested' && 'No Requested Ventures'}
+                    {activeFilter === 'recommended' && 'No Recommended Ventures'}
+                    {activeFilter === 'all' && 'No Ventures Available'}
+                  </h3>
+                  <p className="text-gray-600">
+                    {activeFilter === 'requested' && 'You haven\'t requested to join any ventures yet.'}
+                    {activeFilter === 'recommended' && 'No new ventures to recommend at this time.'}
+                    {activeFilter === 'all' && 'No ventures are currently available.'}
+                  </p>
+                </div>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Create New Venture Card */}
-              <Card 
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
-                onClick={handleCreateVenture}
-              >
-                <CardContent className="p-8 text-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
-                    <Plus className="h-6 w-6 text-white" />
-                  </div>
-                  <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
-                </CardContent>
-              </Card>
+              {/* Create New Venture Card - Only show for 'My Ventures' tab */}
+              {activeFilter === 'my-ventures' && (
+                <Card 
+                  className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl content-center shadow-sm border-0 hover:shadow-lg transition-all duration-300 cursor-pointer group border-2 border-dashed border-blue-200"
+                  onClick={handleCreateVenture}
+                >
+                  <CardContent className="p-8 text-center">
+                    <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors duration-300">
+                      <Plus className="h-6 w-6 text-white" />
+                    </div>
+                    <p className="text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300">Create New Venture</p>
+                  </CardContent>
+                </Card>
+              )}
 
-              {/* Real Venture Cards */}
-              {ventures.map((venture) => (
+              {/* Filtered Venture Cards */}
+              {filteredVentures.map((venture) => (
                 <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
                   <CardContent className="p-0">
                     {/* Card Header with Logo - Dark Background matching image */}

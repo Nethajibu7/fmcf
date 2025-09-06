@@ -97,28 +97,25 @@ const VenturesDashboard: React.FC = () => {
         // Show all ventures
         break;
       case 'my-ventures':
-        // Show ventures where a connection has recently made an edit
+        // Show only ventures created by me
+        filtered = ventures.filter(venture => venture.user_id === user.id);
+        break;
+      case 'requested':
+        // Show ventures where I have sent a connection request
+        const requestedUserIds = connections
+          .filter(conn => conn.requester_id === user.id && conn.status === 'pending')
+          .map(conn => conn.recipient_id);
+        filtered = ventures.filter(venture => 
+          requestedUserIds.includes(venture.user_id)
+        );
+        break;
+      case 'recommended':
+        // Show ventures recommended for me (not my own, not connected users)
         const connectedUserIds = connections.map(conn => 
           conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
         );
         filtered = ventures.filter(venture => 
-          connectedUserIds.includes(venture.user_id)
-        );
-        break;
-      case 'requested':
-        // Show ventures that are in the pending request list
-        // For now, we'll show ventures from users who have pending connection requests
-        // This would need to be expanded based on actual business logic
-        filtered = ventures.filter(venture => venture.user_id !== user.id);
-        break;
-      case 'recommended':
-        // Show ventures that are available in the suggestions list
-        // For now, show ventures from non-connected users (potential recommendations)
-        const connectedIds = connections.map(conn => 
-          conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
-        );
-        filtered = ventures.filter(venture => 
-          venture.user_id !== user.id && !connectedIds.includes(venture.user_id)
+          venture.user_id !== user.id && !connectedUserIds.includes(venture.user_id)
         );
         break;
     }
