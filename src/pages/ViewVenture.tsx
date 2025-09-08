@@ -641,7 +641,7 @@ const ViewVenture: React.FC = () => {
                   />
                 ) : (
                   <p className="text-gray-700 leading-relaxed">
-                    {venture.target_market || 'Live'}
+                    {venture.competitive_advantage || 'Enter your elevator pitch...'}
                   </p>
                 )}
               </CardContent>
@@ -722,8 +722,7 @@ const ViewVenture: React.FC = () => {
                   />
                 ) : (
                   <p className="text-gray-700 leading-relaxed">
-                    {venture.growth_strategy || 
-                     }
+                    {venture.growth_strategy || 'Enter company values and deal breakers...'}
                   </p>
                 )}
               </CardContent>
