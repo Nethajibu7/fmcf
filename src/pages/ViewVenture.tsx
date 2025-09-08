@@ -723,7 +723,7 @@ const ViewVenture: React.FC = () => {
                 ) : (
                   <p className="text-gray-700 leading-relaxed">
                     {venture.growth_strategy || 
-                     `Seeking a technical co-founder (ML/AI focus) and early-stage investors with logistics or SaaS experience. We value innovation, sustainability, and data-driven decision making. Deal breakers include lack of commitment to environmental impact and unwillingness to embrace cutting-edge technology solutions.`}
+                     }
                   </p>
                 )}
               </CardContent>
