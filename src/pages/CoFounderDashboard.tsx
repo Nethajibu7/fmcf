@@ -306,7 +306,7 @@ const CoFounderDashboard: React.FC = () => {
                   <MessageSquare className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                <h3 className="font-semibold text-white-900 mb-1">Share Confession</h3>
+                <h3 className="font-semibold  mb-1 text-gray-900">Share Confession</h3>
               <p className="text-sm text-gray-600">Honest reflections</p>
                </div>
             </div>
