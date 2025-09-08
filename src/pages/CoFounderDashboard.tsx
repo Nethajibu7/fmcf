@@ -286,11 +286,11 @@ const CoFounderDashboard: React.FC = () => {
             <CardContent className="p-6 flex flex-col justify-center h-full">
               <div className="flex items-center space-x-3 mb-2">
                 <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
-                  <CloudSun className="h-5 w-5 text-white" />
+                  <CloudSun className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                <h3 className="font-semibold text-gray-900 text-sm">Post Weather Report</h3>
-              <p className="text-xs text-gray-600">Share progress insights</p>
+                <h3 className="font-semibold text-gray-900 mb-1">Post Weather Report</h3>
+              <p className="text-sm text-gray-600">Share progress insights</p>
               </div>
             </div>
             </CardContent>
@@ -303,11 +303,11 @@ const CoFounderDashboard: React.FC = () => {
             <CardContent className="p-6 flex flex-col justify-center h-full">
               <div className="flex items-center space-x-3 mb-2">
                 <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
-                  <MessageSquare className="h-5 w-5 text-white" />
+                  <MessageSquare className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
-              <p className="text-xs text-gray-600">Honest reflections</p>
+                <h3 className="font-semibold text-gray-900 mb-1">Share Confession</h3>
+              <p className="text-sm text-gray-600">Honest reflections</p>
                </div>
             </div>
             </CardContent>
