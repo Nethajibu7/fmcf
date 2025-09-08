@@ -253,6 +253,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.log('User already on protected page, skipping redirect');
         return;
       }
+
+      // Also skip if navigating between dashboard areas
+      const isDashboardNavigation = protectedPaths.some(path => window.location.pathname.includes(path));
+      if (isDashboardNavigation) {
+        console.log('Dashboard navigation detected, skipping onboarding checks');
+        return;
+      }
       
       // Step 1: Check if user has completed onboarding
       const { data: onboardingData } = await supabase
