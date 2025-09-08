@@ -288,9 +288,11 @@ const CoFounderDashboard: React.FC = () => {
                 <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
                   <CloudSun className="h-5 w-5 text-white" />
                 </div>
+                <div>
                 <h3 className="font-semibold text-gray-900 text-sm">Post Weather Report</h3>
-              </div>
               <p className="text-xs text-gray-600">Share progress insights</p>
+              </div>
+            </div>
             </CardContent>
           </Card>
 
@@ -303,9 +305,11 @@ const CoFounderDashboard: React.FC = () => {
                 <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
                   <MessageSquare className="h-5 w-5 text-white" />
                 </div>
+                <div>
                 <h3 className="font-semibold text-gray-900 text-sm">Share Confession</h3>
-              </div>
               <p className="text-xs text-gray-600">Honest reflections</p>
+               </div>
+            </div>
             </CardContent>
           </Card>
         </div>
