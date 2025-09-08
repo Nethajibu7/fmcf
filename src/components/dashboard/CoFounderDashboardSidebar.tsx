@@ -126,12 +126,7 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => {
-              if (currentRole === 'founder') navigate('/founder/dashboard');
-              else if (currentRole === 'cofounder') navigate('/cofounder/dashboard');
-              else if (currentRole === 'investor') navigate('/investor/dashboard');
-              else navigate('/cofounder/dashboard'); // Default to cofounder since this is CoFounderDashboardSidebar
-            }}
+            onClick={() => navigate('/cofounder/dashboard')}
           >
             <LayoutDashboard className="w-5 h-5 mr-3" />
             Dashboard
