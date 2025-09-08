@@ -285,7 +285,7 @@ const CoFounderVentures: React.FC = () => {
                       )}
                       
                       {/* Venture Name */}
-                      <h3 className="font-bold text-gray-900 text-lg mb-4 line-clamp-2">
+                        <h3 className={`font-bold text-xl mb-2 line-clamp-2 ${isUserCreated ? 'text-white' : 'text-black'}`}>
                         {venture.venture_name}
                       </h3>
                       
