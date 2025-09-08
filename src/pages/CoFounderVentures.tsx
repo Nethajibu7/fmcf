@@ -274,7 +274,7 @@ const CoFounderVentures: React.FC = () => {
                     </div>
                     
                     {/* Card Content */}
-                    <div className="p-6">
+                    <div className="p-6 !text-white" style={{ backgroundColor: isUserCreated ? '#205CD3' : undefined }}> 
                       {/* Industry Badge */}
                       {venture.industry && (
                         <div className="mb-3">
