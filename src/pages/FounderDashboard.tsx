@@ -392,7 +392,7 @@ const FounderDashboard: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="p-3 rounded-xl transition-colors bg-orange-500 group-hover:bg-orange-600">
-                  <CloudSun className="h-5 w-5 text-white" />
+                  <CloudSun className="h-6 w-6 text-white" />
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1 text-gray-900">Post Weather Report</h3>
@@ -411,7 +411,7 @@ const FounderDashboard: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="p-3 rounded-xl transition-colors bg-purple-500 group-hover:bg-purple-600">
-                  <MessageSquare className="h-5 w-5 text-white" />
+                  <MessageSquare className="h-6 w-6 text-white" />
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1 text-gray-900">Share Confession</h3>
