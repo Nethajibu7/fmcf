@@ -286,7 +286,7 @@ const CoFounderDashboard: React.FC = () => {
             <CardContent className="p-6 flex flex-col justify-center h-full">
               <div className="flex items-center space-x-3 mb-2">
                 <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
-                  <CloudSun className="h-6 w-6 text-blue-600" />
+                  <CloudSun className="h-6 w-6 text-white-600" />
                 </div>
                 <div>
                 <h3 className="font-semibold text-gray-900 mb-1">Post Weather Report</h3>
@@ -306,7 +306,7 @@ const CoFounderDashboard: React.FC = () => {
                   <MessageSquare className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Share Confession</h3>
+                <h3 className="font-semibold text-white-900 mb-1">Share Confession</h3>
               <p className="text-sm text-gray-600">Honest reflections</p>
                </div>
             </div>
