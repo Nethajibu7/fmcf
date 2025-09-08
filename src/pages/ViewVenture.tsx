@@ -565,7 +565,7 @@ const ViewVenture: React.FC = () => {
           </div>
 
           {/* Content Area */}
-          <div className="px-8 py-8 max-w-[85%] justify-self-center">
+          <div className="px-8 py-8 w-[85%] justify-self-center">
             {/* Key Metrics Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <Card className="p-6 text-center">
