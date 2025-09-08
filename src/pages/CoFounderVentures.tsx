@@ -239,55 +239,58 @@ const CoFounderVentures: React.FC = () => {
               )}
 
               {/* Filtered Venture Cards */}
-              {filteredVentures.map((venture) => (
-                <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
-                  <CardContent className="p-0">
-                    {/* Card Header with Logo - Dark Background matching image */}
-                    <div className="relative w-full h-[8rem] flex items-center justify-center overflow-hidden bg-[#000]">
-                      {venture.image_url && (
-                        <img 
-                          src={venture.image_url} 
-                          alt={venture.venture_name}
-                          className="absolute inset-0 w-full h-full object-cover"
-                        />
-                      )}
-                      <div className="text-center">
-                        {/* Logo or placeholder - circular design */}
-                        <div className="w-16 h-16 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 overflow-hidden">
-                          {venture.logo_url ? (
-                            <img 
-                              src={venture.logo_url} 
-                              alt={venture.venture_name}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <span className="text-white text-xl font-bold">
-                              {venture.venture_name.charAt(0)}
-                            </span>
-                          )}
+              {filteredVentures.map((venture) => {
+                const isUserCreated = user && venture.user_id === user.id;
+                
+                return (
+                  <Card key={venture.id} className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                    <CardContent className="p-0">
+                      {/* Card Header with Logo - Dark Background matching image */}
+                      <div className="relative w-full h-[8rem] flex items-center justify-center overflow-hidden bg-[#000]">
+                        {venture.image_url && (
+                          <img 
+                            src={venture.image_url} 
+                            alt={venture.venture_name}
+                            className="absolute inset-0 w-full h-full object-cover"
+                          />
+                        )}
+                        <div className="text-center">
+                          {/* Logo or placeholder - circular design */}
+                          <div className="w-16 h-16 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 overflow-hidden">
+                            {venture.logo_url ? (
+                              <img 
+                                src={venture.logo_url} 
+                                alt={venture.venture_name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span className="text-white text-xl font-bold">
+                                {venture.venture_name.charAt(0)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        {/* Weather icon in corner like the image */}
+                        <div className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                          <span className="text-blue-500 text-sm">🌧️</span>
                         </div>
                       </div>
-                      {/* Weather icon in corner like the image */}
-                      <div className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-                        <span className="text-blue-500 text-sm">🌧️</span>
-                      </div>
-                    </div>
-                    
-                    {/* Card Content */}
-                    <div className="p-6 !text-white" style={{ backgroundColor: isUserCreated ? '#205CD3' : undefined }}> 
-                      {/* Industry Badge */}
-                      {venture.industry && (
-                        <div className="mb-3">
-                          <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
-                            {venture.industry}
-                          </span>
-                        </div>
-                      )}
                       
-                      {/* Venture Name */}
-                        <h3 className={`font-bold text-xl mb-2 line-clamp-2 ${isUserCreated ? 'text-white' : 'text-black'}`}>
-                        {venture.venture_name}
-                      </h3>
+                      {/* Card Content */}
+                      <div className="p-6 !text-white" style={{ backgroundColor: isUserCreated ? '#205CD3' : undefined }}> 
+                        {/* Industry Badge */}
+                        {venture.industry && (
+                          <div className="mb-3">
+                            <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
+                              {venture.industry}
+                            </span>
+                          </div>
+                        )}
+                        
+                        {/* Venture Name */}
+                          <h3 className={`font-bold text-xl mb-2 line-clamp-2 ${isUserCreated ? 'text-white' : 'text-black'}`}>
+                          {venture.venture_name}
+                        </h3>
                       
                       {/* View Venture Button */}
                       <Button 
@@ -296,10 +299,11 @@ const CoFounderVentures: React.FC = () => {
                       >
                         View Venture
                       </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+                     </div>
+                   </CardContent>
+                 </Card>
+                );
+              })}
             </div>
           )}
         </div>
