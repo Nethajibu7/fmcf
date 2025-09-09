@@ -535,22 +535,21 @@ const FounderDashboard: React.FC = () => {
 
         {/* User's Ventures Section - Show user's own ventures first */}
 
-        {shouldShowVentures && pitchdeckSlides.length > 0 && (
-          <SafeComponentWrapper 
-            fallbackTitle="Ventures Section Error"
-            fallbackMessage="Unable to load ventures. Other sections should work normally."
-          >
-            <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                Your Network's Ventures
-              </h2>
-              
-              {/* Main Content Container - Ventures + Connections */}
-              <div className="flex gap-6">
-                {/* Venture Cards Carousel Container - 70% width */}
-                <div className="flex-1" style={{ flexBasis: '70%' }}>
+        {/* Main Layout with Fixed Connections Sidebar */}
+        <div className="flex gap-6">
+          {/* Scrollable Center Content */}
+          <div className="flex-1 pr-6">
+            {shouldShowVentures && pitchdeckSlides.length > 0 && (
+              <SafeComponentWrapper 
+                fallbackTitle="Ventures Section Error"
+                fallbackMessage="Unable to load ventures. Other sections should work normally."
+              >
+                <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                    Your Network's Ventures
+                  </h2>
+                  
                   <div className="relative">
-                    {/* Cards Container with Sliding Animation */}
                     <div 
                       className="overflow-hidden rounded-2xl"
                       style={{ height: 'auto' }}
@@ -563,81 +562,83 @@ const FounderDashboard: React.FC = () => {
                     </div>
                   </div>
                 </div>
+              </SafeComponentWrapper>
+            )}
 
-                {/* Connections Section - 30% width */}
-                <div className="w-full" style={{ flexBasis: '30%' }}>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Connections</h3>
-                  <div className="space-y-4">
-                    {connections.slice(0, 3).map((connection) => (
-                      <div key={connection.id} className="h-auto">
-                        <EnhancedConnectionCard
-                          connection={connection}
-                          onConnect={handleConnect}
+            {shouldShowConfessions && (
+              <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
+                <MessageCard refreshTrigger={confessionRefreshTrigger} />
+              </div>
+            )}
+
+            {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
+              <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                  Network Weather Updates
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                  {weatherUpdates.map((update, index) => {
+                    const getWeatherIcon = (status: string) => {
+                      switch (status) {
+                        case 'sunny': return '☀️';
+                        case 'cloudy': return '☁️';
+                        case 'stormy': return '⛈️';
+                        default: return '🌤️';
+                      }
+                    };
+
+                    const getTemperature = (status: string) => {
+                      switch (status) {
+                        case 'sunny': return 28;
+                        case 'cloudy': return 22;
+                        case 'stormy': return 18;
+                        default: return 25;
+                      }
+                    };
+
+                    return (
+                      <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                        <ModernWeatherCard
+                          userName={userProfile?.full_name || 'Founder'}
+                          location={update.venture_name}
+                          timestamp={new Date(update.created_at).toLocaleString()}
+                          description={update.caption}
+                          temperature={getTemperature(update.weather_status)}
+                          humidity={Math.floor(Math.random() * 30) + 50}
+                          windSpeed={Math.floor(Math.random() * 15) + 5}
+                          weatherIcon={getWeatherIcon(update.weather_status)}
+                          weatherStatus={update.weather_status}
+                          goalAchievementStatus={update.goal_achievement_status}
+                          userId={update.user_id}
+                          onCelebrate={() => console.log('Celebrating weather update...')}
+                          onConnect={() => console.log('Connecting with user...')}
                         />
                       </div>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
-            </div>
-          </SafeComponentWrapper>
-        )}
-
-        {shouldShowConfessions && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
-            <MessageCard refreshTrigger={confessionRefreshTrigger} />
+            )}
           </div>
-        )}
 
-        {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Network Weather Updates
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-              {weatherUpdates.map((update, index) => {
-                const getWeatherIcon = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return '☀️';
-                    case 'cloudy': return '☁️';
-                    case 'stormy': return '⛈️';
-                    default: return '🌤️';
-                  }
-                };
-
-                const getTemperature = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return 28;
-                    case 'cloudy': return 22;
-                    case 'stormy': return 18;
-                    default: return 25;
-                  }
-                };
-
-                return (
-                  <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <ModernWeatherCard
-                      userName={userProfile?.full_name || 'Founder'}
-                      location={update.venture_name}
-                      timestamp={new Date(update.created_at).toLocaleString()}
-                      description={update.caption}
-                      temperature={getTemperature(update.weather_status)}
-                      humidity={Math.floor(Math.random() * 30) + 50}
-                      windSpeed={Math.floor(Math.random() * 15) + 5}
-                      weatherIcon={getWeatherIcon(update.weather_status)}
-                      weatherStatus={update.weather_status}
-                      goalAchievementStatus={update.goal_achievement_status}
-                      userId={update.user_id}
-                      onCelebrate={() => console.log('Celebrating weather update...')}
-                      onConnect={() => console.log('Connecting with user...')}
+          {/* Fixed Connections Sidebar */}
+          <div className="w-80 sticky top-6 h-fit">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Connections</h3>
+              <div className="space-y-4">
+                {connections.slice(0, 3).map((connection) => (
+                  <div key={connection.id} className="h-auto">
+                    <EnhancedConnectionCard
+                      connection={connection}
+                      onConnect={handleConnect}
                     />
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
-        )}
+        </div>
       </div>
 
       <CreateVentureModal 
