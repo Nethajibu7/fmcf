@@ -25,6 +25,7 @@ import { MobileFounderDashboard } from '@/components/founder/MobileFounderDashbo
 import { ConnectionStatus } from '@/components/ui/connection-status';
 import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
 import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileModal';
+import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
 
 interface UserProfile {
   full_name: string;
@@ -67,6 +68,20 @@ interface SearchResult {
   message?: string;
 }
 
+interface Connection {
+  id: string;
+  name: string;
+  country: string;
+  bio: string;
+  role: 'Investor' | 'Co-Founder' | 'Founder';
+  profileImage: string;
+  ventureCount: number;
+  connectionCount: number;
+  userId: string;
+  isConnected: boolean;
+  connectionStatus: 'none' | 'pending' | 'accepted' | 'rejected';
+}
+
 const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
   const isMobile = useIsMobile();
@@ -87,6 +102,47 @@ const FounderDashboard: React.FC = () => {
   const [showProfileReminder, setShowProfileReminder] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [userVentures, setUserVentures] = useState<PitchdeckSlide[]>([]);
+  const [connections, setConnections] = useState<Connection[]>([
+    {
+      id: '1',
+      name: 'Sarah Chen',
+      country: 'San Francisco, USA',
+      bio: 'Passionate about sustainable tech and clean energy solutions. Looking to build impactful ventures.',
+      role: 'Founder' as const,
+      profileImage: '',
+      ventureCount: 2,
+      connectionCount: 45,
+      userId: 'user-1',
+      isConnected: false,
+      connectionStatus: 'none' as const
+    },
+    {
+      id: '2',
+      name: 'Marcus Johnson',
+      country: 'London, UK',
+      bio: 'AI/ML engineer turned entrepreneur. Building the future of healthcare technology.',
+      role: 'Co-Founder' as const,
+      profileImage: '',
+      ventureCount: 1,
+      connectionCount: 32,
+      userId: 'user-2',
+      isConnected: true,
+      connectionStatus: 'accepted' as const
+    },
+    {
+      id: '3',
+      name: 'Emily Rodriguez',
+      country: 'Toronto, Canada',
+      bio: 'Former Goldman Sachs analyst. Now investing in early-stage fintech startups.',
+      role: 'Investor' as const,
+      profileImage: '',
+      ventureCount: 0,
+      connectionCount: 78,
+      userId: 'user-3',
+      isConnected: false,
+      connectionStatus: 'pending' as const
+    }
+  ]);
   
 
   const fetchPitchdeckSlides = async () => {
@@ -274,6 +330,17 @@ const FounderDashboard: React.FC = () => {
     localStorage.setItem(`founder_deepdive_complete_${user?.id}`, 'true');
     setShowProfileReminder(false);
     setShowProfileModal(false);
+  };
+
+  const handleConnect = async (connectionId: string) => {
+    // Simulate connection request
+    setConnections(prev => 
+      prev.map(conn => 
+        conn.userId === connectionId 
+          ? { ...conn, connectionStatus: 'pending' as const }
+          : conn
+      )
+    );
   };
 
 
@@ -478,18 +545,38 @@ const FounderDashboard: React.FC = () => {
                 Your Network's Ventures
               </h2>
               
-              {/* Venture Cards Carousel Container */}
-              <div className="relative">
-                {/* Cards Container with Sliding Animation */}
-                <div 
-                  className="overflow-hidden rounded-2xl"
-                  style={{ height: 'auto' }}
-                >
-                  <VentureCarousel 
-                    slides={pitchdeckSlides}
-                    itemsPerSlide={3}
-                    onSlideDeleted={fetchPitchdeckSlides}
-                  />
+              {/* Main Content Container - Ventures + Connections */}
+              <div className="flex gap-6">
+                {/* Venture Cards Carousel Container - 70% width */}
+                <div className="flex-1" style={{ flexBasis: '70%' }}>
+                  <div className="relative">
+                    {/* Cards Container with Sliding Animation */}
+                    <div 
+                      className="overflow-hidden rounded-2xl"
+                      style={{ height: 'auto' }}
+                    >
+                      <VentureCarousel 
+                        slides={pitchdeckSlides}
+                        itemsPerSlide={3}
+                        onSlideDeleted={fetchPitchdeckSlides}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Connections Section - 30% width */}
+                <div className="w-full" style={{ flexBasis: '30%' }}>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Connections</h3>
+                  <div className="space-y-4">
+                    {connections.slice(0, 3).map((connection) => (
+                      <div key={connection.id} className="h-auto">
+                        <EnhancedConnectionCard
+                          connection={connection}
+                          onConnect={handleConnect}
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
