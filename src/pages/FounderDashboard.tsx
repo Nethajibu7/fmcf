@@ -26,6 +26,7 @@ import { ConnectionStatus } from '@/components/ui/connection-status';
 import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
 import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileModal';
 import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
+import { useConnections } from '@/hooks/useConnections';
 
 interface UserProfile {
   full_name: string;
@@ -68,19 +69,7 @@ interface SearchResult {
   message?: string;
 }
 
-interface Connection {
-  id: string;
-  name: string;
-  country: string;
-  bio: string;
-  role: 'Investor' | 'Co-Founder' | 'Founder';
-  profileImage: string;
-  ventureCount: number;
-  connectionCount: number;
-  userId: string;
-  isConnected: boolean;
-  connectionStatus: 'none' | 'pending' | 'accepted' | 'rejected';
-}
+// Connection interface moved to useConnections hook
 
 const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -102,47 +91,9 @@ const FounderDashboard: React.FC = () => {
   const [showProfileReminder, setShowProfileReminder] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [userVentures, setUserVentures] = useState<PitchdeckSlide[]>([]);
-  const [connections, setConnections] = useState<Connection[]>([
-    {
-      id: '1',
-      name: 'Sarah Chen',
-      country: 'San Francisco, USA',
-      bio: 'Passionate about sustainable tech and clean energy solutions. Looking to build impactful ventures.',
-      role: 'Founder' as const,
-      profileImage: '',
-      ventureCount: 2,
-      connectionCount: 45,
-      userId: 'user-1',
-      isConnected: false,
-      connectionStatus: 'none' as const
-    },
-    {
-      id: '2',
-      name: 'Marcus Johnson',
-      country: 'London, UK',
-      bio: 'AI/ML engineer turned entrepreneur. Building the future of healthcare technology.',
-      role: 'Co-Founder' as const,
-      profileImage: '',
-      ventureCount: 1,
-      connectionCount: 32,
-      userId: 'user-2',
-      isConnected: true,
-      connectionStatus: 'accepted' as const
-    },
-    {
-      id: '3',
-      name: 'Emily Rodriguez',
-      country: 'Toronto, Canada',
-      bio: 'Former Goldman Sachs analyst. Now investing in early-stage fintech startups.',
-      role: 'Investor' as const,
-      profileImage: '',
-      ventureCount: 0,
-      connectionCount: 78,
-      userId: 'user-3',
-      isConnected: false,
-      connectionStatus: 'pending' as const
-    }
-  ]);
+  
+  // Use shared connections hook
+  const { connections, handleConnect: handleConnectionRequest } = useConnections();
   
 
   const fetchPitchdeckSlides = async () => {
@@ -332,16 +283,7 @@ const FounderDashboard: React.FC = () => {
     setShowProfileModal(false);
   };
 
-  const handleConnect = async (connectionId: string) => {
-    // Simulate connection request
-    setConnections(prev => 
-      prev.map(conn => 
-        conn.userId === connectionId 
-          ? { ...conn, connectionStatus: 'pending' as const }
-          : conn
-      )
-    );
-  };
+  const handleConnect = handleConnectionRequest;
 
 
   const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');

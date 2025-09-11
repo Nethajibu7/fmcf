@@ -5,121 +5,24 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { ConnectionsFilters } from '@/components/connections/ConnectionsFilters';
 import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
 import { ConnectionsGrid } from '@/components/connections/ConnectionsGrid';
-import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/contexts/AuthContext';
 import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
-import { useToast } from '@/hooks/use-toast';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { useConnections } from '@/hooks/useConnections';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 
-interface Profile {
-  id: string;
-  full_name: string | null;
-  email: string | null;
-  avatar_url: string | null;
-  created_at: string | null;
-  role: string | null;
-}
-
-interface Connection {
-  id: string;
-  name: string;
-  country: string;
-  bio: string;
-  role: 'Investor' | 'Co-Founder' | 'Founder';
-  profileImage: string;
-  ventureCount: number;
-  connectionCount: number;
-  userId: string;
-  isConnected: boolean;
-  connectionStatus: 'none' | 'pending' | 'accepted' | 'rejected';
-}
+// Connection interface moved to useConnections hook
 
 const Connections: React.FC = () => {
   const { user } = useAuth();
   const { currentRole } = useMultiRoleAuth();
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState<'all' | 'recent' | 'requested' | 'recommended'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [userName, setUserName] = useState<string>('');
-
-  // Fetch profiles from Supabase
-  const { data: profiles, isLoading, error, refetch } = useQuery({
-    queryKey: ['profiles'],
-    queryFn: async () => {
-      console.log('Starting profiles fetch...');
-      
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, full_name, avatar_url, role, created_at')
-        .not('full_name', 'is', null); // Only get profiles with names
-
-      console.log('Profiles query result:', { data, error, count: data?.length });
-
-      if (error) {
-        console.error('Error fetching profiles:', error);
-        throw error;
-      }
-
-      // Filter out current user if authenticated
-      const filteredData = data?.filter(profile => profile.id !== user?.id) || [];
-      console.log('Filtered profiles (excluding current user):', filteredData);
-
-      return filteredData as Profile[];
-    },
-  });
-
-  // Fetch connection statuses
-  const { data: connectionStatuses } = useQuery({
-    queryKey: ['connections', user?.id],
-    queryFn: async () => {
-      if (!user) {
-        console.log('No user, skipping connections fetch');
-        return [];
-      }
-      
-      console.log('Fetching connections for user:', user.id);
-      
-      const { data, error } = await supabase
-        .from('connections')
-        .select('recipient_id, status')
-        .eq('requester_id', user.id);
-
-      console.log('Connections query result:', { data, error });
-
-      if (error) {
-        console.error('Error fetching connections:', error);
-        return [];
-      }
-
-      return data;
-    },
-    enabled: !!user,
-  });
-
-  // Transform profiles into connection format
-  const connections: Connection[] = profiles?.map(profile => {
-    const connectionStatus = connectionStatuses?.find(conn => conn.recipient_id === profile.id);
-    
-    const connection = {
-      id: profile.id,
-      name: profile.full_name || profile.email || 'Unknown User',
-      country: 'USA', // You might want to add this to profiles table
-      bio: 'Co-founder of a tech startup focused on solving real-world problems through innovation.',
-      role: (profile.role || 'Co-Founder') as 'Investor' | 'Co-Founder' | 'Founder',
-      profileImage: profile.avatar_url || '',
-      ventureCount: Math.floor(Math.random() * 10) + 1, // Mock data
-      connectionCount: Math.floor(Math.random() * 500) + 50, // Mock data
-      userId: profile.id,
-      isConnected: connectionStatus?.status === 'accepted',
-      connectionStatus: (connectionStatus?.status as 'none' | 'pending' | 'accepted' | 'rejected') || 'none'
-    };
-
-    console.log('Transformed connection:', connection);
-    return connection;
-  }) || [];
+  
+  // Use shared connections hook
+  const { connections, isLoading, error, handleConnect, refetch } = useConnections();
 
   // Fetch user name
   useEffect(() => {
@@ -160,56 +63,7 @@ const Connections: React.FC = () => {
     fetchUserName();
   }, [user]);
 
-  const handleConnect = async (connectionId: string) => {
-    if (!user) {
-      toast({
-        title: "Authentication Required",
-        description: "Please log in to connect with other users.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    console.log('Attempting to connect with user:', connectionId);
-
-    try {
-      const { error } = await supabase
-        .from('connections')
-        .insert({
-          requester_id: user.id,
-          recipient_id: connectionId,
-          status: 'pending'
-        });
-
-      if (error) {
-        if (error.code === '23505') { // Unique constraint violation
-          toast({
-            title: "Connection Already Exists",
-            description: "You've already sent a connection request to this user.",
-            variant: "destructive",
-          });
-        } else {
-          throw error;
-        }
-        return;
-      }
-
-      toast({
-        title: "Connection Request Sent! 🎉",
-        description: "Your connection request has been sent successfully.",
-      });
-
-      // Refetch connection statuses to update UI
-      queryClient.invalidateQueries({ queryKey: ['connections'] });
-    } catch (error) {
-      console.error('Error sending connection request:', error);
-      toast({
-        title: "Connection Failed",
-        description: "Failed to send connection request. Please try again.",
-        variant: "destructive",
-      });
-    }
-  };
+  // handleConnect is now provided by useConnections hook
 
   const handleViewProfile = (connectionId: string) => {
     navigate(`/profile/${connectionId}`);
