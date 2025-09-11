@@ -339,11 +339,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
         {/* Weather Title with Goal Achievement */}
         <div className="mb-4 flex gap-[20px] ">
-          <h2 className="text-3xl font-bold text-white leading-tight mb-2">{location}</h2>
+          <h2 className="text-2xl font-bold text-white leading-tight mb-2">{location}</h2>
           {normalizedGoal && (
             <div className="flex items-center gap-2">
               {normalizedGoal === 'yes' && (
-                <span className="text-sm font-semibold text-white bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
+                <span className="text-sm font-semibold text-white bg-white/20 px-2 py-1 rounded-full flex items-center gap-1">
                   🏆 Goal Achieved
                 </span>
               )}
