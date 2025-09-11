@@ -625,8 +625,8 @@ const FounderDashboard: React.FC = () => {
           {/* Fixed Connections Sidebar */}
           <div className="w-[23rem] sticky top-6 h-fit">
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Make your first connection</h3>
-              <p className="text-sm font-medium text-gray-500">Where builder brains collide</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4 text-center">Make your first connection</h3>
+              <p className="text-sm font-medium text-gray-500 text-center">Where builder brains collide</p>
               <div className="space-y-4">
                 {connections.slice(0, 3).map((connection) => (
                   <div key={connection.id} className="h-auto">
