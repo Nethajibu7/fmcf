@@ -133,7 +133,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
-      <CardContent className="p-8 h-full flex flex-col justify-between">
+      <CardContent className="p-4 h-full flex flex-col justify-between">
         {/* Top Section - Profile + Info */}
         <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-6 w-full">
           {/* Left - Avatar + Role */}
