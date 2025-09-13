@@ -38,26 +38,38 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   const { currentRole } = useMultiRoleAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [realConnectionCount, setRealConnectionCount] = useState(connection.connectionCount);
+  const [realVentureCount, setRealVentureCount] = useState(connection.ventureCount);
 
-  // Fetch real connection count
+  // Fetch real connection and venture counts
   React.useEffect(() => {
-    const fetchConnectionCount = async () => {
+    const fetchCounts = async () => {
       try {
-        const { data, error } = await supabase
+        // Fetch connection count
+        const { data: connectionData, error: connectionError } = await supabase
           .from('connections')
           .select('id', { count: 'exact' })
           .or(`requester_id.eq.${connection.userId},recipient_id.eq.${connection.userId}`)
           .eq('status', 'accepted');
 
-        if (!error && data) {
-          setRealConnectionCount(data.length);
+        if (!connectionError && connectionData) {
+          setRealConnectionCount(connectionData.length);
+        }
+
+        // Fetch venture count
+        const { data: ventureData, error: ventureError } = await supabase
+          .from('ventures')
+          .select('id', { count: 'exact' })
+          .eq('user_id', connection.userId);
+
+        if (!ventureError && ventureData) {
+          setRealVentureCount(ventureData.length);
         }
       } catch (error) {
-        console.error('Error fetching connection count:', error);
+        console.error('Error fetching counts:', error);
       }
     };
 
-    fetchConnectionCount();
+    fetchCounts();
   }, [connection.userId]);
 
   const getInitials = (name: string) => {
@@ -204,7 +216,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
         <div className="flex items-center justify-center space-x-8 pt-6 border-t border-gray-100 mt-6">
           <div className="flex items-center space-x-2 text-gray-600">
             <Briefcase className="h-4 w-4" />
-            <span className="text-sm font-medium">{connection.ventureCount}</span>
+            <span className="text-sm font-medium">{realVentureCount}</span>
             <span className="text-xs text-gray-500">Ventures</span>
           </div>
           <div className="flex items-center space-x-2 text-gray-600">
