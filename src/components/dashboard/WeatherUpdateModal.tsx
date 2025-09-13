@@ -109,30 +109,36 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   };
 
   const executeRainEffect = () => {
-    // Create rain effect overlay
-    const rainOverlay = document.createElement('div');
-    rainOverlay.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: url('/assets/rain-effect.gif');
-      background-repeat: repeat;
-      background-size: cover;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.7;
-    `;
-    
-    document.body.appendChild(rainOverlay);
-    
-    // Remove effect after 3 seconds
-    setTimeout(() => {
-      if (document.body.contains(rainOverlay)) {
-        document.body.removeChild(rainOverlay);
-      }
-    }, 3000);
+    // Find the rainy card and apply rain effect
+    const rainyCard = document.querySelector('[data-weather="rainy"]');
+    if (rainyCard) {
+      const rainOverlay = document.createElement('div');
+      rainOverlay.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('/assets/rain-effect.gif');
+        background-repeat: repeat;
+        background-size: cover;
+        pointer-events: none;
+        z-index: 10;
+        opacity: 0.8;
+        border-radius: inherit;
+      `;
+      
+      // Make sure the card has relative positioning
+      (rainyCard as HTMLElement).style.position = 'relative';
+      rainyCard.appendChild(rainOverlay);
+      
+      // Remove effect after 3 seconds
+      setTimeout(() => {
+        if (rainyCard.contains(rainOverlay)) {
+          rainyCard.removeChild(rainOverlay);
+        }
+      }, 3000);
+    }
   };
 
   const handlePostUpdate = async () => {
@@ -322,8 +328,9 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
                 <button
                   key={option.id}
                   type="button"
+                  data-weather={option.id}
                   className={`
-                    relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold
+                    relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold overflow-hidden
                     ${option.bgColor} ${option.hoverColor}
                     ${isSelected ? 'ring-4 ring-blue-500 ring-offset-2' : ''}
                   `}
