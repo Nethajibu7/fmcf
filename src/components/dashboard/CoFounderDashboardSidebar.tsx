@@ -126,7 +126,16 @@ export const CoFounderDashboardSidebar: React.FC = () => {
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/cofounder/dashboard')}
+            onClick={() => {
+              if (user?.id) {
+                try {
+                  localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
+                } catch (e) {
+                  console.warn('Could not persist dashboard visit flag', e);
+                }
+              }
+              navigate('/cofounder/dashboard');
+            }}
           >
             <LayoutDashboard className="w-5 h-5 mr-3" />
             Dashboard
