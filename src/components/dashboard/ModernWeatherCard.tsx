@@ -70,12 +70,13 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   // --- Safe formatter ---
   const formatTimestamp = (value: string | number | null | undefined) => {
     const date = parseToDate(value);
-    if (!date) return '0 days ago';
-    const diffInMs = Date.now() - date.getTime();
-    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-    if (diffInDays === 0) return 'today';
-    if (diffInDays === 1) return '1 day ago';
-    return `${diffInDays} days ago`;
+    if (!date) return '0 minutes ago';
+    try {
+      return formatDistanceToNow(date, { addSuffix: true });
+    } catch (error) {
+      console.error('Error formatting timestamp:', error);
+      return '0 minutes ago';
+    }
   };
 
   // --- Normalize Goal Status ---
@@ -401,26 +402,26 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           <p className="text-lg text-white opacity-90 leading-relaxed">{description}</p>
         </div>
 
-        {/* Action Buttons with Counters */}
-        <div className="flex space-x-4 relative">
+        {/* Action Buttons with Counters - Fixed positioning at bottom */}
+        <div className="absolute bottom-6 left-8 right-8 flex space-x-3">
           <Button
             variant="outline"
             onClick={() => handleAction(weatherStatus === 'sunny' ? 'celebrate' : 'advice')}
-            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 flex items-center gap-2"
+            className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-4 py-2 font-medium transition-all duration-200 flex items-center gap-2 text-sm flex-1 justify-center min-w-0"
           >
             {weatherStatus === 'sunny' ? (
               <>
-                <Heart size={16} fill={userCelebrateStatus ? 'currentColor' : 'none'} />
-                Celebrate
-                <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                <Heart size={14} fill={userCelebrateStatus ? 'currentColor' : 'none'} />
+                <span className="truncate">Celebrate</span>
+                <span className="text-xs bg-white/20 px-2 py-1 rounded-full shrink-0">
                   {formatCount(celebrateCount)}
                 </span>
               </>
             ) : (
               <>
-                <ThumbsUp size={16} fill={userAdviceStatus ? 'currentColor' : 'none'} />
-                Advice
-                <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                <ThumbsUp size={14} fill={userAdviceStatus ? 'currentColor' : 'none'} />
+                <span className="truncate">Give Advice</span>
+                <span className="text-xs bg-white/20 px-2 py-1 rounded-full shrink-0">
                   {formatCount(adviceCount)}
                 </span>
               </>
@@ -432,11 +433,11 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
             <Button
               variant="outline"
               onClick={handleConnect}
-              className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-6 py-2 font-medium transition-all duration-200 flex items-center gap-2"
+              className="bg-transparent border-2 border-white border-opacity-40 text-white hover:bg-white hover:bg-opacity-20 hover:border-opacity-60 rounded-full px-4 py-2 font-medium transition-all duration-200 flex items-center gap-2 text-sm flex-1 justify-center min-w-0"
             >
-              <Handshake size={16} />
-              Connect
-              <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+              <Handshake size={14} />
+              <span className="truncate">Connect</span>
+              <span className="text-xs bg-white/20 px-2 py-1 rounded-full shrink-0">
                 {formatCount(connectionCount)}
               </span>
             </Button>
