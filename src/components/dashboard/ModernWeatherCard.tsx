@@ -295,6 +295,14 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           style={{ backgroundImage: 'url(/assets/stormy-effect-background.gif)' }}
         />
       )}
+      
+      {/* Cloudy Effect Background for Cloudy Weather */}
+      {weatherStatus === 'cloudy' && (
+        <div 
+          className="absolute top-0 left-0 w-full h-full bg-cover bg-top bg-no-repeat opacity-30 pointer-events-none z-10"
+          style={{ backgroundImage: 'url(/assets/cloudy-effect-background.gif)' }}
+        />
+      )}
       <CardContent className="p-8 relative z-20">
         {/* Activation Message */}
         {isFullyActivated && (
