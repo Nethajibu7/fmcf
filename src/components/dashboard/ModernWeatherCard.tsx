@@ -270,7 +270,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
   return (
     <Card
-      className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white relative`}
+      className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white relative h-[420px]`}
     >
       {/* Rain Effect Background for Rainy Weather */}
       {weatherStatus === 'rainy' && (
