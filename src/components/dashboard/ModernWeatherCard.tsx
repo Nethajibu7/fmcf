@@ -70,8 +70,12 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   // --- Safe formatter ---
   const formatTimestamp = (value: string | number | null | undefined) => {
     const date = parseToDate(value);
-    if (!date) return 'just now';
-    return formatDistanceToNow(date, { addSuffix: true });
+    if (!date) return '0 days ago';
+    const diffInMs = Date.now() - date.getTime();
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+    if (diffInDays === 0) return 'today';
+    if (diffInDays === 1) return '1 day ago';
+    return `${diffInDays} days ago`;
   };
 
   // --- Normalize Goal Status ---
@@ -266,9 +270,16 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
   return (
     <Card
-      className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white`}
+      className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden ${weatherTheme.gradient} text-white relative`}
     >
-      <CardContent className="p-8 relative">
+      {/* Rain Effect Background for Rainy Weather */}
+      {weatherStatus === 'rainy' && (
+        <div 
+          className="absolute top-0 left-0 w-full h-full bg-cover bg-top bg-no-repeat opacity-30 pointer-events-none z-10"
+          style={{ backgroundImage: 'url(/assets/rain-effect-background.gif)' }}
+        />
+      )}
+      <CardContent className="p-8 relative z-20">
         {/* Activation Message */}
         {isFullyActivated && (
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-40 rounded-3xl">
