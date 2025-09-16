@@ -303,7 +303,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           style={{ backgroundImage: 'url(/assets/cloudy-effect-background.gif)' }}
         />
       )}
-      <CardContent className="p-8 relative z-20">
+      <CardContent className="p-8 relative z-20 h-full flex flex-col">
         {/* Activation Message */}
         {isFullyActivated && (
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-40 rounded-3xl">
@@ -402,7 +402,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
         {/* Action Buttons with Counters */}
-        <div className="flex space-x-4 relative mt-6">
+        <div className="flex space-x-4 relative mt-auto">
           <Button
             variant="outline"
             onClick={() => handleAction(weatherStatus === 'sunny' ? 'celebrate' : 'advice')}
