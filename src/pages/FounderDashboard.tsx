@@ -544,7 +544,7 @@ const FounderDashboard: React.FC = () => {
                         <ModernWeatherCard
                           userName={userProfile?.full_name || 'Founder'}
                           location={update.venture_name}
-                          timestamp={new Date(update.created_at).toLocaleString()}
+                          timestamp={update.created_at}
                           description={update.caption}
                           temperature={getTemperature(update.weather_status)}
                           humidity={Math.floor(Math.random() * 30) + 50}
