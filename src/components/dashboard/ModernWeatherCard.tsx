@@ -402,7 +402,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
         </div>
 
         {/* Action Buttons with Counters */}
-        <div className="flex space-x-4 relative">
+        <div className="flex space-x-4 relative mt-6">
           <Button
             variant="outline"
             onClick={() => handleAction(weatherStatus === 'sunny' ? 'celebrate' : 'advice')}
