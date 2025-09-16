@@ -368,7 +368,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           </div>
           <div className="flex items-center justify-between gap-5">
             <h3 className="text-2xl font-bold text-white opacity-90">{creatorName}</h3>
-            <p className="text-sm text-gray-500">{parseToDate(timestamp) ? formatDistanceToNow(parseToDate(timestamp)!, { addSuffix: true }) : 'a few seconds ago'}</p>
+            <p className="text-sm text-white">{parseToDate(timestamp) ? formatDistanceToNow(parseToDate(timestamp)!, { addSuffix: true }) : 'a few seconds ago'}</p>
           </div>
         </div>
 
