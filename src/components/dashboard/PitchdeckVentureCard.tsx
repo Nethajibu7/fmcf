@@ -174,7 +174,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
 
           {/* Description */}
           {description && (
-            <p className="text-white/90 text-sm mb-6 line-clamp-3 leading-relaxed">
+            <p className="text-white/90 text-sm mb-6 leading-relaxed">
               {description}
             </p>
           )}
