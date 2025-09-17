@@ -501,6 +501,13 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               maxLength={200}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
+            <div className={`text-sm mt-1 ${
+              formData.caption.length < 1 || formData.caption.length > 200 
+                ? 'text-red-500' 
+                : 'text-gray-500'
+            }`}>
+              Minimum 1 | Maximum {formData.caption.length}/200
+            </div>
           </div>
 
           {/* Additional Information */}
@@ -512,6 +519,13 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               maxLength={200}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
+            <div className={`text-sm mt-1 ${
+              formData.additionalInfo.length < 1 || formData.additionalInfo.length > 200 
+                ? 'text-red-500' 
+                : 'text-gray-500'
+            }`}>
+              Minimum 1 | Maximum {formData.additionalInfo.length}/200
+            </div>
           </div>
 
           {/* Create Button */}
