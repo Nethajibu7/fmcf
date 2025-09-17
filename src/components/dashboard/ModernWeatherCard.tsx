@@ -54,6 +54,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
   const [showCelebrateAnimation, setShowCelebrateAnimation] = useState<boolean>(false);
   const [showAdviceAnimation, setShowAdviceAnimation] = useState<boolean>(false);
   const [isAlreadyConnected, setIsAlreadyConnected] = useState<boolean>(false);
+  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState<boolean>(false);
 
   // --- Safe date parser ---
   const parseToDate = (value: string | number | null | undefined): Date | null => {
@@ -398,7 +399,17 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
 
         {/* Weather Description */}
         <div className="mb-6">
-          <p className="text-lg text-white opacity-90 leading-relaxed">{description}</p>
+          <p className={`text-lg text-white opacity-90 leading-relaxed ${!isDescriptionExpanded ? 'line-clamp-4' : ''}`}>
+            {description}
+          </p>
+          {description && description.length > 200 && (
+            <button
+              onClick={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
+              className="text-white/80 hover:text-white text-sm mt-2 underline transition-colors duration-200"
+            >
+              {isDescriptionExpanded ? 'View Less' : 'View More'}
+            </button>
+          )}
         </div>
 
         {/* Action Buttons with Counters */}
