@@ -498,6 +498,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               placeholder="Give us your elevator pitch (2-3 sentences)"
               value={formData.caption}
               onChange={(e) => handleInputChange('caption', e.target.value)}
+              maxLength={300}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
           </div>
@@ -508,6 +509,7 @@ export const PitchdeckSlideModal: React.FC<PitchdeckSlideModalProps> = ({
               placeholder="Company values or deal-breakers"
               value={formData.additionalInfo}
               onChange={(e) => handleInputChange('additionalInfo', e.target.value)}
+              maxLength={300}
               className="min-h-32 rounded-2xl border-gray-200 text-lg placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
           </div>
