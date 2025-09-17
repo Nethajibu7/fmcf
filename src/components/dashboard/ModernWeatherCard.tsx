@@ -405,7 +405,7 @@ export const ModernWeatherCard: React.FC<ModernWeatherCardProps> = ({
           {description && description.length > 200 && (
             <button
               onClick={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
-              className="text-white/80 hover:text-white text-sm mt-2 text-center underline transition-colors duration-200"
+              className="text-white/80 hover:text-white text-sm mt-2 flex justify-center underline transition-colors duration-200"
             >
               {isDescriptionExpanded ? 'View Less' : 'View More'}
             </button>
