@@ -565,7 +565,7 @@ const FounderDashboard: React.FC = () => {
           </div>
 
           {/* Fixed Connections Sidebar */}
-          <div className="w-[23rem] sticky top-6 h-fit">
+          <div className="w-[20rem] sticky top-6 h-fit">
             <div className="rounded-2xl p-4">
               <h3 className="text-lg font-semibold text-gray-900 mb-2 text-center">Make your first connection</h3>
               <p className="text-sm font-medium text-gray-500 mb-4 text-center">Where builder brains collide</p>
