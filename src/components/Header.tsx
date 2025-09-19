@@ -44,9 +44,6 @@ export const Header: React.FC<HeaderProps> = ({ onSignupClick }) => {
         
         {/* Navigation Links - Hidden on mobile, shown on larger screens */}
         <div className="hidden lg:flex items-center gap-4 xl:gap-8 text-white font-normal tracking-[-0.09px] flex-1 justify-center max-w-2xl">
-          <a href="/sidebar-demo" className="hover:opacity-80 transition-opacity whitespace-nowrap">
-            Sidebar Demo
-          </a>
           <a href="#ideas" className="hover:opacity-80 transition-opacity whitespace-nowrap">
             For Ideas
           </a>
