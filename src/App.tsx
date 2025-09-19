@@ -37,6 +37,7 @@ import RoleSelectionQuestionnaire from "./pages/RoleSelectionQuestionnaire";
 import DynamicQuestionnaire from "./pages/DynamicQuestionnaire";
 import CoFounderQuestionnaire from "./pages/CoFounderQuestionnaire";
 import InvestorQuestionnaire from "./pages/InvestorQuestionnaire";
+import SidebarDemo from "./pages/SidebarDemo";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,7 @@ const App = () => (
           <AuthProvider>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/sidebar-demo" element={<SidebarDemo />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/sign-in" element={<SignIn />} />
             <Route path="/reset-password" element={<ResetPassword />} />
