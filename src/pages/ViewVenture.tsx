@@ -281,13 +281,26 @@ const ViewVenture: React.FC = () => {
     }
   };
 
-  // Handle sending connection request
+  // Handle sending connection request for venture opportunity
   const handleSendConnectionRequest = async () => {
     if (!user || !venture) return;
 
     setSendingConnection(true);
     try {
-      const { error } = await supabase
+      // Insert into venture_requests table to track venture-specific requests
+      const { error: ventureRequestError } = await supabase
+        .from('venture_requests')
+        .insert({
+          requester_id: user.id,
+          venture_id: venture.id,
+          venture_owner_id: venture.user_id,
+          status: 'pending'
+        });
+
+      if (ventureRequestError) throw ventureRequestError;
+
+      // Also create a general connection if it doesn't exist
+      const { error: connectionError } = await supabase
         .from('connections')
         .insert({
           requester_id: user.id,
@@ -295,10 +308,13 @@ const ViewVenture: React.FC = () => {
           status: 'pending'
         });
 
-      if (error) throw error;
+      // Ignore duplicate connection errors since venture request is what matters
+      if (connectionError && !connectionError.message?.includes('duplicate')) {
+        throw connectionError;
+      }
 
       setConnectionStatus('pending');
-      toast({ title: "Connection request sent!" });
+      toast({ title: "Connection request sent for this venture opportunity!" });
     } catch (error) {
       console.error('Error sending connection request:', error);
       toast({ title: "Failed to send connection request", variant: "destructive" });

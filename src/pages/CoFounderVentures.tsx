@@ -94,7 +94,30 @@ const CoFounderVentures: React.FC = () => {
   useEffect(() => {
     fetchVentures();
     fetchConnections();
+    fetchVentureRequests();
   }, [user]);
+
+  const [ventureRequests, setVentureRequests] = useState<any[]>([]);
+
+  // Fetch venture requests
+  const fetchVentureRequests = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('venture_requests')
+        .select('*')
+        .eq('requester_id', user.id);
+
+      if (error) {
+        console.error('Error fetching venture requests:', error);
+      } else {
+        setVentureRequests(data || []);
+      }
+    } catch (error) {
+      console.error('Error fetching venture requests:', error);
+    }
+  };
 
   // Filter ventures based on active tab
   useEffect(() => {
@@ -114,12 +137,12 @@ const CoFounderVentures: React.FC = () => {
         filtered = ventures.filter(venture => venture.user_id === user.id);
         break;
       case 'requested':
-        // Show ventures where I have sent a connection request
-        const requestedUserIds = connections
-          .filter(conn => conn.requester_id === user.id && conn.status === 'pending')
-          .map(conn => conn.recipient_id);
+        // Show ventures where I have sent a venture request (connection waiting)
+        const requestedVentureIds = ventureRequests
+          .filter(req => req.status === 'pending')
+          .map(req => req.venture_id);
         filtered = ventures.filter(venture => 
-          requestedUserIds.includes(venture.user_id)
+          requestedVentureIds.includes(venture.id)
         );
         break;
       case 'recommended':
@@ -127,14 +150,17 @@ const CoFounderVentures: React.FC = () => {
         const connectedUserIds = connections.map(conn => 
           conn.requester_id === user.id ? conn.recipient_id : conn.requester_id
         );
+        const requestedVentureOwnerIds = ventureRequests.map(req => req.venture_owner_id);
         filtered = ventures.filter(venture => 
-          venture.user_id !== user.id && !connectedUserIds.includes(venture.user_id)
+          venture.user_id !== user.id && 
+          !connectedUserIds.includes(venture.user_id) &&
+          !requestedVentureOwnerIds.includes(venture.user_id)
         );
         break;
     }
 
     setFilteredVentures(filtered);
-  }, [activeFilter, ventures, connections, user]);
+  }, [activeFilter, ventures, connections, ventureRequests, user]);
 
   // Mock empty ventures for layout (no actual data will be shown)
   const mockVentures = [

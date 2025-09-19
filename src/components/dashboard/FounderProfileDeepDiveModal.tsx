@@ -195,6 +195,8 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
         description: "Your responses have been saved successfully.",
         duration: 3000,
       });
+      
+      // Trigger the completion callback to show recommendations
       onComplete?.();
       onClose();
     } catch (error) {

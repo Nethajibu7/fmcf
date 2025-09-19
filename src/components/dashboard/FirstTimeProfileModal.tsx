@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ProfileProgressCircle } from './ProfileProgressCircle';
 import { FounderProfileDeepDiveModal } from './FounderProfileDeepDiveModal';
+import { ConnectionRecommendationsModal } from './ConnectionRecommendationsModal';
 import { CheckCircle, Clock, AlertCircle } from 'lucide-react';
 
 interface FirstTimeProfileModalProps {
@@ -29,6 +30,7 @@ export const FirstTimeProfileModal: React.FC<FirstTimeProfileModalProps> = ({
   const [pendingTasks, setPendingTasks] = useState<string[]>([]);
   const [isComplete, setIsComplete] = useState(false);
   const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
+  const [showRecommendationsModal, setShowRecommendationsModal] = useState(false);
 
   useEffect(() => {
     if (!user || !isOpen) return;
@@ -109,10 +111,10 @@ export const FirstTimeProfileModal: React.FC<FirstTimeProfileModalProps> = ({
 
   const handleDeepDiveComplete = () => {
     setShowDeepDiveModal(false);
+    setShowRecommendationsModal(true); // Show recommendations after deep dive
     toast({
-      title: "Profile Setup Complete!",
-      description: "Welcome to your dashboard!",
-      variant: "default",
+      title: "Profile completed successfully!",
+      description: "Here are some connection recommendations for you!",
     });
   };
 
@@ -182,6 +184,11 @@ export const FirstTimeProfileModal: React.FC<FirstTimeProfileModalProps> = ({
         isOpen={showDeepDiveModal}
         onClose={() => setShowDeepDiveModal(false)}
         onComplete={handleDeepDiveComplete}
+      />
+      
+      <ConnectionRecommendationsModal
+        isOpen={showRecommendationsModal}
+        onClose={() => setShowRecommendationsModal(false)}
       />
     </>
   );
