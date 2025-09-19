@@ -131,7 +131,7 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto bg-transparent border-none shadow-none">
         <DialogHeader>
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-2xl font-bold">
+            <DialogTitle className="text-2xl font-bold !text-white">
               Make your first connection
             </DialogTitle>
             {/* <Button
@@ -143,7 +143,7 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
               <X className="h-4 w-4" />
             </Button> */}
           </div>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground !text-white">
            Recommendations based on your preferences
           </p>
         </DialogHeader>
