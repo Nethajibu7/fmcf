@@ -110,7 +110,7 @@ export const VentureCarousel: React.FC<VentureCarouselProps> = ({
           {Array.from({ length: totalSlides }, (_, slideIndex) => (
             <div
               key={slideIndex}
-              className="flex-shrink-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-2"
+              className="flex-shrink-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               style={{ width: `${100 / totalSlides}%` }}
             >
               {slides
