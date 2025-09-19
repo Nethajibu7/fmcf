@@ -137,7 +137,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
             </DropdownMenu>
           </div>
         )}
-      <CardContent className="p-3">
+      <CardContent className="p-[0.45rem]">
         {/* Image Section */}
         <div className="w-full h-48 bg-gradient-to-b from-white/10 to-white/5 relative overflow-hidden rounded-[15px]">
           {logoUrl ? (
@@ -163,7 +163,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
         </div>
 
         {/* Content Section */}
-        <div className="p-3 text-white">
+        <div className="p-[0.45rem] text-white">
           {/* Header */}
           <div className="mb-4">
             <h3 className="text-xl font-bold mb-2 leading-tight">{ventureName}</h3>
