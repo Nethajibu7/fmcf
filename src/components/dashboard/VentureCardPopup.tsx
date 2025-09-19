@@ -331,8 +331,11 @@ export const VentureCardPopup: React.FC<VentureCardPopupProps> = ({
         <div className="absolute inset-0 bg-gradient-to-br from-blue-400/30 to-purple-400/30 rounded-[28px] transform translate-x-2 translate-y-2 blur-sm scale-[0.98]" />
         <div className="absolute inset-0 bg-gradient-to-br from-blue-400/40 to-purple-400/40 rounded-[28px] transform translate-x-1 translate-y-1 blur-[1px] scale-[0.99]" />
         
-        {/* Main Card with Gradient Background */}
-        <div className="relative bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 rounded-[28px] shadow-[0_25px_50px_-8px_rgba(0,0,0,0.4)] overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
+        {/* Main Card with Background Color */}
+        <div 
+          className="relative rounded-[28px] shadow-[0_25px_50px_-8px_rgba(0,0,0,0.4)] overflow-hidden transform hover:scale-[1.02] transition-transform duration-300"
+          style={{ backgroundColor: currentCard.backgroundColor }}
+        >
           
           {/* Logo/Image Section with Menu */}
           <div className="bg-black/80 rounded-t-[28px] p-3 flex items-center justify-center min-h-[180px] relative">
