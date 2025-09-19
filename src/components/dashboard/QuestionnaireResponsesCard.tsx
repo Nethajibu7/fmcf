@@ -75,17 +75,17 @@ export const QuestionnaireResponsesCard: React.FC = () => {
     });
   };
 
-  return (
-    <Card className="mb-6 bg-card border border-border rounded-xl shadow-sm">
-      <CardHeader className="pb-4">
-        <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-          <PenTool className="w-4 h-4 text-primary" />
-          <span>Questionnaire Responses</span>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        {renderResponses()}
-      </CardContent>
-    </Card>
-  );
+  // return (
+  //   <Card className="mb-6 bg-card border border-border rounded-xl shadow-sm">
+  //     <CardHeader className="pb-4">
+  //       <CardTitle className="flex items-center space-x-2 text-base font-semibold">
+  //         <PenTool className="w-4 h-4 text-primary" />
+  //         <span>Questionnaire Responses</span>
+  //       </CardTitle>
+  //     </CardHeader>
+  //     <CardContent className="space-y-3">
+  //       {renderResponses()}
+  //     </CardContent>
+  //   </Card>
+  // );
 };
