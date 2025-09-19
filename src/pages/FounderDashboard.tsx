@@ -478,7 +478,7 @@ const FounderDashboard: React.FC = () => {
         {/* User's Ventures Section - Show user's own ventures first */}
 
         {/* Main Layout with Fixed Connections Sidebar */}
-        <div className="flex gap-6">
+        <div className="flex gap-0">
           {/* Scrollable Center Content */}
           <div className="flex-1 pr-6">
             {shouldShowVentures && pitchdeckSlides.length > 0 && (
