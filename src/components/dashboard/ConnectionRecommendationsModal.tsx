@@ -132,19 +132,19 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-2xl font-bold">
-              🎉 Recommended Connections
+              Make your first connection
             </DialogTitle>
-            <Button
+            {/* <Button
               variant="ghost"
               size="sm"
               onClick={onClose}
               className="h-6 w-6 p-0"
             >
               <X className="h-4 w-4" />
-            </Button>
+            </Button> */}
           </div>
           <p className="text-muted-foreground">
-            Based on your profile, here are some potential co-founders and collaborators you might want to connect with:
+           Recommendations based on your preferences
           </p>
         </DialogHeader>
 
@@ -171,11 +171,6 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
           )}
         </div>
 
-        <div className="flex justify-center pt-4 border-t">
-          <Button onClick={onClose} className="px-8">
-            Start Exploring Dashboard
-          </Button>
-        </div>
       </DialogContent>
     </Dialog>
   );
