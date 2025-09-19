@@ -200,7 +200,7 @@ export const PitchdeckVentureCard: React.FC<PitchdeckVentureCardProps> = ({
             </div>
 
             {/* Stage */}
-            <div className="flex items-start space-x-2 min-w-[100px]">
+            <div className="flex items-start space-x-2 min-w-[50px]">
               <Proportions className="h-4 w-4 text-white/70 mt-0.5" />
               <div>
                 <p className="text-xs text-white/70 mb-1">Funding</p>
