@@ -77,6 +77,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   const [ventures, setVentures] = useState<Venture[]>([]);
   const [selectedVenture, setSelectedVenture] = useState<string>('');
   const [selectedWeather, setSelectedWeather] = useState<WeatherStatus | ''>('');
+  const [caption, setCaption] = useState<string>('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -158,7 +159,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
         {
           user_id: user.id,
           venture_name: selectedVentureData?.venture_name || '',
-          caption: `Weather update for ${selectedVentureData?.venture_name}`,
+          caption: caption || `Weather update for ${selectedVentureData?.venture_name}`,
           weather_status: selectedWeather,
           goal_achievement_status: 'yes',
         },
@@ -185,6 +186,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       // Reset form + close
       setSelectedVenture('');
       setSelectedWeather('');
+      setCaption('');
       onUpdatePosted();
       onOpenChange(false);
     } catch (error) {
@@ -229,6 +231,19 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
               </SelectContent>
             </Select>
           </div>
+
+          {/* Caption Field */}
+          {selectedVenture && (
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Caption</label>
+              <Textarea
+                value={caption}
+                onChange={(e) => setCaption(e.target.value)}
+                placeholder="Write a caption for your weather update..."
+                className="min-h-[80px]"
+              />
+            </div>
+          )}
 
           {/* Weather Options */}
           {selectedVenture && (
