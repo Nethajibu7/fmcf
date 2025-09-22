@@ -50,7 +50,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
       case 'cloudy': return '☁️';
       case 'stormy': return '⛈️';
       case 'rainy': return '🌧️';
-      default: return null;
+      default: return '🌤️'; // Default weather icon
     }
   };
 
@@ -67,14 +67,12 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
             />
           )}
           
-          {/* Weather Status Badge */}
-          {venture.weather_status && (
-            <div className="absolute top-3 right-3 bg-white bg-opacity-90 rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
-              <span className="text-xl">
-                {getWeatherEmoji(venture.weather_status)}
-              </span>
-            </div>
-          )}
+          {/* Weather Status Badge - Always Visible */}
+          <div className="absolute top-3 right-3 bg-white backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center shadow-xl border-2 border-white/50">
+            <span className="text-xl">
+              {getWeatherEmoji(venture.weather_status || '')}
+            </span>
+          </div>
           
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
