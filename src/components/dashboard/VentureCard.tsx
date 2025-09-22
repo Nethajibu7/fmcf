@@ -12,6 +12,7 @@ interface VentureCardProps {
     logo_url?: string;
     image_url?: string;
     created_at: string;
+    weather_status?: string;
   };
   onViewVenture?: (venture: any) => void;
   isUserCreated?: boolean;
@@ -42,6 +43,17 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
       .slice(0, 2);
   };
 
+  // Get weather emoji from status
+  const getWeatherEmoji = (status: string) => {
+    switch (status) {
+      case 'sunny': return '☀️';
+      case 'cloudy': return '☁️';
+      case 'stormy': return '⛈️';
+      case 'rainy': return '🌧️';
+      default: return null;
+    }
+  };
+
   return (
     <Card className="bg-white rounded-2xl shadow-sm border-0 hover:shadow-lg transition-all duration-300 overflow-hidden">
       <CardContent className="p-0">
@@ -54,6 +66,16 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
               className="absolute inset-0 w-full h-full object-cover"
             />
           )}
+          
+          {/* Weather Status Badge */}
+          {venture.weather_status && (
+            <div className="absolute top-3 right-3 bg-white bg-opacity-90 rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
+              <span className="text-xl">
+                {getWeatherEmoji(venture.weather_status)}
+              </span>
+            </div>
+          )}
+          
           <div className="text-center">
             {/* Logo or placeholder - circular design */}
             <div className="w-16 h-16 backdrop-blur-sm !h-full !w-full !rounded-none flex items-center justify-center mx-auto mb-2 overflow-hidden">

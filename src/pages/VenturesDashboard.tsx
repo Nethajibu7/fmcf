@@ -22,6 +22,7 @@ interface Venture {
   logo_url?: string;
   image_url?: string;
   created_at: string;
+  weather_status?: string;
 }
 
 const VenturesDashboard: React.FC = () => {
@@ -42,16 +43,36 @@ const VenturesDashboard: React.FC = () => {
       if (!user) return;
 
       try {
-        const { data, error } = await supabase
+        const { data: venturesData, error } = await supabase
           .from('ventures')
           .select('id, user_id, venture_name, tagline, industry, logo_url, image_url, created_at')
           .order('created_at', { ascending: false });
 
         if (error) {
           console.error('Error fetching ventures:', error);
-        } else {
-          setVentures(data || []);
+          setLoading(false);
+          return;
         }
+
+        // Fetch the latest weather status for each venture
+        const venturesWithWeather = await Promise.all(
+          (venturesData || []).map(async (venture) => {
+            const { data: weatherData } = await supabase
+              .from('venture_weather_updates')
+              .select('weather_status')
+              .eq('venture_name', venture.venture_name)
+              .order('created_at', { ascending: false })
+              .limit(1)
+              .single();
+
+            return {
+              ...venture,
+              weather_status: weatherData?.weather_status
+            };
+          })
+        );
+
+        setVentures(venturesWithWeather);
       } catch (error) {
         console.error('Error fetching ventures:', error);
       } finally {
@@ -170,16 +191,35 @@ const VenturesDashboard: React.FC = () => {
       if (user) {
         const fetchVentures = async () => {
           try {
-            const { data, error } = await supabase
+            const { data: venturesData, error } = await supabase
               .from('ventures')
               .select('id, user_id, venture_name, tagline, industry, logo_url, image_url, created_at')
               .order('created_at', { ascending: false });
 
             if (error) {
               console.error('Error fetching ventures:', error);
-            } else {
-              setVentures(data || []);
+              return;
             }
+
+            // Fetch the latest weather status for each venture
+            const venturesWithWeather = await Promise.all(
+              (venturesData || []).map(async (venture) => {
+                const { data: weatherData } = await supabase
+                  .from('venture_weather_updates')
+                  .select('weather_status')
+                  .eq('venture_name', venture.venture_name)
+                  .order('created_at', { ascending: false })
+                  .limit(1)
+                  .single();
+
+                return {
+                  ...venture,
+                  weather_status: weatherData?.weather_status
+                };
+              })
+            );
+
+            setVentures(venturesWithWeather);
           } catch (error) {
             console.error('Error fetching ventures:', error);
           }
