@@ -12,7 +12,6 @@ interface VentureCardProps {
     logo_url?: string;
     image_url?: string;
     created_at: string;
-    weather_status?: string;
   };
   onViewVenture?: (venture: any) => void;
   isUserCreated?: boolean;
@@ -41,17 +40,6 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
       .join('')
       .toUpperCase()
       .slice(0, 2);
-  };
-
-  // Get weather icon
-  const getWeatherIcon = (weatherStatus?: string) => {
-    switch (weatherStatus) {
-      case 'sunny': return '☀️';
-      case 'cloudy': return '☁️';
-      case 'stormy': return '⛈️';
-      case 'rainy': return '🌧️';
-      default: return null;
-    }
   };
 
   return (
@@ -95,17 +83,10 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
             </div>
           )}
           
-          {/* Venture Name with Weather */}
-          <div className="flex items-center justify-between mb-2">
-            <h3 className={`font-bold text-xl line-clamp-2 ${isUserCreated ? 'text-white' : 'text-black'}`}>
-              {venture.venture_name}
-            </h3>
-            {getWeatherIcon(venture.weather_status) && (
-              <div className="text-2xl ml-2" title={`Weather status: ${venture.weather_status}`}>
-                {getWeatherIcon(venture.weather_status)}
-              </div>
-            )}
-          </div>
+          {/* Venture Name */}
+          <h3 className={`font-bold text-xl mb-2 line-clamp-2 ${isUserCreated ? 'text-white' : 'text-black'}`}>
+            {venture.venture_name}
+          </h3>
         
           {/* View Venture Button */}
           <Button 

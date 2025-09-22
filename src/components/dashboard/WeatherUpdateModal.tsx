@@ -28,7 +28,6 @@ interface WeatherUpdateModalProps {
 interface Venture {
   id: string;
   venture_name: string;
-  industry?: string;
 }
 
 type WeatherStatus = 'sunny' | 'cloudy' | 'stormy' | 'rainy';
@@ -81,7 +80,6 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   const [selectedWeather, setSelectedWeather] = useState<WeatherStatus | ''>('');
   const [goalAchievementStatus, setGoalAchievementStatus] = useState<string>('');
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState<'select-venture' | 'select-weather'>('select-venture');
 
   useEffect(() => {
     if (open && user) {
@@ -94,8 +92,8 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
 
     try {
       const { data, error } = await supabase
-        .from('ventures')
-        .select('id, venture_name, industry')
+        .from('pitchdeck_slides')
+        .select('id, venture_name')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
@@ -191,7 +189,6 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       setCaption('');
       setSelectedWeather('');
       setGoalAchievementStatus('');
-      setStep('select-venture');
       onUpdatePosted();
       onOpenChange(false);
     } catch (error) {
@@ -254,7 +251,6 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       setCaption('');
       setSelectedWeather('');
       setGoalAchievementStatus('');
-      setStep('select-venture');
       onUpdatePosted();
       onOpenChange(false);
     } catch (error) {
@@ -275,120 +271,88 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
         <div className="p-8 space-y-6 overflow-y-auto max-h-[calc(90vh-2rem)]">
           <DialogHeader className="text-center pb-0">
             <DialogTitle className="text-2xl font-bold text-gray-900">
-              {step === 'select-venture' ? 'Select Venture' : 'Progress Weather Report'}
+              Progress Weather Report
             </DialogTitle>
           </DialogHeader>
 
-          {step === 'select-venture' ? (
-            <div className="space-y-4">
-              <p className="text-gray-600 text-center">
-                Choose which venture you'd like to update
-              </p>
-              <div className="space-y-3 max-h-[400px] overflow-y-auto">
+          {/* Venture Selection */}
+          <div className="space-y-3">
+            <Select value={selectedVenture} onValueChange={setSelectedVenture}>
+              <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
+                <SelectValue placeholder="Select Venture" />
+              </SelectTrigger>
+              <SelectContent>
                 {ventures.map((venture) => (
-                  <button
-                    key={venture.id}
-                    onClick={() => {
-                      setSelectedVenture(venture.id);
-                      setStep('select-weather');
-                    }}
-                    className="w-full p-4 text-left border-2 border-gray-200 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all duration-200"
-                  >
-                    <div className="font-semibold text-gray-900 text-lg">{venture.venture_name}</div>
-                    {venture.industry && (
-                      <div className="text-sm text-gray-500 mt-1">{venture.industry}</div>
-                    )}
-                  </button>
+                  <SelectItem key={venture.id} value={venture.id}>
+                    {venture.venture_name}
+                  </SelectItem>
                 ))}
                 {ventures.length === 0 && (
-                  <div className="text-center text-gray-500 py-8">
+                  <SelectItem value="no-ventures" disabled>
                     No ventures found - create one first
-                  </div>
+                  </SelectItem>
                 )}
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-6">
-              {/* Back Button */}
-              <Button
-                variant="ghost"
-                onClick={() => setStep('select-venture')}
-                className="text-gray-600 p-0 h-auto hover:text-gray-900"
-              >
-                ← Back to venture selection
-              </Button>
+              </SelectContent>
+            </Select>
+          </div>
 
-              {/* Weather Options */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-gray-900 text-center">
-                  How are things going with your venture?
-                </h3>
-                <div className="grid grid-cols-2 gap-4">
-                  {weatherOptions.map((option) => {
-                    const isSelected = selectedWeather === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        data-weather={option.id}
-                        className={`
-                          relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold overflow-hidden
-                          ${option.bgColor} ${option.hoverColor}
-                          ${isSelected ? 'ring-4 ring-blue-500 ring-offset-2' : ''}
-                        `}
-                        onClick={() => setSelectedWeather(option.id as WeatherStatus)}
-                      >
-                        <div className="text-3xl mb-2">{option.emoji}</div>
-                        <div className="text-lg font-bold">{option.label}</div>
-                        <div className="text-sm opacity-90">{option.description}</div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+          {/* Goal Achievement Status */}
+          <div className="space-y-3">
+            <Select value={goalAchievementStatus} onValueChange={setGoalAchievementStatus}>
+              <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
+                <SelectValue placeholder="Did you achieve last week's top goal?" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="yes">✅ Yes</SelectItem>
+                <SelectItem value="no">❌ No</SelectItem>
+                <SelectItem value="pushed">🔄 Pushed</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
 
-              {/* Caption */}
-              {selectedWeather && (
-                <div className="space-y-3">
-                  <label className="text-sm font-medium text-gray-700">
-                    What's your progress update?
-                  </label>
-                  <Textarea
-                    placeholder="Share your journey, challenges, wins..."
-                    value={caption}
-                    onChange={(e) => setCaption(e.target.value)}
-                    className="min-h-[120px] rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg resize-none p-4"
-                  />
-                </div>
-              )}
+          {/* Caption */}
+          <div className="space-y-3">
+            <Textarea
+              placeholder="Caption"
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              className="min-h-[120px] rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg resize-none p-4"
+            />
+          </div>
 
-              {/* Goal Achievement Status */}
-              {selectedWeather && caption && (
-                <div className="space-y-3">
-                  <Select value={goalAchievementStatus} onValueChange={setGoalAchievementStatus}>
-                    <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
-                      <SelectValue placeholder="Did you achieve last week's top goal?" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="yes">✅ Yes</SelectItem>
-                      <SelectItem value="no">❌ No</SelectItem>
-                      <SelectItem value="pushed">🔄 Pushed</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              )}
-
-              {/* Submit Button */}
-              {selectedVenture && caption && selectedWeather && goalAchievementStatus && (
-                <Button 
-                  onClick={handlePostUpdate} 
-                  disabled={loading}
-                  className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
+          {/* Weather Options */}
+          <div className="grid grid-cols-2 gap-4">
+            {weatherOptions.map((option) => {
+              const isSelected = selectedWeather === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  data-weather={option.id}
+                  className={`
+                    relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold overflow-hidden
+                    ${option.bgColor} ${option.hoverColor}
+                    ${isSelected ? 'ring-4 ring-blue-500 ring-offset-2' : ''}
+                  `}
+                  onClick={() => setSelectedWeather(option.id as WeatherStatus)}
                 >
-                  {loading ? 'Posting...' : 'Post Update'}
-                </Button>
-              )}
-            </div>
+                  <div className="text-3xl mb-2">{option.emoji}</div>
+                  <div className="text-lg font-bold">{option.label}</div>
+                  <div className="text-sm opacity-90">{option.description}</div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Submit Button */}
+          {selectedVenture && caption && selectedWeather && goalAchievementStatus && (
+            <Button 
+              onClick={handlePostUpdate} 
+              disabled={loading}
+              className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
+            >
+              {loading ? 'Posting...' : 'Post Update'}
+            </Button>
           )}
         </div>
       </DialogContent>

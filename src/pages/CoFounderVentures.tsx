@@ -52,35 +52,16 @@ const CoFounderVentures: React.FC = () => {
     if (!user) return;
 
     try {
-      // First get all ventures
-      const { data: venturesData, error: venturesError } = await supabase
+      const { data, error } = await supabase
         .from('ventures')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (venturesError) {
-        console.error('Error fetching ventures:', venturesError);
-        return;
+      if (error) {
+        console.error('Error fetching ventures:', error);
+      } else {
+        setVentures(data || []);
       }
-
-      // Then get the latest weather status for each venture
-      const venturesWithWeather = await Promise.all(
-        (venturesData || []).map(async (venture) => {
-          const { data: weatherData } = await supabase
-            .from('venture_weather_updates')
-            .select('weather_status')
-            .eq('venture_name', venture.venture_name)
-            .order('created_at', { ascending: false })
-            .limit(1);
-
-          return {
-            ...venture,
-            weather_status: weatherData?.[0]?.weather_status || null
-          };
-        })
-      );
-
-      setVentures(venturesWithWeather);
     } catch (error) {
       console.error('Error fetching ventures:', error);
     } finally {
