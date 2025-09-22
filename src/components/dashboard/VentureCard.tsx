@@ -109,12 +109,12 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           </h3>
         
           {/* View Venture Button */}
-          <Button 
-            onClick={() => onViewVenture?.(venture)}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-medium transition-colors duration-200"
-          >
-            View Venture
-          </Button>
+            <Button 
+              onClick={() => onViewVenture?.(venture)}
+              className="w-full bg-blue-600 text-white rounded-xl py-3 font-medium transition-colors duration-200 hover:bg-white hover:text-black"
+            >
+              View Venture
+            </Button>
         </div>
       </CardContent>
     </Card>
