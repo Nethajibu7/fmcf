@@ -178,18 +178,18 @@ export const CoFounderDashboardSidebar: React.FC = () => {
           </Button>
           
           <Button 
-            variant={isActive('/subscription') ? "secondary" : "ghost"}
+            variant={isActive('/cofounder/subscription') ? "secondary" : "ghost"}
             className={`w-full justify-start ${
-              isActive('/subscription') 
+              isActive('/cofounder/subscription') 
                 ? 'text-white hover:opacity-90' 
                 : 'text-gray-700 hover:bg-gray-50'
             }`}
             style={
-              isActive('/subscription')
+              isActive('/cofounder/subscription')
                 ? { backgroundColor: '#3467F1' }
                 : {}
             }
-            onClick={() => navigate('/subscription')}
+            onClick={() => navigate('/cofounder/subscription')}
           >
             <HandCoins className="w-5 h-5 mr-3" />
             Subscription
