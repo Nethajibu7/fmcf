@@ -202,22 +202,20 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg w-full mx-4 p-0 gap-0 rounded-3xl border-0 shadow-2xl overflow-hidden max-h-[90vh]">
-        <div className="p-8 space-y-6 overflow-y-auto max-h-[calc(90vh-2rem)]">
-          <DialogHeader className="text-center pb-0">
-            <DialogTitle className="text-2xl font-bold text-gray-900">
-              Update Venture Weather
-            </DialogTitle>
-          </DialogHeader>
-
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Update Venture Weather</DialogTitle>
+        </DialogHeader>
+        
+        <div className="space-y-4">
           {/* Venture Selection */}
-          <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-700">Select Venture</label>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Select Venture</label>
             <Select value={selectedVenture} onValueChange={setSelectedVenture}>
-              <SelectTrigger className="h-14 rounded-2xl border-2 border-gray-200 bg-gray-50 text-lg font-medium">
+              <SelectTrigger>
                 <SelectValue placeholder="Choose a venture..." />
               </SelectTrigger>
-              <SelectContent className="bg-white">
+              <SelectContent>
                 {ventures.map((venture) => (
                   <SelectItem key={venture.id} value={venture.id}>
                     {venture.venture_name}
@@ -234,9 +232,9 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
 
           {/* Weather Options */}
           {selectedVenture && (
-            <div className="space-y-4">
-              <label className="text-sm font-medium text-gray-700">Select Weather Condition</label>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Select Weather Condition</label>
+              <div className="grid grid-cols-2 gap-3">
                 {weatherOptions.map((option) => {
                   const isSelected = selectedWeather === option.id;
                   return (
@@ -245,15 +243,15 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
                       type="button"
                       data-weather={option.id}
                       className={`
-                        relative rounded-2xl p-6 text-center transition-all duration-200 text-white font-semibold overflow-hidden
+                        p-4 text-center transition-all duration-200 text-white font-medium rounded-lg
                         ${option.bgColor} ${option.hoverColor}
-                        ${isSelected ? 'ring-4 ring-blue-500 ring-offset-2 scale-105' : 'hover:scale-105'}
+                        ${isSelected ? 'ring-2 ring-primary' : ''}
                       `}
                       onClick={() => setSelectedWeather(option.id as WeatherStatus)}
                     >
-                      <div className="text-3xl mb-2">{option.emoji}</div>
-                      <div className="text-lg font-bold">{option.label}</div>
-                      <div className="text-sm opacity-90">{option.description}</div>
+                      <div className="text-2xl mb-1">{option.emoji}</div>
+                      <div className="text-sm font-semibold">{option.label}</div>
+                      <div className="text-xs opacity-90">{option.description}</div>
                     </button>
                   );
                 })}
@@ -266,7 +264,7 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
             <Button 
               onClick={handlePostUpdate} 
               disabled={loading}
-              className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg shadow-lg"
+              className="w-full"
             >
               {loading ? 'Posting Update...' : 'Post Weather Update'}
             </Button>
