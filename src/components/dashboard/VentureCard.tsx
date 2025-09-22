@@ -68,7 +68,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           )}
           
           {/* Weather Status Badge - Always Visible */}
-          <div className="absolute top-3 right-3 bg-white backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center shadow-xl border-2 border-white/50">
+          <div className="absolute top-3 right-3 bg-white backdrop-blur-sm rounded-full w-12 h-12 flex items-center z-[1] justify-center shadow-xl border-2 border-white/50">
             <span className="text-xl">
               {getWeatherEmoji(venture.weather_status || '')}
             </span>
@@ -111,7 +111,7 @@ export const VentureCard: React.FC<VentureCardProps> = ({ venture, onViewVenture
           {/* View Venture Button */}
             <Button 
               onClick={() => onViewVenture?.(venture)}
-              className="w-full bg-blue-600 text-white rounded-xl py-3 font-medium transition-colors duration-200 hover:text-black hover:border-blue-600"
+              className="w-full bg-blue-600 text-white rounded-xl py-3 font-medium transition-colors duration-200 hover: hover:border-blue-600 bg-blue-600 text-black"
             >
               View Venture
             </Button>
