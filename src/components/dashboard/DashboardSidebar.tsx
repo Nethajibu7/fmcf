@@ -138,7 +138,7 @@ export const DashboardSidebar: React.FC = () => {
             }
             onClick={() => {
               if (userRole === 'Founder') navigate('/founder/dashboard');
-              else if (userRole === 'Co-Founder') navigate('/co-founder/dashboard');
+              else if (userRole === 'Co-Founder') navigate('/cofounder/dashboard');
               else if (userRole === 'Investor') navigate('/investor/dashboard');
               else navigate('/founder/dashboard');
             }}
