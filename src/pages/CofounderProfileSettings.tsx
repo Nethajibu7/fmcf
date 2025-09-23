@@ -21,6 +21,8 @@ import {
   ArrowLeft,
   Edit,
   Save,
+  CalendarClock,
+  QrCode,
   X,
   PenTool,
   Clock,
@@ -385,11 +387,11 @@ const CofounderProfileSettings: React.FC = () => {
             <CardContent className="p-4">
               <div className="flex items-center space-x-3">
                 <div className="p-2 rounded-xl bg-blue-50">
-                  <MapPin className="h-5 w-5 text-blue-600" />
+                  <Globe className="h-5 w-5 text-blue-600" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-sm text-foreground">Location</h3>
-                   <p className="text-sm text-muted-foreground">                    
+                  <h3 className="font-semibold text-xl text-foreground">Location</h3>
+                   <p className="text-lg text-muted-foreground">                    
                     {questionnaireData?.location || 'No questionnaire data yet'}
                   </p>
                 </div>
@@ -401,11 +403,11 @@ const CofounderProfileSettings: React.FC = () => {
             <CardContent className="p-4">
               <div className="flex items-center space-x-3">
                 <div className="p-2 rounded-xl bg-purple-50">
-                  <Globe className="h-5 w-5 text-purple-600" />
+                  <CalendarClock className="h-5 w-5 text-purple-600" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-sm text-foreground">Time Zone Flexibility</h3>
-                  <p className="text-sm text-muted-foreground">{questionnaireData?.timeZones || 'Regional'}</p>
+                  <h3 className="font-semibold text-xl text-foreground">Weekly Commitment</h3>
+                  <p className="text-lg text-muted-foreground">{questionnaireData?.commitment || 'Regional'}</p>
                 </div>
               </div>
             </CardContent>
@@ -415,11 +417,11 @@ const CofounderProfileSettings: React.FC = () => {
             <CardContent className="p-4">
               <div className="flex items-center space-x-3">
                 <div className="p-2 rounded-xl bg-green-50">
-                  <Clock className="h-5 w-5 text-green-600" />
+                  <QrCode className="h-5 w-5 text-green-600" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-sm text-foreground">Weekly Commitment</h3>
-                  <p className="text-sm text-muted-foreground">{questionnaireData?.commitment}</p>
+                  <h3 className="font-semibold text-xl text-foreground">Portfolio & Links</h3>
+                  {/* <p className="text-lg text-muted-foreground">{questionnaireData?.commitment}</p> */}
                 </div>
               </div>
             </CardContent>
