@@ -29,6 +29,7 @@ import ViewVenture from "./pages/ViewVenture";
 import Connections from "./pages/Connections";
 import ProfileDetail from "./pages/ProfileDetail";
 import ProfileSettings from "./pages/ProfileSettings";
+import CofounderProfileSettings from "./pages/CofounderProfileSettings";
 import Subscription from "./pages/Subscription";
 import NotFound from "./pages/NotFound";
 import AddRole from "./pages/AddRole";
@@ -207,6 +208,16 @@ const App = () => (
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="cofounder">
                     <CoFounderConnections />
+                  </RoleProtectedRoute>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/cofounder/settings/profile" 
+              element={
+                <ProtectedRoute>
+                  <RoleProtectedRoute requiredRole="cofounder">
+                    <CofounderProfileSettings />
                   </RoleProtectedRoute>
                 </ProtectedRoute>
               } 

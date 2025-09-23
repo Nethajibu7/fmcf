@@ -59,7 +59,12 @@ const UserProfileDropdown: React.FC = () => {
   };
 
   const handleSettings = () => {
-    navigate('/settings/profile');
+    // Navigate to role-specific settings page
+    if (currentRole === 'cofounder') {
+      navigate('/cofounder/settings/profile');
+    } else {
+      navigate('/settings/profile');
+    }
     setIsOpen(false);
   };
 
