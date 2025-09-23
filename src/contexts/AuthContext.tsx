@@ -228,6 +228,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const currentPath = window.location.pathname;
       console.log('handleUserRedirect called for path:', currentPath);
       
+      // Check if user has already completed onboarding by reaching dashboard
+      const hasCompletedOnboarding = localStorage.getItem('onboarding_completed') === 'true';
+      const hasVisitedDashboard = localStorage.getItem(`dashboard_visited_${user.id}`) === 'true';
+      
+      if (hasCompletedOnboarding || hasVisitedDashboard) {
+        console.log('User has completed onboarding, skipping redirect checks');
+        return;
+      }
+      
       // Skip redirect if user is on specific flows
       const skipRedirectPaths = ['/onboarding', '/role-selection', '/questionnaire', '/cofounder-questionnaire', '/investor-questionnaire'];
       if (skipRedirectPaths.some(path => currentPath.includes(path))) {
@@ -250,7 +259,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         '/messages'
       ];
       if (protectedPaths.some(path => currentPath.includes(path))) {
-        console.log('User already on protected page, skipping redirect');
+        console.log('User already on protected page, marking onboarding as complete');
+        localStorage.setItem('onboarding_completed', 'true');
+        localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
         return;
       }
 

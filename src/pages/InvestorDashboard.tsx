@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -146,6 +146,14 @@ const InvestorDashboard: React.FC = () => {
   const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
   const [confessionModalOpen, setConfessionModalOpen] = useState(false);
   const [confessionRefreshTrigger, setConfessionRefreshTrigger] = useState(0);
+
+  // Mark user as having completed onboarding when they reach dashboard
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
+      localStorage.setItem('onboarding_completed', 'true');
+    }
+  }, [user]);
 
   // Use mobile layout on small screens
   if (isMobile) {

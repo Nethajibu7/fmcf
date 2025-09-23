@@ -80,6 +80,14 @@ const CoFounderDashboard: React.FC = () => {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
+
+  // Mark user as having completed onboarding when they reach dashboard
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem(`dashboard_visited_${user.id}`, 'true');
+      localStorage.setItem('onboarding_completed', 'true');
+    }
+  }, [user]);
   
 
   const fetchPitchdeckSlides = async () => {
