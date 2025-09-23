@@ -54,8 +54,19 @@ const RoleProtectedRoute: React.FC<RoleProtectedRouteProps> = ({
     return <Navigate to="/role-selection" replace />;
   }
 
-  // If user doesn't have the required role, redirect to onboarding instead of auth to prevent loops
+  // If user doesn't have the required role, redirect based on available roles
   if (!hasRequiredRole) {
+    // If user has other roles, redirect to appropriate dashboard
+    if (userRoles.length > 0) {
+      const firstRole = userRoles[0];
+      const dashboardMap = {
+        'founder': '/founder/dashboard',
+        'cofounder': '/cofounder/dashboard', 
+        'investor': '/investor/dashboard'
+      };
+      return <Navigate to={dashboardMap[firstRole] || '/dashboard'} replace />;
+    }
+    // Only redirect to onboarding if user has no roles at all
     return <Navigate to="/onboarding" replace />;
   }
 
