@@ -382,7 +382,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, onSe
 
           <div className="flex-1 text-center">
             <h2 className="text-xl font-semibold text-gray-900">
-              Hello, {loading ? '...' : displayName}
+              {loading ? '...' : displayName}
             </h2>
             <p className="text-sm text-gray-600">
               Welcome back and let's create something today
