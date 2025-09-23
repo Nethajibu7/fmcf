@@ -16,12 +16,17 @@ import { WeatherUpdateModal } from '@/components/dashboard/WeatherUpdateModal';
 import { WeatherUpdateCard } from '@/components/dashboard/WeatherUpdateCard';
 import { ModernWeatherCard } from '@/components/dashboard/ModernWeatherCard';
 import { FilterSection } from '@/components/dashboard/FilterSection';
-import { VentureSearchModal } from '@/components/dashboard/VentureSearchModal';
 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
-import { CoFounderDashboardSidebar } from '@/components/dashboard/CoFounderDashboardSidebar';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { MobileFounderDashboard } from '@/components/founder/MobileFounderDashboard';
+import { ConnectionStatus } from '@/components/ui/connection-status';
+import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
+import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileModal';
+import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
+import { useConnections } from '@/hooks/useConnections';
 
 interface UserProfile {
   full_name: string;
@@ -64,8 +69,11 @@ interface SearchResult {
   message?: string;
 }
 
-const CoFounderDashboard: React.FC = () => {
+// Connection interface moved to useConnections hook
+
+const FounderDashboard: React.FC = () => {
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [pitchdeckSlides, setPitchdeckSlides] = useState<PitchdeckSlide[]>([]);
   const [weatherUpdates, setWeatherUpdates] = useState<WeatherUpdate[]>([]);
@@ -79,7 +87,7 @@ const CoFounderDashboard: React.FC = () => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
-  const [ventureSearchModalOpen, setVentureSearchModalOpen] = useState(false);
+  const [isProfileComplete, setIsProfileComplete] = useState(false);
 
   // Mark user as having completed onboarding when they reach dashboard
   useEffect(() => {
@@ -88,6 +96,12 @@ const CoFounderDashboard: React.FC = () => {
       localStorage.setItem('onboarding_completed', 'true');
     }
   }, [user]);
+  const [showProfileReminder, setShowProfileReminder] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [userVentures, setUserVentures] = useState<PitchdeckSlide[]>([]);
+  
+  // Use shared connections hook
+  const { connections, handleConnect: handleConnectionRequest } = useConnections();
   
 
   const fetchPitchdeckSlides = async () => {
@@ -106,6 +120,28 @@ const CoFounderDashboard: React.FC = () => {
 
       console.log('Fetched pitchdeck slides (including connected users):', data?.length || 0);
       setPitchdeckSlides(data || []);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  const fetchUserVentures = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('pitchdeck_slides')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching user ventures:', error);
+        return;
+      }
+
+      console.log('Fetched user ventures:', data?.length || 0);
+      setUserVentures(data || []);
     } catch (error) {
       console.error('Error:', error);
     }
@@ -138,13 +174,17 @@ const CoFounderDashboard: React.FC = () => {
     }
   };
 
-  useRealtimeUpdates({
-    onPitchdeckUpdate: fetchPitchdeckSlides,
+  const { isConnected } = useRealtimeUpdates({
+    onPitchdeckUpdate: () => {
+      fetchPitchdeckSlides();
+      fetchUserVentures();
+    },
     onConfessionUpdate: () => setConfessionRefreshTrigger(prev => prev + 1),
     onWeatherUpdate: fetchWeatherUpdates,
     onConnectionUpdate: () => {
       fetchPitchdeckSlides();
       fetchWeatherUpdates();
+      fetchUserVentures();
       setConfessionRefreshTrigger(prev => prev + 1);
     }
   });
@@ -154,6 +194,7 @@ const CoFounderDashboard: React.FC = () => {
       if (!user) return;
 
       try {
+        // Fetch user profile
         const { data, error } = await supabase
           .from('onboarding_data')
           .select('*')
@@ -174,6 +215,36 @@ const CoFounderDashboard: React.FC = () => {
           if (data.role) completeness += 25;
           setProfileProgress(completeness);
         }
+
+        // Check if user has completed profile progress circle
+        const { data: progressData } = await supabase
+          .from('founder_profileprogresscircle')
+          .select('is_complete, startup_stage, quick_pitch, market_tested, funding_plans, equity_split_approach, open_to_multiple_cofounders, vesting_schedule_preference, values_and_dealbreakers, three_year_vision')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        // Check localStorage for permanent completion status
+        const storedCompletion = localStorage.getItem(`founder_deepdive_complete_${user.id}`);
+        
+        // Profile is permanently complete if marked as complete OR if data exists with all required fields
+        const hasAllRequiredFields = progressData && 
+          progressData.startup_stage && 
+          progressData.quick_pitch && 
+          progressData.market_tested;
+          
+        if (progressData?.is_complete || storedCompletion === 'true' || hasAllRequiredFields) {
+          setIsProfileComplete(true);
+          // Ensure completion status is stored permanently
+          localStorage.setItem(`founder_deepdive_complete_${user.id}`, 'true');
+        } else {
+          setIsProfileComplete(false);
+          // Show modal for new users who haven't completed profile
+          const hasVisitedBefore = localStorage.getItem(`visited_dashboard_${user.id}`);
+          if (!hasVisitedBefore) {
+            setShowProfileModal(true);
+            localStorage.setItem(`visited_dashboard_${user.id}`, 'true');
+          }
+        }
       } catch (error) {
         console.error('Error:', error);
       } finally {
@@ -184,10 +255,12 @@ const CoFounderDashboard: React.FC = () => {
     fetchUserProfile();
     fetchPitchdeckSlides();
     fetchWeatherUpdates();
+    fetchUserVentures();
   }, [user]);
 
   const handleSlideCreated = () => {
     fetchPitchdeckSlides();
+    fetchUserVentures();
   };
 
   const handleVentureCreated = () => {
@@ -211,29 +284,69 @@ const CoFounderDashboard: React.FC = () => {
     setActiveFilters(filters);
   };
 
+  const handleProfileComplete = () => {
+    setIsProfileComplete(true);
+    localStorage.setItem(`founder_deepdive_complete_${user?.id}`, 'true');
+    setShowProfileReminder(false);
+    setShowProfileModal(false);
+  };
+
+  const handleConnect = handleConnectionRequest;
+
 
   const shouldShowVentures = activeFilters.length === 0 || activeFilters.includes('ventures') || activeFilters.includes('pitch-decks');
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
+  // Use mobile layout on small screens
+  if (isMobile) {
+    return <MobileFounderDashboard />;
+  }
+
   if (loading) {
     return (
-      <FounderLayout CustomSidebar={CoFounderDashboardSidebar}>
+      <FounderLayout>
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading your co-founder dashboard...</p>
+            <p className="text-gray-600">Loading your founder dashboard...</p>
           </div>
         </div>
       </FounderLayout>
     );
   }
 
-  const firstName = userProfile?.full_name?.split(' ')[0] || 'Co-Founder';
+  const firstName = userProfile?.full_name?.split(' ')[0] || 'Founder';
 
   return (
-    <FounderLayout CustomSidebar={CoFounderDashboardSidebar}>
+    <FounderLayout onProfileComplete={handleProfileComplete}>
       <div className="p-6">
+        {/* Connection Status */}
+        {/* <div className="flex justify-end mb-4">
+          <ConnectionStatus isConnected={isConnected} showText />
+        </div> */}
+        {/* Profile Completion Reminder */}
+        {showProfileReminder && !isProfileComplete && (
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-8 animate-fade-in">
+            <div className="flex items-center space-x-4">
+              <div className="p-3 bg-blue-100 rounded-full">
+                <span className="text-2xl">🎯</span>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Hi there! Please complete your profile to unlock your dashboard features.</h3>
+                <p className="text-gray-600">Click the progress circle in the top right to get started!</p>
+              </div>
+              <Button 
+                variant="outline"
+                onClick={() => setShowProfileReminder(false)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                Dismiss
+              </Button>
+            </div>
+          </div>
+        )}
+
         {showSearchResults && (
           <div className="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Search Results ({searchResults.length})</h3>
@@ -268,143 +381,215 @@ const CoFounderDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* Main Action Cards */}
+        {/* Main Action Cards - Always shown */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in">
           <Card 
-            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
-            onClick={() => setVentureSearchModalOpen(true)}
+            className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group"
+            onClick={() => setCreateVentureModalOpen(true)}
           >
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
-                <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-blue-100 transition-colors">
-                  <Search className="h-6 w-6 text-blue-600" />
+                <div className="p-3 rounded-xl transition-colors bg-blue-50 group-hover:bg-blue-100">
+                  <Plus className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-1 text-gray-900">Browse Venture Opportunities</h3>
-                  <p className="text-sm text-gray-600"> Look for potential ventures </p>
+                  <h3 className="font-semibold mb-1 text-gray-900">Create New Venture</h3>
+                  <p className="text-sm text-gray-600">
+                    Launch your innovative new venture
+                  </p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           <Card 
-            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group"
             onClick={() => setWeatherUpdateModalOpen(true)}
           >
-            <CardContent className="p-6 flex flex-col justify-center h-full">
-              <div className="flex items-center space-x-3 mb-2">
-                <div className="p-2 bg-orange-500 rounded-xl group-hover:bg-orange-600 transition-colors">
+            <CardContent className="p-6">
+              <div className="flex items-center space-x-4">
+                <div className="p-3 rounded-xl transition-colors bg-orange-500 group-hover:bg-orange-600">
                   <CloudSun className="h-6 w-6 text-white" />
                 </div>
-                  <div>
+                <div>
                   <h3 className="font-semibold mb-1 text-gray-900">Post Weather Report</h3>
-                  <p className="text-sm text-gray-600"> Share progress insights </p>
+                  <p className="text-sm text-gray-600">
+                    Share progress insights
+                  </p>
                 </div>
-            </div>
+              </div>
             </CardContent>
           </Card>
 
           <Card 
-            className="bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl"
+            className="bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl hover:shadow-xl cursor-pointer group"
             onClick={() => setConfessionModalOpen(true)}
           >
-            <CardContent className="p-6 flex flex-col justify-center h-full">
-              <div className="flex items-center space-x-3 mb-2">
-                <div className="p-2 bg-purple-500 rounded-xl group-hover:bg-purple-600 transition-colors">
-                <MessageSquare className="h-6 w-6 text-white" />
+            <CardContent className="p-6">
+              <div className="flex items-center space-x-4">
+                <div className="p-3 rounded-xl transition-colors bg-purple-500 group-hover:bg-purple-600">
+                  <MessageSquare className="h-6 w-6 text-white" />
                 </div>
-                  <div>
+                <div>
                   <h3 className="font-semibold mb-1 text-gray-900">Share Confession</h3>
-                  <p className="text-sm text-gray-600"> Honest reflections </p>
+                  <p className="text-sm text-gray-600">
+                    Share thoughts anonymously
+                  </p>
                 </div>
-            </div>
+              </div>
             </CardContent>
           </Card>
         </div>
+
+        {/* Previous conditional logic for showing cards would be here if needed */}
+        <div className="hidden">
+            <Card 
+              className={`bg-white border border-gray-100 shadow-lg transition-all duration-300 rounded-2xl ${
+                isProfileComplete 
+                  ? 'hover:shadow-xl cursor-pointer group' 
+                  : 'opacity-50 cursor-not-allowed'
+              }`}
+              onClick={isProfileComplete ? () => setConfessionModalOpen(true) : undefined}
+            >
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className={`p-3 rounded-xl transition-colors ${
+                    isProfileComplete 
+                      ? 'bg-purple-500 group-hover:bg-purple-600' 
+                      : 'bg-gray-100'
+                  }`}>
+                    <MessageSquare className={`h-5 w-5 ${
+                      isProfileComplete ? 'text-white' : 'text-gray-400'
+                    }`} />
+                  </div>
+                  <div>
+                   <h3 className={`font-semibold mb-1 ${
+                     isProfileComplete ? 'text-gray-900' : 'text-gray-500'
+                   }`}>Share Confession</h3>
+                   <p className={`text-sm ${
+                     isProfileComplete ? 'text-gray-600' : 'text-gray-400'
+                   }`}>
+                     {isProfileComplete ? 'Honest reflections' : 'Complete profile to unlock'}
+                   </p>
+                   </div>
+                   </div>
+              </CardContent>
+            </Card>
+        </div>
+
 
         {/* Filter Section - Full Width Below Action Cards */}
         <div className="mb-8 animate-fade-in">
           <FilterSection onFilterChange={handleFilterChange} />
         </div>
 
-        {shouldShowVentures && pitchdeckSlides.length > 0 && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Your Network's Ventures ({pitchdeckSlides.length})
-            </h2>
-            
-            {/* Venture Cards Carousel Container */}
-            <div className="relative">
-              {/* Cards Container with Sliding Animation */}
-              <div 
-                className="overflow-hidden rounded-2xl"
-                style={{ height: 'auto' }}
+        {/* User's Ventures Section - Show user's own ventures first */}
+
+        {/* Main Layout with Fixed Connections Sidebar */}
+        <div className="flex gap-0">
+          {/* Scrollable Center Content */}
+          <div className="flex-1 pr-4">
+            {shouldShowVentures && pitchdeckSlides.length > 0 && (
+              <SafeComponentWrapper 
+                fallbackTitle="Ventures Section Error"
+                fallbackMessage="Unable to load ventures. Other sections should work normally."
               >
-                <VentureCarousel 
-                  slides={pitchdeckSlides}
-                  itemsPerSlide={3}
-                  onSlideDeleted={fetchPitchdeckSlides}
-                />
+                <div className="mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                    Your Network's Ventures
+                  </h2>
+                  
+                  <div className="relative">
+                    <div 
+                      className="overflow-hidden rounded-2xl"
+                      style={{ height: 'auto' }}
+                    >
+                      <VentureCarousel 
+                        slides={pitchdeckSlides}
+                        itemsPerSlide={3}
+                        onSlideDeleted={fetchPitchdeckSlides}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </SafeComponentWrapper>
+            )}
+
+            {shouldShowConfessions && (
+              <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
+                <MessageCard refreshTrigger={confessionRefreshTrigger} />
+              </div>
+            )}
+
+            {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
+              <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                  Network Weather Updates
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                  {weatherUpdates.map((update, index) => {
+                    const getWeatherIcon = (status: string) => {
+                      switch (status) {
+                        case 'sunny': return '☀️';
+                        case 'cloudy': return '☁️';
+                        case 'stormy': return '⛈️';
+                        default: return '🌤️';
+                      }
+                    };
+
+                    const getTemperature = (status: string) => {
+                      switch (status) {
+                        case 'sunny': return 28;
+                        case 'cloudy': return 22;
+                        case 'stormy': return 18;
+                        default: return 25;
+                      }
+                    };
+
+                    return (
+                      <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                        <ModernWeatherCard
+                          userName={userProfile?.full_name || 'Founder'}
+                          location={update.venture_name}
+                          timestamp={update.created_at}
+                          description={update.caption}
+                          temperature={getTemperature(update.weather_status)}
+                          humidity={Math.floor(Math.random() * 30) + 50}
+                          windSpeed={Math.floor(Math.random() * 15) + 5}
+                          weatherIcon={getWeatherIcon(update.weather_status)}
+                          weatherStatus={update.weather_status}
+                          goalAchievementStatus={update.goal_achievement_status}
+                          userId={update.user_id}
+                          onCelebrate={() => console.log('Celebrating weather update...')}
+                          onConnect={() => console.log('Connecting with user...')}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Fixed Connections Sidebar */}
+          <div className="w-[20rem] sticky top-6 h-fit">
+            <div className="rounded-2xl p-4">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2 text-center">Make your first connection</h3>
+              <p className="text-sm font-medium text-gray-500 mb-4 text-center">Where builder brains collide</p>
+              <div className="space-y-4">
+                {connections.slice(0, 3).map((connection) => (
+                  <div key={connection.id} className="h-auto">
+                    <EnhancedConnectionCard
+                      connection={connection}
+                      onConnect={handleConnect}
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
-        )}
-
-        {shouldShowConfessions && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '400ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Connected Community Feed</h2>
-            <MessageCard refreshTrigger={confessionRefreshTrigger} />
-          </div>
-        )}
-
-        {shouldShowWeatherUpdates && weatherUpdates.length > 0 && (
-          <div className="mb-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Network Weather Updates ({weatherUpdates.length})
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-              {weatherUpdates.map((update, index) => {
-                const getWeatherIcon = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return '☀️';
-                    case 'cloudy': return '☁️';
-                    case 'stormy': return '⛈️';
-                    default: return '🌤️';
-                  }
-                };
-
-                const getTemperature = (status: string) => {
-                  switch (status) {
-                    case 'sunny': return 28;
-                    case 'cloudy': return 22;
-                    case 'stormy': return 18;
-                    default: return 25;
-                  }
-                };
-
-                return (
-                  <div key={update.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <ModernWeatherCard
-                      userName={userProfile?.full_name || 'Co-Founder'}
-                      location={update.venture_name}
-                      timestamp={update.created_at}
-                      description={update.caption}
-                      temperature={getTemperature(update.weather_status)}
-                      humidity={Math.floor(Math.random() * 30) + 50}
-                      windSpeed={Math.floor(Math.random() * 15) + 5}
-                      weatherIcon={getWeatherIcon(update.weather_status)}
-                      weatherStatus={update.weather_status}
-                      goalAchievementStatus={update.goal_achievement_status}
-                      userId={update.user_id}
-                      onCelebrate={() => console.log('Celebrating weather update...')}
-                      onConnect={() => console.log('Connecting with user...')}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        </div>
       </div>
 
       <CreateVentureModal 
@@ -426,13 +611,15 @@ const CoFounderDashboard: React.FC = () => {
         onConfessionSubmitted={handleConfessionSubmitted}
       />
 
-      <VentureSearchModal
-        open={ventureSearchModalOpen}
-        onOpenChange={setVentureSearchModalOpen}
+      <FirstTimeProfileModal
+        isOpen={showProfileModal}
+        onClose={() => {
+          setShowProfileModal(false);
+          handleProfileComplete();
+        }}
       />
-
     </FounderLayout>
   );
 };
 
-export default CoFounderDashboard;
+export default FounderDashboard;
