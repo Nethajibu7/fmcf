@@ -11,7 +11,8 @@ import { ProfileImageUpload } from '@/components/ProfileImageUpload';
 import { ProfileSettingsLayout } from '@/layouts/ProfileSettingsLayout';
 import { QuestionnaireResponsesCard } from '@/components/dashboard/QuestionnaireResponsesCard';
 import { 
-  Search, 
+  Search,
+  ListPlus,
   Globe, 
   ScanEye,
   Eye, 
@@ -433,8 +434,8 @@ const CofounderProfileSettings: React.FC = () => {
         <Card className="bg-card border border-border rounded-xl shadow-sm">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center space-x-2 text-base font-semibold">
-              <Search className="w-4 h-4 text-blue-600" />
-              <span>Why I'm Here</span>
+              <ListPlus className="w-4 h-4 text-blue-600" />
+              <h3 className="font-semibold text-xl text-foreground">Top Skill Areas</h3>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -458,8 +459,8 @@ const CofounderProfileSettings: React.FC = () => {
             {/* Looking for Co-founder Skills */}
             <div className="mt-6">
               <h4 className="flex items-center space-x-2 text-sm font-semibold mb-3">
-                <Target className="w-4 h-4 text-blue-600" />
-                <span>Looking for Co-founder Skills</span>
+                <ScanEye className="w-4 h-4 text-blue-600" />
+                <h3 className="font-semibold text-xl text-foreground">Preferred Industries</h3>
               </h4>
               {isEditing ? (
                 <Textarea
