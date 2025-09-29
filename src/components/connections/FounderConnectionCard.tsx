@@ -148,7 +148,7 @@ export const FounderConnectionCard: React.FC<FounderConnectionCardProps> = ({
         {/* Top Section - Profile + Info */}
         <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-6 w-full">
           {/* Left - Avatar + Role */}
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center w-30">
             <div className="relative">
               <Avatar className="w-20 h-20 ring-4 ring-gray-50 group-hover:ring-gray-100 transition-all duration-300">
                 <AvatarImage 
