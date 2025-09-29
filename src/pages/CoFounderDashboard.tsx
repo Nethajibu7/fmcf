@@ -21,7 +21,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 import { FounderLayout } from '@/layouts/FounderLayout';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { MobileFounderDashboard } from '@/components/founder/MobileFounderDashboard';
+
 import { ConnectionStatus } from '@/components/ui/connection-status';
 import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
 import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileModal';
@@ -298,10 +298,6 @@ const FounderDashboard: React.FC = () => {
   const shouldShowConfessions = activeFilters.length === 0 || activeFilters.includes('confessions');
   const shouldShowWeatherUpdates = activeFilters.length === 0 || activeFilters.includes('weather-updates');
 
-  // Use mobile layout on small screens
-  if (isMobile) {
-    return <MobileFounderDashboard />;
-  }
 
   if (loading) {
     return (
