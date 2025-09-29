@@ -25,7 +25,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { ConnectionStatus } from '@/components/ui/connection-status';
 import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
 import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileModal';
-import { EnhancedConnectionCard } from '@/components/connections/EnhancedConnectionCard';
+import { FounderConnectionCard } from '@/components/connections/FounderConnectionCard';
 import { useConnections } from '@/hooks/useConnections';
 
 interface UserProfile {
@@ -576,7 +576,7 @@ const FounderDashboard: React.FC = () => {
               <div className="space-y-4">
                 {connections.slice(0, 3).map((connection) => (
                   <div key={connection.id} className="h-auto">
-                    <EnhancedConnectionCard
+                    <FounderConnectionCard
                       connection={connection}
                       onConnect={handleConnect}
                     />
