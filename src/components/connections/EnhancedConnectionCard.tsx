@@ -159,7 +159,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   };
 
   const profileProgress = calculateProfileProgress();
-  const progressLabel = matchPercentage !== undefined ? 'Match' : 'Profile Strength';
+  const progressLabel = matchPercentage !== undefined ? 'Match' : 'Profile Match';
 
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
