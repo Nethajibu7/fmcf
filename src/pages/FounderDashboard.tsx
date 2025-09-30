@@ -25,6 +25,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { ConnectionStatus } from '@/components/ui/connection-status';
 import { SafeComponentWrapper } from '@/components/ui/safe-component-wrapper';
 import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileModal';
+import { ConnectionRecommendationsModal } from '@/components/dashboard/ConnectionRecommendationsModal';
 import { FounderConnectionCard } from '@/components/connections/FounderConnectionCard';
 import { useConnections } from '@/hooks/useConnections';
 
@@ -98,6 +99,7 @@ const FounderDashboard: React.FC = () => {
   }, [user]);
   const [showProfileReminder, setShowProfileReminder] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showConnectionRecommendationsModal, setShowConnectionRecommendationsModal] = useState(true);
   const [userVentures, setUserVentures] = useState<PitchdeckSlide[]>([]);
   
   // Use shared connections hook
@@ -613,6 +615,11 @@ const FounderDashboard: React.FC = () => {
           setShowProfileModal(false);
           handleProfileComplete();
         }}
+      />
+
+      <ConnectionRecommendationsModal
+        isOpen={showConnectionRecommendationsModal}
+        onClose={() => setShowConnectionRecommendationsModal(false)}
       />
     </FounderLayout>
   );
