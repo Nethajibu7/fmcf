@@ -32,6 +32,7 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
   const { user } = useAuth();
   const [recommendations, setRecommendations] = useState<Connection[]>([]);
   const [loading, setLoading] = useState(true);
+  const [userResponses, setUserResponses] = useState<any>(null);
 
   useEffect(() => {
     if (isOpen && user) {
@@ -44,6 +45,15 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
 
     setLoading(true);
     try {
+      // Fetch current user's questionnaire responses
+      const { data: currentUserResponses } = await supabase
+        .from('questionnaire_responses')
+        .select('responses')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      setUserResponses(currentUserResponses?.responses || null);
+
       // Fetch profiles excluding the current user
       const { data: profiles, error: profilesError } = await supabase
         .from('profiles')
@@ -94,6 +104,62 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
     }
   };
 
+  const calculateMatchPercentage = (connectionProfile: Connection) => {
+    if (!userResponses) return 0;
+
+    let totalFields = 0;
+    let matchedFields = 0;
+
+    // Compare location
+    if (userResponses.location) {
+      totalFields++;
+      if (connectionProfile.country && 
+          connectionProfile.country.toLowerCase().includes(userResponses.location.toLowerCase())) {
+        matchedFields++;
+      }
+    }
+
+    // Compare industries
+    if (userResponses.industries) {
+      totalFields++;
+      if (connectionProfile.bio && 
+          connectionProfile.bio.toLowerCase().includes(userResponses.industries.toLowerCase())) {
+        matchedFields++;
+      }
+    }
+
+    // Compare skills (array matching)
+    if (userResponses.skills && Array.isArray(userResponses.skills) && userResponses.skills.length > 0) {
+      totalFields++;
+      const bioLower = connectionProfile.bio?.toLowerCase() || '';
+      const hasSkillMatch = userResponses.skills.some((skill: string) => 
+        bioLower.includes(skill.toLowerCase())
+      );
+      if (hasSkillMatch) matchedFields++;
+    }
+
+    // Compare commitment/remote preference
+    if (userResponses.commitment) {
+      totalFields++;
+      if (connectionProfile.bio && 
+          connectionProfile.bio.toLowerCase().includes(userResponses.commitment.toLowerCase())) {
+        matchedFields++;
+      }
+    }
+
+    // Compare time zones/remote preference
+    if (userResponses.timeZones) {
+      totalFields++;
+      if (connectionProfile.bio && 
+          connectionProfile.bio.toLowerCase().includes(userResponses.timeZones.toLowerCase())) {
+        matchedFields++;
+      }
+    }
+
+    // Calculate percentage
+    return totalFields > 0 ? Math.round((matchedFields / totalFields) * 100) : 0;
+  };
+
   const handleConnect = async (connectionId: string) => {
     if (!user) return;
 
@@ -134,14 +200,14 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
             <DialogTitle className="text-2xl font-bold !text-white">
               Make your first connection
             </DialogTitle>
-            {/* <Button
+            <Button
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="h-6 w-6 p-0"
+              className="h-8 w-8 p-0 hover:bg-white/10 absolute right-4 top-4"
             >
-              <X className="h-4 w-4" />
-            </Button> */}
+              <X className="h-5 w-5 text-white" />
+            </Button>
           </div>
           <p className="text-muted-foreground !text-white">
            Recommendations based on your preferences
@@ -165,6 +231,7 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
                   connection={recommendation}
                   onConnect={handleConnect}
                   onViewProfile={handleViewProfile}
+                  matchPercentage={calculateMatchPercentage(recommendation)}
                 />
               ))}
             </div>

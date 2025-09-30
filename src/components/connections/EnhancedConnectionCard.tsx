@@ -28,12 +28,14 @@ interface EnhancedConnectionCardProps {
   connection: Connection;
   onConnect: (connectionId: string) => void;
   onViewProfile?: (connectionId: string) => void;
+  matchPercentage?: number;
 }
 
 export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   connection,
   onConnect,
-  onViewProfile
+  onViewProfile,
+  matchPercentage
 }) => {
   const navigate = useNavigate();
   const { currentRole } = useMultiRoleAuth();
@@ -144,8 +146,10 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
   const buttonConfig = getButtonConfig();
 
-  // Calculate profile completion percentage
+  // Calculate profile completion percentage or use match percentage if provided
   const calculateProfileProgress = () => {
+    if (matchPercentage !== undefined) return matchPercentage;
+    
     let progress = 0;
     if (connection.bio && connection.bio !== 'No bio available') progress += 25;
     if (connection.profileImage) progress += 25;
@@ -155,6 +159,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   };
 
   const profileProgress = calculateProfileProgress();
+  const progressLabel = matchPercentage !== undefined ? 'Match' : 'Profile Strength';
 
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
@@ -242,8 +247,10 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
         {/* Progress Bar Section */}
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-gray-500 font-medium">Profile Strength</span>
-            <span className="text-gray-700 font-semibold">{profileProgress}%</span>
+            <span className="text-gray-500 font-medium">{progressLabel}</span>
+            <span className={`font-semibold ${matchPercentage !== undefined ? 'text-[#3467F1]' : 'text-gray-700'}`}>
+              {profileProgress}% {matchPercentage !== undefined && 'match'}
+            </span>
           </div>
           <Progress value={profileProgress} className="h-2" />
         </div>
