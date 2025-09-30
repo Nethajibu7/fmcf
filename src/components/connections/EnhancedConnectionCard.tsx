@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { Users, Briefcase, Handshake, Clock, User, Loader2 } from 'lucide-react';
 
 interface Connection {
@@ -143,6 +144,18 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
   const buttonConfig = getButtonConfig();
 
+  // Calculate profile completion percentage
+  const calculateProfileProgress = () => {
+    let progress = 0;
+    if (connection.bio && connection.bio !== 'No bio available') progress += 25;
+    if (connection.profileImage) progress += 25;
+    if (realConnectionCount > 0) progress += 25;
+    if (realVentureCount > 0) progress += 25;
+    return progress;
+  };
+
+  const profileProgress = calculateProfileProgress();
+
   return (
     <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
       <CardContent className="p-4 h-full flex flex-col justify-between">
@@ -224,6 +237,15 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
             <span className="text-sm font-medium">{realConnectionCount}</span>
             <span className="text-xs text-gray-500">Connections</span>
           </div>
+        </div>
+
+        {/* Progress Bar Section */}
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-gray-500 font-medium">Profile Strength</span>
+            <span className="text-gray-700 font-semibold">{profileProgress}%</span>
+          </div>
+          <Progress value={profileProgress} className="h-2" />
         </div>
       </CardContent>
     </Card>
