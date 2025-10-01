@@ -186,67 +186,49 @@ export default function ProfileDetail() {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 flex">
+      <div className="min-h-screen bg-muted/30 flex">
         {/* Left Sidebar */}
         <div className="hidden lg:block">
-          <div className="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 shadow-sm z-20">
+          <div className="fixed top-0 left-0 h-full w-64 bg-background border-r border-border shadow-sm z-20">
             <DashboardSidebar />
           </div>
         </div>
 
         {/* Main Content */}
         <div className="flex-1 lg:ml-64">
-          <div className="max-w-6xl mx-auto px-6 py-8">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-8">
-              <Button
-                variant="ghost"
-                onClick={() => navigate(-1)}
-                className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>Back</span>
-              </Button>
-            </div>
-
+          <div className="max-w-5xl mx-auto px-6 py-8">
             {/* Profile Header Card */}
-            <Card className="mb-8 border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-              <CardContent className="p-8">
+            <Card className="mb-6">
+              <CardContent className="p-6">
                 <div className="flex items-start justify-between">
-                  <div className="flex items-center space-x-6">
-                    <Avatar className="w-24 h-24 ring-4 ring-blue-50">
+                  <div className="flex items-start space-x-4">
+                    <Avatar className="w-20 h-20 border-4 border-background shadow-lg">
                       <AvatarImage src={profile.avatar_url} />
-                      <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-2xl font-semibold">
+                      <AvatarFallback className="bg-gradient-to-br from-violet-500 to-purple-600 text-white text-xl font-semibold">
                         {getInitials(profile.full_name || 'Unknown')}
                       </AvatarFallback>
                     </Avatar>
-                    <div>
-                      <div className="flex items-center gap-3 mb-2">
-                        <h1 className="text-3xl font-bold text-gray-900">
-                          {profile.full_name || 'Unknown User'}
-                        </h1>
-                        {onboardingData?.role && (
-                          <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full">
-                            {onboardingData.role}
-                          </span>
-                        )}
-                      </div>
-                      {profile.tagline && (
-                        <p className="text-lg text-gray-600 mb-2">{profile.tagline}</p>
+                    <div className="flex-1">
+                      {onboardingData?.role && (
+                        <p className="text-xs text-muted-foreground mb-1 uppercase tracking-wide">
+                          {onboardingData.role}
+                        </p>
                       )}
-                      {profile.location_city && (
-                        <div className="flex items-center text-gray-500 text-sm">
-                          <MapPin className="h-4 w-4 mr-1" />
-                          <span>{profile.location_city}</span>
-                        </div>
+                      <h1 className="text-2xl font-bold text-foreground mb-2">
+                        {profile.full_name || 'Unknown User'}
+                      </h1>
+                      {profile.tagline && (
+                        <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
+                          {profile.tagline}
+                        </p>
                       )}
                     </div>
                   </div>
                   
-                  <div className="flex items-center space-x-3">
+                  <div className="flex items-center space-x-2">
                     <Button
                       onClick={() => setIsChatOpen(true)}
-                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200"
+                      className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
                     >
                       <Send className="h-4 w-4 mr-2" />
                       Send Message
@@ -255,12 +237,12 @@ export default function ProfileDetail() {
                     {connectionStatus === 'accepted' && (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="icon" className="hover:bg-gray-50">
+                          <Button variant="outline" size="icon">
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-white border shadow-lg">
-                          <DropdownMenuItem onClick={handleUnfollow} className="text-red-600 hover:bg-red-50">
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onClick={handleUnfollow} className="text-destructive">
                             <Users className="h-4 w-4 mr-2" />
                             Unfollow
                           </DropdownMenuItem>
@@ -273,136 +255,145 @@ export default function ProfileDetail() {
             </Card>
 
             {/* Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Investment Focus */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
+              <Card>
+                <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <Target className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Investment Focus</h3>
+                    <Target className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">Investment Focus</h3>
                   </div>
-                  {renderArrayField(profile.what_i_look_for, <Building2 className="h-3 w-3" />)}
-                  {(!profile.what_i_look_for || profile.what_i_look_for.length === 0) && (
-                    <p className="text-gray-500 text-sm">No investment focus specified</p>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {profile.what_i_look_for && profile.what_i_look_for.length > 0 ? (
+                      profile.what_i_look_for.map((item, index) => (
+                        <span
+                          key={index}
+                          className="inline-flex items-center px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-md border border-emerald-200"
+                        >
+                          {item}
+                        </span>
+                      ))
+                    ) : (
+                      <p className="text-sm text-muted-foreground">No investment focus specified</p>
+                    )}
+                  </div>
                 </CardContent>
               </Card>
 
               {/* Geographic Focus */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
+              <Card>
+                <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <Globe className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Geographic Focus</h3>
+                    <Globe className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">Geographic Focus</h3>
                   </div>
-                  <div className="space-y-2">
-                    {profile.location_city && (
-                      <p className="text-gray-700">{profile.location_city}</p>
-                    )}
-                    {profile.remote_preference && (
-                      <p className="text-gray-600 text-sm">{profile.remote_preference}</p>
-                    )}
-                  </div>
+                  <p className="text-sm text-foreground">
+                    {profile.location_city || "No location specified"}
+                    {profile.remote_preference && `, ${profile.remote_preference}`}
+                  </p>
                 </CardContent>
               </Card>
 
               {/* What I Look For */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
+              <Card>
+                <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <TrendingUp className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">What I Look For</h3>
+                    <TrendingUp className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">What I Look For</h3>
                   </div>
-                  {renderArrayField(profile.what_i_look_for, <Briefcase className="h-3 w-3" />)}
-                  {(!profile.what_i_look_for || profile.what_i_look_for.length === 0) && (
-                    <p className="text-gray-500 text-sm">No preferences specified</p>
-                  )}
-                </CardContent>
-              </Card>
-
-              {/* Portfolio Highlights */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Award className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Portfolio Highlights</h3>
-                  </div>
-                  {profile.portfolio_highlights ? (
-                    <div className="space-y-3">
-                      {Array.isArray(profile.portfolio_highlights) ? (
-                        profile.portfolio_highlights.map((highlight: any, index: number) => (
-                          <div key={index} className="p-4 bg-gray-50 rounded-lg border">
-                            <p className="text-gray-700 text-sm">{JSON.stringify(highlight)}</p>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="p-4 bg-gray-50 rounded-lg border">
-                          <p className="text-gray-700 text-sm">{JSON.stringify(profile.portfolio_highlights)}</p>
-                        </div>
-                      )}
-                    </div>
+                  {profile.what_i_look_for && profile.what_i_look_for.length > 0 ? (
+                    <ul className="space-y-2">
+                      {profile.what_i_look_for.map((item, index) => (
+                        <li key={index} className="text-sm text-foreground flex items-start">
+                          <span className="mr-2">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   ) : (
-                    <p className="text-gray-500 text-sm">No portfolio highlights specified</p>
+                    <p className="text-sm text-muted-foreground">No preferences specified</p>
                   )}
                 </CardContent>
               </Card>
 
               {/* Value I Add */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
+              <Card>
+                <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <Award className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Value I Add</h3>
+                    <Award className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">Value I Add</h3>
                   </div>
-                  {renderArrayField(profile.value_i_add, <TrendingUp className="h-3 w-3" />)}
-                  {(!profile.value_i_add || profile.value_i_add.length === 0) && (
-                    <p className="text-gray-500 text-sm">No skills specified</p>
+                  {profile.value_i_add && profile.value_i_add.length > 0 ? (
+                    <div className="space-y-2">
+                      {profile.value_i_add.map((item, index) => (
+                        <p key={index} className="text-sm text-foreground">
+                          {item}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No value add specified</p>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Portfolio Highlights */}
+              <Card>
+                <CardContent className="p-5">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Briefcase className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">Portfolio Highlights</h3>
+                  </div>
+                  {profile.portfolio_highlights ? (
+                    <ul className="space-y-2">
+                      {Array.isArray(profile.portfolio_highlights) ? (
+                        profile.portfolio_highlights.map((highlight: any, index: number) => (
+                          <li key={index} className="text-sm text-foreground flex items-start">
+                            <span className="mr-2">•</span>
+                            <span>{typeof highlight === 'string' ? highlight : JSON.stringify(highlight)}</span>
+                          </li>
+                        ))
+                      ) : (
+                        <li className="text-sm text-foreground flex items-start">
+                          <span className="mr-2">•</span>
+                          <span>{JSON.stringify(profile.portfolio_highlights)}</span>
+                        </li>
+                      )}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No portfolio highlights specified</p>
                   )}
                 </CardContent>
               </Card>
 
               {/* Equity Expectations */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
+              <Card>
+                <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <DollarSign className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Equity Expectations</h3>
+                    <DollarSign className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">Equity Expectations</h3>
                   </div>
-                  <p className="text-gray-700">
+                  <p className="text-sm text-foreground">
                     {profile.equity_expectations || "Open, based on stage and responsibilities"}
                   </p>
                 </CardContent>
               </Card>
 
               {/* Location Flexibility */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
+              <Card>
+                <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <MapPin className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Location Flexibility</h3>
+                    <MapPin className="h-5 w-5 text-violet-600" />
+                    <h3 className="text-base font-semibold text-foreground">Location Flexibility</h3>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-gray-700">
+                    <p className="text-sm text-foreground">
                       <span className="font-medium">Based in:</span> {profile.location_city || "Not specified"}
                     </p>
-                    <p className="text-gray-700">
+                    <p className="text-sm text-foreground">
                       <span className="font-medium">Remote Work:</span> {profile.remote_preference || "Open to remote or hybrid teams"}
                     </p>
                   </div>
-                </CardContent>
-              </Card>
-
-              {/* Venture Status */}
-              <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Briefcase className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold text-gray-900">Venture Status</h3>
-                  </div>
-                  {renderArrayField(profile.venture_status, <Calendar className="h-3 w-3" />)}
-                  {(!profile.venture_status || profile.venture_status.length === 0) && (
-                    <p className="text-gray-500 text-sm">No venture status specified</p>
-                  )}
                 </CardContent>
               </Card>
             </div>
