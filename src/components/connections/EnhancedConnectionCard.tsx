@@ -118,7 +118,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
         };
       default:
         return {
-          text: `(${realConnectionCount} Connect)`,
+          text: `(Connect for opportunity)`,
           icon: Handshake,
           className: 'bg-[#1C1C1C] text-white hover:bg-black hover:shadow-lg hover:scale-105',
           iconClassName: ''
