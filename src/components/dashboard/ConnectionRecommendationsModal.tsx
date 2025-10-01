@@ -193,6 +193,7 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
   };
 
   return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto bg-transparent border-none shadow-none">
         <DialogHeader>
           <div className="flex items-center justify-between">
@@ -238,5 +239,6 @@ export const ConnectionRecommendationsModal: React.FC<ConnectionRecommendationsM
         </div>
 
       </DialogContent>
+    </Dialog>
   );
 };
