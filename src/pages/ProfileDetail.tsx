@@ -10,7 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ArrowLeft, MessageCircle, MoreVertical, Users, Send, MapPin, Building2, Globe, Briefcase, TrendingUp, Target, Award, DollarSign, Calendar } from 'lucide-react';
+import { ArrowLeft, MessageCircle, MoreVertical, Users, Send, MapPin, Building2, Globe, Briefcase, TrendingUp, Target, Award, DollarSign, Calendar, UserPlus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -110,6 +110,36 @@ export default function ProfileDetail() {
     enabled: !!user && !!userId,
   });
 
+  const handleConnect = async () => {
+    if (!user || !userId) return;
+
+    try {
+      const { error } = await supabase
+        .from('connections')
+        .insert({
+          requester_id: user.id,
+          recipient_id: userId,
+          status: 'pending'
+        });
+
+      if (error) throw error;
+
+      toast({
+        title: "Connection Request Sent",
+        description: `Your connection request has been sent to ${profile?.full_name}.`,
+      });
+
+      queryClient.invalidateQueries({ queryKey: ['connection-status'] });
+    } catch (error) {
+      console.error('Error sending connection request:', error);
+      toast({
+        title: "Error",
+        description: "Failed to send connection request. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleUnfollow = async () => {
     if (!user || !userId) return;
 
@@ -186,7 +216,12 @@ export default function ProfileDetail() {
 
   return (
     <>
-      <div className="min-h-screen bg-muted/30 flex">
+      <div className="min-h-screen bg-muted/30 flex relative">
+        {/* Background Image - Placeholder for user's image */}
+        <div className="absolute inset-0 z-0 opacity-10">
+          {/* Background image will be added here */}
+        </div>
+
         {/* Left Sidebar */}
         <div className="hidden lg:block">
           <div className="fixed top-0 left-0 h-full w-64 bg-background border-r border-border shadow-sm z-20">
@@ -195,8 +230,20 @@ export default function ProfileDetail() {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 lg:ml-64">
-          <div className="max-w-5xl mx-auto px-6 py-8">
+        <div className="flex-1 lg:ml-64 relative z-10">
+          {/* Back Button */}
+          <div className="max-w-5xl mx-auto px-6 pt-6">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => navigate(-1)}
+              className="mb-4 hover:bg-background/80"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+          </div>
+
+          <div className="max-w-5xl mx-auto px-6 pb-8">
             {/* Profile Header Card */}
             <Card className="mb-6">
               <CardContent className="p-6">
@@ -226,28 +273,46 @@ export default function ProfileDetail() {
                   </div>
                   
                   <div className="flex items-center space-x-2">
-                    <Button
-                      onClick={() => setIsChatOpen(true)}
-                      className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
-                    >
-                      <Send className="h-4 w-4 mr-2" />
-                      Send Message
-                    </Button>
-                    
-                    {connectionStatus === 'accepted' && (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="icon">
-                            <MoreVertical className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={handleUnfollow} className="text-destructive">
-                            <Users className="h-4 w-4 mr-2" />
-                            Unfollow
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                    {connectionStatus === 'accepted' ? (
+                      <>
+                        <Button
+                          onClick={() => setIsChatOpen(true)}
+                          className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
+                        >
+                          <Send className="h-4 w-4 mr-2" />
+                          Send Message
+                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="outline" size="icon">
+                              <MoreVertical className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={handleUnfollow} className="text-destructive">
+                              <Users className="h-4 w-4 mr-2" />
+                              Unfollow
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </>
+                    ) : connectionStatus === 'pending' ? (
+                      <Button
+                        disabled
+                        variant="outline"
+                        className="px-5 py-2 rounded-lg font-medium"
+                      >
+                        <UserPlus className="h-4 w-4 mr-2" />
+                        Request Pending
+                      </Button>
+                    ) : (
+                      <Button
+                        onClick={handleConnect}
+                        className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
+                      >
+                        <UserPlus className="h-4 w-4 mr-2" />
+                        Connect
+                      </Button>
                     )}
                   </div>
                 </div>
