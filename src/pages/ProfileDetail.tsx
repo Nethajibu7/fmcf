@@ -245,11 +245,11 @@ export default function ProfileDetail() {
             </Button>
           </div>
 
-          <div className="max-w-5xl mx-auto px-6 pb-8">
+          <div className="style={{ maxWidth: '75rem' }} mx-auto px-6 pb-8">
             {/* Profile Header Card */}
             <Card className="mb-6">
               <CardContent className="p-6">
-                <div className="flex items-start justify-between">
+                <div className="flex items-center justify-between">
                   <div className="flex items-start space-x-4">
                     <Avatar className="w-20 h-20 border-4 border-background shadow-lg">
                       <AvatarImage src={profile.avatar_url} />
@@ -310,7 +310,7 @@ export default function ProfileDetail() {
                     ) : (
                       <Button
                         onClick={handleConnect}
-                        className="bg-black text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all border-2"
+                        className="bg-black text-white px-5 py-2 rounded-full font-medium shadow-md hover:shadow-lg transition-all border-2"
                         style={{
                           borderImageSlice: 1,
                           borderImageSource: 'linear-gradient(90deg, #205CD3 0%, #6734F3 100%)'
