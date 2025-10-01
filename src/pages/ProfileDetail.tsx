@@ -245,7 +245,7 @@ export default function ProfileDetail() {
             </Button>
           </div>
 
-          <div className="style={{ maxWidth: '75rem' }} mx-auto px-6 pb-8">
+          <div className="style={{ maxWidth: '65rem' }} mx-auto px-6 pb-8">
             {/* Profile Header Card */}
             <Card className="mb-6">
               <CardContent className="p-6">
@@ -313,7 +313,8 @@ export default function ProfileDetail() {
                         className="bg-black text-white px-5 py-2 rounded-full font-medium shadow-md hover:shadow-lg transition-all border-2"
                         style={{
                           borderImageSlice: 1,
-                          borderImageSource: 'linear-gradient(90deg, #205CD3 0%, #6734F3 100%)'
+                          borderImageSource: 'linear-gradient(90deg, #205CD3 0%, #6734F3 100%)',
+                          borderRadius: '100px'
                         }}
                       >
                         <Handshake  className="h-4 w-4 mr-2" />
