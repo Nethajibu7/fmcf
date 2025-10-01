@@ -10,7 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ArrowLeft, MessageCircle, MoreVertical, Users, Send, MapPin, Building2, Globe, Briefcase, TrendingUp, Target, Award, DollarSign, Calendar, UserPlus } from 'lucide-react';
+import { ArrowLeft, MessageCircle, MoreVertical, Handshake, Users, Send, MapPin, Building2, Globe, Briefcase, TrendingUp, Target, Award, DollarSign, Calendar, UserPlus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -310,10 +310,14 @@ export default function ProfileDetail() {
                     ) : (
                       <Button
                         onClick={handleConnect}
-                        className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
+                        className="bg-black text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all border-2"
+                        style={{
+                          borderImageSlice: 1,
+                          borderImageSource: 'linear-gradient(90deg, #205CD3 0%, #6734F3 100%)'
+                        }}
                       >
-                        <UserPlus className="h-4 w-4 mr-2" />
-                        Connect
+                        <Handshake  className="h-4 w-4 mr-2" />
+                        Connect for opportunity
                       </Button>
                     )}
                   </div>
