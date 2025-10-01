@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { ChatWindow } from '@/components/messaging/ChatWindow';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
+import profileBackground from '@/assets/profile-background.png';
 
 interface ProfileData {
   id: string;
@@ -217,10 +218,11 @@ export default function ProfileDetail() {
   return (
     <>
       <div className="min-h-screen bg-muted/30 flex relative">
-        {/* Background Image - Placeholder for user's image */}
-        <div className="absolute inset-0 z-0 opacity-10">
-          {/* Background image will be added here */}
-        </div>
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20"
+          style={{ backgroundImage: `url(${profileBackground})` }}
+        />
 
         {/* Left Sidebar */}
         <div className="hidden lg:block">
