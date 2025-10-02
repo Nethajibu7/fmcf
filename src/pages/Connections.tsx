@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
@@ -10,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { useConnections } from '@/hooks/useConnections';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { useMatchScores } from '@/hooks/useMatchScores';
 
 // Connection interface moved to useConnections hook
 
@@ -108,6 +108,10 @@ const Connections: React.FC = () => {
 
   const filteredConnections = getFilteredConnections();
 
+  // Fetch match scores for all visible connections
+  const cofounderIds = filteredConnections.map(conn => conn.userId);
+  const { data: matchScores } = useMatchScores(cofounderIds);
+
   // Handle error state
   if (error) {
     console.error('Query error:', error);
@@ -197,6 +201,7 @@ const Connections: React.FC = () => {
                 connections={filteredConnections}
                 onConnect={handleConnect}
                 onViewProfile={handleViewProfile}
+                matchScores={matchScores}
               />
             )}
           </div>

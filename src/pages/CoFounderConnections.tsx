@@ -9,6 +9,7 @@ import { useMultiRoleAuth } from '@/hooks/useMultiRoleAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { useMatchScores } from '@/hooks/useMatchScores';
 
 interface Profile {
   id: string;
@@ -250,6 +251,10 @@ const CoFounderConnections: React.FC = () => {
 
   const filteredConnections = getFilteredConnections();
 
+  // Fetch match scores for all visible connections
+  const cofounderIds = filteredConnections.map(conn => conn.userId);
+  const { data: matchScores } = useMatchScores(cofounderIds);
+
   // Handle error state
   if (error) {
     console.error('Query error:', error);
@@ -334,14 +339,18 @@ const CoFounderConnections: React.FC = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
-              {filteredConnections.map((connection) => (
-                <EnhancedConnectionCard
-                  key={connection.id}
-                  connection={connection}
-                  onConnect={handleConnect}
-                  onViewProfile={handleViewProfile}
-                />
-              ))}
+              {filteredConnections.map((connection) => {
+                const matchScore = matchScores?.find(score => score.userId === connection.userId);
+                return (
+                  <EnhancedConnectionCard
+                    key={connection.id}
+                    connection={connection}
+                    onConnect={handleConnect}
+                    onViewProfile={handleViewProfile}
+                    matchScore={matchScore}
+                  />
+                );
+              })}
             </div>
           )}
         </main>

@@ -20,12 +20,20 @@ interface ConnectionsGridProps {
   connections: Connection[];
   onConnect: (connectionId: string) => void;
   onViewProfile: (connectionId: string) => void;
+  matchScores?: Array<{
+    userId: string;
+    matchPercentage: number;
+    explanation: string;
+    keyStrengths: string[];
+    suggestedNextStep: string;
+  }>;
 }
 
 export const ConnectionsGrid: React.FC<ConnectionsGridProps> = ({
   connections,
   onConnect,
   onViewProfile,
+  matchScores,
 }) => {
   const [visibleCount, setVisibleCount] = useState(15);
   
@@ -42,14 +50,18 @@ export const ConnectionsGrid: React.FC<ConnectionsGridProps> = ({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
-        {visibleConnections.map((connection) => (
-          <EnhancedConnectionCard
-            key={connection.id}
-            connection={connection}
-            onConnect={onConnect}
-            onViewProfile={onViewProfile}
-          />
-        ))}
+        {visibleConnections.map((connection) => {
+          const matchScore = matchScores?.find(score => score.userId === connection.userId);
+          return (
+            <EnhancedConnectionCard
+              key={connection.id}
+              connection={connection}
+              onConnect={onConnect}
+              onViewProfile={onViewProfile}
+              matchScore={matchScore}
+            />
+          );
+        })}
       </div>
       
       {hasMore && (

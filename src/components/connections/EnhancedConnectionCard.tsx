@@ -29,13 +29,20 @@ interface EnhancedConnectionCardProps {
   onConnect: (connectionId: string) => void;
   onViewProfile?: (connectionId: string) => void;
   matchPercentage?: number;
+  matchScore?: {
+    matchPercentage: number;
+    explanation: string;
+    keyStrengths: string[];
+    suggestedNextStep: string;
+  };
 }
 
 export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   connection,
   onConnect,
   onViewProfile,
-  matchPercentage
+  matchPercentage,
+  matchScore
 }) => {
   const navigate = useNavigate();
   const { currentRole } = useMultiRoleAuth();
@@ -148,6 +155,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
 
   // Calculate profile completion percentage or use match percentage if provided
   const calculateProfileProgress = () => {
+    if (matchScore?.matchPercentage !== undefined) return matchScore.matchPercentage;
     if (matchPercentage !== undefined) return matchPercentage;
     
     let progress = 0;
@@ -159,10 +167,23 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
   };
 
   const profileProgress = calculateProfileProgress();
-  const progressLabel = matchPercentage !== undefined ? 'Match' : 'Profile Match';
+  const progressLabel = (matchScore || matchPercentage !== undefined) ? 'Match' : 'Profile Match';
+
+  const getMatchColor = (percentage: number) => {
+    if (percentage >= 90) return 'bg-green-50 text-green-700 border-green-200';
+    if (percentage >= 75) return 'bg-blue-50 text-blue-700 border-blue-200';
+    if (percentage >= 60) return 'bg-yellow-50 text-yellow-700 border-yellow-200';
+    return 'bg-gray-50 text-gray-700 border-gray-200';
+  };
 
   return (
-    <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full">
+    <Card className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-0 group h-full relative">
+      {/* Match Score Badge */}
+      {matchScore && (
+        <div className={`absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-semibold border ${getMatchColor(matchScore.matchPercentage)} z-10`}>
+          {matchScore.matchPercentage}% Match
+        </div>
+      )}
       <CardContent className="p-4 h-full flex flex-col justify-between">
         {/* Top Section - Profile + Info */}
         <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-6 w-full">
@@ -248,11 +269,16 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="text-gray-500 font-medium">{progressLabel}</span>
-            <span className={`font-semibold ${matchPercentage !== undefined ? 'text-[#3467F1]' : 'text-gray-700'}`}>
-              {profileProgress}% {matchPercentage !== undefined && 'match'}
+            <span className={`font-semibold ${(matchScore || matchPercentage !== undefined) ? 'text-[#3467F1]' : 'text-gray-700'}`}>
+              {profileProgress}% {(matchScore || matchPercentage !== undefined) && 'match'}
             </span>
           </div>
           <Progress value={profileProgress} className="h-2" />
+          {matchScore && matchScore.explanation && (
+            <p className="text-xs text-gray-500 italic line-clamp-2 mt-2">
+              {matchScore.explanation}
+            </p>
+          )}
         </div>
       </CardContent>
     </Card>
