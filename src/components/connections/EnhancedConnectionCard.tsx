@@ -244,7 +244,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
           <Button
             onClick={handleButtonClick}
             disabled={isButtonDisabled}
-            className={`w-full h-12 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-3 ${buttonConfig.className}`}
+            className={`w-full h-12 rounded-[100px] border-2 border-[#6734F3] font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-3 ${buttonConfig.className}`}
           >
             <buttonConfig.icon className={`h-4 w-4 ${buttonConfig.iconClassName}`} />
             <span>{buttonConfig.text}</span>
