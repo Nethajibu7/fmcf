@@ -204,7 +204,7 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
             <div className="mt-3">
               <Badge 
                 variant="secondary" 
-                className={`px-4 py-2 text-sm font-medium rounded-full capitalize shadow-sm transition-all duration-200 ${
+                className={` text-sm font-medium rounded-full capitalize transition-all duration-200 ${
                   connection.role?.toLowerCase() === 'investor' 
                     ? 'bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-700 border border-amber-200 hover:shadow-amber-100' 
                     : connection.role?.toLowerCase() === 'founder'
@@ -215,9 +215,9 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  {connection.role?.toLowerCase() === 'investor' && '💰'}
-                  {connection.role?.toLowerCase() === 'founder' && '🚀'}
-                  {(connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder') && '🤝'}
+                  {connection.role?.toLowerCase() === 'investor'}
+                  {connection.role?.toLowerCase() === 'founder'}
+                  {(connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder')}
                   {connection.role || 'User'}
                 </span>
               </Badge>
