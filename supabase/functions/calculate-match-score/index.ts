@@ -32,32 +32,50 @@ serve(async (req) => {
       }
     );
 
-    // Fetch founder profile with all related data
+    // Fetch founder profile
     const { data: founderProfile, error: founderError } = await supabaseClient
       .from('founders')
-      .select('*, questionnaire_responses!user_id(*)')
+      .select('*')
       .eq('user_id', founderId)
       .maybeSingle();
 
     if (founderError || !founderProfile) {
+      console.error('Founder fetch error:', founderError);
       throw new Error('Failed to fetch founder profile');
     }
+
+    // Fetch founder questionnaire responses
+    const { data: founderResponses, error: founderResponsesError } = await supabaseClient
+      .from('questionnaire_responses')
+      .select('*')
+      .eq('user_id', founderId)
+      .maybeSingle();
 
     // Fetch cofounder profiles
     const { data: cofounderProfiles, error: cofoundersError } = await supabaseClient
       .from('cofounders')
-      .select('*, questionnaire_responses!user_id(*)')
+      .select('*')
       .in('user_id', cofounderIds);
 
     if (cofoundersError) {
+      console.error('Cofounder fetch error:', cofoundersError);
       throw new Error('Failed to fetch cofounder profiles');
     }
+
+    // Fetch cofounder questionnaire responses
+    const { data: cofounderResponses, error: cofounderResponsesError } = await supabaseClient
+      .from('questionnaire_responses')
+      .select('*')
+      .in('user_id', cofounderIds);
 
     // Calculate match scores using AI
     const matchResults: MatchResult[] = [];
 
     for (const cofounder of cofounderProfiles || []) {
-      const prompt = `You are an expert co-founder matching AI. Analyze the following profiles and calculate a compatibility score.
+      // Get this cofounder's questionnaire responses
+      const cofounderResponse = cofounderResponses?.find(r => r.user_id === cofounder.user_id);
+      
+      const prompt = `You are an expert co-founder matching AI. Analyze the following profiles and questionnaire responses to calculate a compatibility score.
 
 FOUNDER PROFILE:
 - Name: ${founderProfile.full_name}
@@ -69,6 +87,7 @@ FOUNDER PROFILE:
 - What I Look For: ${founderProfile.what_i_look_for?.join(', ') || 'Not specified'}
 - Value I Add: ${founderProfile.value_i_add?.join(', ') || 'Not specified'}
 - Remote Preference: ${founderProfile.remote_preference || 'Not specified'}
+- Questionnaire Responses: ${founderResponses ? JSON.stringify(founderResponses.responses) : 'Not completed'}
 
 CO-FOUNDER PROFILE:
 - Name: ${cofounder.full_name}
@@ -80,12 +99,21 @@ CO-FOUNDER PROFILE:
 - What I Look For: ${cofounder.what_i_look_for?.join(', ') || 'Not specified'}
 - Value I Add: ${cofounder.value_i_add?.join(', ') || 'Not specified'}
 - Remote Preference: ${cofounder.remote_preference || 'Not specified'}
+- Questionnaire Responses: ${cofounderResponse ? JSON.stringify(cofounderResponse.responses) : 'Not completed'}
+
+MATCHING CRITERIA:
+Analyze the following aspects and weight them appropriately:
+1. Skills & Experience Alignment (30%): Complementary skills, relevant experience
+2. Vision & Goals Alignment (25%): Shared industry interests, compatible venture stages
+3. Working Style Compatibility (20%): Communication preferences, commitment levels, remote preferences
+4. Values & Culture Fit (15%): Similar values, compatible expectations (equity, partnership)
+5. Questionnaire Quality (10%): Completeness and thoughtfulness of responses
 
 TASK:
-1. Calculate a compatibility score from 0-100
-2. Provide a brief explanation (2-3 sentences) of why this match is strong or weak
-3. List 2-3 key strengths of this match
-4. Suggest a next step (e.g., "Connect immediately", "Explore further", "Consider carefully")
+1. Calculate a fair compatibility score from 0-100 based on the weighted criteria above
+2. Provide a brief explanation (2-3 sentences) highlighting the strongest compatibility factors
+3. List 2-3 key strengths of this match (be specific to their profiles)
+4. Suggest a next step: "Connect immediately" (85-100%), "Explore further" (70-84%), or "Consider carefully" (<70%)
 
 Respond ONLY with valid JSON in this exact format:
 {
