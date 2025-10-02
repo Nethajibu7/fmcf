@@ -847,6 +847,51 @@ export type Database = {
         }
         Relationships: []
       }
+      onboarding_data_audit_log: {
+        Row: {
+          action: string
+          created_at: string
+          data_snapshot: Json | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          data_snapshot?: Json | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          data_snapshot?: Json | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      onboarding_rate_limit: {
+        Row: {
+          attempt_count: number
+          last_attempt: string
+          locked_until: string | null
+          user_id: string
+        }
+        Insert: {
+          attempt_count?: number
+          last_attempt?: string
+          locked_until?: string | null
+          user_id: string
+        }
+        Update: {
+          attempt_count?: number
+          last_attempt?: string
+          locked_until?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       pitchdeck_slides: {
         Row: {
           ask: string
@@ -1277,6 +1322,10 @@ export type Database = {
     Functions: {
       admin_delete_user: {
         Args: { user_uuid: string }
+        Returns: boolean
+      }
+      check_onboarding_rate_limit: {
+        Args: { p_user_id: string }
         Returns: boolean
       }
       get_comment_thread: {

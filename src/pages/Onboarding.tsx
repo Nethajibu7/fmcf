@@ -105,6 +105,21 @@ const Onboarding: React.FC = () => {
     setIsSubmitting(true);
 
     try {
+      // Check rate limit before proceeding
+      const { error: rateLimitError } = await supabase.rpc('check_onboarding_rate_limit', {
+        p_user_id: user.id
+      });
+
+      if (rateLimitError) {
+        console.error('Rate limit check failed:', rateLimitError);
+        toast({
+          title: "Too Many Attempts",
+          description: rateLimitError.message || "Please try again later.",
+          variant: "destructive",
+        });
+        return;
+      }
+
       // Save initial onboarding data (will be completed later with role and questionnaire)
       const { error: onboardingError } = await supabase
         .from('onboarding_data')
