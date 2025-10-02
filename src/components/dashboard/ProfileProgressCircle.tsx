@@ -49,7 +49,7 @@ export const ProfileProgressCircle: React.FC<ProfileProgressCircleProps> = ({
           .from('onboarding_data')
           .select('full_name, phone_number, role')
           .eq('user_id', user.id)
-          .single();
+          .maybeSingle();
 
         // Check if user has profile progress data
         const { data: extendedData } = await supabase

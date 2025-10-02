@@ -201,7 +201,7 @@ const FounderDashboard: React.FC = () => {
           .from('onboarding_data')
           .select('*')
           .eq('user_id', user.id)
-          .single();
+          .maybeSingle();
 
         if (error) {
           console.error('Error fetching user profile:', error);
