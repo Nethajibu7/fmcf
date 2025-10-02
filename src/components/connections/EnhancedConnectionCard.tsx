@@ -208,10 +208,10 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
                   connection.role?.toLowerCase() === 'investor' 
                     ? ' from-amber-50 to-yellow-50 border border-amber-200 hover:shadow-amber-100' 
                     : connection.role?.toLowerCase() === 'founder'
-                    ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-blue-100'
+                    ? 'bg-gradient-to-r from-blue-50 hover:shadow-blue-100'
                     : connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder'
-                    ? ' from-emerald-50 to-green-50 border border-emerald-200 hover:shadow-emerald-100'
-                    : ' from-purple-50 to-pink-50 text-purple-700 border border-purple-200 hover:shadow-purple-100'
+                    ? ' from-emerald-50 hover:shadow-emerald-100'
+                    : ' from-purple-50 hover:shadow-purple-100'
                 }`}
               >
                 <span className="flex items-center gap-2">
