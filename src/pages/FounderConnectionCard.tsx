@@ -170,18 +170,18 @@ const FounderConnectionCard: React.FC<FounderConnectionCardProps> = ({
                     variant="secondary" 
                     className={`px-6 py-3 text-base font-medium rounded-full capitalize shadow-sm transition-all duration-200 ${
                       connection.role?.toLowerCase() === 'investor' 
-                        ? 'bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-700 border border-amber-200 hover:shadow-amber-100' 
+                        ? 'hover:shadow-amber-100' 
                         : connection.role?.toLowerCase() === 'founder'
-                        ? 'bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 border border-blue-200 hover:shadow-blue-100'
+                        ? 'hover:shadow-blue-100'
                         : connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder'
-                        ? 'bg-gradient-to-r from-emerald-50 to-green-50 text-emerald-700 border border-emerald-200 hover:shadow-emerald-100'
-                        : 'bg-gradient-to-r from-purple-50 to-pink-50 text-purple-700 border border-purple-200 hover:shadow-purple-100'
+                        ? 'hover:shadow-emerald-100'
+                        : 'hover:shadow-purple-100'
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      {connection.role?.toLowerCase() === 'investor' && '💰'}
-                      {connection.role?.toLowerCase() === 'founder' && '🚀'}
-                      {(connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder') && '🤝'}
+                      {connection.role?.toLowerCase() === 'investor'}
+                      {connection.role?.toLowerCase() === 'founder'}
+                      {(connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder') }
                       {connection.role || 'User'}
                     </span>
                   </Badge>
