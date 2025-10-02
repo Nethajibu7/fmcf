@@ -206,9 +206,9 @@ export const EnhancedConnectionCard: React.FC<EnhancedConnectionCardProps> = ({
                 variant="secondary" 
                 className={` text-sm font-medium rounded-full capitalize transition-all duration-200 ${
                   connection.role?.toLowerCase() === 'investor' 
-                    ? ' from-amber-50 to-yellow-50 border border-amber-200 hover:shadow-amber-100' 
+                    ? 'from-amber-50 to-yellow-50 border border-amber-200 hover:shadow-amber-100' 
                     : connection.role?.toLowerCase() === 'founder'
-                    ? 'bg-gradient-to-r from-blue-50 hover:shadow-blue-100'
+                    ? 'hover:shadow-blue-100'
                     : connection.role?.toLowerCase() === 'co-founder' || connection.role?.toLowerCase() === 'cofounder'
                     ? ' from-emerald-50 hover:shadow-emerald-100'
                     : ' from-purple-50 hover:shadow-purple-100'
