@@ -114,7 +114,7 @@ const FounderConnectionCard: React.FC<FounderConnectionCardProps> = ({
         };
       default:
         return {
-          text: `(${realConnectionCount} Connect)`,
+          text: `Connect`,
           icon: Handshake,
           className: 'bg-[#1C1C1C] text-white hover:bg-black hover:shadow-lg hover:scale-105',
           iconClassName: ''
