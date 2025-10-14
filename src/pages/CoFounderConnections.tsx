@@ -62,8 +62,6 @@ const CoFounderConnections: React.FC = () => {
 
       // Filter out current user if authenticated
       const filteredData = data?.filter(profile => profile.id !== user?.id) || [];
-      console.log('Filtered profiles (excluding current user):', filteredData);
-
       return filteredData as Profile[];
     },
   });
@@ -73,11 +71,8 @@ const CoFounderConnections: React.FC = () => {
     queryKey: ['connections', user?.id],
     queryFn: async () => {
       if (!user) {
-        console.log('No user, skipping connections fetch');
         return [];
       }
-      
-      console.log('Fetching connections for user:', user.id);
       
       const { data, error } = await supabase
         .from('connections')
@@ -166,8 +161,6 @@ const CoFounderConnections: React.FC = () => {
       });
       return;
     }
-
-    console.log('Attempting to connect with user:', connectionId);
 
     try {
       const { error } = await supabase

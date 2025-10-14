@@ -9,7 +9,7 @@ export const WeatherShowcase: React.FC = () => {
   };
 
   const handleConnect = () => {
-    console.log('Connecting with user...');
+    // Connection logic handled by parent component
   };
 
   const handleRefresh = () => {

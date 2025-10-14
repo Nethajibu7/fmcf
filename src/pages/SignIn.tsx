@@ -32,17 +32,12 @@ export const SignIn: React.FC = () => {
     try {
       let result;
       if (isSignUp) {
-        console.log('Attempting sign up with:', { email, password: password ? '[PROVIDED]' : '[MISSING]', fullName });
         result = await signUp(email, password);
       } else {
-        console.log('Attempting sign in with:', { email, password: password ? '[PROVIDED]' : '[MISSING]' });
         result = await signIn(email, password);
       }
 
-      console.log('Auth result:', result);
-
       if (result.error) {
-        console.error('Authentication error:', result.error);
         toast({
           title: "Authentication Error",
           description: result.error.message || "Authentication failed. Please try again.",

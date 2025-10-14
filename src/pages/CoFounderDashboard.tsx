@@ -118,7 +118,6 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
-      console.log('Fetched pitchdeck slides (including connected users):', data?.length || 0);
       setPitchdeckSlides(data || []);
     } catch (error) {
       console.error('Error:', error);
@@ -140,7 +139,6 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
-      console.log('Fetched user ventures:', data?.length || 0);
       setUserVentures(data || []);
     } catch (error) {
       console.error('Error:', error);
@@ -161,7 +159,6 @@ const FounderDashboard: React.FC = () => {
         return;
       }
 
-      console.log('Fetched weather updates (including connected users):', data?.length || 0);
       const typedWeatherUpdates: WeatherUpdate[] = (data || []).map(update => ({
         ...update,
         weather_status: update.weather_status as 'sunny' | 'cloudy' | 'stormy',
@@ -557,8 +554,8 @@ const FounderDashboard: React.FC = () => {
                           weatherStatus={update.weather_status}
                           goalAchievementStatus={update.goal_achievement_status}
                           userId={update.user_id}
-                          onCelebrate={() => console.log('Celebrating weather update...')}
-                          onConnect={() => console.log('Connecting with user...')}
+                          onCelebrate={() => {}}
+                          onConnect={() => {}}
                         />
                       </div>
                     );

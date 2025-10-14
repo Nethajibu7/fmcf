@@ -295,7 +295,6 @@ export const InvestorMessageCard: React.FC<InvestorMessageCardProps> = ({ refres
         return;
       }
 
-      console.log('Fetched investor confessions:', data?.length || 0);
       setConfessions(data || []);
 
       if (data && data.length > 0) {

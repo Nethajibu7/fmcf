@@ -164,9 +164,6 @@ export const FounderProfileDeepDiveModal: React.FC<FounderProfileDeepDiveModalPr
       return;
     }
 
-    console.log('Form data being saved:', formData);
-    console.log('User ID:', user.id);
-
     try {
       // Mark profile as complete and save final data
       const { data, error } = await supabase

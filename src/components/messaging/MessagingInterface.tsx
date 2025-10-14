@@ -87,7 +87,6 @@ export const MessagingInterface: React.FC = () => {
   };
 
   const handleUserSelect = (userId: string) => {
-    console.log('Selected user:', userId);
     setIsUserModalOpen(false);
     // Here you would typically navigate to chat with selected user
   };

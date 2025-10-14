@@ -457,7 +457,6 @@ export const MessageCard: React.FC<MessageCardProps> = ({ refreshTrigger }) => {
         return;
       }
 
-      console.log('Fetched confessions (including connected users):', data?.length || 0);
       setConfessions(data || []);
 
       if (data && data.length > 0) {

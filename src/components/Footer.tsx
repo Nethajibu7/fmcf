@@ -32,7 +32,6 @@ export const Footer: React.FC = () => {
     e.preventDefault();
     if (email) {
       // Handle newsletter subscription
-      console.log('Subscribing email:', email);
       setEmail('');
       // You would typically send this to your backend
     }
