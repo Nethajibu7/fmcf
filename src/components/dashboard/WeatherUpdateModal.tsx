@@ -2,6 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { z } from 'zod';
+import DOMPurify from 'dompurify';
+
+const weatherUpdateSchema = z.object({
+  caption: z.string()
+    .max(500, 'Caption must be 500 characters or less')
+    .refine(val => !/<script|javascript:|on\w+=/i.test(val), 'Invalid content detected'),
+  ventureId: z.string().uuid('Invalid venture selected'),
+  weatherStatus: z.enum(['sunny', 'cloudy', 'stormy', 'rainy'])
+});
 import {
   Dialog,
   DialogContent,
@@ -141,10 +151,10 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
   };
 
   const handlePostUpdate = async () => {
-    if (!user || !selectedVenture || !selectedWeather) {
+    if (!user) {
       toast({
-        title: 'Missing Information',
-        description: 'Please select a venture and weather condition.',
+        title: 'Authentication required',
+        description: 'You must be logged in.',
         variant: 'destructive',
       });
       return;
@@ -153,14 +163,27 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
     setLoading(true);
 
     try {
-      const selectedVentureData = ventures.find(v => v.id === selectedVenture);
+      // Validate input
+      const validated = weatherUpdateSchema.parse({
+        caption: caption || '',
+        ventureId: selectedVenture,
+        weatherStatus: selectedWeather
+      });
+
+      const selectedVentureData = ventures.find(v => v.id === validated.ventureId);
+      
+      // Sanitize caption
+      const sanitizedCaption = DOMPurify.sanitize(validated.caption, {
+        ALLOWED_TAGS: [],
+        ALLOWED_ATTR: []
+      });
 
       const { error } = await supabase.from('venture_weather_updates').insert([
         {
           user_id: user.id,
           venture_name: selectedVentureData?.venture_name || '',
-          caption: caption || `Weather update for ${selectedVentureData?.venture_name}`,
-          weather_status: selectedWeather,
+          caption: sanitizedCaption || `Weather update for ${selectedVentureData?.venture_name}`,
+          weather_status: validated.weatherStatus,
           goal_achievement_status: 'yes',
         },
       ]);
@@ -190,12 +213,19 @@ export const WeatherUpdateModal: React.FC<WeatherUpdateModalProps> = ({
       onUpdatePosted();
       onOpenChange(false);
     } catch (error) {
-      console.error('Error:', error);
-      toast({
-        title: 'Error',
-        description: 'An unexpected error occurred. Please try again.',
-        variant: 'destructive',
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          title: 'Validation Error',
+          description: error.errors[0]?.message || 'Invalid input',
+          variant: 'destructive',
+        });
+      } else {
+        toast({
+          title: 'Error',
+          description: 'An unexpected error occurred. Please try again.',
+          variant: 'destructive',
+        });
+      }
     } finally {
       setLoading(false);
     }

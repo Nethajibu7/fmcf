@@ -6,6 +6,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { z } from 'zod';
+import DOMPurify from 'dompurify';
+
+const confessionSchema = z.object({
+  message: z.string()
+    .trim()
+    .min(1, 'Message cannot be empty')
+    .max(600, 'Message must be 600 characters or less')
+    .refine(val => !/<script|javascript:|on\w+=/i.test(val), 'Invalid content detected')
+});
 
 interface ConfessionModalProps {
   open: boolean;
@@ -35,36 +45,26 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
       return;
     }
 
-    if (!message.trim()) {
-      toast({
-        title: "Empty confession",
-        description: "Please write something before sharing your confession.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (message.length > 600) {
-      toast({
-        title: "Message too long",
-        description: "Your confession must be 600 characters or less.",
-        variant: "destructive",
-      });
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
+      // Validate input
+      const validated = confessionSchema.parse({ message });
+      
+      // Sanitize the message
+      const sanitizedMessage = DOMPurify.sanitize(validated.message, {
+        ALLOWED_TAGS: [],
+        ALLOWED_ATTR: []
+      });
+
       const { error } = await supabase
         .from('venture_confessions')
         .insert({
           user_id: user.id,
-          message: message.trim()
+          message: sanitizedMessage
         });
 
       if (error) {
-        console.error('Error submitting confession:', error);
         toast({
           title: "Error",
           description: "Failed to share your confession. Please try again.",
@@ -82,12 +82,19 @@ export const ConfessionModal: React.FC<ConfessionModalProps> = ({
       onOpenChange(false);
       onConfessionSubmitted();
     } catch (error) {
-      console.error('Error:', error);
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          title: "Validation Error",
+          description: error.errors[0]?.message || "Invalid input",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: "Something went wrong. Please try again.",
+          variant: "destructive",
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }

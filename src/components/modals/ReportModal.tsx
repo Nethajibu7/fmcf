@@ -10,6 +10,16 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { AnimatedTextarea } from '@/components/ui/animated-input';
+import { z } from 'zod';
+import DOMPurify from 'dompurify';
+
+const reportSchema = z.object({
+  reason: z.string()
+    .trim()
+    .min(10, 'Please provide at least 10 characters explaining why you are reporting')
+    .max(500, 'Report reason must be 500 characters or less')
+    .refine(val => !/<script|javascript:|on\w+=/i.test(val), 'Invalid content detected')
+});
 
 interface ReportModalProps {
   open: boolean;
@@ -39,32 +49,30 @@ export const ReportModal: React.FC<ReportModalProps> = ({
       return;
     }
 
-    if (!reportReason.trim()) {
-      toast({
-        title: "Error",
-        description: "Please provide a reason for reporting this message.",
-        variant: "destructive",
-      });
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
-      // For now, we'll send this as a notification to administrators
-      // In a real app, you'd have a dedicated reports table
+      // Validate input
+      const validated = reportSchema.parse({ reason: reportReason });
+      
+      // Sanitize the reason
+      const sanitizedReason = DOMPurify.sanitize(validated.reason, {
+        ALLOWED_TAGS: [],
+        ALLOWED_ATTR: []
+      });
+
+      // Use the reports table instead of notifications
       const { error } = await supabase
-        .from('notifications')
+        .from('reports')
         .insert({
-          user_id: 'admin', // This would be replaced with actual admin user ID
-          type: 'report',
-          title: 'Content Report',
-          message: `Report from ${user.email}: ${reportReason}`,
-          related_user_id: user.id
+          reporter_id: user.id,
+          reported_message_id: messageId,
+          reason: sanitizedReason,
+          message_content: messageContent,
+          status: 'pending'
         });
 
       if (error) {
-        console.error('Error submitting report:', error);
         toast({
           title: "Error",
           description: "Failed to submit report. Please try again.",
@@ -81,12 +89,19 @@ export const ReportModal: React.FC<ReportModalProps> = ({
       setReportReason('');
       onOpenChange(false);
     } catch (error) {
-      console.error('Error:', error);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
-        variant: "destructive",
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          title: "Validation Error",
+          description: error.errors[0]?.message || "Invalid input",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: "An unexpected error occurred. Please try again.",
+          variant: "destructive",
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }
