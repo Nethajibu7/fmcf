@@ -17,7 +17,6 @@ import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
 import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
-import { MobileFounderDashboard } from "./pages/MobileFounderDashboard";
 import CoFounderVentures from "./pages/CoFounderVentures";
 import CoFounderViewVentures from "./pages/CoFounderViewVentures";
 import CoFounderConnections from "./pages/CoFounderConnections";
@@ -89,7 +88,6 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
-            <Route path="/mobile-founder" element={<MobileFounderDashboard />} />
             <Route 
               path="/cofounder-questionnaire" 
               element={
