@@ -7,16 +7,12 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { 
   Home, 
-  Search, 
+  Mail,
   MessageCircle, 
-  User, 
-  TrendingUp, 
   Users, 
-  Rocket,
-  Target,
-  Calendar,
   Bell,
-  Settings,
+  TrendingUp, 
+  Rocket,
   CheckCircle,
   ArrowRight
 } from 'lucide-react';
@@ -71,9 +67,10 @@ export const ModernFounderDashboard = () => {
 
   const navItems = [
     { icon: Home, label: 'Home', id: 'home' },
-    { icon: Search, label: 'Discover', id: 'discover' },
+    { icon: Mail, label: 'Messages', id: 'messages' },
     { icon: MessageCircle, label: 'Chat', id: 'chat' },
-    { icon: User, label: 'Profile', id: 'profile' },
+    { icon: Users, label: 'Network', id: 'network' },
+    { icon: Bell, label: 'Alerts', id: 'alerts' },
   ];
 
   return (
@@ -263,39 +260,26 @@ export const ModernFounderDashboard = () => {
         </Card>
       </div>
 
-      {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-xl border-t border-white/10 px-4 py-3">
+      {/* Bottom Navigation - Pill Design */}
+      <nav className="fixed bottom-6 left-0 right-0 px-4 pb-2">
         <div className="max-w-md mx-auto">
-          <div className="flex items-center justify-around relative">
-            {/* Glowing background for active item */}
-            <div 
-              className="absolute h-12 w-12 bg-blue-600/30 rounded-full blur-xl transition-all duration-300"
-              style={{
-                left: `${navItems.findIndex(item => item.id === activeNav) * 25}%`,
-                transform: 'translateX(-50%)'
-              }}
-            />
-            
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveNav(item.id)}
-                className="relative flex flex-col items-center gap-1 group"
-              >
-                <div className={`p-2 rounded-full transition-all duration-300 ${
-                  activeNav === item.id 
-                    ? 'bg-blue-600 text-white scale-110' 
-                    : 'bg-white/5 text-white/60 hover:text-white/90'
-                }`}>
-                  <item.icon className="h-5 w-5" />
-                </div>
-                <span className={`text-xs transition-colors ${
-                  activeNav === item.id ? 'text-blue-400' : 'text-white/40'
-                }`}>
-                  {item.label}
-                </span>
-              </button>
-            ))}
+          <div className="bg-slate-800/90 backdrop-blur-xl rounded-full px-6 py-3 shadow-2xl border border-white/10">
+            <div className="flex items-center justify-between gap-2">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveNav(item.id)}
+                  className={`p-3 rounded-full transition-all duration-300 ${
+                    activeNav === item.id 
+                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/50' 
+                      : 'text-white/60 hover:text-white hover:bg-white/10'
+                  }`}
+                  aria-label={item.label}
+                >
+                  <item.icon className="h-6 w-6" />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </nav>
