@@ -15,7 +15,6 @@ import Onboarding from "./pages/Onboarding";
 import RoleSelection from "./pages/RoleSelection";
 import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
-import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
 import CoFounderVentures from "./pages/CoFounderVentures";
 import CoFounderViewVentures from "./pages/CoFounderViewVentures";
@@ -54,7 +53,6 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/sidebar-demo" element={<SidebarDemo />} />
-            <Route path="/modern-founder" element={<ModernFounderDashboard />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/sign-in" element={<SignIn />} />
             <Route path="/reset-password" element={<ResetPassword />} />
@@ -137,7 +135,7 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="founder">
-                    <FounderDashboard />
+                    <ModernFounderDashboard />
                   </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
