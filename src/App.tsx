@@ -39,6 +39,7 @@ import DynamicQuestionnaire from "./pages/DynamicQuestionnaire";
 import CoFounderQuestionnaire from "./pages/CoFounderQuestionnaire";
 import InvestorQuestionnaire from "./pages/InvestorQuestionnaire";
 import SidebarDemo from "./pages/SidebarDemo";
+import { ModernFounderDashboard } from "./pages/ModernFounderDashboard";
 
 const queryClient = new QueryClient();
 
@@ -53,6 +54,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/sidebar-demo" element={<SidebarDemo />} />
+            <Route path="/modern-founder" element={<ModernFounderDashboard />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/sign-in" element={<SignIn />} />
             <Route path="/reset-password" element={<ResetPassword />} />
