@@ -28,6 +28,7 @@ import { FirstTimeProfileModal } from '@/components/dashboard/FirstTimeProfileMo
 import { ConnectionRecommendationsModal } from '@/components/dashboard/ConnectionRecommendationsModal';
 import { FounderConnectionCard } from '@/components/connections/FounderConnectionCard';
 import { useConnections } from '@/hooks/useConnections';
+import { MobileSwipeView } from '@/components/founder/MobileSwipeView';
 
 interface UserProfile {
   full_name: string;
@@ -312,6 +313,11 @@ const FounderDashboard: React.FC = () => {
   }
 
   const firstName = userProfile?.full_name?.split(' ')[0] || 'Founder';
+
+  // Mobile Swipe View - Only render on mobile devices
+  if (isMobile) {
+    return <MobileSwipeView />;
+  }
 
   return (
     <FounderLayout onProfileComplete={handleProfileComplete}>
