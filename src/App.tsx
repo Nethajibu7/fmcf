@@ -15,6 +15,7 @@ import Onboarding from "./pages/Onboarding";
 import RoleSelection from "./pages/RoleSelection";
 import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
+import FounderDashboard from "./pages/FounderDashboard";
 import CoFounderDashboard from "./pages/CoFounderDashboard";
 import CoFounderVentures from "./pages/CoFounderVentures";
 import CoFounderViewVentures from "./pages/CoFounderViewVentures";
@@ -38,7 +39,6 @@ import DynamicQuestionnaire from "./pages/DynamicQuestionnaire";
 import CoFounderQuestionnaire from "./pages/CoFounderQuestionnaire";
 import InvestorQuestionnaire from "./pages/InvestorQuestionnaire";
 import SidebarDemo from "./pages/SidebarDemo";
-import { ModernFounderDashboard } from "./pages/ModernFounderDashboard";
 
 const queryClient = new QueryClient();
 
@@ -135,7 +135,7 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <RoleProtectedRoute requiredRole="founder">
-                    <ModernFounderDashboard />
+                    <FounderDashboard />
                   </RoleProtectedRoute>
                 </ProtectedRoute>
               } 
